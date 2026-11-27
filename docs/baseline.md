@@ -22,10 +22,11 @@
 
 | 工具名称 | 锁定版本 | 用途说明 |
 | :--- | :--- | :--- |
-| **Unreal Engine** | `5.4.4`（精简安装） | 严禁使用 `5.8.4` 等高版本引擎 Cook 资产 |
-| **`retoc`** | `待填写版本号` | Zen IoStore (`.utoc`/`.ucas`) ↔ Legacy (`.uasset`) 互转与打包 |
-| **`UAssetGUI`** | `待填写版本号` | 加载 `.usmap` 编辑飞机/武器 DataTable 与原版资产属性 |
-| **`FModel`** | `待填写版本号` | 成员 A 提取参考包与成员 B 离线浏览生数据 |
+| **Unreal Engine** | `5.4.4`（`CL-35576357`，已自检） | 严禁使用 `5.8.4` 等高版本引擎 Cook 资产 |
+| **`retoc`** | `v0.1.5`（`retoc_cli 0.1.5`） | Zen IoStore (`.utoc`/`.ucas`) ↔ Legacy (`.uasset`) 互转与打包 |
+| **`UAssetGUI`** | `v1.1.0` | 加载 `.usmap` 编辑飞机/武器 DataTable 与原版资产属性 |
+| **`FModel`** | `4.4.4.0`（Release `nov-2026`） | 成员 A 提取参考包与成员 B 离线浏览生数据（需 `.NET 10.0 Desktop Runtime x64`） |
+| **Syncthing / Parsec** | `Syncthing v2.1.7` / `Parsec 150-104a` | 离线数据包与 `_P` 测试包同步、后期远程试飞调参 |
 | **Blender / Substance Painter** | `待填写版本号` | 成员 A 建模、刚体绑定与 UDIM 贴图绘制 |
 
 ---

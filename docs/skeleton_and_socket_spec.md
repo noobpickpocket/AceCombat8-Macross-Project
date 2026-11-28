@@ -6,47 +6,58 @@
 
 ## 一、 原版占位资产路径映射（严禁打进最终 `_P` 包！）
 
+> **已锁定基底机**：**`PP0026_su47`（Su-47 Berkut）**（2026-11-28 锁定）。AC8 玩家机的**机身气动舵面**与**起落架机构**拆分为两套独立的 SkeletalMesh + Skeleton：
+> 1. **主机身**：`SK_PP0026_su47` + `S_PP0026_su47`（55 骨）+ `PA_PP0026_su47`（由 `ABP_PlayerPlane_PP0026_su47_Body` 驱动；主尾喷口叶片开合由 `afterburn` / `close` **Morph Target** 驱动）。
+> 2. **起落架（GearOn）**：`SK_PP0026_su47_GearOn` + `S_PP0026_su47_GearOn`（46 骨，由 `ABP_PlayerPlane_PP0026_su47_LandingGear` 驱动；飞行收起状态由 `SM_PP0026_su47_GearOff` 闭合舱门表示）。
+> *(完整骨骼层级、Morph Target 与 Socket 坐标已同步锁定导出至 [donor_bones.json](./donor_bones.json)。)*
+
 | 资产类别 | 游戏内部虚拟路径（UE 引用路径） | 壳工程占位文件相对路径 | 打包排除状态 |
 | :--- | :--- | :--- | :--- |
-| **原版 `Skeleton`** | `/Game/Vehicles/Aircraft/...（待填）` | `Content/Vehicles/Aircraft/...` | 🚫 强制排除（默认严禁打包） |
-| **原版 `PhysicsAsset`** | `/Game/Vehicles/Aircraft/...（待填）` | `Content/Vehicles/Aircraft/...` | 🚫 强制排除（严禁打包） |
-| **目标替换 `SkeletalMesh`** | `/Game/Vehicles/Aircraft/...（待填）` | `Content/Vehicles/Aircraft/...` | ✅ 允许打包（YF-29 主模型） |
+| **原版机身 `Skeleton`** | `/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47` | `Content/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47.uasset` | 🚫 强制排除（默认严禁打包） |
+| **原版起落架 `Skeleton`** | `/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn` | `Content/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn.uasset` | 🚫 强制排除（默认严禁打包） |
+| **原版 `PhysicsAsset`** | `/Game/Vehicles/Aircraft/PP/PP0026_su47/PhysicsAsset/PA_PP0026_su47` | `Content/Vehicles/Aircraft/PP/PP0026_su47/PhysicsAsset/PA_PP0026_su47.uasset` | 🚫 强制排除（严禁打包） |
+| **目标替换机身 `SkeletalMesh`** | `/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47` | `Content/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47.uasset` | ✅ 允许打包（YF-29 主模型） |
+| **目标替换起落架 `SkeletalMesh`** | `/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47_GearOn` | `Content/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47_GearOn.uasset` | ✅ 允许打包（YF-29 起落架，阶段 3 替换） |
 
 ---
 
-## 二、 YF-29 部件 -> 原版基底机骨骼绑定映射表（100% 刚体权重 `1.0`）
+## 二、 YF-29 部件 -> 原版基底机（`PP0026_su47`）骨骼绑定映射表（100% 刚体权重 `1.0`）
 
-> **说明**：V1.0 仅拆分原版骨骼已能驱动的部件；无对应原版驱动骨骼的部件（机腹 Gunpod、翼尖重核子引擎壳体、收起态背部双联 MDE 光束炮）一律刚性绑在机身主骨骼上。
+> **说明**：V1.0 仅拆分原版骨骼已能驱动的部件；无对应原版驱动骨骼的部件（机腹 Gunpod、翼尖重核子引擎壳体、收起态背部双联 MDE 光束炮）一律刚性绑在机身主骨骼 `BN_Body` 上。
 
-| YF-29 部件说明 | 原版骨骼节点名（区分大小写！） | 期望运动轴向检查项 | 绑定方式 |
+| YF-29 部件说明 | `PP0026_su47` 原版骨骼节点名（区分大小写！） | 期望运动轴向检查项 | 绑定方式 |
 | :--- | :--- | :--- | :--- |
-| **机身主体 / Gunpod / 翼尖引擎壳 / 背部固定炮** | `待填（如 Root / Body）` | 静态基准 | `1.0` 刚体 |
-| **左 / 右机首鸭翼（Canards）** | `待填` | 拉杆俯仰偏转方向正确 | `1.0` 刚体 |
-| **左 / 右前掠翼副翼（Ailerons）** | `待填` | 左滚转时左升右降 | `1.0` 刚体 |
-| **左 / 右襟翼（Flaps）** | `待填` | 低速/起降放下方向正确 | `1.0` 刚体 |
-| **左 / 右外倾垂尾方向舵（Rudders）** | `待填` | 偏航左转时舵面向左偏 | `1.0` 刚体 |
-| **机背减速板（Airbrake）** | `待填` | 减速时向上展开不穿模 | `1.0` 刚体 |
-| **左 / 右翼根主引擎矢量喷口叶片** | `待填` | 俯仰/加力缩放方向正确 | `1.0` 刚体 |
-| **前起落架支柱 / 机轮 / 前舱门** | `待填` | 收起后完全藏入前机身内 | `1.0` 刚体 |
-| **左 / 右主起落架支柱 / 机轮 / 主舱门** | `待填` | 收起后完全藏入机身/翼根 | `1.0` 刚体 |
-| **内置弹舱门（可选借用：微型导弹盖）** | `待填（若转轴不符则绑回 Body）` | 切特殊武器时开合不穿模 | `1.0` 刚体 |
+| **机身主体 / Gunpod / 翼尖引擎壳 / 背部固定炮** | `BN_Body` | 静态基准 | `1.0` 刚体 |
+| **左 / 右机首鸭翼（Canards）** | `BN_Canard_01` *(单骨左右联动，父级 `BN_LandingAirBrake_01`)* | 拉杆俯仰偏转方向正确 | `1.0` 刚体 |
+| **左 / 右前掠翼副翼（Ailerons）** | `BN_L_Aileron_01` / `BN_R_Aileron_01` | 左滚转时左升右降 | `1.0` 刚体 |
+| **左 / 右襟翼（Flaps）** | `BN_L_Flap_01` / `BN_R_Flap_01` *(另有前缘襟翼 `BN_L_FrontFlap_01` / `BN_R_FrontFlap_01`)* | 低速/起降放下方向正确 | `1.0` 刚体 |
+| **左 / 右水平尾翼/平尾（Elevators）** | `BN_L_Elevator_01` / `BN_R_Elevator_01` | 俯仰偏转方向正确 | `1.0` 刚体 |
+| **左 / 右外倾垂尾方向舵（Rudders）** | `BN_L_Rudder_01` / `BN_R_Rudder_01` | 偏航左转时舵面向左偏 | `1.0` 刚体 |
+| **机背减速板（Airbrake）** | `BN_LandingAirBrake_01` | 减速时向上展开不穿模 | `1.0` 刚体 |
+| **左 / 右翼根主引擎矢量喷口叶片** | Morph Targets：`afterburn` / `close` *(非骨骼)* | 俯仰/加力收缩方向正确 | Morph Target / `BN_Body` |
+| **前起落架支柱 / 机轮 / 前舱门（`GearOn` 骨架）** | `BN_F_LandingGear_01..03` / `BN_F_Tire_01` / `BN_F_GearCover_01` / `BN_F_Steering_01` | 收起后完全藏入前机身内 | `1.0` 刚体 |
+| **左 / 右主起落架支柱 / 机轮 / 主舱门（`GearOn` 骨架）** | `BN_L_LandingGear_01..08` / `BN_R_LandingGear_01..08` / `BN_L_Tire_01` / `BN_R_Tire_01` / `BN_L_GearCover_01` / `BN_R_GearCover_01` | 收起后完全藏入机身/翼根 | `1.0` 刚体 |
+| **内置弹舱门（可选借用：微型导弹盖）** | `BN_MissileCover*` / `BN_SWPCover*` *(若转轴不符则绑回 `BN_Body`)* | 切特殊武器时开合不穿模 | `1.0` 刚体 |
 
-*(注：完整骨骼名数组同步导出为 `docs/donor_bones.json`，供 `scripts/blender_rig_check.py` 自动质检使用。)*
+*(注：完整骨骼名数组已导出为 [donor_bones.json](./donor_bones.json)，供 `scripts/blender_rig_check.py` 自动质检使用。)*
 
 ---
 
 ## 三、 Socket 挂点归属核查与校准方案（阶段 0 必填）
 
-阶段 0 解包核查后，在对应归属类型打勾并记录处置方式：
+2026-11-28 阶段 0 解包核查 `SK_PP0026_su47`、`S_PP0026_su47`、`BP_PlayerPlane_PP0026_su47` 与 `DT_PP0026_su47_FX_MapTable` 确认：
 
-- [ ] **情况 A：挂在 `Skeletal Mesh` 资产上** → 成员 B 直接在壳工程 YF-29 `Skeletal Mesh` 中保持同名平移坐标。
-- [ ] **情况 B：挂在 `Skeleton` 资产上** → **禁止打包壳工程占位 Skeleton**；评估是否用 `UAssetGUI`（配 `.usmap`）微调原版提取出的 `Skeleton.uasset` 内置 `Sockets` 坐标后放入 `data_tables/staged_legacy/`，或接受轻微位置偏差维持不打包。
-- [ ] **情况 C：写死在飞机 `Blueprint` 组件坐标里** → 评估用 `UAssetGUI` 修改组件偏移，或在 V1.0 接受轻微偏差并记入已知限制。
+- [ ] **情况 A：挂在 `Skeletal Mesh` 资产上**
+- [x] **情况 B：挂在 `Skeleton` 资产上** → **实测 `SK_PP0026_su47` 本身无任何 Socket，全部 64 个 Socket（含尾焰 `SOC_EF_Burner_01/02`、机炮 `SOC_Gun_01`、导弹 `SOC_Msl_01/02`、翼尖拉烟 `SOC_EF_Vapor_L/R`、相机与机库锚点）均位于主骨架 `S_PP0026_su47` 上**（另 4 个起落架接地 Socket `SOC_Tire_*` 位于 `S_PP0026_su47_GearOn`）。**禁止打包壳工程占位 Skeleton**；M1 白模阶段维持不打包 Skeleton；M3 校准阶段评估直接用脚本微调原版提取出的 `S_PP0026_su47.uasset` 中 `SkeletalMeshSocket_*` 坐标后放入 `data_tables/staged_legacy/`，或接受轻微偏移维持不打包。
+- [ ] **情况 C：写死在飞机 `Blueprint` 组件坐标里**
 
-| 功能挂点 | 原版 Socket / 组件名称 | 归属位置 (`Mesh`/`Skeleton`/`BP`) | 原版坐标 `(X, Y, Z)` | YF-29 校准后坐标 `(X, Y, Z)` |
+| 功能挂点 | 原版 Socket 名称 | 归属位置 (`Skeleton` + 挂载骨) | `PP0026_su47` 原版坐标 `(X, Y, Z)` (cm) | YF-29 校准后坐标 `(X, Y, Z)` |
 | :--- | :--- | :--- | :--- | :--- |
-| **左翼根主尾焰** | `待填` | `待填` | `待填` | `待填` |
-| **右翼根主尾焰** | `待填` | `待填` | `待填` | `待填` |
-| **机炮发射口（Gunpod）** | `待填` | `待填` | `待填` | `待填` |
-| **标准导弹挂点 L / R** | `待填` | `待填` | `待填` | `待填` |
-| **特殊武器发射点（SPW）** | `待填` | `待填` | `待填` | `待填` |
+| **左翼根主尾焰** | `SOC_EF_Burner_01` | `S_PP0026_su47` (`BN_Body`) | `(-388.18, 7.06, -72.04)` | `待阶段 3 校准` |
+| **右翼根主尾焰** | `SOC_EF_Burner_02` | `S_PP0026_su47` (`BN_Body`) | `(-388.18, 7.06, 72.04)` | `待阶段 3 校准` |
+| **机炮发射口（Gunpod）** | `SOC_Gun_01` | `S_PP0026_su47` (`BN_Body`) | `(712.05, -50.33, -103.26)` | `待阶段 3 校准` |
+| **标准导弹挂点 L / R** | `SOC_Msl_01` / `SOC_Msl_02` | `S_PP0026_su47` (`BN_MissileCover`) | `(86.25, 18.18, 0.00)` *(相对弹舱骨)* | `待阶段 3 校准` |
+| **翼尖拉烟 L / R** | `SOC_EF_Vapor_L` / `SOC_EF_Vapor_R` | `S_PP0026_su47` (`BN_Body`) | `(346.99, -0.48, -831.83)` / `(350.32, 0.00, 832.55)` | `待阶段 3 校准` |
+| **机库地面原点** | `SOC_HangerOrigin` | `S_PP0026_su47` (`BN_Body`) | `(474.60, 254.35, 0.00)` | `阶段 1 对齐参考` |
+| **飞行员相机 / 原点** | `SOC_Cam_Cockpit` / `SOC_Pilot_Origin_01` | `S_PP0026_su47` (`BN_Body`) | `(985.35, -76.10, 0.00)` / `(1015.51, -19.22, 0.00)` | `沿用原版座舱` |
+| **前 / 左 / 右轮接地点** | `SOC_Tire_F` / `SOC_Tire_L` / `SOC_Tire_R` | `S_PP0026_su47_GearOn` (`BN_*_Suspension_01`) | `(0.04, 34.58, -2.29)` / `(31.00, 117.80, 6.83)` / `(-31.00, -117.80, -6.83)` | `阶段 3 起落架对齐参考` |

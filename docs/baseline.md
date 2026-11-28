@@ -8,13 +8,13 @@
 
 | 基线项 | 当前锁定值 | 验证状态 | 备注 |
 | :--- | :--- | :--- | :--- |
-| **游戏名称** | *Ace Combat 8: Wings of Theve* (Steam PC) | ⏳ 待填 | 严禁带 Mod 连接线上多人模式 |
-| **Steam AppID / Build ID** | `待填写（Steam 属性 -> 更新 -> 构建 ID）` | ⏳ 待填 | 每次游戏更新必查 |
-| **游戏 `.exe` 文件版本号** | `待填写（如 5.4.x.x）` | ⏳ 待填 | 确认主次引擎版本为 `5.4` |
-| **Pak / IoStore 是否加密** | `待确认（未加密 / 需 AES Key）` | ⏳ 待填 | 决定 `FModel` / `retoc` 参数 |
-| **`.usmap` 来源与生成日期** | `待填写（UE4SS 本地导出 / GitHub 归档）` | ⏳ 待填 | 本地存放于 `raw_extracts/`（不进 Git） |
-| **`UE4SS` 版本号** | `待填写` | ⏳ 待填 | 需适配 UE 5.4 Shipping |
-| **Mod Loader 名称与版本** | `待填写（如 IoStoreLoaderMod vX.Y）` | ⏳ 待填 | 记录原作者发布页链接供发布文档引用 |
+| **游戏名称** | *Ace Combat 8: Wings of Theve* (Steam PC) | ✅ 已确认 | 严禁带 Mod 连接线上多人模式 |
+| **Steam AppID / Build ID** | `2288340 / 26002268`（2026-10-17 构建，2026-11-02 推送，与 SteamDB public 分支一致） | ✅ 已确认 | 每次游戏更新必查 |
+| **游戏 `.exe` 文件版本号** | exe 无版本资源（Denuvo 加壳无法直读）；引擎构建标识以 `.usmap` 文件名 `5.4.3-0+UE5-Live` 与容器信息为准 | ✅ 已确认 | 游戏内工程名 `Live`，内容根 `Live/Content/` |
+| **Pak / IoStore 是否加密** | **已确认加密**（容器标志 Compressed\|Encrypted\|Signed，Oodle 压缩）；AES Key 社区已公开且对 Build 26002268 实测有效，存于 `raw_extracts/usmap/aes_key.txt` | ✅ 已确认 | 大版本更新后密钥可能轮换 |
+| **`.usmap` 来源与生成日期** | **渠道①验证通过**：GitHub 归档 `ace 5.4.3-0+UE5-Live.usmap`（归档库 2026-11-16 更新），2026-11-28 实测：UAssetGUI 加载该映射解析本机当前 Build 的 `DT_LiveAircraft`（机体主表，RowStruct `PlayerPlaneDataTable`，36 行 48 字段）、`DT_WeaponSettings`、`ABP_PlayerPlane_PP0009_su34_Body` 全部成功且 **0 个 Unknown**；渠道② UE4SS 自产保底步骤见 `docs/usmap_export_guide.md` | ✅ 已验证（成员 A 机器，待成员 B 复核） | 本地存放于 `raw_extracts/usmap/`（不进 Git） |
+| **`UE4SS` 版本号** | `v3.0.1`（已装：`Game\Binaries\Win64\dwmapi.dll` + `ue4ss\` 目录，`bUseUObjectArrayCache=false` 已配置） | ✅ 已确认 | 已适配本游戏 UE 5.4 |
+| **Mod Loader 名称与版本** | `IoStoreLoaderMod`（随 UE4SS 安装于 `ue4ss\Mods\`）+ `War's Mod Loader 1.3.1` + `AC8 Mod Launcher 2.0.1`（支持 Modded/Unmodded 一键切换） | ✅ 已确认 | 发布文档需补原作者发布页链接 |
 
 ---
 
@@ -22,34 +22,36 @@
 
 | 工具名称 | 锁定版本 | 用途说明 |
 | :--- | :--- | :--- |
-| **Unreal Engine** | `5.4.4`（`CL-35576357`，已自检） | 严禁使用 `5.8.4` 等高版本引擎 Cook 资产 |
-| **`retoc`** | `v0.1.5`（`retoc_cli 0.1.5`） | Zen IoStore (`.utoc`/`.ucas`) ↔ Legacy (`.uasset`) 互转与打包 |
-| **`UAssetGUI`** | `v1.1.0` | 加载 `.usmap` 编辑飞机/武器 DataTable 与原版资产属性 |
-| **`FModel`** | `4.4.4.0`（Release `nov-2026`） | 成员 A 提取参考包与成员 B 离线浏览生数据（需 `.NET 10.0 Desktop Runtime x64`） |
+| **Unreal Engine** | `5.4.4`（`CL-35576357`，成员 B 已自检） | 严禁使用 `5.8.4` 等高版本引擎 Cook 资产 |
+| **`retoc`** | `v0.1.5`（`retoc_cli 0.1.5`，已入 `raw_extracts/tools/`，含 `oo2core_9_win64.dll`） | Zen IoStore (`.utoc`/`.ucas`) ↔ Legacy (`.uasset`) 互转与打包 |
+| **`UAssetGUI`** | `v1.1.0`（`1.1.0.0`，已入 `raw_extracts/tools/`；另备 `UAssetGUI-exp v2.0.0x` 需 `.NET 10`） | 加载 `.usmap` 编辑飞机/武器 DataTable 与原版资产属性 |
+| **`FModel`** | `4.4.4.0`（Release `nov-2026`，需 `.NET 10.0 Desktop Runtime x64`；成员 A 本机已装 `.NET 10.0.15`） | 成员 A 提取参考模型（`.psk`/`.gltf`）与成员 B 离线浏览生数据 |
 | **Syncthing / Parsec** | `Syncthing v2.1.7` / `Parsec 150-104a` | 离线数据包与 `_P` 测试包同步、后期远程试飞调参 |
-| **Blender / Substance Painter** | `Blender 5.3.0`（成员 B 离线环境）；成员 A 版本待填 | 成员 A 建模、刚体绑定与 UDIM 贴图绘制 |
+| **Blender / Substance Painter** | `Blender 5.3.0`（成员 A 本机 & 成员 B 离线环境双端一致）；Substance Painter `待成员 A 补充` | 成员 A 建模、刚体绑定与 UDIM 贴图绘制 |
 
 ---
 
 ## 三、 V1.0 基底机（Donor Aircraft）四维选型评估记录
 
-| 评估维度 | 候选机 1（如 `Su-47`） | 候选机 2（如 `ASF-X`） | 最终选定结论 |
+> 说明：已结合 `DT_LiveAircraft`（36 行）、全 35 架玩家机 `DT_PlayerParameter_PP*`、`DT_FlightEnginePartsAnimationConfig_PP*`、`Skeleton` 骨骼树及全包 `pakchunk0/10/20` 蓝图清单完成实测评估（同场另筛查 `PP0018_fa36` 缺方向舵骨且为可变后掠翼、`PP0021_su57` 常规后掠翼无鸭翼且敌方主役出场率极高，均不作为首选）。
+
+| 评估维度 | 候选机 1：`PP0026_su47` (Su-47 Berkut) | 候选机 2：`PP0038_adfx02_L001` (ADFX-02 Morgan) | 最终选定结论 |
 | :--- | :--- | :--- | :--- |
-| **内部资产代号与路径** | `Vehicles/Aircraft/...` | `Vehicles/Aircraft/...` | `待锁定` |
-| **1. 构型与可动骨骼匹配度**<br>*(鸭翼/前掠翼/双垂尾/起落架方向)* | 待填 | 待填 | |
-| **2. 原生完整 PSM 支持** | 待填（是/否） | 待填（是/否） | |
-| **3. 战役敌机/固定剧情出场频率**<br>*(越低越好，减少全局替换违和感)* | 待填（高/中/低） | 待填（高/中/低） | |
-| **4. 是否含内置弹舱门骨骼** | 待填（是/否） | 待填（是/否） | |
+| **内部资产代号与路径** | 模型：`Vehicles/Aircraft/PP/PP0026_su47/`<br>蓝图：`Blueprints/Vehicle/Player/Plane/PP0026_su47/`<br>主骨架：`S_PP0026_su47`（55 骨）+ `S_PP0026_su47_GearOn`（46 骨） | 模型：`Vehicles/Aircraft/PP/PP0038_adfx02/`<br>蓝图：`Blueprints/Vehicle/Player/Plane/PP0038_adfx02_L001/`<br>主骨架：`S_PP0038_adfx02`（23 骨）+ `S_PP0038_adfx02_GearOn`（48 骨） | **✅ 已锁定：`PP0026_su47` (`Su-47`)**<br>*(2026-11-28 拍板锁定；详见 `docs/skeleton_and_socket_spec.md` 与 `docs/donor_bones.json`)* |
+| **1. 构型与可动骨骼匹配度**<br>*(鸭翼/前掠翼/双垂尾/起落架方向)* | **极高**：天然前掠翼气动布局；含 `BN_Canard_01`（单骨左右联动鸭翼）、`BN_L/R_Aileron_01`、`BN_L/R_Flap_01`、`BN_L/R_FrontFlap_01`、`BN_L/R_Elevator_01`、`BN_L/R_Rudder_01`、`BN_LandingAirBrake_01`、`BN_L/R_AirIntake_01`；喷口通过 Morph Target `afterburn`/`close` 驱动；独立 `GearOn` 前三点起落架（前单轮/主单轮）。 | **高（鸭翼独立但缺平尾）**：机首左右独立鸭翼 `BN_L/R_Canard_01`（挂于 `BN_LandingAirBrake_01/02`）、`BN_L/R_Aileron_01`、`BN_L/R_Flap_01`、双段双垂尾 `BN_L/R_Rudder_01/02`、`BN_AirBrake_01..05`；喷口 Morph `Afterburn`/`Close`；独立 `GearOn` 前三点起落架（主双轮）。**无独立平尾骨**（`OptionsElv=ANIM_ELV_NONE`）。 | |
+| **2. 原生完整 PSM 支持** | **是（原生 `Kulbit`）**：`DT_PlayerParameter_PP0026_su47` 实测 `DriftPostStallManeuverability = Kulbit`，原生完整过失速机动（常规解锁：`bAvailableAfterCampaignCleared = False`）。 | **否（原生仅 `Cobra`，可改表）**：实测 `DriftPostStallManeuverability = Cobra`（可在 `DT_PlayerParameter` 离线改为 `Kulbit`）；注：`bAvailableAfterCampaignCleared = True`（需通关后解锁）。 | |
+| **3. 战役敌机/固定剧情出场频率**<br>*(越低越好，减少全局替换违和感)* | **高**：实测存在 `BP_OP1026_su47_CP`、`_Ally`、`_Named`、`_Shadow`、`_Tewy` 等多套战役 NPC/剧情蓝图；替换后战役同型敌/友机外观同步变化（符合计划书 V1.0 Model Swap 预期）。 | **极低（最优）**：全包清单实测**无任何 `BP_OP1038_adfx02_CP*` 战役敌机蓝图**，仅存在僚机 `BP_WOP1038_adfx02_L001` 与线上 NPC 蓝图 `BP_OP1038_adfx02_L001_ON`；且原生自带 `WID_mpbm` / `WID_tls` / `WID_ecm`。 | |
+| **4. 是否含内置弹舱门骨骼** | **是**：自带 `BN_MissileCover*`（多段）与 `BN_SWPCover*` 弹舱盖骨骼，且 `DT_AnimCfg` 开启 `Msslcover`/`Spwccover`。 | **否**：外挂式挂点（`SOC_Msl_01/02` 挂于 `BN_Body`，含 `LAU127` 挂架），无内置弹舱门骨骼。 | |
 
 ---
 
 ## 四、 阶段 0 一次性离线数据包提取核对单（A 导出 -> B 接收）
 
-- [ ] **社区现成 Mod 样本拆解（1~2 个）**：已确认其内部挂载点路径、修改表范围及前置依赖
-- [ ] **`.usmap` 映射文件**：已放入 `raw_extracts/`，且成员 B 用 `UAssetGUI` 成功打开原版资产无报错
-- [ ] **导出包 ①（美术转换格式）**：基底机 `.psk` / `.gltf` 模型 + 1 套原版 UDIM 贴图 + 座舱玻璃贴图
-- [ ] **导出包 ②（`Save Raw Data` 原始字节）**：基底机全目录 `.uasset`/`.uexp`/`.ubulk` + 材质 `Save Properties` JSON + 飞机/武器 DataTable
-- [ ] **关键机制核查 1（翼尖内焰）**：已查明原版喷口材质是否含代码驱动推力参数（结果记入 `docs/material_spec.md`）
-- [ ] **关键机制核查 2（Socket 归属）**：已查明尾焰与机炮 Socket 位于 `Skeletal Mesh`、`Skeleton` 还是 `Blueprint`（结果记入 `docs/skeleton_and_socket_spec.md`）
-- [ ] **关键机制核查 3（贴图通道）**：已书面确认混合贴图各通道定义（结果记入 `docs/material_spec.md`）
+- [x] **社区现成 Mod 样本拆解（1~2 个）**：已拆解本机实装的 3 个 AC8 社区 Mod 样本（`ZetaAssets / MSZ006Zeta_P` 256 包新增机、`MPBM Buff Type 1` 2 包数值覆盖、`MPBM_Visual` 1 包 VFX 覆盖）及 `IoStoreLoaderMod`（AC8 Mod Loader 1.3.1），确认其挂载目录（`ue4ss\Mods\IoStoreLoaderMod\<Mod>\` 或 `Game\Content\Paks\~mods\`）、三件套命名（`*_P.pak/.utoc/.ucas`）及加载顺序规则，详情见 `docs/阶段0_社区样本与机制核查报告_2026-11-28.md`
+- [x] **`.usmap` 映射文件**：已放入 `raw_extracts/usmap/`，AI 已在成员 A 机器用 `UAssetGUI` 实测解析当前 Build 机体主表/武器表/AnimBP 全部成功（0 Unknown）；待成员 B 收到包后复核确认
+- [ ] **导出包 ①（美术转换格式）**：已锁定 `PP0026_su47`，待成员 A 使用 `FModel 4.4.4.0` GUI 导出 `SK_PP0026_su47` / `SK_PP0026_su47_GearOn` 的 `.psk` / `.gltf` 参考模型 + 1 套 UDIM 贴图与座舱玻璃贴图
+- [ ] **导出包 ②（`Save Raw Data` 原始字节）**：已用 `retoc` 提取 `PP0026_su47`（208 资产）、`DT_PlayerParameter_PP0026_su47`、通用母材质至 `raw_extracts/donor_eval/su47`（不进 Git）；待打包随 `.usmap` 与工具集经 Syncthing 同步给成员 B
+- [x] **关键机制核查 1（翼尖内焰）**：已查明原版机体网格材质（`MP_Aircraft_Decal`/`MP_Aircraft_Emissive`）**不含**代码驱动的推力/加力标量参数（加力火焰为 Niagara VFX 挂于 `SOC_EF_Burner_01/02`，喷口机械收敛为 `afterburn`/`close` Morph Target），结果已记入 `docs/material_spec.md`
+- [x] **关键机制核查 2（Socket 归属）**：已查明尾焰（`SOC_EF_Burner_01/02`）、机炮（`SOC_Gun_01`）及挂点（`SOC_Msl_01/02`）等 64 个 Socket **全部位于 `Skeleton`（`S_PP00xx_*`）资产上**（`SkeletalMesh` 本身无 Socket；起落架接地 Socket `SOC_Tire_*` 位于 `S_PP00xx_*_GearOn`），结果已记入 `docs/skeleton_and_socket_spec.md`
+- [x] **关键机制核查 3（贴图通道）**：已实测解码原版 `.ubulk` 区块确认：`Basecolor`=`_C`（`PF_DXT1` sRGB）；`Livemap`=`_MRX`（`PF_DXT1` Linear：`R`=Metallic、`G`=Roughness、`B`=`X` 掩膜）；`Normalmap`=`_NO`（`PF_BC7` Linear：`R`=Normal.X、`G`=Normal.Y(DX)、`B`=AO、`A`=UV 掩膜）；`DirtMask`=`_DirtMask`（`PF_DXT1` Linear：R/G/B 分别对应褪色/油污/烟熏）；起落架 `MP_Gear` 使用常规 `_C`/`_MRO`/`_N`，结果已记入 `docs/material_spec.md`
 - [ ] **M0 端到端闭环实测通过**：成员 B 离线修改基底机某项可见数值 → `retoc` 打包 → 成员 A 实机验证生效且无崩溃

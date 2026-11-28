@@ -27,7 +27,7 @@
 | **`UAssetGUI`** | `v1.1.0` | 加载 `.usmap` 编辑飞机/武器 DataTable 与原版资产属性 |
 | **`FModel`** | `4.4.4.0`（Release `nov-2026`） | 成员 A 提取参考包与成员 B 离线浏览生数据（需 `.NET 10.0 Desktop Runtime x64`） |
 | **Syncthing / Parsec** | `Syncthing v2.1.7` / `Parsec 150-104a` | 离线数据包与 `_P` 测试包同步、后期远程试飞调参 |
-| **Blender / Substance Painter** | `待填写版本号` | 成员 A 建模、刚体绑定与 UDIM 贴图绘制 |
+| **Blender / Substance Painter** | `Blender 5.3.0`（成员 B 离线环境）；成员 A 版本待填 | 成员 A 建模、刚体绑定与 UDIM 贴图绘制 |
 
 ---
 

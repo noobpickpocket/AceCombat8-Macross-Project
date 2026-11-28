@@ -33,3 +33,18 @@
 | `/Game/Datatables/Player/DT_LiveAircraft` | `PlaneID=26010`、`PlaneStringID=PP0026_su47`、`MainWeaponId=WID_msl`、`DefaultSkinID=26101001` | 机体主索引表（V1.0 尽量不改全局表以防冲突） |
 | `/Game/Datatables/Player/Parameter/DT_PlayerParameter_PP0026_su47` | `SpWeaponID1/2/3`（原版 `WID_saam`/`WID_ugb`/`WID_hpaa`）、`SpeedMax=2650.0`、`SpeedBreak=2950.0`、`AcceleR=2.5`、`DriftPostStallManeuverability=Kulbit` | 飞控性能与特殊武器配置（M0/M2 核心表） |
 | `/Game/Datatables/Player/Parts/DT_FlightEnginePartsAnimationConfig_PP0026_su47` | `OptionsElv=ANIM_ELV_ALR`、`OptionsRud=ANIM_RUD_ABK`、`bOptionsAnimCndAbk=True`、`bPartsExistsPartsCndExist=True`、`bPartsExistsPartsMsslcoverExist=True` | 舵面与弹舱动画开关配置（供阶段 3 参考） |
+
+---
+
+## 三、 M0 实测结论与阶段 2 特殊武器（SPW）替换机制备忘（2026-11-28 实测）
+
+1. **M0 闭环已验证通过（飞控数值热覆盖）**：
+   * 修改 `DT_PlayerParameter_PP0026_su47` 全部 31 级 `LevelParameter[0..30].FlightEnginePlayerParameter` 中的 `SpeedBreak=4800.0`、`SpeedMax=4500.0`、`AcceleR=4.0`，经 `retoc v0.1.5` 打成 `99_YF29_Durandal_P.pak/.utoc/.ucas` 放入 `ue4ss\Mods\IoStoreLoaderMod\YF29_Durandal\`（并在 `loadorder.txt` 启用 `+YF29_Durandal`）后，**自由飞行实测极速与加速度立即生效**。
+2. **重要踩坑记录：仅改 `SpWeaponID1..3` 无法在旧存档机库中显示新特殊武器**：
+   * M0 同包曾将 `SpWeaponID1` 从 `WID_saam`（`23`）改为 `WID_tls`（`28`），反编译核对资产本身完全正确，但机库中 Su-47 无法显示 `TLS`。
+   * **根因有二**：
+     1. **存档武器拥有权白名单校验**：AC8 机库菜单会校验存档 `CampaignSaveData.AircraftTypeRecords` 中该机型（`PlaneID=26010`）持久化的 `OwnedWeapons`（已解锁特殊武器 ID 列表）与 `PilotData[].SpWeaponIDs` / `AircraftSets[].SpWeaponIDs`（已装备武器 ID）。既有存档中 Su-47 的 `OwnedWeapons` 仅含原版解锁的 `SAAM / UGB / HPAA`，不含 `TLS`，故机库会直接过滤掉未在 `OwnedWeapons` 中的新武器。
+     2. **蓝图挂架与展示映射**：`BP_DisplayPlane_PP0026_su47` 与 `BP_PlayerPlane_PP0026_su47` 内部仅绑定了原版 `saam / ugb / hpaa` 的机库展示挂架与发射挂点配置，未包含 `tls` 条目。
+   * **对阶段 2（性能与武装调参）的工程指导**：
+     * 飞行性能（极速、加速、俯仰/滚转角速度、PSM 参数）及原版武器数值调优：直接通过 `DT_PlayerParameter_PP0026_su47` 离线覆盖即可 100% 生效。
+     * 若阶段 2 要为 Su-47 跨机型换装原版未拥有的特殊武器（如 `TLS` / `8AAM` 等）并在旧存档机库可选、可见：除改 `DT_PlayerParameter_PP0026_su47` 外，需配套轻量 UE4SS Lua 运行时脚本向 `CampaignSaveData.AircraftTypeRecords[26010].OwnedWeapons` 同步新武器 ID，并补齐展示/挂架映射（或基于原版自带的 `SAAM / UGB / HPAA` 槽位进行表现层与弹道参数改写）。

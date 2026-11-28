@@ -14,7 +14,9 @@ raw_extracts/
 # 2. 大体积美术源文件与本地打包输出
 # ==========================================
 art_source/
+资源/
 dist/
+ac8-yf29-dist/
 *.blend
 *.blend1
 *.blend2

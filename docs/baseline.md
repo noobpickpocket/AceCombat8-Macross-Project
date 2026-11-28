@@ -12,7 +12,7 @@
 | **Steam AppID / Build ID** | `2288340 / 26002268`（2026-10-17 构建，2026-11-02 推送，与 SteamDB public 分支一致） | ✅ 已确认 | 每次游戏更新必查 |
 | **游戏 `.exe` 文件版本号** | exe 无版本资源（Denuvo 加壳无法直读）；引擎构建标识以 `.usmap` 文件名 `5.4.3-0+UE5-Live` 与容器信息为准 | ✅ 已确认 | 游戏内工程名 `Live`，内容根 `Live/Content/` |
 | **Pak / IoStore 是否加密** | **已确认加密**（容器标志 Compressed\|Encrypted\|Signed，Oodle 压缩）；AES Key 社区已公开且对 Build 26002268 实测有效，存于 `raw_extracts/usmap/aes_key.txt` | ✅ 已确认 | 大版本更新后密钥可能轮换 |
-| **`.usmap` 来源与生成日期** | **渠道①验证通过**：GitHub 归档 `ace 5.4.3-0+UE5-Live.usmap`（归档库 2026-11-16 更新），2026-11-28 实测：UAssetGUI 加载该映射解析本机当前 Build 的 `DT_LiveAircraft`（机体主表，RowStruct `PlayerPlaneDataTable`，36 行 48 字段）、`DT_WeaponSettings`、`ABP_PlayerPlane_PP0009_su34_Body` 全部成功且 **0 个 Unknown**；渠道② UE4SS 自产保底步骤见 `docs/usmap_export_guide.md` | ✅ 已验证（成员 A 机器，待成员 B 复核） | 本地存放于 `raw_extracts/usmap/`（不进 Git） |
+| **`.usmap` 来源与生成日期** | **渠道①验证通过**：GitHub 归档 `ace 5.4.3-0+UE5-Live.usmap`（归档库 2026-11-16 更新），2026-11-28 实测：成员 A 本机解析 `DT_LiveAircraft` / `DT_WeaponSettings` / `ABP_PlayerPlane_PP0009_su34_Body` 全部 0 Unknown，且成员 B 已用同一 `.usmap` 在离线环境成功编辑 `DT_PlayerParameter_PP0026_su47` 并通过 M0 实机验证；渠道② UE4SS 自产保底步骤见 `docs/usmap_export_guide.md` | ✅ 双端已验证（A & B） | 本地存放于 `raw_extracts/usmap/`（不进 Git） |
 | **`UE4SS` 版本号** | `v3.0.1`（已装：`Game\Binaries\Win64\dwmapi.dll` + `ue4ss\` 目录，`bUseUObjectArrayCache=false` 已配置） | ✅ 已确认 | 已适配本游戏 UE 5.4 |
 | **Mod Loader 名称与版本** | `IoStoreLoaderMod`（随 UE4SS 安装于 `ue4ss\Mods\`）+ `War's Mod Loader 1.3.1` + `AC8 Mod Launcher 2.0.1`（支持 Modded/Unmodded 一键切换） | ✅ 已确认 | 发布文档需补原作者发布页链接 |
 
@@ -48,10 +48,10 @@
 ## 四、 阶段 0 一次性离线数据包提取核对单（A 导出 -> B 接收）
 
 - [x] **社区现成 Mod 样本拆解（1~2 个）**：已拆解本机实装的 3 个 AC8 社区 Mod 样本（`ZetaAssets / MSZ006Zeta_P` 256 包新增机、`MPBM Buff Type 1` 2 包数值覆盖、`MPBM_Visual` 1 包 VFX 覆盖）及 `IoStoreLoaderMod`（AC8 Mod Loader 1.3.1），确认其挂载目录（`ue4ss\Mods\IoStoreLoaderMod\<Mod>\` 或 `Game\Content\Paks\~mods\`）、三件套命名（`*_P.pak/.utoc/.ucas`）及加载顺序规则，详情见 `docs/阶段0_社区样本与机制核查报告_2026-11-28.md`
-- [x] **`.usmap` 映射文件**：已放入 `raw_extracts/usmap/`，AI 已在成员 A 机器用 `UAssetGUI` 实测解析当前 Build 机体主表/武器表/AnimBP 全部成功（0 Unknown）；待成员 B 收到包后复核确认
-- [ ] **导出包 ①（美术转换格式）**：已锁定 `PP0026_su47`，待成员 A 使用 `FModel 4.4.4.0` GUI 导出 `SK_PP0026_su47` / `SK_PP0026_su47_GearOn` 的 `.psk` / `.gltf` 参考模型 + 1 套 UDIM 贴图与座舱玻璃贴图
-- [ ] **导出包 ②（`Save Raw Data` 原始字节）**：已用 `retoc` 提取 `PP0026_su47`（208 资产）、`DT_PlayerParameter_PP0026_su47`、通用母材质至 `raw_extracts/donor_eval/su47`（不进 Git）；待打包随 `.usmap` 与工具集经 Syncthing 同步给成员 B
+- [x] **`.usmap` 映射文件**：已放入 `raw_extracts/usmap/` 并同步给成员 B，A/B 双端均已通过 `UAssetGUI v1.1.0` 实测验证（0 Unknown）
+- [ ] **导出包 ①（美术转换格式）**：已锁定 `PP0026_su47`，待成员 A 使用 `FModel 4.4.4.0` GUI 导出 `SK_PP0026_su47` / `SK_PP0026_su47_GearOn` 的 `.psk` / `.gltf` 参考模型 + 1 套 UDIM 贴图与座舱玻璃贴图（进入阶段 1 白模对位与壳工程骨架重建前置）
+- [x] **导出包 ②（`Save Raw Data` 原始字节）**：已提取 `PP0026_su47`（478 文件）、14 份 JSON 参考、`.usmap` 与 `retoc`/`UAssetGUI` 工具集（合计 500 文件）经 Syncthing 同步给成员 B，且已实际用于产出 M0 测试包
 - [x] **关键机制核查 1（翼尖内焰）**：已查明原版机体网格材质（`MP_Aircraft_Decal`/`MP_Aircraft_Emissive`）**不含**代码驱动的推力/加力标量参数（加力火焰为 Niagara VFX 挂于 `SOC_EF_Burner_01/02`，喷口机械收敛为 `afterburn`/`close` Morph Target），结果已记入 `docs/material_spec.md`
 - [x] **关键机制核查 2（Socket 归属）**：已查明尾焰（`SOC_EF_Burner_01/02`）、机炮（`SOC_Gun_01`）及挂点（`SOC_Msl_01/02`）等 64 个 Socket **全部位于 `Skeleton`（`S_PP00xx_*`）资产上**（`SkeletalMesh` 本身无 Socket；起落架接地 Socket `SOC_Tire_*` 位于 `S_PP00xx_*_GearOn`），结果已记入 `docs/skeleton_and_socket_spec.md`
 - [x] **关键机制核查 3（贴图通道）**：已实测解码原版 `.ubulk` 区块确认：`Basecolor`=`_C`（`PF_DXT1` sRGB）；`Livemap`=`_MRX`（`PF_DXT1` Linear：`R`=Metallic、`G`=Roughness、`B`=`X` 掩膜）；`Normalmap`=`_NO`（`PF_BC7` Linear：`R`=Normal.X、`G`=Normal.Y(DX)、`B`=AO、`A`=UV 掩膜）；`DirtMask`=`_DirtMask`（`PF_DXT1` Linear：R/G/B 分别对应褪色/油污/烟熏）；起落架 `MP_Gear` 使用常规 `_C`/`_MRO`/`_N`，结果已记入 `docs/material_spec.md`
-- [ ] **M0 端到端闭环实测通过**：成员 B 离线修改基底机某项可见数值 → `retoc` 打包 → 成员 A 实机验证生效且无崩溃
+- [x] **M0 端到端闭环实测通过**（2026-11-28）：成员 B 离线编辑 `DT_PlayerParameter_PP0026_su47` → `retoc v0.1.5` 打包 `99_YF29_Durandal_P.pak/.utoc/.ucas` → 成员 A 经 `IoStoreLoaderMod`（`order=1105`）实机挂载；离线自由飞行实测 Su-47 极速（`SpeedMax=4500.0`、`SpeedBreak=4800.0`）与加速（`AcceleR=4.0`）已成功生效且无 Mod 引发崩溃。同时提前摸清 AC8 机库 SPW 机制：仅修改 `SpWeaponID1`（`WID_saam -> WID_tls`）不会在旧存档机库显示新武器（受存档 `CampaignSaveData.AircraftTypeRecords[].OwnedWeapons` 白名单及 `BP_DisplayPlane`/`BP_PlayerPlane` 挂架映射约束），详情已记入 `data_tables/README.md` 供阶段 2 设计使用

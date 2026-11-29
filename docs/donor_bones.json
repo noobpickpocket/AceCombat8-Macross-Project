@@ -17,27 +17,27 @@
       },
       {
         "index": 1,
-        "name": "BN_SWPCover",
+        "name": "BN_SWPCover_12",
         "parent_index": 0,
         "parent_name": "BN_Body"
       },
       {
         "index": 2,
-        "name": "BN_SWPCover",
+        "name": "BN_SWPCover_13",
         "parent_index": 1,
-        "parent_name": "BN_SWPCover"
+        "parent_name": "BN_SWPCover_12"
       },
       {
         "index": 3,
-        "name": "BN_SWPCover",
+        "name": "BN_SWPCover_10",
         "parent_index": 0,
         "parent_name": "BN_Body"
       },
       {
         "index": 4,
-        "name": "BN_SWPCover",
+        "name": "BN_SWPCover_11",
         "parent_index": 3,
-        "parent_name": "BN_SWPCover"
+        "parent_name": "BN_SWPCover_10"
       },
       {
         "index": 5,
@@ -197,51 +197,51 @@
       },
       {
         "index": 31,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_11",
         "parent_index": 28,
         "parent_name": "BN_MissileCover_03"
       },
       {
         "index": 32,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_13",
         "parent_index": 31,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_11"
       },
       {
         "index": 33,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_15",
         "parent_index": 27,
         "parent_name": "BN_MissileCover_02"
       },
       {
         "index": 34,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_17",
         "parent_index": 33,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_15"
       },
       {
         "index": 35,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_19",
         "parent_index": 33,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_15"
       },
       {
         "index": 36,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_21",
         "parent_index": 35,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_19"
       },
       {
         "index": 37,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_23",
         "parent_index": 27,
         "parent_name": "BN_MissileCover_02"
       },
       {
         "index": 38,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_25",
         "parent_index": 37,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_23"
       },
       {
         "index": 39,
@@ -263,57 +263,57 @@
       },
       {
         "index": 42,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_10",
         "parent_index": 40,
         "parent_name": "BN_MissileCover_04"
       },
       {
         "index": 43,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_12",
         "parent_index": 40,
         "parent_name": "BN_MissileCover_04"
       },
       {
         "index": 44,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_14",
         "parent_index": 43,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_12"
       },
       {
         "index": 45,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_16",
         "parent_index": 39,
         "parent_name": "BN_MissileCover_01"
       },
       {
         "index": 46,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_18",
         "parent_index": 45,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_16"
       },
       {
         "index": 47,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_20",
         "parent_index": 45,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_16"
       },
       {
         "index": 48,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_22",
         "parent_index": 47,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_20"
       },
       {
         "index": 49,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_24",
         "parent_index": 39,
         "parent_name": "BN_MissileCover_01"
       },
       {
         "index": 50,
-        "name": "BN_MissileCover",
+        "name": "BN_MissileCover_26",
         "parent_index": 49,
-        "parent_name": "BN_MissileCover"
+        "parent_name": "BN_MissileCover_24"
       },
       {
         "index": 51,
@@ -1227,7 +1227,26 @@
           -90.0
         ]
       }
-    ]
+    ],
+    "world_bbox_meters": {
+      "x": [
+        -7.442,
+        17.142
+      ],
+      "y": [
+        -8.347,
+        8.347
+      ],
+      "z": [
+        -1.344,
+        3.333
+      ],
+      "size": [
+        24.585,
+        16.694,
+        4.677
+      ]
+    }
   },
   "gear_skeleton": {
     "asset_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn",
@@ -1568,6 +1587,25 @@
           -180.0
         ]
       }
-    ]
+    ],
+    "world_bbox_meters": {
+      "x": [
+        0.742,
+        11.275
+      ],
+      "y": [
+        -2.264,
+        2.264
+      ],
+      "z": [
+        -2.978,
+        0.27
+      ],
+      "size": [
+        10.533,
+        4.528,
+        3.248
+      ]
+    }
   }
 }

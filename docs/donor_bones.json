@@ -598,160 +598,6 @@
         ]
       },
       {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          -432.9592,
-          -55.0544,
-          106.7389
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          -365.8155,
-          88.9931,
-          80.6617
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          130.0145,
-          94.3825,
-          -67.4536
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          489.2163,
-          90.675,
-          121.7689
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          721.9947,
-          89.5214,
-          -68.3852
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          42.5738,
-          5.4308,
-          -331.9194
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          50.7284,
-          93.3228,
-          72.0685
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          -114.3399,
-          97.5023,
-          68.0347
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          -71.9814,
-          4.7993,
-          295.4331
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          10.706,
-          66.5048,
-          -153.2896
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
-        "name": "SOC_EF_Dmg_GunHit",
-        "bone": "BN_Body",
-        "location_cm": [
-          100.2406,
-          -70.7344,
-          69.5601
-        ],
-        "rotation_deg": [
-          -0.0,
-          -0.0,
-          -90.0
-        ]
-      },
-      {
         "name": "SOC_EF_Dmg_GunHit_01",
         "bone": "BN_Body",
         "location_cm": [
@@ -870,6 +716,160 @@
           -121.3453,
           -56.0052,
           120.9892
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_10",
+        "bone": "BN_Body",
+        "location_cm": [
+          100.2406,
+          -70.7344,
+          69.5601
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_11",
+        "bone": "BN_Body",
+        "location_cm": [
+          10.706,
+          66.5048,
+          -153.2896
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_12",
+        "bone": "BN_Body",
+        "location_cm": [
+          -71.9814,
+          4.7993,
+          295.4331
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_13",
+        "bone": "BN_Body",
+        "location_cm": [
+          -114.3399,
+          97.5023,
+          68.0347
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_14",
+        "bone": "BN_Body",
+        "location_cm": [
+          50.7284,
+          93.3228,
+          72.0685
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_15",
+        "bone": "BN_Body",
+        "location_cm": [
+          42.5738,
+          5.4308,
+          -331.9194
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_16",
+        "bone": "BN_Body",
+        "location_cm": [
+          721.9947,
+          89.5214,
+          -68.3852
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_17",
+        "bone": "BN_Body",
+        "location_cm": [
+          489.2163,
+          90.675,
+          121.7689
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_18",
+        "bone": "BN_Body",
+        "location_cm": [
+          130.0145,
+          94.3825,
+          -67.4536
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_19",
+        "bone": "BN_Body",
+        "location_cm": [
+          -365.8155,
+          88.9931,
+          80.6617
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_20",
+        "bone": "BN_Body",
+        "location_cm": [
+          -432.9592,
+          -55.0544,
+          106.7389
         ],
         "rotation_deg": [
           -0.0,
@@ -1187,7 +1187,7 @@
       },
       {
         "name": "SOC_Msl_01",
-        "bone": "BN_MissileCover",
+        "bone": "BN_MissileCover_18",
         "location_cm": [
           86.2533,
           18.1808,
@@ -1201,7 +1201,7 @@
       },
       {
         "name": "SOC_Msl_02",
-        "bone": "BN_MissileCover",
+        "bone": "BN_MissileCover_17",
         "location_cm": [
           86.2533,
           18.1808,

@@ -31,6 +31,7 @@ scripts/config.local.json
 *.local.json
 .env
 施工日志/
+ue5_dummy_project/Open_Live_UE54.bat
 
 # ==========================================
 # 4. Unreal Engine 5.4.4 壳工程缓存与烘焙产物

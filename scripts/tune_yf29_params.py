@@ -71,9 +71,59 @@ class TuningPreset:
     graph_defense_add: int
     graph_a2a_add: int
     graph_a2g_add: int
+    # High-G turn (Drift non-PSM) & high-speed curve overrides (defaults preserve vanilla)
+    high_g_pitch_rate: float = 0.80
+    high_g_yaw_rate: float = 1.00
+    high_g_roll_rate: float = 5.00
+    speed_graph6: float | None = None
+    speed_graph7: float | None = None
 
 
 PRESETS: dict[str, TuningPreset] = {
+    "yf29_durandal": TuningPreset(
+        name="yf29_durandal",
+        description="YF-29 实机试飞二版精调：1000 km/h 以下全包线 Kulbit PSM、消除 3000→3200 高速阻力墙、强化高速高 G 回转灵敏度",
+        speed_max_lv0=3650.0,
+        speed_max_lv30=3950.0,
+        speed_break_margin=400.0,
+        speed_min=115.0,
+        speed_stall=135.0,
+        speed_buffet=195.0,
+        alt_stall_start=13800.0,
+        alt_stall=15200.0,
+        accele_mult=1.52,
+        decele_mult=1.32,
+        power_ab=1.55,
+        afterburner_wait=0.85,
+        thrust_min_wait=1.8,
+        rot_low_mid_mult=1.28,
+        rot_high_mult=1.62,
+        add_rot_mult=1.38,
+        dec_rot_mult=1.28,
+        roll_speed_loss_mult=0.62,
+        psm_speed_end=1000.0,
+        psm_start_input_time=0.24,
+        psm_pitch_rate=6.5,
+        psm_yaw_rate=2.6,
+        psm_roll_rate=6.5,
+        psm_speed_dec_r=115.0,
+        health_mult=1.15,
+        gun_mult=1.50,
+        msl_mult=1.25,
+        spw_mult=1.35,
+        flare_add=2,
+        graph_speed_add=22,
+        graph_mobility_add=24,
+        graph_stability_add=18,
+        graph_defense_add=10,
+        graph_a2a_add=15,
+        graph_a2g_add=10,
+        high_g_pitch_rate=1.15,
+        high_g_yaw_rate=1.35,
+        high_g_roll_rate=6.20,
+        speed_graph6=2000.0,
+        speed_graph7=2700.0,
+    ),
     "ace_balanced": TuningPreset(
         name="ace_balanced",
         description="王牌高机动精调档：对齐并略超原版顶级超机，四发核涡轮推重比+高敏捷+680 km/h 顺滑 Kulbit PSM",
@@ -249,9 +299,13 @@ def apply_preset(vanilla_data: dict[str, Any], preset: TuningPreset) -> dict[str
         find_prop(fep, "AltStallStart")["Value"] = preset.alt_stall_start
         find_prop(fep, "AltStall")["Value"] = preset.alt_stall
 
-        # Keep SpeedGraph1/2/8/9 aligned with Stall/Buffet/Max/Break envelope
+        # Keep SpeedGraph1/2/6/7/8/9 aligned with Stall/Buffet/HighSpeed/Max/Break envelope
         find_prop(fep, "SpeedGraph1")["Value"] = preset.speed_stall
         find_prop(fep, "SpeedGraph2")["Value"] = preset.speed_buffet
+        if preset.speed_graph6 is not None:
+            find_prop(fep, "SpeedGraph6")["Value"] = preset.speed_graph6
+        if preset.speed_graph7 is not None:
+            find_prop(fep, "SpeedGraph7")["Value"] = preset.speed_graph7
         find_prop(fep, "SpeedGraph8")["Value"] = new_smax
         find_prop(fep, "SpeedGraph9")["Value"] = new_sbrk
 
@@ -276,7 +330,10 @@ def apply_preset(vanilla_data: dict[str, Any], preset: TuningPreset) -> dict[str
             float(find_prop(fep, "SpeedRollDownerR")["Value"]) * preset.roll_speed_loss_mult, 3
         )
 
-        # 4. PSM (Kulbit) optimization
+        # 4. High-G Turn & PSM (Kulbit) optimization
+        find_prop(fep, "DriftPitchRate")["Value"] = preset.high_g_pitch_rate
+        find_prop(fep, "DriftYawRate")["Value"] = preset.high_g_yaw_rate
+        find_prop(fep, "DriftRollRate")["Value"] = preset.high_g_roll_rate
         find_prop(fep, "DriftPostStallManeuverability")["Value"] = "Kulbit"
         find_prop(fep, "DriftPostStallManeuverSpeedEnd")["Value"] = preset.psm_speed_end
         find_prop(fep, "DriftStartInputTime")["Value"] = preset.psm_start_input_time
@@ -342,7 +399,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate tuned YF-29 DT_PlayerParameter_PP0026_su47 JSON.")
     parser.add_argument("--input", default=str(DEFAULT_INPUT), help="Vanilla DT_Param_su47.json path")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="Output tuned JSON path")
-    parser.add_argument("--preset", choices=tuple(PRESETS.keys()), default="ace_balanced", help="Tuning preset")
+    parser.add_argument("--preset", choices=tuple(PRESETS.keys()), default="yf29_durandal", help="Tuning preset")
     args = parser.parse_args()
 
     in_path = Path(args.input)

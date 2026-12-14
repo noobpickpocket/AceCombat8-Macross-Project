@@ -163,8 +163,8 @@ local YF29_WEAPON_PROFILES = {
 local retainedClasses = {}
 local vanillaSnapshots = {}
 local yf29Active = false
-local activeYf29Plane = nil
 local lastSaveSyncClock = 0.0
+local lastProfileApplyClock = 0.0
 local archetypeBound = false
 
 local function log(msg)
@@ -596,9 +596,15 @@ local function apply_props(obj, props)
     return count
 end
 
-local function enable_yf29_weapon_profiles(allowLoad)
+local function enable_yf29_weapon_profiles(allowLoad, force)
+    local now = os.clock()
+    if not force and (now - lastProfileApplyClock) < 0.8 then
+        return
+    end
+    lastProfileApplyClock = now
+
     local appliedTypes = 0
-    for wid, spec in pairs(YF29_WEAPON_PROFILES) do
+    for _, spec in pairs(YF29_WEAPON_PROFILES) do
         local cdo = get_cdo_for_key(spec.classKey, allowLoad)
         if is_valid(cdo) then
             snapshot_cdo(spec.classKey, cdo, spec.props)
@@ -629,53 +635,28 @@ local function restore_vanilla_weapon_profiles()
             end
         end
     end
+    lastProfileApplyClock = 0.0
     if restoredTypes > 0 then
         log(string.format("Restored vanilla weapon CDOs for %d class(es) (non-YF29 aircraft active).", restoredTypes))
     end
 end
 
-local function needs_profile_enforce(weaponObj, spec)
-    local checkProp = spec.checkProp
-    if not checkProp then
-        return true
-    end
-    local target = spec.props[checkProp]
-    if target == nil then
-        return true
-    end
-    local cur = safe_get(weaponObj, checkProp)
-    if type(cur) == "number" and type(target) == "number" then
-        return math.abs(cur - target) > 0.5
-    end
-    return cur ~= target
-end
-
-local function patch_weapon_instance_if_yf29(weaponObj, skipIfMatched)
+local function patch_new_weapon_sync(weaponObj)
     if not yf29Active or not is_valid(weaponObj) then
         return
     end
+    -- Skip high-frequency gun bullets (already inherit buffed BP_plwp_gun_x1_C CDO)
     local wid = safe_get(weaponObj, "WeaponID")
-    local spec = wid and YF29_WEAPON_PROFILES[wid] or nil
+    if wid == nil or wid == WID_MG then
+        return
+    end
+    local spec = YF29_WEAPON_PROFILES[wid]
     if not spec then
         return
     end
-    if skipIfMatched and not needs_profile_enforce(weaponObj, spec) then
-        return
-    end
-    -- Strict ownership check so AI or other planes are never affected
-    local owner = safe_get(weaponObj, "OwningGameObject")
-    if is_valid(owner) then
-        local ownerPlaneId = safe_get(owner, "PlaneTypeID")
-        if ownerPlaneId ~= nil and ownerPlaneId ~= TARGET_PLANE_ID then
-            return
-        end
-    elseif is_valid(activeYf29Plane) then
-        -- Weapon may still be in construction before OwningGameObject is set; verify class name matches player weapon
-        local fname = get_full_name(weaponObj)
-        if not fname:find("BP_plwp_", 1, true) then
-            return
-        end
-    else
+    -- Only patch player weapon blueprints (never AI weapons)
+    local fname = get_full_name(weaponObj)
+    if not fname:find("BP_plwp_", 1, true) then
         return
     end
     apply_props(weaponObj, spec.props)
@@ -706,82 +687,6 @@ local function find_live_yf29_plane()
     return nil
 end
 
-local function enforce_active_flight_weapons()
-    if not yf29Active then
-        return
-    end
-    if not is_valid(activeYf29Plane) then
-        local found = find_live_yf29_plane()
-        if is_valid(found) then
-            activeYf29Plane = found
-        else
-            return
-        end
-    end
-    local lastW = safe_get(activeYf29Plane, "LastFiredWeapon")
-    if is_valid(lastW) then
-        patch_weapon_instance_if_yf29(lastW, true)
-    end
-    local act = safe_get(activeYf29Plane, "PlayerWeaponActivator")
-    if not is_valid(act) then
-        return
-    end
-    pcall(function()
-        local arr = act.ActiveWeapons
-        if arr ~= nil then
-            arr:ForEach(function(_, elem)
-                patch_weapon_instance_if_yf29(elem:get(), true)
-            end)
-        end
-    end)
-end
-
-local function patch_plane_live_weapons(plane)
-    if not is_valid(plane) then
-        return
-    end
-    local act = safe_get(plane, "PlayerWeaponActivator")
-    if not is_valid(act) then
-        return
-    end
-
-    -- Patch EquippedWeapons CDOs
-    local eq = safe_get(act, "EquippedWeapons")
-    if is_valid(eq) then
-        pcall(function()
-            local cfgs = eq.Configs
-            if cfgs ~= nil then
-                cfgs:ForEach(function(_, elem)
-                    local cfg = elem:get()
-                    if cfg ~= nil then
-                        local wCdo = cfg.WeaponClassDefaultObject
-                        if is_valid(wCdo) then
-                            local wid = safe_get(wCdo, "WeaponID")
-                            local spec = wid and YF29_WEAPON_PROFILES[wid] or nil
-                            if spec then
-                                snapshot_cdo(spec.classKey, wCdo, spec.props)
-                                apply_props(wCdo, spec.props)
-                            end
-                        end
-                    end
-                end)
-            end
-        end)
-    end
-
-    -- Patch pooled / active spawned weapon instances owned by YF-29
-    for _, listProp in ipairs({ "SpawnedWeapons", "ActiveWeapons" }) do
-        pcall(function()
-            local arr = act[listProp]
-            if arr ~= nil then
-                arr:ForEach(function(_, elem)
-                    patch_weapon_instance_if_yf29(elem:get())
-                end)
-            end
-        end)
-    end
-end
-
 local function handle_player_plane(plane, allowLoad)
     if not is_valid(plane) then
         return
@@ -796,37 +701,29 @@ local function handle_player_plane(plane, allowLoad)
 
     if isSu47 then
         yf29Active = true
-        activeYf29Plane = plane
 
         -- Synchronously bind activator using already-loaded classes before BeginPlay constructs EquippedWeapons
         local act = safe_get(plane, "PlayerWeaponActivator")
         if is_valid(act) then
             bind_weapon_activator(act, "Spawned YF-29 PlayerPlane", allowLoad)
         end
-        enable_yf29_weapon_profiles(allowLoad)
+        enable_yf29_weapon_profiles(allowLoad, false)
 
-        -- Follow-up passes on GameThread after BeginPlay / DT_WeaponSettings init
-        for _, delayMs in ipairs({ 250, 800, 1800 }) do
-            ExecuteWithDelay(delayMs, function()
-                ExecuteInGameThread(function()
-                    if yf29Active and is_valid(activeYf29Plane) then
-                        preload_all_classes()
-                        local a2 = safe_get(activeYf29Plane, "PlayerWeaponActivator")
-                        if is_valid(a2) then
-                            bind_weapon_activator(a2, "YF-29 Post-BeginPlay", true)
-                        end
-                        enable_yf29_weapon_profiles(true)
-                        patch_plane_live_weapons(activeYf29Plane)
-                    end
-                end)
+        -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs, zero volatile TArray ForEach)
+        ExecuteWithDelay(500, function()
+            ExecuteInGameThread(function()
+                if yf29Active then
+                    preload_all_classes()
+                    bind_su47_archetype(true)
+                    enable_yf29_weapon_profiles(true, false)
+                end
             end)
-        end
+        end)
     else
         -- Only restore vanilla CDOs when an actual non-YF29 player aircraft is active and no YF-29 exists
         if yf29Active and planeId ~= nil and planeId ~= 0 and planeId ~= TARGET_PLANE_ID then
             if find_live_yf29_plane() == nil then
                 yf29Active = false
-                activeYf29Plane = nil
                 restore_vanilla_weapon_profiles()
             end
         end
@@ -836,8 +733,6 @@ end
 --------------------------------------------------------------------------------
 -- 4. Hooks & Lifecycle
 --------------------------------------------------------------------------------
-
-local pendingWeaponRescan = false
 
 NotifyOnNewObject("/Script/Live.LiveCampaignSaveGame", function(_)
     ExecuteWithDelay(150, function()
@@ -859,7 +754,6 @@ NotifyOnNewObject("/Script/Live.LiveMenuBase", function(menuObj)
         if yf29Active and (menuName:find("Hangar", 1, true) or menuName:find("MainMenu", 1, true) or menuName:find("Title", 1, true)) then
             if find_live_yf29_plane() == nil then
                 yf29Active = false
-                activeYf29Plane = nil
                 restore_vanilla_weapon_profiles()
             end
         end
@@ -884,22 +778,8 @@ NotifyOnNewObject("/Script/Live.LivePlayerPlane", function(plane)
 end)
 
 NotifyOnNewObject("/Script/Live.LiveWeaponBase", function(weaponObj)
-    if not yf29Active then
-        return
-    end
-    -- Immediate pass (no LoadAsset, no cross-frame capture of transient weaponObj)
-    patch_weapon_instance_if_yf29(weaponObj)
-    if not pendingWeaponRescan then
-        pendingWeaponRescan = true
-        ExecuteWithDelay(80, function()
-            ExecuteInGameThread(function()
-                pendingWeaponRescan = false
-                if yf29Active and is_valid(activeYf29Plane) then
-                    patch_plane_live_weapons(activeYf29Plane)
-                end
-            end)
-        end)
-    end
+    -- Synchronous-only property override at construction time: zero timers, zero LoopAsync, zero volatile TArray ForEach
+    patch_new_weapon_sync(weaponObj)
 end)
 
 -- Initial deferred sync once game instance & save data finish loading
@@ -917,14 +797,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
--- Lightweight post-fire guard for pooled missiles (overrides DT_WeaponSettings resets on MSL launch)
-LoopAsync(60, function()
-    if yf29Active then
-        ExecuteInGameThread(function()
-            enforce_active_flight_weapons()
-        end)
-    end
-    return false
-end)
-
-log("Loaded v1.2 (YF-29 Durandal: 6AAM 3.5s reload, extended missile fuel/full-sphere tracking & mid-mission guard).")
+log("Loaded v1.3 (YF-29 Durandal: GC-safe CDO-only weapon system; removed LoopAsync and volatile ActiveWeapons ForEach).")

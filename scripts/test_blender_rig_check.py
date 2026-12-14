@@ -51,7 +51,7 @@ def make_valid_body_snapshot() -> tuple[dict, dict]:
                 "zero_weight_entries": 0,
                 "nan_vertices": 0,
                 "bone_vert_counts": {"BN_Body": 900, "BN_Canard_01": 100},
-                "material_slots": ["MI_su47_Decal", "MI_su47_Glass", "MI_YF29_WingtipBurner"],
+                "material_slots": ["MI_YF29_Body", "MI_su47_Glass", "MI_YF29_WingtipBurner"],
                 "uv_layers": ["UVMap"],
                 "nan_uvs": 0,
                 "armature_modifiers": ["Armature"],
@@ -126,6 +126,27 @@ class BlenderRigCheckTests(unittest.TestCase):
         snap["meshes"][0]["material_slots"] = ["MI_su47_Gear"]
         rep = brc.validate_rig_snapshot(snap, contract, "gear", "valid_gear")
         self.assertTrue(rep.passed, [e.message for e in rep.errors])
+
+    def test_material_slot_schemes_and_strict_mode(self) -> None:
+        # Scheme A (MI_YF29_Body) passes strict mode with 0 warnings
+        snap, contract = make_valid_body_snapshot()
+        rep_a = brc.validate_rig_snapshot(snap, contract, "body", "scheme_a", strict_material_slots=True)
+        self.assertTrue(rep_a.passed, [e.message for e in rep_a.errors])
+        self.assertEqual(len(rep_a.warnings), 0)
+
+        # Scheme B (MI_su47_Decal) also passes strict mode and emits informative skin-override note
+        snap_b = copy.deepcopy(snap)
+        snap_b["meshes"][0]["material_slots"] = ["MI_su47_Decal", "MI_su47_Glass", "MI_YF29_WingtipBurner"]
+        rep_b = brc.validate_rig_snapshot(snap_b, contract, "body", "scheme_b", strict_material_slots=True)
+        self.assertTrue(rep_b.passed, [e.message for e in rep_b.errors])
+        self.assertIn("SKIN_SLOT_OVERRIDE_NOTE", {i.code for i in rep_b.infos})
+
+        # Arbitrary non-contract slot fails strict mode
+        snap_bad = copy.deepcopy(snap)
+        snap_bad["meshes"][0]["material_slots"] = ["Material.001"]
+        rep_bad = brc.validate_rig_snapshot(snap_bad, contract, "body", "bad_slot", strict_material_slots=True)
+        self.assertFalse(rep_bad.passed)
+        self.assertIn("MATERIAL_SLOT0_NAME", {e.code for e in rep_bad.errors})
 
 
 if __name__ == "__main__":

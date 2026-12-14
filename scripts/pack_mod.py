@@ -5,10 +5,20 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# Donor Skeleton stems that are strictly blocked from UE5 Cook output, and may ONLY
+# be staged from staged_legacy/ when --allow-legacy-skeleton is explicitly enabled
+# AND binary header verification confirms an unversioned donor clone with sockets.
+LEGACY_CLONE_SKELETON_STEMS: tuple[str, ...] = (
+    "Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47",
+    "Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn",
+)
+UE_PACKAGE_FILE_TAG = 0x9E2A83C1
 
 # Locked PP0026_su47 stub assets that MUST NEVER enter any _P IoStore package.
 # Paths are relative to Live/Content/ without extension.
@@ -88,12 +98,36 @@ def is_excluded_asset(rel_path: str, exclude_stems: set[str]) -> bool:
     return stem_cf in exclude_stems
 
 
+def verify_genuine_legacy_skeleton_uasset(uasset_path: Path) -> None:
+    """Verify a staged_legacy Skeleton .uasset is an unversioned AC8 donor clone (never a UE Editor cooked stub)."""
+    if not uasset_path.exists():
+        raise FileNotFoundError(f"Missing companion .uasset for staged_legacy Skeleton: {uasset_path}")
+    data = uasset_path.read_bytes()
+    if len(data) < 24:
+        raise RuntimeError(f"CRITICAL: Skeleton .uasset too small ({len(data)} B): {uasset_path}")
+    magic = struct.unpack_from("<I", data, 0)[0]
+    if magic != UE_PACKAGE_FILE_TAG:
+        raise RuntimeError(f"CRITICAL: Invalid UE package magic 0x{magic:08X} in {uasset_path}")
+    ver_ue3, ver_ue4, ver_ue5 = struct.unpack_from("<3i", data, 8)
+    if (ver_ue3, ver_ue4, ver_ue5) != (0, 0, 0):
+        raise RuntimeError(
+            f"CRITICAL: Refusing to stage versioned/Editor-cooked stub Skeleton ({ver_ue3}, {ver_ue4}, {ver_ue5}) "
+            f"from {uasset_path}; only unversioned donor clones edited via UAssetGUI are permitted."
+        )
+    if b"SkeletalMeshSocket" not in data:
+        raise RuntimeError(
+            f"CRITICAL: Refusing to stage Skeleton without SkeletalMeshSocket entries ({uasset_path}); "
+            "appears to be a dummy project stub rather than the original donor Skeleton."
+        )
+
+
 def stage_directory(
     src_root: Path,
     staging_content_dir: Path,
     exclude_stems: set[str],
     source_label: str,
     allow_asset_overwrite: bool = False,
+    allowed_legacy_skeleton_stems: set[str] | None = None,
 ) -> tuple[list[Path], list[str]]:
     """Copy valid UE asset files from src_root into staging_content_dir, skipping stubs."""
     staged: list[Path] = []
@@ -114,9 +148,14 @@ def stage_directory(
         if file_path.suffix.lower() not in ALLOWED_ASSET_EXTS:
             continue
         rel = file_path.relative_to(effective_root).as_posix()
+        stem_cf = strip_asset_ext(rel).casefold()
         if is_excluded_asset(rel, exclude_stems):
-            excluded.append(f"[{source_label}] {rel}")
-            continue
+            if allowed_legacy_skeleton_stems and stem_cf in allowed_legacy_skeleton_stems:
+                uasset_companion = file_path.with_suffix(".uasset")
+                verify_genuine_legacy_skeleton_uasset(uasset_companion)
+            else:
+                excluded.append(f"[{source_label}] {rel}")
+                continue
         dst = staging_content_dir / rel
         if dst.exists() and not allow_asset_overwrite:
             raise FileExistsError(f"Duplicate staged asset collision at {dst}")
@@ -187,7 +226,11 @@ def run_pack(args: argparse.Namespace) -> int:
     sync_dir = resolve_path(args.sync_dir, "sync_dir")
     mod_name = args.mod_name or cfg.get("mod_name") or "99_YF29_Durandal_P"
     ue_version = args.ue_version or cfg.get("ue_version") or "UE5_4"
+    allow_legacy_skeleton = bool(args.allow_legacy_skeleton or cfg.get("allow_legacy_skeleton", False))
     exclude_stems = build_exclude_set(cfg.get("extra_stub_exclude_paths", []))
+    legacy_skel_whitelist = (
+        {strip_asset_ext(p).casefold() for p in LEGACY_CLONE_SKELETON_STEMS} if allow_legacy_skeleton else None
+    )
 
     if not mod_name.endswith("_P"):
         raise ValueError(f"mod_name '{mod_name}' must end with '_P' for IoStoreLoaderMod/UE5 mounting")
@@ -199,8 +242,10 @@ def run_pack(args: argparse.Namespace) -> int:
 
         all_staged: list[Path] = []
         all_excluded: list[str] = []
+        approved_legacy_skeleton_stems: set[str] = set()
 
         if cook_dir is not None:
+            # NEVER allow Skeletons from cook_dir (dummy project stubs).
             s_cook, e_cook = stage_directory(cook_dir, stage_content, exclude_stems, "cook")
             all_staged.extend(s_cook)
             all_excluded.extend(e_cook)
@@ -212,9 +257,16 @@ def run_pack(args: argparse.Namespace) -> int:
                 exclude_stems,
                 "staged_legacy",
                 allow_asset_overwrite=True,
+                allowed_legacy_skeleton_stems=legacy_skel_whitelist,
             )
             all_staged.extend(s_leg)
             all_excluded.extend(e_leg)
+            if legacy_skel_whitelist:
+                for p in s_leg:
+                    rel_staged = p.relative_to(stage_content).as_posix()
+                    st_cf = strip_asset_ext(rel_staged).casefold()
+                    if st_cf in legacy_skel_whitelist:
+                        approved_legacy_skeleton_stems.add(st_cf)
 
         uasset_count = sum(1 for p in all_staged if p.suffix.lower() == ".uasset")
         print(f"Staged files: {len(all_staged)} ({uasset_count} .uasset packages)")
@@ -239,6 +291,11 @@ def run_pack(args: argparse.Namespace) -> int:
         pak_out = output_dir / f"{mod_name}.pak"
         ucas_out = output_dir / f"{mod_name}.ucas"
 
+        # Remove stale 3-piece bundle beforehand so `retoc to-zen` recreates .pak/.utoc/.ucas
+        # with synchronized timestamps (never touches .stfolder or .md checklists).
+        for stale in (pak_out, utoc_out, ucas_out):
+            stale.unlink(missing_ok=True)
+
         cmd = [str(retoc_exe), "to-zen", "--version", ue_version, str(stage_root), str(utoc_out)]
         print("Running:", " ".join(cmd))
         proc = subprocess.run(cmd, capture_output=True, text=True)
@@ -253,8 +310,9 @@ def run_pack(args: argparse.Namespace) -> int:
             if not artifact.exists():
                 raise RuntimeError(f"Missing expected output artifact: {artifact}")
 
+        manifest_excludes = exclude_stems - approved_legacy_skeleton_stems
         try:
-            packages = verify_utoc_manifest(retoc_exe, utoc_out, exclude_stems)
+            packages = verify_utoc_manifest(retoc_exe, utoc_out, manifest_excludes)
         except Exception:
             # Never leave a potentially poisoned package on disk.
             for artifact in (pak_out, utoc_out, ucas_out):
@@ -286,6 +344,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ue-version", help="retoc UE version flag (default: UE5_4)")
     parser.add_argument("--no-cook", action="store_true", help="Skip cook_content_dir (useful for M0 data-only pack)")
     parser.add_argument("--no-legacy", action="store_true", help="Skip staged_legacy_dir")
+    parser.add_argument(
+        "--allow-legacy-skeleton",
+        action="store_true",
+        help="Permit unversioned donor Skeleton clones with calibrated sockets from staged_legacy/ (Cooked stubs remain blocked)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Stage and audit exclusions without running retoc")
     return parser
 

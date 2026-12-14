@@ -46,22 +46,33 @@ DEFAULT_REF_JSONS = {
 EXPECTED_BODY_ROOT_BLENDER_QUAT = (math.sqrt(0.5), math.sqrt(0.5), 0.0, 0.0)
 
 # Material slot contracts from docs/material_spec.md
+# Scheme A (recommended V1.0 anti-override): slot[0] = "MI_YF29_Body"
+# Scheme B (vanilla skin-01 override slot):  slot[0] = "MI_su47_Decal"
 EXPECTED_FIRST_MATERIAL_SLOT = {
-    "body": "MI_su47_Decal",
+    "body": "MI_YF29_Body",
     "gear": "MI_su47_Gear",
+}
+ACCEPTED_FIRST_MATERIAL_SLOTS = {
+    "body": ("MI_YF29_Body", "MI_su47_Decal"),
+    "gear": ("MI_su47_Gear", "MI_YF29_Gear", "MI_YF29_Body"),
 }
 KNOWN_VALID_MATERIAL_SLOTS = {
     "body": {
+        "MI_YF29_Body",
+        "MI_YF29_Glass",
+        "MI_YF29_WingtipBurner",
         "MI_su47_Decal",
         "MI_su47_Glass",
         "MI_su47_Canopy1",
         "MI_su47_Canopy2",
         "MI_su47_Emissive",
-        "MI_YF29_WingtipBurner",
     },
     "gear": {
         "MI_su47_Gear",
+        "MI_YF29_Gear",
+        "MI_YF29_Body",
         "MI_su47_Glass",
+        "MI_YF29_Glass",
         "MI_su47_Decal",
     },
 }
@@ -482,13 +493,19 @@ def validate_rig_snapshot(
         if not slots:
             report.add("ERROR", "NO_MATERIAL_SLOTS", f"Mesh '{mname}' has 0 material slots.")
         else:
-            exp_first = EXPECTED_FIRST_MATERIAL_SLOT[skeleton_kind]
-            if slots[0] != exp_first:
+            accepted_first = ACCEPTED_FIRST_MATERIAL_SLOTS[skeleton_kind]
+            if slots[0] not in accepted_first:
                 sev = "ERROR" if strict_material_slots else "WARNING"
                 report.add(
                     sev,
                     "MATERIAL_SLOT0_NAME",
-                    f"Mesh '{mname}' slot[0] is '{slots[0]}' (recommended contract: '{exp_first}').",
+                    f"Mesh '{mname}' slot[0] is '{slots[0]}' (accepted contract: {list(accepted_first)}).",
+                )
+            elif skeleton_kind == "body" and slots[0] == "MI_su47_Decal":
+                report.add(
+                    "INFO",
+                    "SKIN_SLOT_OVERRIDE_NOTE",
+                    f"Mesh '{mname}' slot[0] uses vanilla 'MI_su47_Decal' (Scheme B: dynamically overridden by AC8 skin system to MI_PP0026_su47_001_Decal; prefer 'MI_YF29_Body' for Scheme A single-skin lock).",
                 )
             unknown_slots = [s for s in slots if s not in KNOWN_VALID_MATERIAL_SLOTS[skeleton_kind]]
             if unknown_slots:

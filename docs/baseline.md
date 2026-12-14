@@ -55,3 +55,13 @@
 - [x] **关键机制核查 2（Socket 归属）**：已查明尾焰（`SOC_EF_Burner_01/02`）、机炮（`SOC_Gun_01`）及挂点（`SOC_Msl_01/02`）等 64 个 Socket **全部位于 `Skeleton`（`S_PP00xx_*`）资产上**（`SkeletalMesh` 本身无 Socket；起落架接地 Socket `SOC_Tire_*` 位于 `S_PP00xx_*_GearOn`），结果已记入 `docs/skeleton_and_socket_spec.md`
 - [x] **关键机制核查 3（贴图通道）**：已实测解码原版 `.ubulk` 区块确认：`Basecolor`=`_C`（`PF_DXT1` sRGB）；`Livemap`=`_MRX`（`PF_DXT1` Linear：`R`=Metallic、`G`=Roughness、`B`=`X` 掩膜）；`Normalmap`=`_NO`（`PF_BC7` Linear：`R`=Normal.X、`G`=Normal.Y(DX)、`B`=AO、`A`=UV 掩膜）；`DirtMask`=`_DirtMask`（`PF_DXT1` Linear：R/G/B 分别对应褪色/油污/烟熏）；起落架 `MP_Gear` 使用常规 `_C`/`_MRO`/`_N`，结果已记入 `docs/material_spec.md`
 - [x] **M0 端到端闭环实测通过**（2026-11-28）：成员 B 离线编辑 `DT_PlayerParameter_PP0026_su47` → `retoc v0.1.5` 打包 `99_YF29_Durandal_P.pak/.utoc/.ucas` → 成员 A 经 `IoStoreLoaderMod`（`order=1105`）实机挂载；离线自由飞行实测 Su-47 极速（`SpeedMax=4500.0`、`SpeedBreak=4800.0`）与加速（`AcceleR=4.0`）已成功生效且无 Mod 引发崩溃。同时提前摸清 AC8 机库 SPW 机制：仅修改 `SpWeaponID1`（`WID_saam -> WID_tls`）不会在旧存档机库显示新武器（受存档 `CampaignSaveData.AircraftTypeRecords[].OwnedWeapons` 白名单及 `BP_DisplayPlane`/`BP_PlayerPlane` 挂架映射约束），详情已记入 `data_tables/README.md` 供阶段 2 设计使用
+
+---
+
+## 五、 阶段里程碑实机验收记录
+
+- [x] **阶段 1（M1 静态白模破冰）实机验收通过**（2026-12-14 · Steam Build `26581806`）：
+  * **实测包**：成员 B UE 5.4.4 无头 Cook + `pack_mod.py --no-legacy` 纯净三件套（6 个包、0 占位资产泄漏，已隔离 M0/M2 飞控表），成员 A 经 `IoStoreLoaderMod 1.3.1`（`order=1102`）离线实机验证。
+  * **验收结果**：YF-29 静态白模正常加载运行，**机头朝向与 1:1 尺寸比例正常，机库与其他原版战机材质无污染，全程零崩溃无异常**。
+  * **关键机制记录**：确认 AC8 涂装系统会按原版槽名 `MI_su47_Decal` 动态覆写为 `MI_PP0026_su47_001_Decal`（导致未展 UDIM UV 的白模显示为 Su-47 原版碎片贴图），阶段 2/3 规避方案（改槽名 `MI_YF29_Body` 阻断覆写，或覆盖 `MI_PP0026_su47_001_Decal`）已记入 [docs/material_spec.md](./material_spec.md)。
+  * **合规声明**：M1 私有白模仅用于本次离线技术链路验证，严禁发布；阶段 2 正式精模将替换为 100% 原创合规模型。

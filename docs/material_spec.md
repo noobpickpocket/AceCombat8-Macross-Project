@@ -50,6 +50,12 @@
 
 | 插槽索引 (`Slot Index`) | 材质插槽名称 (`Material Slot Name`) | 对应 UE5 `Material Instance` 名称 | 覆盖部件范围 |
 | :--- | :--- | :--- | :--- |
-| `0` | `MI_su47_Decal` | `MI_YF29_Body` *(继承 `MP_PP0026_su47_Decal` 或 `MP_Aircraft_Decal`)* | 主机身、机翼、舵面、起落架与武器外壳（UDIM） |
+| `0` | `MI_su47_Decal` *(或 V1.0 锁定 `MI_YF29_Body`，见下方 M1 实测备注)* | `MI_YF29_Body` *(继承 `MP_PP0026_su47_Decal` 或 `MP_Aircraft_Decal`)* | 主机身、机翼、舵面、起落架与武器外壳（UDIM） |
 | `1` | `MI_su47_Glass` | `MI_YF29_Glass` *(继承 `MP_Canopy_Outside`)* | 第三人称外视座舱盖透明玻璃 |
 | `2` | `MI_YF29_WingtipBurner` | `MI_YF29_WingtipBurner` *(静态自发光 `MI`)* | 左右翼尖推进器内部多层自发光内焰锥网格 |
+
+> **🔔 M1 实机验证结论（2026-12-14 · Build `26581806` 实测）**：
+> 当 `SK_PP0026_su47` 使用原版槽名 `MI_su47_Decal` 时，AC8 涂装系统会在机库/出击加载时按槽名**自动将其动态覆写为当前选中的原版 Su-47 涂装实例（如 `MI_PP0026_su47_001_Decal`）**，导致网格自带的 `MI_YF29_Whitebox` 被替换、模型表面套上 Su-47 原版贴图（在未展匹配 UV 的白模上表现为贴图破碎）。
+> **阶段 2/3 正式贴图落地方案（二选一）**：
+> 1. **方案 A（推荐用于 V1.0 单涂装防串图）**：将机身材质插槽改名为非原版名（如 `MI_YF29_Body`），直接阻断原版 Su-47 皮肤槽覆写，确保无论玩家在机库切到哪个皮肤槽位，YF-29 始终正确渲染阿尔托涂装且永不串图；
+> 2. **方案 B（兼容原版 01 号涂装位）**：保持槽名 `MI_su47_Decal`，但必须将 YF-29 的最终材质实例直接打包覆盖至原版路径 `/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/001/MI_PP0026_su47_001_Decal`（仅对 01 号默认皮肤生效，切其他皮肤仍会串图）。

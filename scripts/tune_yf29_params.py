@@ -75,8 +75,16 @@ class TuningPreset:
     high_g_pitch_rate: float = 0.80
     high_g_yaw_rate: float = 1.00
     high_g_roll_rate: float = 5.00
+    high_g_add_pitch_r: float | None = None
+    max_speed_ab_r: float | None = None
+    thrust_max_wait: float | None = None
+    drift_speed_dec_max: float | None = None
+    speed_graph4: float | None = None
+    speed_graph5: float | None = None
     speed_graph6: float | None = None
     speed_graph7: float | None = None
+    speed_graph8: float | None = None
+    speed_graph9: float | None = None
     # Optional SPW replacement (requires YF29WeaponSystem UE4SS Lua mod for save unlock & BP activator rebind)
     sp_weapon_ids: tuple[str, str, str] | None = None
     # Per-SPW (slot1_lv0, slot2_lv0, slot1_lv30, slot2_lv30) load counts; None = use spw_mult on vanilla counts
@@ -86,47 +94,55 @@ class TuningPreset:
 PRESETS: dict[str, TuningPreset] = {
     "yf29_durandal": TuningPreset(
         name="yf29_durandal",
-        description="YF-29 实机试飞三版：1000 km/h 全包线 Kulbit PSM + 6AAM/TLS/8AGM 专属武装与高携弹量（需配合 YF29WeaponSystem UE4SS Lua）",
-        speed_max_lv0=3650.0,
-        speed_max_lv30=3950.0,
+        description="YF-29 实机试飞四版：5500 km/h 极速（3800 缓升 / 4400 阻力膝点 / 5500 上限）、高速高 G 强俯仰、2600 km/h 全包线 Kulbit PSM + 6AAM/TLS/8AGM",
+        speed_max_lv0=5500.0,
+        speed_max_lv30=5650.0,
         speed_break_margin=400.0,
         speed_min=115.0,
         speed_stall=135.0,
         speed_buffet=195.0,
-        alt_stall_start=13800.0,
-        alt_stall=15200.0,
-        accele_mult=1.52,
-        decele_mult=1.32,
-        power_ab=1.55,
-        afterburner_wait=0.85,
+        alt_stall_start=15000.0,
+        alt_stall=16500.0,
+        accele_mult=1.74,
+        decele_mult=1.42,
+        power_ab=1.52,
+        afterburner_wait=0.80,
         thrust_min_wait=1.8,
-        rot_low_mid_mult=1.28,
-        rot_high_mult=1.62,
-        add_rot_mult=1.38,
-        dec_rot_mult=1.28,
-        roll_speed_loss_mult=0.62,
-        psm_speed_end=1000.0,
-        psm_start_input_time=0.24,
-        psm_pitch_rate=6.5,
-        psm_yaw_rate=2.6,
-        psm_roll_rate=6.5,
+        rot_low_mid_mult=1.42,
+        rot_high_mult=1.85,
+        add_rot_mult=1.55,
+        dec_rot_mult=1.40,
+        roll_speed_loss_mult=0.58,
+        psm_speed_end=2600.0,
+        psm_start_input_time=0.20,
+        psm_pitch_rate=7.2,
+        psm_yaw_rate=3.0,
+        psm_roll_rate=7.0,
         psm_speed_dec_r=115.0,
         health_mult=1.15,
         gun_mult=2.50,
         msl_mult=1.50,
         spw_mult=1.35,
         flare_add=2,
-        graph_speed_add=22,
-        graph_mobility_add=24,
-        graph_stability_add=18,
+        graph_speed_add=26,
+        graph_mobility_add=28,
+        graph_stability_add=20,
         graph_defense_add=10,
         graph_a2a_add=24,
         graph_a2g_add=20,
-        high_g_pitch_rate=1.15,
-        high_g_yaw_rate=1.35,
-        high_g_roll_rate=6.20,
-        speed_graph6=2000.0,
-        speed_graph7=2700.0,
+        high_g_pitch_rate=2.25,
+        high_g_yaw_rate=1.65,
+        high_g_roll_rate=6.80,
+        high_g_add_pitch_r=0.032,
+        max_speed_ab_r=1.25,     # 5500 / 1.25 = 4400 km/h aerodynamic/military resistance knee
+        thrust_max_wait=7.5,     # Progressive taper past 3800 -> slow push from 4400 to 5500
+        drift_speed_dec_max=5500.0,
+        speed_graph4=1200.0,
+        speed_graph5=2000.0,
+        speed_graph6=2800.0,
+        speed_graph7=3800.0,
+        speed_graph8=4400.0,
+        speed_graph9=5500.0,
         sp_weapon_ids=("WID_6aam", "WID_tls", "WID_8agm"),
         sp_weapon_loads=(
             (72, 48, 96, 64),  # SPW1: 6AAM micro-missile swarm (12/8 salvos at Lv00)
@@ -319,15 +335,19 @@ def apply_preset(
         find_prop(fep, "AltStallStart")["Value"] = preset.alt_stall_start
         find_prop(fep, "AltStall")["Value"] = preset.alt_stall
 
-        # Keep SpeedGraph1/2/6/7/8/9 aligned with Stall/Buffet/HighSpeed/Max/Break envelope
+        # Keep SpeedGraph1..9 aligned with Stall/Buffet/HighSpeed/Knee/Max/Break envelope
         find_prop(fep, "SpeedGraph1")["Value"] = preset.speed_stall
         find_prop(fep, "SpeedGraph2")["Value"] = preset.speed_buffet
+        if preset.speed_graph4 is not None:
+            find_prop(fep, "SpeedGraph4")["Value"] = preset.speed_graph4
+        if preset.speed_graph5 is not None:
+            find_prop(fep, "SpeedGraph5")["Value"] = preset.speed_graph5
         if preset.speed_graph6 is not None:
             find_prop(fep, "SpeedGraph6")["Value"] = preset.speed_graph6
         if preset.speed_graph7 is not None:
             find_prop(fep, "SpeedGraph7")["Value"] = preset.speed_graph7
-        find_prop(fep, "SpeedGraph8")["Value"] = new_smax
-        find_prop(fep, "SpeedGraph9")["Value"] = new_sbrk
+        find_prop(fep, "SpeedGraph8")["Value"] = preset.speed_graph8 if preset.speed_graph8 is not None else new_smax
+        find_prop(fep, "SpeedGraph9")["Value"] = preset.speed_graph9 if preset.speed_graph9 is not None else new_sbrk
 
         # 2. Thrust, afterburner & airbrake
         find_prop(fep, "AcceleR")["Value"] = round(float(find_prop(fep, "AcceleR")["Value"]) * preset.accele_mult, 4)
@@ -336,8 +356,12 @@ def apply_preset(
             float(find_prop(fep, "DeceleR_LowSpeed")["Value"]) * preset.decele_mult, 4
         )
         find_prop(fep, "PowerAfterBurnerR")["Value"] = preset.power_ab
+        if preset.max_speed_ab_r is not None:
+            find_prop(fep, "MaxSpeedAfterBurnerR")["Value"] = preset.max_speed_ab_r
         find_prop(fep, "AfterburnerWait")["Value"] = preset.afterburner_wait
         find_prop(fep, "ThrustMinWait")["Value"] = preset.thrust_min_wait
+        if preset.thrust_max_wait is not None:
+            find_prop(fep, "ThrustMaxWait")["Value"] = preset.thrust_max_wait
 
         # 3. Rotation speed curves, stick acceleration/damping & energy retention
         for idx in range(1, 7):
@@ -354,6 +378,8 @@ def apply_preset(
         find_prop(fep, "DriftPitchRate")["Value"] = preset.high_g_pitch_rate
         find_prop(fep, "DriftYawRate")["Value"] = preset.high_g_yaw_rate
         find_prop(fep, "DriftRollRate")["Value"] = preset.high_g_roll_rate
+        if preset.high_g_add_pitch_r is not None:
+            find_prop(fep, "DriftAddPitchR")["Value"] = preset.high_g_add_pitch_r
         find_prop(fep, "DriftPostStallManeuverability")["Value"] = "Kulbit"
         find_prop(fep, "DriftPostStallManeuverSpeedEnd")["Value"] = preset.psm_speed_end
         find_prop(fep, "DriftStartInputTime")["Value"] = preset.psm_start_input_time
@@ -361,6 +387,8 @@ def apply_preset(
         find_prop(fep, "DriftYawRate_PSM")["Value"] = preset.psm_yaw_rate
         find_prop(fep, "DriftRollRate_PSM")["Value"] = preset.psm_roll_rate
         find_prop(fep, "DriftSpeedDecR")["Value"] = preset.psm_speed_dec_r
+        if preset.drift_speed_dec_max is not None:
+            find_prop(fep, "DriftSpeedDecMax")["Value"] = preset.drift_speed_dec_max
 
         # 5. Armor & ammo
         find_prop(lv_fields, "MaxHealth")["Value"] = int(round(int(find_prop(lv_fields, "MaxHealth")["Value"]) * preset.health_mult))

@@ -39,6 +39,7 @@ local CLASS_PATHS = {
     su47 = "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.BP_PlayerPlane_PP0026_su47_C",
     gun  = "/Game/Blueprints/Weapons/GUN/GUN/Player/BP_plwp_gun_x1.BP_plwp_gun_x1_C",
     msl  = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_r0.BP_plwp_msl_r0_C",
+    mslBase = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_a0.BP_plwp_msl_a0_C",
     sp1  = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_r0.BP_plwp_6aam_r0_C",
     sp2  = "/Game/Blueprints/Weapons/Laser/Tls/Player/BP_plwp_tls_x0.BP_plwp_tls_x0_C",
     sp3  = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
@@ -67,22 +68,29 @@ local YF29_WEAPON_PROFILES = {
     },
     [WID_MSL] = {
         classKey = "msl",
+        extraClassKeys = { "mslBase" },
+        checkProp = "MaxRotationAngle",
         props = {
-            damage = 75.0,
-            LoadTime = 2.6,
-            LockonRange = 380000.0,        -- 3800 m
-            LockonAngle = 45.0,
-            MaxHomingAngle = 105.0,
-            MaxRotationAngle = 90.0,
-            SpeedMaximum = 144444.0,       -- 5200 km/h
-            Acceleration = 27778.0,        -- 1000 km/h/s
-            AccelerationDelayFromStart = 0.05,
-            HomingDelayFromStart = 0.05,
-            LifeTime = 11.0,
+            damage = 80.0,
+            LoadTime = 2.2,
+            LockonRange = 450000.0,        -- 4500 m
+            LockonAngle = 55.0,
+            LockonInitialSpeed = 120.0,
+            LockonMaximumSpeed = 480.0,
+            MaxHomingAngle = 155.0,        -- extreme off-boresight / PSM lock retention
+            MaxRotationAngle = 175.0,      -- razor-sharp dogfight turn rate (vanilla 60 deg/s)
+            HomingForesightAmount = 0.70,  -- strong lead-pursuit interception (vanilla 0.20)
+            HomingReductionInCloud = 0.0,
+            SpeedMaximum = 180556.0,       -- 6500 km/h (outruns 5500 km/h YF-29)
+            Acceleration = 50000.0,        -- 1800 km/h/s explosive rail separation
+            AccelerationDelayFromStart = 0.0,
+            HomingDelayFromStart = 0.0,
+            LifeTime = 12.0,
         },
     },
     [WID_6AAM] = {
         classKey = "sp1",
+        checkProp = "MaxRotationAngle",
         props = {
             damage = 115.0,
             LoadTime = 7.5,                -- vanilla 24.0 s -> Macross micro-missile cadence
@@ -92,17 +100,20 @@ local YF29_WEAPON_PROFILES = {
             MultipleLockOnMaxNum = 2,
             LockonInitialSpeed = 120.0,
             LockonMaximumSpeed = 540.0,
-            MaxHomingAngle = 115.0,
-            MaxRotationAngle = 95.0,       -- vanilla 45.0 deg/s
-            AccelerationDelayFromStart = 0.12,
-            HomingDelayFromStart = 0.12,
-            SpeedMaximum = 166667.0,       -- 6000 km/h
-            Acceleration = 30556.0,        -- 1100 km/h/s
+            MaxHomingAngle = 135.0,
+            MaxRotationAngle = 135.0,      -- crisp micro-missile agility (vanilla 45 deg/s)
+            HomingForesightAmount = 0.65,
+            HomingReductionInCloud = 0.0,
+            AccelerationDelayFromStart = 0.05,
+            HomingDelayFromStart = 0.05,
+            SpeedMaximum = 200000.0,       -- 7200 km/h
+            Acceleration = 44444.0,        -- 1600 km/h/s
             LifeTime = 18.0,
         },
     },
     [WID_TLS] = {
         classKey = "sp2",
+        checkProp = "SlipDamage",
         props = {
             damage = 95.0,
             SlipDamage = 55.0,             -- vanilla 18.0 / 0.4s -> ~305 DPS MDE heavy beam
@@ -117,6 +128,7 @@ local YF29_WEAPON_PROFILES = {
     },
     [WID_8AGM] = {
         classKey = "sp3",
+        checkProp = "MaxRotationAngle",
         props = {
             damage = 130.0,
             LoadTime = 8.5,                -- vanilla 26.5 s
@@ -124,11 +136,12 @@ local YF29_WEAPON_PROFILES = {
             LockonAngle = 48.0,
             bMultipleLockOn = true,
             MultipleLockOnMaxNum = 2,
-            MaxHomingAngle = 135.0,
-            MaxRotationAngle = 90.0,       -- vanilla 60.0 deg/s
-            HomingDelayFromStart = 0.10,
-            SpeedMaximum = 144444.0,       -- 5200 km/h
-            Acceleration = 27778.0,        -- 1000 km/h/s
+            MaxHomingAngle = 140.0,
+            MaxRotationAngle = 120.0,      -- vanilla 60.0 deg/s
+            HomingForesightAmount = 0.55,
+            HomingDelayFromStart = 0.05,
+            SpeedMaximum = 175000.0,       -- 6300 km/h
+            Acceleration = 38889.0,        -- 1400 km/h/s
             LifeTime = 14.0,
             AntiShipDamageRate = 1.6,
         },
@@ -216,6 +229,16 @@ local function find_class_cached(key, allowLoad)
 end
 
 local function preload_all_classes()
+    local allReady = true
+    for key, _ in pairs(CLASS_PATHS) do
+        if not is_valid(retainedClasses[key]) then
+            allReady = false
+            break
+        end
+    end
+    if allReady then
+        return
+    end
     for key, _ in pairs(CLASS_PATHS) do
         find_class_cached(key, true)
     end
@@ -535,8 +558,8 @@ end
 -- 3. Scoped YF-29 Weapon Performance Tuning (Snapshot & Restore)
 --------------------------------------------------------------------------------
 
-local function snapshot_cdo(wid, cdo, props)
-    if vanillaSnapshots[wid] ~= nil then
+local function snapshot_cdo(snapKey, cdo, props)
+    if vanillaSnapshots[snapKey] ~= nil then
         return
     end
     local snap = {}
@@ -546,7 +569,7 @@ local function snapshot_cdo(wid, cdo, props)
             snap[propName] = v
         end
     end
-    vanillaSnapshots[wid] = snap
+    vanillaSnapshots[snapKey] = snap
 end
 
 local function apply_props(obj, props)
@@ -567,9 +590,18 @@ local function enable_yf29_weapon_profiles(allowLoad)
     for wid, spec in pairs(YF29_WEAPON_PROFILES) do
         local cdo = get_cdo_for_key(spec.classKey, allowLoad)
         if is_valid(cdo) then
-            snapshot_cdo(wid, cdo, spec.props)
+            snapshot_cdo(spec.classKey, cdo, spec.props)
             if apply_props(cdo, spec.props) > 0 then
                 appliedTypes = appliedTypes + 1
+            end
+        end
+        if spec.extraClassKeys then
+            for _, extraKey in ipairs(spec.extraClassKeys) do
+                local extraCdo = get_cdo_for_key(extraKey, allowLoad)
+                if is_valid(extraCdo) then
+                    snapshot_cdo(extraKey, extraCdo, spec.props)
+                    apply_props(extraCdo, spec.props)
+                end
             end
         end
     end
@@ -578,29 +610,45 @@ end
 
 local function restore_vanilla_weapon_profiles()
     local restoredTypes = 0
-    for wid, snap in pairs(vanillaSnapshots) do
-        local spec = YF29_WEAPON_PROFILES[wid]
-        if spec then
-            local cdo = get_cdo_for_key(spec.classKey, false)
-            if is_valid(cdo) then
-                if apply_props(cdo, snap) > 0 then
-                    restoredTypes = restoredTypes + 1
-                end
+    for snapKey, snap in pairs(vanillaSnapshots) do
+        local cdo = get_cdo_for_key(snapKey, false)
+        if is_valid(cdo) then
+            if apply_props(cdo, snap) > 0 then
+                restoredTypes = restoredTypes + 1
             end
         end
     end
     if restoredTypes > 0 then
-        log(string.format("Restored vanilla weapon CDOs for %d weapon type(s) (non-YF29 aircraft active).", restoredTypes))
+        log(string.format("Restored vanilla weapon CDOs for %d class(es) (non-YF29 aircraft active).", restoredTypes))
     end
 end
 
-local function patch_weapon_instance_if_yf29(weaponObj)
+local function needs_profile_enforce(weaponObj, spec)
+    local checkProp = spec.checkProp
+    if not checkProp then
+        return true
+    end
+    local target = spec.props[checkProp]
+    if target == nil then
+        return true
+    end
+    local cur = safe_get(weaponObj, checkProp)
+    if type(cur) == "number" and type(target) == "number" then
+        return math.abs(cur - target) > 0.5
+    end
+    return cur ~= target
+end
+
+local function patch_weapon_instance_if_yf29(weaponObj, skipIfMatched)
     if not yf29Active or not is_valid(weaponObj) then
         return
     end
     local wid = safe_get(weaponObj, "WeaponID")
     local spec = wid and YF29_WEAPON_PROFILES[wid] or nil
     if not spec then
+        return
+    end
+    if skipIfMatched and not needs_profile_enforce(weaponObj, spec) then
         return
     end
     -- Strict ownership check so AI or other planes are never affected
@@ -620,6 +668,28 @@ local function patch_weapon_instance_if_yf29(weaponObj)
         return
     end
     apply_props(weaponObj, spec.props)
+end
+
+local function enforce_active_flight_weapons()
+    if not yf29Active or not is_valid(activeYf29Plane) then
+        return
+    end
+    local lastW = safe_get(activeYf29Plane, "LastFiredWeapon")
+    if is_valid(lastW) then
+        patch_weapon_instance_if_yf29(lastW, true)
+    end
+    local act = safe_get(activeYf29Plane, "PlayerWeaponActivator")
+    if not is_valid(act) then
+        return
+    end
+    pcall(function()
+        local arr = act.ActiveWeapons
+        if arr ~= nil then
+            arr:ForEach(function(_, elem)
+                patch_weapon_instance_if_yf29(elem:get(), true)
+            end)
+        end
+    end)
 end
 
 local function patch_plane_live_weapons(plane)
@@ -645,7 +715,7 @@ local function patch_plane_live_weapons(plane)
                             local wid = safe_get(wCdo, "WeaponID")
                             local spec = wid and YF29_WEAPON_PROFILES[wid] or nil
                             if spec then
-                                snapshot_cdo(wid, wCdo, spec.props)
+                                snapshot_cdo(spec.classKey, wCdo, spec.props)
                                 apply_props(wCdo, spec.props)
                             end
                         end
@@ -797,4 +867,14 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v1.0 (YF-29 Durandal: 6AAM + TLS + 8AGM unlock, activator rebind & scoped weapon tuning).")
+-- Lightweight post-fire guard for pooled missiles (overrides DT_WeaponSettings resets on MSL launch)
+LoopAsync(60, function()
+    if yf29Active then
+        ExecuteInGameThread(function()
+            enforce_active_flight_weapons()
+        end)
+    end
+    return false
+end)
+
+log("Loaded v1.1 (YF-29 Durandal: 6AAM + TLS + 8AGM unlock, activator rebind & high-agility MSL/SPW tuning).")

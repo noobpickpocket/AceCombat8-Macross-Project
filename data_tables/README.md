@@ -54,9 +54,9 @@
 ## 四、 阶段 2（M2）YF-29 飞行性能 + 武装重做方案（2026-12-14 已实施）
 
 * **数据表产物**：[DT_PlayerParameter_PP0026_su47_YF29_M2.json](DT_PlayerParameter_PP0026_su47_YF29_M2.json)（由 `python scripts/tune_yf29_params.py --preset yf29_durandal` 生成，已通过 `uasset_json_check.py` 0 Error / 0 Warning 与 18/18 单元测试）。
-  * **飞控（已实测好评）**：`1000 km/h` 以下全包线 Kulbit PSM、`SpeedMax = 3650/3950`、`SpeedBreak = 4050/4350`、`AcceleR = 3.8`、`PowerAfterBurnerR = 1.55`、高速段 `SpeedRot7..9 ×1.62`、`High-G Drift = (1.15, 1.35, 6.20)`、`Flare = 8`。
+  * **飞控（四版实机调优）**：`SpeedMax = 5500/5650`、`SpeedBreak = 5900/6050`、`MaxSpeedAfterBurnerR = 1.25`（`4400 km/h` 阻力膝点）、`SpeedGraph7/8/9 = 3800/4400/5500`、`AcceleR = 4.35`、`ThrustMaxWait = 7.5`（3800 起缓降、4400 阻力点、缓步加速至 5500）；`2600 km/h` 以下全包线 Kulbit PSM（`DriftPostStallManeuverSpeedEnd = 2600`）；强化高速高 G 俯仰（`DriftPitchRate = 2.25`、`DriftAddPitchR = 0.032`、`SpeedRot1..6 ×1.42`、`SpeedRot7..9 ×1.85`）；`Flare = 8`。
   * **专属三特武与高携弹量**：`SpWeaponID1 = WID_6aam`（Lv00 `72/48`）、`SpWeaponID2 = WID_tls`（Lv00 `24/16`）、`SpWeaponID3 = WID_8agm`（Lv00 `64/40`）、`Gun = 2000`、`MSL = 202`，且 `bEnablePattern5..10 = True`。
 * **配套 UE4SS Lua 模组**：[ue4ss_mods/YF29WeaponSystem/](../ue4ss_mods/YF29WeaponSystem/README.md)
   * 仅针对 `PlaneID = 26010`（Su-47 / YF-29）自动解锁 `6AAM / TLS / 8AGM` 并迁移旧存档残留的 `SAAM / UGB / HPAA` 槽位，解决旧存档机库中第 3 特武不可选的问题。
   * 自动将 `BP_PlayerPlane_PP0026_su47_C` 的 `PlayerWeaponActivator.SpecialWeaponConfigs[1..3]` 重绑定为 `BP_plwp_6aam_r0_C`、`BP_plwp_tls_x0_C`、`BP_plwp_8agm_a0_C`。
-  * 仅在驾驶 YF-29 时对 `GUN / MSL / 6AAM / TLS / 8AGM` 应用高威力的射速/装填/诱导/射程/伤害强化，切换至其他机型或回到机库后自动恢复原版 CDO 快照，零污染其他原版飞机。
+  * 仅在驾驶 YF-29 时对 `GUN / MSL / 6AAM / TLS / 8AGM` 应用强化，并对发射池中的在飞弹药做实时护航覆写（防止 `DT_WeaponSettings` 在导弹复用发射时将标弹 `MSL` 追踪/转向重置回原版 `60°/s`），切换至其他机型或回到机库后自动恢复原版 CDO 快照，零污染其他原版飞机。

@@ -9,7 +9,7 @@
 | 基线项 | 当前锁定值 | 验证状态 | 备注 |
 | :--- | :--- | :--- | :--- |
 | **游戏名称** | *Ace Combat 8: Wings of Theve* (Steam PC) | ✅ 已确认 | 严禁带 Mod 连接线上多人模式 |
-| **Steam AppID / Build ID** | `2288340 / 26002268`（2026-10-17 构建，2026-11-02 推送，与 SteamDB public 分支一致） | ✅ 已确认 | 每次游戏更新必查 |
+| **Steam AppID / Build ID** | `2288340 / 26581806`（2026-12-01 Season 2 更新；由原基准 `26002268` 升级。2026-12-04 实测全项兼容：引擎仍为 `UE 5.4` Shipping、AES Key 未轮换、原 `.usmap` 解析核心表 0 Unknown、`PP0026_su47` 全部模型/骨架/物理/飞控表字节级未变动、`UE4SS v3.0.1` + `IoStoreLoaderMod 1.3.1` 全部挂载成功、M1 白模 `99_YF29_Durandal_P.utoc` 通过新版 `global.utoc` 校验） | ✅ 已验证（2026-12-04） | 每次游戏更新必查 |
 | **游戏 `.exe` 文件版本号** | exe 无版本资源（Denuvo 加壳无法直读）；引擎构建标识以 `.usmap` 文件名 `5.4.3-0+UE5-Live` 与容器信息为准 | ✅ 已确认 | 游戏内工程名 `Live`，内容根 `Live/Content/` |
 | **Pak / IoStore 是否加密** | **已确认加密**（容器标志 Compressed\|Encrypted\|Signed，Oodle 压缩）；AES Key 社区已公开且对 Build 26002268 实测有效，存于 `raw_extracts/usmap/aes_key.txt` | ✅ 已确认 | 大版本更新后密钥可能轮换 |
 | **`.usmap` 来源与生成日期** | **渠道①验证通过**：GitHub 归档 `ace 5.4.3-0+UE5-Live.usmap`（归档库 2026-11-16 更新），2026-11-28 实测：成员 A 本机解析 `DT_LiveAircraft` / `DT_WeaponSettings` / `ABP_PlayerPlane_PP0009_su34_Body` 全部 0 Unknown，且成员 B 已用同一 `.usmap` 在离线环境成功编辑 `DT_PlayerParameter_PP0026_su47` 并通过 M0 实机验证；渠道② UE4SS 自产保底步骤见 `docs/usmap_export_guide.md` | ✅ 双端已验证（A & B） | 本地存放于 `raw_extracts/usmap/`（不进 Git） |

@@ -77,12 +77,16 @@ class TuningPreset:
     high_g_roll_rate: float = 5.00
     speed_graph6: float | None = None
     speed_graph7: float | None = None
+    # Optional SPW replacement (requires YF29WeaponSystem UE4SS Lua mod for save unlock & BP activator rebind)
+    sp_weapon_ids: tuple[str, str, str] | None = None
+    # Per-SPW (slot1_lv0, slot2_lv0, slot1_lv30, slot2_lv30) load counts; None = use spw_mult on vanilla counts
+    sp_weapon_loads: tuple[tuple[int, int, int, int], tuple[int, int, int, int], tuple[int, int, int, int]] | None = None
 
 
 PRESETS: dict[str, TuningPreset] = {
     "yf29_durandal": TuningPreset(
         name="yf29_durandal",
-        description="YF-29 实机试飞二版精调：1000 km/h 以下全包线 Kulbit PSM、消除 3000→3200 高速阻力墙、强化高速高 G 回转灵敏度",
+        description="YF-29 实机试飞三版：1000 km/h 全包线 Kulbit PSM + 6AAM/TLS/8AGM 专属武装与高携弹量（需配合 YF29WeaponSystem UE4SS Lua）",
         speed_max_lv0=3650.0,
         speed_max_lv30=3950.0,
         speed_break_margin=400.0,
@@ -108,21 +112,27 @@ PRESETS: dict[str, TuningPreset] = {
         psm_roll_rate=6.5,
         psm_speed_dec_r=115.0,
         health_mult=1.15,
-        gun_mult=1.50,
-        msl_mult=1.25,
+        gun_mult=2.50,
+        msl_mult=1.50,
         spw_mult=1.35,
         flare_add=2,
         graph_speed_add=22,
         graph_mobility_add=24,
         graph_stability_add=18,
         graph_defense_add=10,
-        graph_a2a_add=15,
-        graph_a2g_add=10,
+        graph_a2a_add=24,
+        graph_a2g_add=20,
         high_g_pitch_rate=1.15,
         high_g_yaw_rate=1.35,
         high_g_roll_rate=6.20,
         speed_graph6=2000.0,
         speed_graph7=2700.0,
+        sp_weapon_ids=("WID_6aam", "WID_tls", "WID_8agm"),
+        sp_weapon_loads=(
+            (72, 48, 96, 64),  # SPW1: 6AAM micro-missile swarm (12/8 salvos at Lv00)
+            (24, 16, 36, 24),  # SPW2: TLS dorsal MDE heavy beam cannon
+            (64, 40, 88, 56),  # SPW3: 8AGM multi-target A2G/anti-ship salvo
+        ),
     ),
     "ace_balanced": TuningPreset(
         name="ace_balanced",
@@ -265,13 +275,23 @@ def round_even(value: float, minimum: int = 2) -> int:
     return n if n % 2 == 0 else n + 1
 
 
-def apply_preset(vanilla_data: dict[str, Any], preset: TuningPreset) -> dict[str, Any]:
+def apply_preset(
+    vanilla_data: dict[str, Any],
+    preset: TuningPreset,
+    keep_vanilla_spw: bool = False,
+) -> dict[str, Any]:
     out = copy.deepcopy(vanilla_data)
     rows = out["Exports"][0]["Table"]["Data"]
     if len(rows) != 1 or rows[0]["Name"] != "su47":
         raise RuntimeError(f"Unexpected DataTable rows: {[r.get('Name') for r in rows]}")
 
     row_fields = rows[0]["Value"]
+    if preset.sp_weapon_ids is not None and not keep_vanilla_spw:
+        for slot_idx, wid in enumerate(preset.sp_weapon_ids, start=1):
+            find_prop(row_fields, f"SpWeaponID{slot_idx}")["Value"] = wid
+        for pat_idx in range(5, 11):
+            find_prop(row_fields, f"bEnablePattern{pat_idx}")["Value"] = True
+
     lp = find_prop(row_fields, "LevelParameter")["Value"]
     if len(lp) != 31:
         raise RuntimeError(f"Expected 31 LevelParameter entries, got {len(lp)}")
@@ -342,18 +362,23 @@ def apply_preset(vanilla_data: dict[str, Any], preset: TuningPreset) -> dict[str
         find_prop(fep, "DriftRollRate_PSM")["Value"] = preset.psm_roll_rate
         find_prop(fep, "DriftSpeedDecR")["Value"] = preset.psm_speed_dec_r
 
-        # 5. Armor & Plan-A ammo (SpWeaponID1..3 kept untouched for 100% save compatibility)
+        # 5. Armor & ammo
         find_prop(lv_fields, "MaxHealth")["Value"] = int(round(int(find_prop(lv_fields, "MaxHealth")["Value"]) * preset.health_mult))
         find_prop(lv_fields, "GunLoadCount")["Value"] = int(round(int(find_prop(lv_fields, "GunLoadCount")["Value"]) * preset.gun_mult))
         find_prop(lv_fields, "MainWeaponLoadCount")["Value"] = round_even(
             int(find_prop(lv_fields, "MainWeaponLoadCount")["Value"]) * preset.msl_mult
         )
-        for sp_key in ("SPWeaponInfo1", "SPWeaponInfo2", "SPWeaponInfo3"):
+        for sp_idx, sp_key in enumerate(("SPWeaponInfo1", "SPWeaponInfo2", "SPWeaponInfo3")):
             sp_fields = find_prop(lv_fields, sp_key)["Value"]
-            for cnt_key in ("SpWeaponLoadCount1", "SpWeaponLoadCount2"):
-                orig_c = int(find_prop(sp_fields, cnt_key)["Value"])
-                if orig_c > 0:
-                    find_prop(sp_fields, cnt_key)["Value"] = round_even(orig_c * preset.spw_mult)
+            if preset.sp_weapon_loads is not None and not keep_vanilla_spw:
+                c1_0, c2_0, c1_30, c2_30 = preset.sp_weapon_loads[sp_idx]
+                find_prop(sp_fields, "SpWeaponLoadCount1")["Value"] = round_even(c1_0 + t * (c1_30 - c1_0))
+                find_prop(sp_fields, "SpWeaponLoadCount2")["Value"] = round_even(c2_0 + t * (c2_30 - c2_0))
+            else:
+                for cnt_key in ("SpWeaponLoadCount1", "SpWeaponLoadCount2"):
+                    orig_c = int(find_prop(sp_fields, cnt_key)["Value"])
+                    if orig_c > 0:
+                        find_prop(sp_fields, cnt_key)["Value"] = round_even(orig_c * preset.spw_mult)
         find_prop(lv_fields, "FlareLoadCount")["Value"] = int(find_prop(lv_fields, "FlareLoadCount")["Value"]) + preset.flare_add
 
         # 6. Hangar stat bars (clamped 1..99)
@@ -381,6 +406,7 @@ def summarize(data: dict[str, Any], label: str) -> None:
         fep = find_prop(lv, "FlightEnginePlayerParameter")["Value"]
         sr5 = find_prop(fep, "SpeedRot5")["Value"][0]["Value"]
         sp1 = find_prop(lv, "SPWeaponInfo1")["Value"]
+        sp2 = find_prop(lv, "SPWeaponInfo2")["Value"]
         sp3 = find_prop(lv, "SPWeaponInfo3")["Value"]
         print(
             f"  Lv{i:02d}: SpeedMax={find_prop(fep,'SpeedMax')['Value']} Break={find_prop(fep,'SpeedBreak')['Value']} "
@@ -389,6 +415,7 @@ def summarize(data: dict[str, Any], label: str) -> None:
             f"HP={find_prop(lv,'MaxHealth')['Value']} Gun={find_prop(lv,'GunLoadCount')['Value']} "
             f"Msl={find_prop(lv,'MainWeaponLoadCount')['Value']} "
             f"SP1={find_prop(sp1,'SpWeaponLoadCount1')['Value']}/{find_prop(sp1,'SpWeaponLoadCount2')['Value']} "
+            f"SP2={find_prop(sp2,'SpWeaponLoadCount1')['Value']}/{find_prop(sp2,'SpWeaponLoadCount2')['Value']} "
             f"SP3={find_prop(sp3,'SpWeaponLoadCount1')['Value']}/{find_prop(sp3,'SpWeaponLoadCount2')['Value']} "
             f"Flare={find_prop(lv,'FlareLoadCount')['Value']} "
             f"Gr=({find_prop(lv,'GraphSpeed')['Value']},{find_prop(lv,'GraphMobility')['Value']},{find_prop(lv,'GraphStability')['Value']},{find_prop(lv,'GraphDefense')['Value']})"
@@ -400,6 +427,7 @@ def main() -> int:
     parser.add_argument("--input", default=str(DEFAULT_INPUT), help="Vanilla DT_Param_su47.json path")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="Output tuned JSON path")
     parser.add_argument("--preset", choices=tuple(PRESETS.keys()), default="yf29_durandal", help="Tuning preset")
+    parser.add_argument("--keep-vanilla-spw", action="store_true", help="Keep vanilla SAAM/UGB/HPAA instead of YF-29 SPW loadout")
     args = parser.parse_args()
 
     in_path = Path(args.input)
@@ -407,7 +435,7 @@ def main() -> int:
     preset = PRESETS[args.preset]
 
     vanilla = json.loads(in_path.read_text(encoding="utf-8"))
-    tuned = apply_preset(vanilla, preset)
+    tuned = apply_preset(vanilla, preset, keep_vanilla_spw=args.keep_vanilla_spw)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(tuned, indent=2, ensure_ascii=False), encoding="utf-8")

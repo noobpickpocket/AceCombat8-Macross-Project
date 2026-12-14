@@ -153,7 +153,7 @@
                 "PropertyTagFlags": "None",
                 "PropertyTypeName": null,
                 "PropertyTagExtensions": "NoExtension",
-                "Value": "WID_saam"
+                "Value": "WID_6aam"
               },
               {
                 "$type": "UAssetAPI.PropertyTypes.Objects.EnumPropertyData, UAssetAPI",
@@ -166,7 +166,7 @@
                 "PropertyTagFlags": "None",
                 "PropertyTypeName": null,
                 "PropertyTagExtensions": "NoExtension",
-                "Value": "WID_ugb"
+                "Value": "WID_tls"
               },
               {
                 "$type": "UAssetAPI.PropertyTypes.Objects.EnumPropertyData, UAssetAPI",
@@ -179,7 +179,7 @@
                 "PropertyTagFlags": "None",
                 "PropertyTypeName": null,
                 "PropertyTagExtensions": "NoExtension",
-                "Value": "WID_hpaa"
+                "Value": "WID_8agm"
               },
               {
                 "$type": "UAssetAPI.PropertyTypes.Objects.EnumPropertyData, UAssetAPI",
@@ -2319,7 +2319,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 1200
+                        "Value": 2000
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -2330,7 +2330,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 168
+                        "Value": 202
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -2356,7 +2356,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 72
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -2367,7 +2367,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 48
                           }
                         ]
                       },
@@ -2395,7 +2395,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 24
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -2406,7 +2406,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 16
                           }
                         ]
                       },
@@ -2434,7 +2434,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 64
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -2445,7 +2445,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 40
                           }
                         ]
                       },
@@ -2508,7 +2508,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -2519,7 +2519,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 63
+                        "Value": 73
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4615,7 +4615,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 300
+                        "Value": 500
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4626,7 +4626,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 132
+                        "Value": 160
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -4652,7 +4652,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 72
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4663,7 +4663,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 48
                           }
                         ]
                       },
@@ -4691,7 +4691,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 24
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4702,7 +4702,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 16
                           }
                         ]
                       },
@@ -4730,7 +4730,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 64
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4741,7 +4741,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 40
                           }
                         ]
                       },
@@ -4804,7 +4804,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -4815,7 +4815,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 63
+                        "Value": 73
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -6911,7 +6911,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 316
+                        "Value": 528
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -6922,7 +6922,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 138
+                        "Value": 166
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -6948,7 +6948,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 74
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -6959,7 +6959,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 50
                           }
                         ]
                       },
@@ -6987,7 +6987,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 26
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -6998,7 +6998,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 16
                           }
                         ]
                       },
@@ -7026,7 +7026,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 66
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -7037,7 +7037,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 42
                           }
                         ]
                       },
@@ -7100,7 +7100,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -7111,7 +7111,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 63
+                        "Value": 73
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9207,7 +9207,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 333
+                        "Value": 555
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9218,7 +9218,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 142
+                        "Value": 172
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -9244,7 +9244,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 74
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9255,7 +9255,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 50
                           }
                         ]
                       },
@@ -9283,7 +9283,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 26
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9294,7 +9294,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 18
                           }
                         ]
                       },
@@ -9322,7 +9322,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 66
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9333,7 +9333,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 42
                           }
                         ]
                       },
@@ -9396,7 +9396,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -9407,7 +9407,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 63
+                        "Value": 73
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11503,7 +11503,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 350
+                        "Value": 582
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11514,7 +11514,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 148
+                        "Value": 178
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -11540,7 +11540,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 76
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11551,7 +11551,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 50
                           }
                         ]
                       },
@@ -11579,7 +11579,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 26
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11590,7 +11590,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 18
                           }
                         ]
                       },
@@ -11618,7 +11618,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 68
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11629,7 +11629,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 16
+                            "Value": 42
                           }
                         ]
                       },
@@ -11692,7 +11692,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 72
+                        "Value": 81
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -11703,7 +11703,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 64
+                        "Value": 74
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13799,7 +13799,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 366
+                        "Value": 610
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13810,7 +13810,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 150
+                        "Value": 180
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -13836,7 +13836,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 76
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13847,7 +13847,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 52
                           }
                         ]
                       },
@@ -13875,7 +13875,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 26
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13886,7 +13886,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 18
                           }
                         ]
                       },
@@ -13914,7 +13914,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 68
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13925,7 +13925,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 44
                           }
                         ]
                       },
@@ -13988,7 +13988,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 72
+                        "Value": 81
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -13999,7 +13999,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 64
+                        "Value": 74
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16095,7 +16095,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 382
+                        "Value": 638
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16106,7 +16106,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 156
+                        "Value": 186
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -16132,7 +16132,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 78
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16143,7 +16143,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 52
                           }
                         ]
                       },
@@ -16171,7 +16171,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 28
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16182,7 +16182,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 18
                           }
                         ]
                       },
@@ -16210,7 +16210,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 70
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16221,7 +16221,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 44
                           }
                         ]
                       },
@@ -16284,7 +16284,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 73
+                        "Value": 82
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -16295,7 +16295,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 65
+                        "Value": 75
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18391,7 +18391,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 398
+                        "Value": 662
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18402,7 +18402,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 158
+                        "Value": 190
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -18428,7 +18428,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 80
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18439,7 +18439,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 52
                           }
                         ]
                       },
@@ -18467,7 +18467,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 28
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18478,7 +18478,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 18
                           }
                         ]
                       },
@@ -18506,7 +18506,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 72
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18517,7 +18517,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 44
                           }
                         ]
                       },
@@ -18580,7 +18580,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 73
+                        "Value": 82
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -18591,7 +18591,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 65
+                        "Value": 75
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20687,7 +20687,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 414
+                        "Value": 690
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20698,7 +20698,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 160
+                        "Value": 192
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -20724,7 +20724,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 80
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20735,7 +20735,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 54
                           }
                         ]
                       },
@@ -20763,7 +20763,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 28
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20774,7 +20774,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 20
                           }
                         ]
                       },
@@ -20802,7 +20802,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 72
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20813,7 +20813,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 46
                           }
                         ]
                       },
@@ -20876,7 +20876,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 74
+                        "Value": 83
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -20887,7 +20887,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 66
+                        "Value": 76
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -22983,7 +22983,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 430
+                        "Value": 718
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -22994,7 +22994,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 162
+                        "Value": 196
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -23020,7 +23020,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 82
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -23031,7 +23031,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 54
                           }
                         ]
                       },
@@ -23059,7 +23059,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 28
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -23070,7 +23070,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 20
                           }
                         ]
                       },
@@ -23098,7 +23098,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 36
+                            "Value": 74
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -23109,7 +23109,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 20
+                            "Value": 46
                           }
                         ]
                       },
@@ -23172,7 +23172,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 74
+                        "Value": 83
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -23183,7 +23183,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 66
+                        "Value": 76
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25279,7 +25279,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 447
+                        "Value": 745
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25290,7 +25290,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 166
+                        "Value": 198
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -25316,7 +25316,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 82
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25327,7 +25327,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 56
                           }
                         ]
                       },
@@ -25355,7 +25355,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 30
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25366,7 +25366,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 20
                           }
                         ]
                       },
@@ -25394,7 +25394,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 74
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25405,7 +25405,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 48
                           }
                         ]
                       },
@@ -25468,7 +25468,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 75
+                        "Value": 84
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -25479,7 +25479,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 67
+                        "Value": 77
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27575,7 +27575,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 464
+                        "Value": 772
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27586,7 +27586,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 168
+                        "Value": 202
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -27612,7 +27612,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27623,7 +27623,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 56
                           }
                         ]
                       },
@@ -27651,7 +27651,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 30
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27662,7 +27662,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 20
                           }
                         ]
                       },
@@ -27690,7 +27690,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 38
+                            "Value": 76
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27701,7 +27701,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 48
                           }
                         ]
                       },
@@ -27764,7 +27764,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 75
+                        "Value": 84
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -27775,7 +27775,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 67
+                        "Value": 77
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -29871,7 +29871,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 495
+                        "Value": 825
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -29882,7 +29882,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 170
+                        "Value": 204
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -29908,7 +29908,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -29919,7 +29919,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 56
                           }
                         ]
                       },
@@ -29947,7 +29947,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 30
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -29958,7 +29958,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 20
                           }
                         ]
                       },
@@ -29986,7 +29986,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 76
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -29997,7 +29997,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 48
                           }
                         ]
                       },
@@ -30060,7 +30060,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 75
+                        "Value": 84
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -30071,7 +30071,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 67
+                        "Value": 77
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32167,7 +32167,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 526
+                        "Value": 878
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32178,7 +32178,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 172
+                        "Value": 208
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -32204,7 +32204,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 86
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32215,7 +32215,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 58
                           }
                         ]
                       },
@@ -32243,7 +32243,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32254,7 +32254,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 20
                           }
                         ]
                       },
@@ -32282,7 +32282,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 78
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32293,7 +32293,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 50
                           }
                         ]
                       },
@@ -32356,7 +32356,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 76
+                        "Value": 85
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -32367,7 +32367,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 68
+                        "Value": 78
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34463,7 +34463,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 556
+                        "Value": 928
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34474,7 +34474,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 176
+                        "Value": 210
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -34500,7 +34500,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 86
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34511,7 +34511,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 58
                           }
                         ]
                       },
@@ -34539,7 +34539,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34550,7 +34550,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 22
                           }
                         ]
                       },
@@ -34578,7 +34578,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 40
+                            "Value": 78
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34589,7 +34589,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 22
+                            "Value": 50
                           }
                         ]
                       },
@@ -34652,7 +34652,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 76
+                        "Value": 85
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -34663,7 +34663,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 68
+                        "Value": 78
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36759,7 +36759,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 588
+                        "Value": 980
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36770,7 +36770,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 176
+                        "Value": 210
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -36796,7 +36796,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36807,7 +36807,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 58
                           }
                         ]
                       },
@@ -36835,7 +36835,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36846,7 +36846,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 22
                           }
                         ]
                       },
@@ -36874,7 +36874,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 80
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36885,7 +36885,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 50
                           }
                         ]
                       },
@@ -36948,7 +36948,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 77
+                        "Value": 86
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -36959,7 +36959,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 69
+                        "Value": 79
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39055,7 +39055,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 606
+                        "Value": 1010
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39066,7 +39066,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 178
+                        "Value": 214
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -39092,7 +39092,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39103,7 +39103,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 58
                           }
                         ]
                       },
@@ -39131,7 +39131,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39142,7 +39142,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 22
                           }
                         ]
                       },
@@ -39170,7 +39170,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 44
+                            "Value": 80
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39181,7 +39181,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 50
                           }
                         ]
                       },
@@ -39244,7 +39244,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 77
+                        "Value": 86
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -39255,7 +39255,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 69
+                        "Value": 79
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41351,7 +41351,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 624
+                        "Value": 1040
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41362,7 +41362,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 180
+                        "Value": 216
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -41388,7 +41388,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41399,7 +41399,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 60
                           }
                         ]
                       },
@@ -41427,7 +41427,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41438,7 +41438,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 22
                           }
                         ]
                       },
@@ -41466,7 +41466,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 80
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41477,7 +41477,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 52
                           }
                         ]
                       },
@@ -41540,7 +41540,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 78
+                        "Value": 87
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -41551,7 +41551,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 70
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43647,7 +43647,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 642
+                        "Value": 1070
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43658,7 +43658,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 182
+                        "Value": 220
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -43684,7 +43684,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 90
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43695,7 +43695,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 60
                           }
                         ]
                       },
@@ -43723,7 +43723,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 32
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43734,7 +43734,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 22
                           }
                         ]
                       },
@@ -43762,7 +43762,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 82
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43773,7 +43773,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 52
                           }
                         ]
                       },
@@ -43836,7 +43836,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 78
+                        "Value": 87
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -43847,7 +43847,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 70
+                        "Value": 80
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -45943,7 +45943,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 658
+                        "Value": 1098
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -45954,7 +45954,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 182
+                        "Value": 220
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -45980,7 +45980,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 90
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -45991,7 +45991,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 60
                           }
                         ]
                       },
@@ -46019,7 +46019,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -46030,7 +46030,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 22
                           }
                         ]
                       },
@@ -46058,7 +46058,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 82
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -46069,7 +46069,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 52
                           }
                         ]
                       },
@@ -46132,7 +46132,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 79
+                        "Value": 88
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -46143,7 +46143,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 81
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48239,7 +48239,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 678
+                        "Value": 1130
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48250,7 +48250,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 186
+                        "Value": 222
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -48276,7 +48276,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 90
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48287,7 +48287,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 60
                           }
                         ]
                       },
@@ -48315,7 +48315,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48326,7 +48326,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 22
                           }
                         ]
                       },
@@ -48354,7 +48354,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 82
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48365,7 +48365,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 52
                           }
                         ]
                       },
@@ -48428,7 +48428,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 79
+                        "Value": 88
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -48439,7 +48439,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 81
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50535,7 +50535,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 694
+                        "Value": 1158
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50546,7 +50546,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 188
+                        "Value": 226
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -50572,7 +50572,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 92
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50583,7 +50583,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 60
                           }
                         ]
                       },
@@ -50611,7 +50611,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50622,7 +50622,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 22
                           }
                         ]
                       },
@@ -50650,7 +50650,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50661,7 +50661,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 52
                           }
                         ]
                       },
@@ -50724,7 +50724,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 79
+                        "Value": 88
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -50735,7 +50735,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 71
+                        "Value": 81
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -52831,7 +52831,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 718
+                        "Value": 1198
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -52842,7 +52842,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 190
+                        "Value": 228
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -52868,7 +52868,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 92
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -52879,7 +52879,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 62
                           }
                         ]
                       },
@@ -52907,7 +52907,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -52918,7 +52918,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 22
                           }
                         ]
                       },
@@ -52946,7 +52946,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -52957,7 +52957,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 54
                           }
                         ]
                       },
@@ -53020,7 +53020,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 80
+                        "Value": 89
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -53031,7 +53031,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 72
+                        "Value": 82
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55127,7 +55127,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 741
+                        "Value": 1235
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55138,7 +55138,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 190
+                        "Value": 228
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -55164,7 +55164,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 92
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55175,7 +55175,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 62
                           }
                         ]
                       },
@@ -55203,7 +55203,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55214,7 +55214,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 24
                           }
                         ]
                       },
@@ -55242,7 +55242,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55253,7 +55253,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 54
                           }
                         ]
                       },
@@ -55316,7 +55316,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 80
+                        "Value": 89
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -55327,7 +55327,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 72
+                        "Value": 82
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57423,7 +57423,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 764
+                        "Value": 1272
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57434,7 +57434,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 192
+                        "Value": 232
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -57460,7 +57460,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 92
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57471,7 +57471,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 62
                           }
                         ]
                       },
@@ -57499,7 +57499,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57510,7 +57510,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 24
                           }
                         ]
                       },
@@ -57538,7 +57538,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 52
+                            "Value": 84
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57549,7 +57549,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 54
                           }
                         ]
                       },
@@ -57612,7 +57612,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 81
+                        "Value": 90
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -57623,7 +57623,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 73
+                        "Value": 83
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59719,7 +59719,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 786
+                        "Value": 1310
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59730,7 +59730,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 196
+                        "Value": 234
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -59756,7 +59756,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 94
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59767,7 +59767,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 62
                           }
                         ]
                       },
@@ -59795,7 +59795,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 34
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59806,7 +59806,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 24
                           }
                         ]
                       },
@@ -59834,7 +59834,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 86
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59845,7 +59845,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 54
                           }
                         ]
                       },
@@ -59908,7 +59908,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 81
+                        "Value": 90
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -59919,7 +59919,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 73
+                        "Value": 83
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62015,7 +62015,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 808
+                        "Value": 1348
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62026,7 +62026,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 198
+                        "Value": 238
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -62052,7 +62052,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 94
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62063,7 +62063,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 62
                           }
                         ]
                       },
@@ -62091,7 +62091,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 36
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62102,7 +62102,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 24
                           }
                         ]
                       },
@@ -62130,7 +62130,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 54
+                            "Value": 86
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62141,7 +62141,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 54
                           }
                         ]
                       },
@@ -62204,7 +62204,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 82
+                        "Value": 91
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -62215,7 +62215,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 74
+                        "Value": 84
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64311,7 +64311,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 831
+                        "Value": 1385
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64322,7 +64322,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 198
+                        "Value": 238
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -64348,7 +64348,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 94
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64359,7 +64359,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 64
                           }
                         ]
                       },
@@ -64387,7 +64387,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 36
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64398,7 +64398,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 24
                           }
                         ]
                       },
@@ -64426,7 +64426,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 86
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64437,7 +64437,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 56
                           }
                         ]
                       },
@@ -64500,7 +64500,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 82
+                        "Value": 91
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -64511,7 +64511,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 74
+                        "Value": 84
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66607,7 +66607,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 854
+                        "Value": 1422
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66618,7 +66618,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 200
+                        "Value": 240
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -66644,7 +66644,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 96
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66655,7 +66655,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 64
                           }
                         ]
                       },
@@ -66683,7 +66683,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 36
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66694,7 +66694,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 24
                           }
                         ]
                       },
@@ -66722,7 +66722,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66733,7 +66733,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 56
                           }
                         ]
                       },
@@ -66796,7 +66796,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 83
+                        "Value": 92
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -66807,7 +66807,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 75
+                        "Value": 85
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -68903,7 +68903,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 878
+                        "Value": 1462
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -68914,7 +68914,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 202
+                        "Value": 244
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -68940,7 +68940,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 96
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -68951,7 +68951,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 64
                           }
                         ]
                       },
@@ -68979,7 +68979,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 60
+                            "Value": 36
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -68990,7 +68990,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 32
+                            "Value": 24
                           }
                         ]
                       },
@@ -69018,7 +69018,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 58
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -69029,7 +69029,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 30
+                            "Value": 56
                           }
                         ]
                       },
@@ -69092,7 +69092,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 83
+                        "Value": 92
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -69103,7 +69103,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 75
+                        "Value": 85
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71199,7 +71199,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 900
+                        "Value": 1500
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71210,7 +71210,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 202
+                        "Value": 244
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
@@ -71236,7 +71236,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 96
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71247,7 +71247,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 64
                           }
                         ]
                       },
@@ -71275,7 +71275,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 50
+                            "Value": 36
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71286,7 +71286,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 28
+                            "Value": 24
                           }
                         ]
                       },
@@ -71314,7 +71314,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 46
+                            "Value": 88
                           },
                           {
                             "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71325,7 +71325,7 @@
                             "PropertyTagFlags": "None",
                             "PropertyTypeName": null,
                             "PropertyTagExtensions": "NoExtension",
-                            "Value": 24
+                            "Value": 56
                           }
                         ]
                       },
@@ -71388,7 +71388,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 84
+                        "Value": 93
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",
@@ -71399,7 +71399,7 @@
                         "PropertyTagFlags": "None",
                         "PropertyTypeName": null,
                         "PropertyTagExtensions": "NoExtension",
-                        "Value": 76
+                        "Value": 86
                       },
                       {
                         "$type": "UAssetAPI.PropertyTypes.Objects.IntPropertyData, UAssetAPI",

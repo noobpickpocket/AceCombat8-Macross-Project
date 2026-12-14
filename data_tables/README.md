@@ -46,5 +46,17 @@
      1. **存档武器拥有权白名单校验**：AC8 机库菜单会校验存档 `CampaignSaveData.AircraftTypeRecords` 中该机型（`PlaneID=26010`）持久化的 `OwnedWeapons`（已解锁特殊武器 ID 列表）与 `PilotData[].SpWeaponIDs` / `AircraftSets[].SpWeaponIDs`（已装备武器 ID）。既有存档中 Su-47 的 `OwnedWeapons` 仅含原版解锁的 `SAAM / UGB / HPAA`，不含 `TLS`，故机库会直接过滤掉未在 `OwnedWeapons` 中的新武器。
      2. **蓝图挂架与展示映射**：`BP_DisplayPlane_PP0026_su47` 与 `BP_PlayerPlane_PP0026_su47` 内部仅绑定了原版 `saam / ugb / hpaa` 的机库展示挂架与发射挂点配置，未包含 `tls` 条目。
    * **对阶段 2（性能与武装调参）的工程指导**：
-     * 飞行性能（极速、加速、俯仰/滚转角速度、PSM 参数）及原版武器数值调优：直接通过 `DT_PlayerParameter_PP0026_su47` 离线覆盖即可 100% 生效。
-     * 若阶段 2 要为 Su-47 跨机型换装原版未拥有的特殊武器（如 `TLS` / `8AAM` 等）并在旧存档机库可选、可见：除改 `DT_PlayerParameter_PP0026_su47` 外，需配套轻量 UE4SS Lua 运行时脚本向 `CampaignSaveData.AircraftTypeRecords[26010].OwnedWeapons` 同步新武器 ID，并补齐展示/挂架映射（或基于原版自带的 `SAAM / UGB / HPAA` 槽位进行表现层与弹道参数改写）。
+     * 飞行性能（极速、加速、俯仰/滚转角速度、PSM 参数）及载弹量：直接通过 `DT_PlayerParameter_PP0026_su47` 离线覆盖即可 100% 生效。
+     * 跨机型换装特殊武器（`6AAM / TLS / 8AGM`）与武器战斗性能强化：配套轻量原创 UE4SS Lua 脚本 [ue4ss_mods/YF29WeaponSystem/Scripts/main.lua](../ue4ss_mods/YF29WeaponSystem/Scripts/main.lua) 实现旧存档解锁、Su-47 蓝图 `PlayerWeaponActivator` 重绑定以及仅限 YF-29（`PlaneTypeID=26010`）生效的武器性能强化。
+
+---
+
+## 四、 阶段 2（M2）YF-29 飞行性能 + 武装重做方案（2026-12-14 已实施）
+
+* **数据表产物**：[DT_PlayerParameter_PP0026_su47_YF29_M2.json](DT_PlayerParameter_PP0026_su47_YF29_M2.json)（由 `python scripts/tune_yf29_params.py --preset yf29_durandal` 生成，已通过 `uasset_json_check.py` 0 Error / 0 Warning 与 18/18 单元测试）。
+  * **飞控（已实测好评）**：`1000 km/h` 以下全包线 Kulbit PSM、`SpeedMax = 3650/3950`、`SpeedBreak = 4050/4350`、`AcceleR = 3.8`、`PowerAfterBurnerR = 1.55`、高速段 `SpeedRot7..9 ×1.62`、`High-G Drift = (1.15, 1.35, 6.20)`、`Flare = 8`。
+  * **专属三特武与高携弹量**：`SpWeaponID1 = WID_6aam`（Lv00 `72/48`）、`SpWeaponID2 = WID_tls`（Lv00 `24/16`）、`SpWeaponID3 = WID_8agm`（Lv00 `64/40`）、`Gun = 2000`、`MSL = 202`，且 `bEnablePattern5..10 = True`。
+* **配套 UE4SS Lua 模组**：[ue4ss_mods/YF29WeaponSystem/](../ue4ss_mods/YF29WeaponSystem/README.md)
+  * 仅针对 `PlaneID = 26010`（Su-47 / YF-29）自动解锁 `6AAM / TLS / 8AGM` 并迁移旧存档残留的 `SAAM / UGB / HPAA` 槽位，解决旧存档机库中第 3 特武不可选的问题。
+  * 自动将 `BP_PlayerPlane_PP0026_su47_C` 的 `PlayerWeaponActivator.SpecialWeaponConfigs[1..3]` 重绑定为 `BP_plwp_6aam_r0_C`、`BP_plwp_tls_x0_C`、`BP_plwp_8agm_a0_C`。
+  * 仅在驾驶 YF-29 时对 `GUN / MSL / 6AAM / TLS / 8AGM` 应用高威力的射速/装填/诱导/射程/伤害强化，切换至其他机型或回到机库后自动恢复原版 CDO 快照，零污染其他原版飞机。

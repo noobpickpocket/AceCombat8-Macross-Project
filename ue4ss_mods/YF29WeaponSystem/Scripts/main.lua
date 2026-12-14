@@ -36,13 +36,14 @@ local VALID_YF29_SPW_SET = { [WID_6AAM] = true, [WID_TLS] = true, [WID_8AGM] = t
 local STALE_SU47_SPW_SET = { [WID_SAAM] = true, [WID_UGB] = true, [WID_HPAA] = true }
 
 local CLASS_PATHS = {
-    su47 = "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.BP_PlayerPlane_PP0026_su47_C",
-    gun  = "/Game/Blueprints/Weapons/GUN/GUN/Player/BP_plwp_gun_x1.BP_plwp_gun_x1_C",
-    msl  = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_r0.BP_plwp_msl_r0_C",
+    su47    = "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.BP_PlayerPlane_PP0026_su47_C",
+    gun     = "/Game/Blueprints/Weapons/GUN/GUN/Player/BP_plwp_gun_x1.BP_plwp_gun_x1_C",
+    msl     = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_r0.BP_plwp_msl_r0_C",
     mslBase = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_a0.BP_plwp_msl_a0_C",
-    sp1  = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_r0.BP_plwp_6aam_r0_C",
-    sp2  = "/Game/Blueprints/Weapons/Laser/Tls/Player/BP_plwp_tls_x0.BP_plwp_tls_x0_C",
-    sp3  = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
+    sp1     = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_r0.BP_plwp_6aam_r0_C",
+    sp1Base = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_a0.BP_plwp_6aam_a0_C",
+    sp2     = "/Game/Blueprints/Weapons/Laser/Tls/Player/BP_plwp_tls_x0.BP_plwp_tls_x0_C",
+    sp3     = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
 }
 
 local SPW_SLOT_SPEC = {
@@ -77,38 +78,45 @@ local YF29_WEAPON_PROFILES = {
             LockonAngle = 55.0,
             LockonInitialSpeed = 120.0,
             LockonMaximumSpeed = 480.0,
-            MaxHomingAngle = 155.0,        -- extreme off-boresight / PSM lock retention
-            MaxRotationAngle = 175.0,      -- razor-sharp dogfight turn rate (vanilla 60 deg/s)
+            MaxHomingAngle = 180.0,        -- full-sphere seeker retention for high-speed loop-backs
+            MaxRotationAngle = 185.0,      -- razor-sharp dogfight turn rate (vanilla 60 deg/s)
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 185.0,
+            bShouldDetonateOnMiss = false,
             HomingForesightAmount = 0.70,  -- strong lead-pursuit interception (vanilla 0.20)
             HomingReductionInCloud = 0.0,
             SpeedMaximum = 180556.0,       -- 6500 km/h (outruns 5500 km/h YF-29)
             Acceleration = 50000.0,        -- 1800 km/h/s explosive rail separation
             AccelerationDelayFromStart = 0.0,
             HomingDelayFromStart = 0.0,
-            LifeTime = 12.0,
+            LifeTime = 22.0,               -- extended missile fuel for sustained high-speed pursuit (vanilla 9.0 s)
         },
     },
     [WID_6AAM] = {
         classKey = "sp1",
+        extraClassKeys = { "sp1Base" },
         checkProp = "MaxRotationAngle",
         props = {
             damage = 115.0,
-            LoadTime = 7.5,                -- vanilla 24.0 s -> Macross micro-missile cadence
+            LoadTime = 3.5,                -- rapid Macross salvo cadence (vanilla 24.0 s -> 3.5 s)
             LockonRange = 650000.0,        -- 6500 m
             LockonAngle = 48.0,
             bMultipleLockOn = true,
             MultipleLockOnMaxNum = 2,
-            LockonInitialSpeed = 120.0,
-            LockonMaximumSpeed = 540.0,
-            MaxHomingAngle = 135.0,
-            MaxRotationAngle = 135.0,      -- crisp micro-missile agility (vanilla 45 deg/s)
+            LockonInitialSpeed = 140.0,
+            LockonMaximumSpeed = 580.0,
+            MaxHomingAngle = 170.0,        -- sustained multi-target loop tracking
+            MaxRotationAngle = 150.0,      -- crisp micro-missile agility (vanilla 45 deg/s)
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 150.0,
+            bShouldDetonateOnMiss = false,
             HomingForesightAmount = 0.65,
             HomingReductionInCloud = 0.0,
             AccelerationDelayFromStart = 0.05,
             HomingDelayFromStart = 0.05,
             SpeedMaximum = 200000.0,       -- 7200 km/h
             Acceleration = 44444.0,        -- 1600 km/h/s
-            LifeTime = 18.0,
+            LifeTime = 28.0,               -- extended fuel for long-range high-speed tracking (vanilla 22.5 s)
         },
     },
     [WID_TLS] = {
@@ -131,18 +139,21 @@ local YF29_WEAPON_PROFILES = {
         checkProp = "MaxRotationAngle",
         props = {
             damage = 130.0,
-            LoadTime = 8.5,                -- vanilla 26.5 s
+            LoadTime = 6.0,                -- vanilla 26.5 s -> 6.0 s
             LockonRange = 600000.0,        -- 6000 m
             LockonAngle = 48.0,
             bMultipleLockOn = true,
             MultipleLockOnMaxNum = 2,
-            MaxHomingAngle = 140.0,
-            MaxRotationAngle = 120.0,      -- vanilla 60.0 deg/s
+            MaxHomingAngle = 160.0,
+            MaxRotationAngle = 125.0,      -- vanilla 60.0 deg/s
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 125.0,
+            bShouldDetonateOnMiss = false,
             HomingForesightAmount = 0.55,
             HomingDelayFromStart = 0.05,
             SpeedMaximum = 175000.0,       -- 6300 km/h
             Acceleration = 38889.0,        -- 1400 km/h/s
-            LifeTime = 14.0,
+            LifeTime = 20.0,               -- extended fuel (vanilla 9.0 s)
             AntiShipDamageRate = 1.6,
         },
     },
@@ -670,9 +681,42 @@ local function patch_weapon_instance_if_yf29(weaponObj, skipIfMatched)
     apply_props(weaponObj, spec.props)
 end
 
+local function is_su47_player_plane(plane)
+    if not is_valid(plane) then
+        return false
+    end
+    local fullName = get_full_name(plane)
+    if fullName:find("Default__", 1, true) then
+        return false
+    end
+    local planeId = safe_get(plane, "PlaneTypeID")
+    return (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
+end
+
+local function find_live_yf29_plane()
+    local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
+    if not (ok and type(planes) == "table") then
+        return nil
+    end
+    for _, p in ipairs(planes) do
+        if is_su47_player_plane(p) then
+            return p
+        end
+    end
+    return nil
+end
+
 local function enforce_active_flight_weapons()
-    if not yf29Active or not is_valid(activeYf29Plane) then
+    if not yf29Active then
         return
+    end
+    if not is_valid(activeYf29Plane) then
+        local found = find_live_yf29_plane()
+        if is_valid(found) then
+            activeYf29Plane = found
+        else
+            return
+        end
     end
     local lastW = safe_get(activeYf29Plane, "LastFiredWeapon")
     if is_valid(lastW) then
@@ -778,10 +822,13 @@ local function handle_player_plane(plane, allowLoad)
             end)
         end
     else
-        if yf29Active then
-            yf29Active = false
-            activeYf29Plane = nil
-            restore_vanilla_weapon_profiles()
+        -- Only restore vanilla CDOs when an actual non-YF29 player aircraft is active and no YF-29 exists
+        if yf29Active and planeId ~= nil and planeId ~= 0 and planeId ~= TARGET_PLANE_ID then
+            if find_live_yf29_plane() == nil then
+                yf29Active = false
+                activeYf29Plane = nil
+                restore_vanilla_weapon_profiles()
+            end
         end
     end
 end
@@ -800,18 +847,21 @@ NotifyOnNewObject("/Script/Live.LiveCampaignSaveGame", function(_)
     end)
 end)
 
-NotifyOnNewObject("/Script/Live.LiveMenuBase", function(_)
+NotifyOnNewObject("/Script/Live.LiveMenuBase", function(menuObj)
+    local menuName = get_full_name(menuObj)
     ExecuteInGameThread(function()
         sync_all_saves(false)
         preload_all_classes()
         if not archetypeBound then
             bind_su47_archetype(true)
         end
-        -- When back in Hangar/Menu without an active YF-29 flight actor, restore vanilla CDOs
-        if yf29Active and not is_valid(activeYf29Plane) then
-            yf29Active = false
-            activeYf29Plane = nil
-            restore_vanilla_weapon_profiles()
+        -- Only restore vanilla CDOs when actually back in Hangar/MainMenu with no live YF-29 plane
+        if yf29Active and (menuName:find("Hangar", 1, true) or menuName:find("MainMenu", 1, true) or menuName:find("Title", 1, true)) then
+            if find_live_yf29_plane() == nil then
+                yf29Active = false
+                activeYf29Plane = nil
+                restore_vanilla_weapon_profiles()
+            end
         end
     end)
 end)
@@ -877,4 +927,4 @@ LoopAsync(60, function()
     return false
 end)
 
-log("Loaded v1.1 (YF-29 Durandal: 6AAM + TLS + 8AGM unlock, activator rebind & high-agility MSL/SPW tuning).")
+log("Loaded v1.2 (YF-29 Durandal: 6AAM 3.5s reload, extended missile fuel/full-sphere tracking & mid-mission guard).")

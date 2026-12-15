@@ -1,25 +1,25 @@
 {
   "SOC_EF_Burner_01": {
-    "location_cm": [-255.0, 56.0, -139.5]
+    "location_cm": [-365.0, 45.8, -134.3]
   },
   "SOC_EF_Burner_02": {
-    "location_cm": [-255.0, 56.0, 139.5]
+    "location_cm": [-365.0, 45.8, 134.3]
   },
   "SOC_EF_PitchupBody_L": {
-    "location_cm": [34.0, 4.5, -599.7],
+    "location_cm": [-87.0, -18.0, -581.7],
     "rotation_deg": [0.0, -180.0, 0.0]
   },
   "SOC_EF_PitchupBody_R": {
-    "location_cm": [34.0, 4.5, 599.7],
+    "location_cm": [-87.0, -18.0, 581.7],
     "rotation_deg": [0.0, -180.0, 0.0]
   },
   "SOC_EF_Vapor_L": {
-    "location_cm": [319.2, 13.6, -835.0]
+    "location_cm": [443.1, -2.3, -810.2]
   },
   "SOC_EF_Vapor_R": {
-    "location_cm": [319.2, 13.6, 835.0]
+    "location_cm": [443.1, -2.3, 810.2]
   },
   "SOC_Gun_01": {
-    "location_cm": [760.0, 84.0, 0.0]
+    "location_cm": [935.5, 82.2, 0.0]
   }
 }

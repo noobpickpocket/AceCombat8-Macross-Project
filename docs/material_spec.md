@@ -60,3 +60,11 @@
 >    - **Slot 0 (`MI_YF29_Body`)** → `MI_YF29_Alto_Body` 继承原版 **`/Game/Vehicles/Aircraft/Common/Material/MP/MP_Gear`**（根母材质 `M_Live_Vehicle_Base`，非 UDIM、无需 VT，使用 `4096×4096` **`PF_BC7`** 高保真 `Basecolor` + **`PF_BC7`** `Livemap (MRO)` + `PF_BC5` `Normalmap`，彻底消除红白条纹 DXT1 色块压缩，完整保留 AC8 菲涅尔/雨雪/积冰），**100% 免疫全皮肤槽位覆写**；
 >    - **Slot 1 (`MI_su47_Glass`)** → `MI_YF29_Canopy` 继承 **`MP_Canopy_Outside`**（`M_Live_Canopy_PNO_` 半透明外视座舱玻璃）；
 >    - **Slot 2 (`MI_YF29_WingtipBurner`)** → `MI_YF29_WingtipBurner` 继承 **`MP_Gear`**（静态自发光青蓝折跃内焰锥）。
+
+> **Stage A 涂装与模型升级（2026-12-16 — Bandai 30th 开源模型 + 官方分区 4K `PF_BC7/BC5` 烘焙）**：
+> - 基于开源 Bandai 30th Anniversary YF-29 干净对称 F 形态重建（保留全部 46 个可拆分子件于 `YF29_StageA_Modular.blend` 供后续阶段 B 变形直接复用；实机网格 81,581 面，30° 机甲硬边锐化，含精简后早乙女阿尔托飞行员与深色战术座舱内饰）。
+> - **4K `PF_BC7` 官方早乙女阿尔托红白黑金 PBR 烘焙**：直接继承官方模型按面红/白/黑/钛灰/喷口金属分区，升级机头香槟金六边形、宝石品红 Fold Quartz、对称高分辨率 `SMSlogo_3.png` / `NUNS_logo_6.png` 徽标、香槟金细线、16-sample Cycles 光追 AO（`T_YF29_Alto_MRO` B 通道）与 DirectX `-Y` 缝隙法线（`T_YF29_Alto_N` `PF_BC5`）。
+> - **三槽位全皮肤免疫方案**：
+>   - **Slot 0 (`MI_YF29_Body`)** → `MI_YF29_Alto_Body`（继承 `MP_Gear`，全涂装槽免疫原版 Su-47 覆盖）
+>   - **Slot 1 (`MI_su47_Glass`)** → `MI_YF29_Canopy`（继承 `MP_Canopy_Outside`，`Opacity_ = 0.20` 清晰透视座舱与飞行员）
+>   - **Slot 2 (`MI_YF29_WingtipBurner`)** → `MI_YF29_WingtipBurner`（继承 `MP_Gear`，翼尖引擎深槽青蓝等离子发光核，配合 `DT_PP0026_su47_FX_MapTable` 22 行动态四发 Niagara 尾焰）

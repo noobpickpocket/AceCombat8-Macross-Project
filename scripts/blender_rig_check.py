@@ -160,7 +160,8 @@ def load_ground_truth_blender_bones(
     data = json.loads(ref_json_path.read_text(encoding="utf-8"))
     nmap = data["NameMap"]
     skel_exp = next(e for e in data["Exports"] if e["ObjectName"].startswith("S_PP0026_su47"))
-    raw = base64.b64decode(skel_exp["Data"])
+    blob_b64 = skel_exp["Data"] if isinstance(skel_exp.get("Data"), str) else skel_exp["Extras"]
+    raw = base64.b64decode(blob_b64)
 
     bones: list[tuple[str, int]] | None = None
     poses: list[tuple[float, ...]] | None = None

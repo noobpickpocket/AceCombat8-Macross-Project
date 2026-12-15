@@ -500,10 +500,16 @@ def validate_skeletal_mesh_export(
     if gt_skeleton_path is not None:
         gt = json.loads(gt_skeleton_path.read_text(encoding="utf-8"))
         gt_exp = next((e for e in gt.get("Exports", []) if str(e.get("ObjectName", "")).startswith("S_PP0026_su47")), None)
-        if gt_exp is None or not isinstance(gt_exp.get("Data"), str):
-            report.add("ERROR", "GT_SKELETON_INVALID", f"Could not find RawExport Skeleton data in {gt_skeleton_path}.")
+        gt_b64 = None
+        if gt_exp is not None:
+            if isinstance(gt_exp.get("Data"), str):
+                gt_b64 = gt_exp["Data"]
+            elif isinstance(gt_exp.get("Extras"), str):
+                gt_b64 = gt_exp["Extras"]
+        if gt_b64 is None:
+            report.add("ERROR", "GT_SKELETON_INVALID", f"Could not find RawExport/Extras Skeleton data in {gt_skeleton_path}.")
             return
-        gt_raw = base64.b64decode(gt_exp["Data"])
+        gt_raw = base64.b64decode(gt_b64)
         expected_count = 46 if "GearOn" in str(gt_exp.get("ObjectName", "")) else 55
         gt_decoded = decode_ref_skeleton(gt_raw, gt.get("NameMap", []), expected_count)
         if gt_decoded is None:

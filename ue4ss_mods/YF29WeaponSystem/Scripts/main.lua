@@ -46,6 +46,10 @@ local CLASS_PATHS = {
     sp3     = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
 }
 
+local MICRO_MISSILE_MESH_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_YF29_MicroMissile.SM_YF29_MicroMissile"
+local MISSILE_SWAP_KEYS = { "msl", "sp1", "sp3" }
+local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true, [WID_8AGM] = true }
+
 local SPW_SLOT_SPEC = {
     { index = 1, key = "sp1", wid = WID_6AAM },
     { index = 2, key = "sp2", wid = WID_TLS  },
@@ -161,7 +165,9 @@ local YF29_WEAPON_PROFILES = {
 
 -- Runtime state
 local retainedClasses = {}
+local retainedMicroMissile = nil
 local vanillaSnapshots = {}
+local vanillaMissileMeshes = {}
 local yf29Active = false
 local lastSaveSyncClock = 0.0
 local lastProfileApplyClock = 0.0
@@ -239,8 +245,28 @@ local function find_class_cached(key, allowLoad)
     return nil
 end
 
+local function get_micro_missile_mesh(allowLoad)
+    if is_valid(retainedMicroMissile) then
+        return retainedMicroMissile
+    end
+    local ok, obj = pcall(StaticFindObject, MICRO_MISSILE_MESH_PATH)
+    if (not (ok and is_valid(obj))) and allowLoad then
+        local okLoad, loaded = pcall(LoadAsset, MICRO_MISSILE_MESH_PATH)
+        if okLoad and is_valid(loaded) then
+            obj = loaded
+        else
+            ok, obj = pcall(StaticFindObject, MICRO_MISSILE_MESH_PATH)
+        end
+    end
+    if is_valid(obj) then
+        retainedMicroMissile = obj
+        return obj
+    end
+    return nil
+end
+
 local function preload_all_classes()
-    local allReady = true
+    local allReady = is_valid(retainedMicroMissile)
     for key, _ in pairs(CLASS_PATHS) do
         if not is_valid(retainedClasses[key]) then
             allReady = false
@@ -253,6 +279,7 @@ local function preload_all_classes()
     for key, _ in pairs(CLASS_PATHS) do
         find_class_cached(key, true)
     end
+    get_micro_missile_mesh(true)
 end
 
 local function get_cdo_for_key(key, allowLoad)
@@ -596,6 +623,89 @@ local function apply_props(obj, props)
     return count
 end
 
+local function get_missile_mesh_comp(weaponObj)
+    if not is_valid(weaponObj) then
+        return nil
+    end
+    local comp = safe_get(weaponObj, "Static Mesh")
+    if is_valid(comp) then
+        return comp
+    end
+    comp = safe_get(weaponObj, "StaticMesh")
+    if is_valid(comp) then
+        return comp
+    end
+    return nil
+end
+
+local function apply_micro_missile_to_comp(comp, meshObj, forceVisible)
+    if not is_valid(comp) or not is_valid(meshObj) then
+        return false
+    end
+    local ok = pcall(function()
+        comp:SetStaticMesh(meshObj)
+    end)
+    if not ok then
+        ok = safe_set(comp, "StaticMesh", meshObj)
+    end
+    if forceVisible then
+        pcall(function()
+            comp:SetHiddenInGame(false, true)
+            comp:SetVisibility(true, true)
+        end)
+    end
+    return ok
+end
+
+local function hide_yf29_prelaunch_mounts(plane)
+    if not is_valid(plane) then
+        return
+    end
+    -- Hide Su-47 SWP1..SWP6 pylon/rack components so YF-29 keeps clean Macross internal-bay silhouette before firing
+    local swpNames = { "SWP1", "SWP2", "SWP3", "SWP4", "SWP5", "SWP6" }
+    for _, cname in ipairs(swpNames) do
+        local comp = safe_get(plane, cname)
+        if is_valid(comp) then
+            pcall(function()
+                comp:SetHiddenInGame(true, true)
+                comp:SetVisibility(false, true)
+            end)
+        end
+    end
+    -- Also hide any mounted weapon/bay rack child StaticMeshComponents attached to SOC_Msl* / SOC_Swp*
+    pcall(function()
+        local smClass = StaticFindObject("/Script/Engine.StaticMeshComponent")
+        if not is_valid(smClass) then
+            return
+        end
+        local comps = plane:K2_GetComponentsByClass(smClass)
+        if comps == nil then
+            return
+        end
+        comps:ForEach(function(_, elem)
+            local c = elem:get()
+            if is_valid(c) then
+                local cname = get_full_name(c):lower()
+                local sockName = ""
+                pcall(function()
+                    sockName = tostring(c:GetAttachSocketName():ToString()):lower()
+                end)
+                if sockName:find("soc_msl", 1, true)
+                    or sockName:find("soc_swp", 1, true)
+                    or cname:find("swp", 1, true)
+                    or cname:find("weaponmesh", 1, true)
+                    or cname:find("hidden missile", 1, true)
+                then
+                    pcall(function()
+                        c:SetHiddenInGame(true, true)
+                        c:SetVisibility(false, true)
+                    end)
+                end
+            end
+        end)
+    end)
+end
+
 local function enable_yf29_weapon_profiles(allowLoad, force)
     local now = os.clock()
     if not force and (now - lastProfileApplyClock) < 0.8 then
@@ -622,6 +732,31 @@ local function enable_yf29_weapon_profiles(allowLoad, force)
             end
         end
     end
+
+    -- Swap YF-29 missile CDO meshes to Macross soda-can micro-missile (snapshot vanilla for restore!)
+    local microMesh = get_micro_missile_mesh(allowLoad)
+    if is_valid(microMesh) then
+        local swapped = 0
+        for _, key in ipairs(MISSILE_SWAP_KEYS) do
+            local cdo = get_cdo_for_key(key, allowLoad)
+            local comp = get_missile_mesh_comp(cdo)
+            if is_valid(comp) then
+                if vanillaMissileMeshes[key] == nil then
+                    local cur = safe_get(comp, "StaticMesh")
+                    if is_valid(cur) then
+                        vanillaMissileMeshes[key] = cur
+                    end
+                end
+                if apply_micro_missile_to_comp(comp, microMesh, false) then
+                    swapped = swapped + 1
+                end
+            end
+        end
+        if swapped > 0 then
+            log(string.format("Applied SM_YF29_MicroMissile to %d/3 missile CDOs.", swapped))
+        end
+    end
+
     log(string.format("Applied YF-29 weapon profiles to %d/5 weapon CDOs.", appliedTypes))
 end
 
@@ -635,9 +770,18 @@ local function restore_vanilla_weapon_profiles()
             end
         end
     end
+    for key, origMesh in pairs(vanillaMissileMeshes) do
+        if is_valid(origMesh) then
+            local cdo = get_cdo_for_key(key, false)
+            local comp = get_missile_mesh_comp(cdo)
+            if is_valid(comp) then
+                apply_micro_missile_to_comp(comp, origMesh, false)
+            end
+        end
+    end
     lastProfileApplyClock = 0.0
     if restoredTypes > 0 then
-        log(string.format("Restored vanilla weapon CDOs for %d class(es) (non-YF29 aircraft active).", restoredTypes))
+        log(string.format("Restored vanilla weapon CDOs & missile meshes for %d class(es) (non-YF29 aircraft active).", restoredTypes))
     end
 end
 
@@ -660,6 +804,21 @@ local function patch_new_weapon_sync(weaponObj)
         return
     end
     apply_props(weaponObj, spec.props)
+    -- Swap launched missile to Macross soda-can micro-missile & ensure visible in flight!
+    if MISSILE_SWAP_WIDS[wid] then
+        local microMesh = get_micro_missile_mesh(false)
+        local comp = get_missile_mesh_comp(weaponObj)
+        if is_valid(comp) then
+            if is_valid(microMesh) then
+                apply_micro_missile_to_comp(comp, microMesh, true)
+            else
+                pcall(function()
+                    comp:SetHiddenInGame(false, true)
+                    comp:SetVisibility(true, true)
+                end)
+            end
+        end
+    end
 end
 
 local function is_su47_player_plane(plane)
@@ -709,13 +868,14 @@ local function handle_player_plane(plane, allowLoad)
         end
         enable_yf29_weapon_profiles(allowLoad, false)
 
-        -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs, zero volatile TArray ForEach)
+        -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs & plane mount visibility)
         ExecuteWithDelay(500, function()
             ExecuteInGameThread(function()
                 if yf29Active then
                     preload_all_classes()
                     bind_su47_archetype(true)
                     enable_yf29_weapon_profiles(true, false)
+                    hide_yf29_prelaunch_mounts(plane)
                 end
             end)
         end)
@@ -797,4 +957,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v1.3 (YF-29 Durandal: GC-safe CDO-only weapon system; removed LoopAsync and volatile ActiveWeapons ForEach).")
+log("Loaded v1.4 (YF-29 Durandal: GC-safe weapon profiles + hidden pre-launch mounts + Macross SM_YF29_MicroMissile canister).")

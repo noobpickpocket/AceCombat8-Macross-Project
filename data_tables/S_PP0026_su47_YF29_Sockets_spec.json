@@ -1,0 +1,17 @@
+{
+  "SOC_EF_Burner_01": {
+    "location_cm": [-335.0, 76.0, -139.1]
+  },
+  "SOC_EF_Burner_02": {
+    "location_cm": [-335.0, 76.0, 139.1]
+  },
+  "SOC_EF_Vapor_L": {
+    "location_cm": [319.2, 13.6, -835.0]
+  },
+  "SOC_EF_Vapor_R": {
+    "location_cm": [319.2, 13.6, 835.0]
+  },
+  "SOC_Gun_01": {
+    "location_cm": [760.0, 84.0, 0.0]
+  }
+}

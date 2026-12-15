@@ -57,6 +57,6 @@
 > **🔔 阶段 3B 实机验证与防串图最终落地方案（2026-12-15 确认）**：
 > 1. **实测发现**：AC8 涂装覆写系统并非仅按槽名 `MI_su47_Decal` 匹配，而是会自动替换所有继承自 `MP_Live_Vehicle_Base_UDIM` 的机身材质实例（导致即便改槽名为 `MI_YF29_Body`，机库切换至非 `001` 默认皮肤槽时仍会被 Su-47 原版数码迷彩覆写）。
 > 2. **最终防串图方案（已落地）**：
->    - **Slot 0 (`MI_YF29_Body`)** → `MI_YF29_Alto_Body` 继承原版 **`/Game/Vehicles/Aircraft/Common/Material/MP/MP_Gear`**（根母材质 `M_Live_Vehicle_Base`，非 UDIM、无需 VT，完整支持 `4096×4096` `Basecolor` + `Livemap (MRO)` + `Normalmap (BC5)` + AC8 菲涅尔/雨雪/积冰），**100% 免疫全皮肤槽位覆写**；
+>    - **Slot 0 (`MI_YF29_Body`)** → `MI_YF29_Alto_Body` 继承原版 **`/Game/Vehicles/Aircraft/Common/Material/MP/MP_Gear`**（根母材质 `M_Live_Vehicle_Base`，非 UDIM、无需 VT，使用 `4096×4096` **`PF_BC7`** 高保真 `Basecolor` + **`PF_BC7`** `Livemap (MRO)` + `PF_BC5` `Normalmap`，彻底消除红白条纹 DXT1 色块压缩，完整保留 AC8 菲涅尔/雨雪/积冰），**100% 免疫全皮肤槽位覆写**；
 >    - **Slot 1 (`MI_su47_Glass`)** → `MI_YF29_Canopy` 继承 **`MP_Canopy_Outside`**（`M_Live_Canopy_PNO_` 半透明外视座舱玻璃）；
 >    - **Slot 2 (`MI_YF29_WingtipBurner`)** → `MI_YF29_WingtipBurner` 继承 **`MP_Gear`**（静态自发光青蓝折跃内焰锥）。

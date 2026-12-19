@@ -6,6 +6,8 @@
 
 ## 📌 核心导航（开工必读）
 
+* **[Fighter → GERWALK 动作研究 01](./docs/YF29_GERWALK_01.md)** 包含 6 秒变形样片、Blender 复现步骤、逐帧验收结果和 Battroid 拆件建议。
+
 * **[项目计划书.md](./项目计划书.md)**：**最高协作基准（人类成员与 AI Agent 接手任务前必读）**，涵盖 V1.0/V1.1 范围边界、非对称双人分工、占位资产三件套原则、五阶段 SOP、止损预案与合规红线。
 * **[docs/baseline.md](./docs/baseline.md)**：游戏 Steam Build ID、`UE 5.4.4`、`UE4SS`、`IoStoreLoaderMod`、`.usmap` 基线记录表与阶段 0 一次性提取核对单。
 * **[docs/skeleton_and_socket_spec.md](./docs/skeleton_and_socket_spec.md)**：原版基底机骨骼层级与 Socket 归属契约表。

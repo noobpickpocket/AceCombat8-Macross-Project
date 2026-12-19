@@ -1,0 +1,1059 @@
+--[[
+  YF29WeaponSystem - Clean UE4SS Lua runtime companion for AC8 YF-29 Durandal Mod
+  Donor Aircraft: PP0026_su47 (PlaneTypeID = 26010)
+
+  Responsibilities:
+    1. Save SPW Unlock & Loadout Migration (strictly scoped to PlaneID 26010):
+       Ensures WID_6aam (6), WID_tls (28), and WID_8agm (9) are present in
+       CampaignSaveData.AircraftTypeRecords[PlaneID=26010].OwnedWeapons and
+       replaces stale vanilla SAAM/UGB/HPAA (23/30/14) entries in PilotData &
+       AircraftSets so all 3 SPWs are selectable in Hangar on existing saves.
+    2. PlayerWeaponActivator Binding (strictly scoped to BP_PlayerPlane_PP0026_su47_C):
+       Rebinds SpecialWeaponConfigs[1..3] on the Su-47 archetype & spawned actors
+       to BP_plwp_6aam_r0_C, BP_plwp_tls_x0_C, and BP_plwp_8agm_a0_C.
+    3. YF-29 Scoped Weapon Performance Tuning:
+       Applies YF-29 combat performance profiles (GUN / MSL / 6AAM / TLS / 8AGM)
+       ONLY while piloting PlaneTypeID == 26010, and snapshots/restores vanilla
+       CDO defaults whenever switching to any other aircraft.
+]]
+
+local MOD_TAG = "[YF29WeaponSystem]"
+
+local TARGET_PLANE_ID = 26010
+
+local WID_MG   = 1
+local WID_MSL  = 2
+local WID_6AAM = 6
+local WID_8AGM = 9
+local WID_HPAA = 14
+local WID_SAAM = 23
+local WID_TLS  = 28
+local WID_UGB  = 30
+
+local DESIRED_OWNED_SPWS = { WID_6AAM, WID_TLS, WID_8AGM }
+local DEFAULT_EQUIP_SPWS = { WID_6AAM, WID_TLS }
+local VALID_YF29_SPW_SET = { [WID_6AAM] = true, [WID_TLS] = true, [WID_8AGM] = true }
+local STALE_SU47_SPW_SET = { [WID_SAAM] = true, [WID_UGB] = true, [WID_HPAA] = true }
+
+local CLASS_PATHS = {
+    su47    = "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.BP_PlayerPlane_PP0026_su47_C",
+    gun     = "/Game/Blueprints/Weapons/GUN/GUN/Player/BP_plwp_gun_x1.BP_plwp_gun_x1_C",
+    msl     = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_r0.BP_plwp_msl_r0_C",
+    mslBase = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_a0.BP_plwp_msl_a0_C",
+    sp1     = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_r0.BP_plwp_6aam_r0_C",
+    sp1Base = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_a0.BP_plwp_6aam_a0_C",
+    sp2     = "/Game/Blueprints/Weapons/Laser/Tls/Player/BP_plwp_tls_x0.BP_plwp_tls_x0_C",
+    sp3     = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
+}
+
+local MICRO_MISSILE_MESH_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_YF29_MicroMissile.SM_YF29_MicroMissile"
+local MISSILE_SWAP_KEYS = { "msl", "sp1", "sp3" }
+local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true, [WID_8AGM] = true }
+
+local SPW_SLOT_SPEC = {
+    { index = 1, key = "sp1", wid = WID_6AAM },
+    { index = 2, key = "sp2", wid = WID_TLS  },
+    { index = 3, key = "sp3", wid = WID_8AGM },
+}
+
+-- Verified against AC8 C++ UProperty schema & vanilla CDO units (cm, cm/s, deg, sec)
+local YF29_WEAPON_PROFILES = {
+    [WID_MG] = {
+        classKey = "gun",
+        props = {
+            damage = 28.0,
+            LoadTime = 0.08,
+            SpeedInitial = 222222.0,       -- 8000 km/h
+            EffectiveTime = 1.35,          -- ~3000 m effective range
+            LifeTime = 1.50,               -- ~3330 m max travel
+            RayCastRadius = 750.0,         -- 7.5 m generous hit envelope
+            MaxSpawnAngle = 0.25,          -- tight pulse dispersion
+            AntiShipDamageRate = 30.0,
+        },
+    },
+    [WID_MSL] = {
+        classKey = "msl",
+        extraClassKeys = { "mslBase" },
+        checkProp = "MaxRotationAngle",
+        props = {
+            damage = 80.0,
+            LoadTime = 2.2,
+            LockonRange = 450000.0,        -- 4500 m
+            LockonAngle = 55.0,
+            LockonInitialSpeed = 120.0,
+            LockonMaximumSpeed = 480.0,
+            MaxHomingAngle = 180.0,        -- full-sphere seeker retention for high-speed loop-backs
+            MaxRotationAngle = 185.0,      -- razor-sharp dogfight turn rate (vanilla 60 deg/s)
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 185.0,
+            bShouldDetonateOnMiss = false,
+            HomingForesightAmount = 0.70,  -- strong lead-pursuit interception (vanilla 0.20)
+            HomingReductionInCloud = 0.0,
+            SpeedMaximum = 180556.0,       -- 6500 km/h (outruns 5500 km/h YF-29)
+            Acceleration = 50000.0,        -- 1800 km/h/s explosive rail separation
+            AccelerationDelayFromStart = 0.0,
+            HomingDelayFromStart = 0.0,
+            LifeTime = 22.0,               -- extended missile fuel for sustained high-speed pursuit (vanilla 9.0 s)
+        },
+    },
+    [WID_6AAM] = {
+        classKey = "sp1",
+        extraClassKeys = { "sp1Base" },
+        checkProp = "PotentialTargets",
+        props = {
+            -- 20-Target Air+Ground Omni-Purpose Micro-Missile Swarm (YF-29 Itano Circus)
+            damage = 85.0,
+            AntiShipDamageRate = 1.6,
+            ImpactRadius = 450.0,          -- 4.5 m micro-warhead proximity/ground splash
+            ExplosionRadius = 1200.0,      -- 12.0 m blast envelope
+            LoadTime = 4.5,                -- 4.5 s salvo reload (vanilla 24.0 s)
+            MaxLoadedCount = 20,           -- 20 micro-missiles per ready salvo (240 ammo = 12 full salvos)
+            bFireAllInOneShot = true,      -- Option 1: single press launches entire locked salvo
+            bCanUseSameSlot = true,        -- allow multi-slot sharing if needed
+            LockOnTargetType = 0,          -- ELiveTargetType::AIR_AND_GROUND (0)
+            PotentialTargets = 20,         -- 20 concurrent seekers (differentiated above CFA-44's 12-lock ADMM)
+            bMultipleLockOn = true,
+            MultipleLockOnMaxNum = 4,      -- stack up to 4 missiles per target when < 20 enemies
+            LockonRange = 750000.0,        -- 7500 m multi-lock range
+            TargetSelectionMidRange = 1000000.0,
+            LockonAngle = 55.0,            -- 110-deg panoramic Ex-Gear multi-lock cone
+            LockonInitialSpeed = 360.0,
+            LockonMaximumSpeed = 980.0,
+            LockonAccelerationTime = 0.35,
+            LockonDelayBetweenSeekers = 0.035, -- 0.70 s rapid sweep across all 20 seekers (vanilla 0.15 s)
+            LockonReductionInCloud = 0.0,
+            LockonRangeReductionInCloud = 0.0,
+            InitialSpeed = 24000.0,        -- 864 km/h radial ejection out of 20 fanned leg-bay tubes
+            IgnitionInitialSpeed = 28000.0,
+            MaxAngleForDelayedAcc = 180.0,
+            AccelerationDelayFromStart = 0.06,
+            HomingDelayFromStart = 0.16,   -- radial umbrella bloom before snapping onto target
+            MaxHomingAngle = 180.0,        -- full-sphere 360-deg omni-directional seeker retention
+            MaxRotationAngle = 175.0,      -- razor-sharp micro-missile snap turn (vanilla 45 deg/s)
+            MaxHomingAngleNotCaptured = 180.0,
+            MaxRotationAngleNotCaptured = 175.0,
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 175.0,
+            bShouldDetonateOnMiss = false,
+            bIsReactiveToFlare = false,
+            HomingForesightAmount = 0.70,
+            HomingReductionInCloud = 0.0,
+            SpeedMaximum = 205000.0,       -- 7380 km/h (outruns 5500 km/h YF-29)
+            Acceleration = 52000.0,        -- 1872 km/h/s
+            LifeTime = 28.0,               -- extended fuel for long-range pursuit (vanilla 22.5 s)
+        },
+    },
+    [WID_TLS] = {
+        classKey = "sp2",
+        checkProp = "SlipDamage",
+        props = {
+            damage = 95.0,
+            SlipDamage = 55.0,             -- vanilla 18.0 / 0.4s -> ~305 DPS MDE heavy beam
+            DamageInterval = 0.18,
+            DamageStartDelay = 0.02,
+            WeaponWarmUpTime = 0.35,       -- vanilla 0.95 s
+            DamageDistance = 900000.0,     -- 9000 m
+            DamageRadiusCampaign = 2600.0, -- 26 m beam envelope
+            LifeTime = 8.5,
+            LoadTime = 6.5,                -- vanilla 13.0 s
+        },
+    },
+    [WID_8AGM] = {
+        classKey = "sp3",
+        checkProp = "MaxRotationAngle",
+        props = {
+            damage = 130.0,
+            LoadTime = 6.0,                -- vanilla 26.5 s -> 6.0 s
+            LockonRange = 600000.0,        -- 6000 m
+            LockonAngle = 48.0,
+            bMultipleLockOn = true,
+            MultipleLockOnMaxNum = 2,
+            MaxHomingAngle = 160.0,
+            MaxRotationAngle = 125.0,      -- vanilla 60.0 deg/s
+            ReducedHomingDuration = 0.0,
+            ReducedHomingRotationAngle = 125.0,
+            bShouldDetonateOnMiss = false,
+            HomingForesightAmount = 0.55,
+            HomingDelayFromStart = 0.05,
+            SpeedMaximum = 175000.0,       -- 6300 km/h
+            Acceleration = 38889.0,        -- 1400 km/h/s
+            LifeTime = 20.0,               -- extended fuel (vanilla 9.0 s)
+            AntiShipDamageRate = 1.6,
+        },
+    },
+}
+
+-- Runtime state
+local retainedClasses = {}
+local retainedMicroMissile = nil
+local retainedSmCompClass = nil
+local vanillaSnapshots = {}
+local vanillaObjectTypes = {}
+local yf29Active = false
+local microSwapLogCount = 0
+local lastSaveSyncClock = 0.0
+local lastProfileApplyClock = 0.0
+local lastSixAamSpawnClock = 0.0
+local sixAamSalvoIndex = 0
+local archetypeBound = false
+
+local function log(msg)
+    print(string.format("%s %s\n", MOD_TAG, tostring(msg)))
+end
+
+local function is_valid(obj)
+    if obj == nil then
+        return false
+    end
+    local ok, valid = pcall(function()
+        return obj:IsValid()
+    end)
+    return ok and valid == true
+end
+
+local function safe_get(obj, key)
+    if not is_valid(obj) then
+        return nil
+    end
+    local ok, val = pcall(function()
+        return obj[key]
+    end)
+    if ok then
+        return val
+    end
+    return nil
+end
+
+local function safe_set(obj, key, val)
+    if not is_valid(obj) then
+        return false
+    end
+    local ok = pcall(function()
+        obj[key] = val
+    end)
+    return ok
+end
+
+local function get_full_name(obj)
+    if not is_valid(obj) then
+        return ""
+    end
+    local ok, name = pcall(function()
+        return obj:GetFullName()
+    end)
+    return ok and tostring(name) or ""
+end
+
+local function find_class_cached(key, allowLoad)
+    local cached = retainedClasses[key]
+    if is_valid(cached) then
+        return cached
+    end
+    local path = CLASS_PATHS[key]
+    if not path then
+        return nil
+    end
+    local ok, obj = pcall(StaticFindObject, path)
+    if (not (ok and is_valid(obj))) and allowLoad then
+        local okLoad, loaded = pcall(LoadAsset, path)
+        if okLoad and is_valid(loaded) then
+            obj = loaded
+        else
+            ok, obj = pcall(StaticFindObject, path)
+        end
+    end
+    if is_valid(obj) then
+        retainedClasses[key] = obj
+        return obj
+    end
+    return nil
+end
+
+local function get_micro_missile_mesh(allowLoad)
+    if is_valid(retainedMicroMissile) then
+        return retainedMicroMissile
+    end
+    local ok, obj = pcall(StaticFindObject, MICRO_MISSILE_MESH_PATH)
+    if (not (ok and is_valid(obj))) and allowLoad then
+        local okLoad, loaded = pcall(LoadAsset, MICRO_MISSILE_MESH_PATH)
+        if okLoad and is_valid(loaded) then
+            obj = loaded
+        else
+            ok, obj = pcall(StaticFindObject, MICRO_MISSILE_MESH_PATH)
+        end
+    end
+    if is_valid(obj) then
+        retainedMicroMissile = obj
+        return obj
+    end
+    return nil
+end
+
+local function preload_all_classes()
+    local allReady = is_valid(retainedMicroMissile)
+    for key, _ in pairs(CLASS_PATHS) do
+        if not is_valid(retainedClasses[key]) then
+            allReady = false
+            break
+        end
+    end
+    if allReady then
+        return
+    end
+    for key, _ in pairs(CLASS_PATHS) do
+        find_class_cached(key, true)
+    end
+    get_micro_missile_mesh(true)
+end
+
+local function get_cdo_for_key(key, allowLoad)
+    local cls = find_class_cached(key, allowLoad)
+    if not is_valid(cls) then
+        return nil
+    end
+    local ok, cdo = pcall(function()
+        return cls:GetClassDefaultObject()
+    end)
+    if ok and is_valid(cdo) then
+        return cdo
+    end
+    -- Fallback: lookup Default__<ClassName> by path
+    local path = CLASS_PATHS[key]
+    local pkg, cname = path:match("^([^%.]+)%.(.+)$")
+    if pkg and cname then
+        local ok2, cdo2 = pcall(StaticFindObject, pkg .. ".Default__" .. cname)
+        if ok2 and is_valid(cdo2) then
+            return cdo2
+        end
+    end
+    return nil
+end
+
+--------------------------------------------------------------------------------
+-- 1. Save SPW Unlock & Loadout Migration (PlaneID == 26010 only)
+--------------------------------------------------------------------------------
+
+local function read_tarray_ints(arr)
+    local out = {}
+    if arr == nil then
+        return out
+    end
+    local ok = pcall(function()
+        arr:ForEach(function(_, elem)
+            local v = elem:get()
+            if type(v) == "number" then
+                table.insert(out, v)
+            end
+        end)
+    end)
+    if not ok then
+        pcall(function()
+            local n = #arr
+            for i = 1, n do
+                local v = arr[i]
+                if type(v) == "number" then
+                    table.insert(out, v)
+                end
+            end
+        end)
+    end
+    return out
+end
+
+local function has_all_desired_spws(list)
+    local seen = {}
+    for _, v in ipairs(list) do
+        seen[v] = true
+    end
+    for _, req in ipairs(DESIRED_OWNED_SPWS) do
+        if not seen[req] then
+            return false
+        end
+    end
+    for _, v in ipairs(list) do
+        if STALE_SU47_SPW_SET[v] then
+            return false
+        end
+    end
+    return true
+end
+
+local function normalize_spw_slots(ownerStruct, propName, label)
+    local okGet, arr = pcall(function()
+        return ownerStruct[propName]
+    end)
+    if not okGet or arr == nil then
+        return false
+    end
+    local vals = read_tarray_ints(arr)
+    if #vals == 0 then
+        return false
+    end
+    local changed = false
+    local desired = {}
+    for i = 1, #vals do
+        local cur = vals[i]
+        if VALID_YF29_SPW_SET[cur] then
+            desired[i] = cur
+        elseif STALE_SU47_SPW_SET[cur] or cur == 0 then
+            desired[i] = DEFAULT_EQUIP_SPWS[((i - 1) % #DEFAULT_EQUIP_SPWS) + 1]
+            changed = true
+        else
+            desired[i] = cur
+        end
+    end
+    if not changed then
+        return false
+    end
+    local okWrite = pcall(function()
+        for i = 1, #desired do
+            arr[i] = desired[i]
+        end
+    end)
+    if not okWrite then
+        okWrite = pcall(function()
+            ownerStruct[propName] = desired
+        end)
+    end
+    if okWrite then
+        log(string.format("Normalized %s SpWeaponIDs -> {%s}", label, table.concat(desired, ", ")))
+        return true
+    end
+    return false
+end
+
+local function sync_campaign_save_game(saveObj)
+    if not is_valid(saveObj) then
+        return false
+    end
+    local okData, csd = pcall(function()
+        return saveObj.CampaignSaveData
+    end)
+    if not okData or csd == nil then
+        return false
+    end
+
+    local anyChanged = false
+
+    -- 1A. CampaignSaveData.AircraftTypeRecords (PlaneID == 26010)
+    pcall(function()
+        local recs = csd.AircraftTypeRecords
+        if recs == nil then
+            return
+        end
+        recs:ForEach(function(idx, elem)
+            local rec = elem:get()
+            if rec ~= nil and rec.PlaneID == TARGET_PLANE_ID then
+                local owned = read_tarray_ints(rec.OwnedWeapons)
+                if not has_all_desired_spws(owned) then
+                    local okSet = pcall(function()
+                        rec.OwnedWeapons = DESIRED_OWNED_SPWS
+                    end)
+                    local after = read_tarray_ints(rec.OwnedWeapons)
+                    if okSet and has_all_desired_spws(after) then
+                        anyChanged = true
+                        log(string.format(
+                            "Unlocked YF-29 (PlaneID=%d) OwnedWeapons: {%s} -> {%s}",
+                            TARGET_PLANE_ID,
+                            table.concat(owned, ", "),
+                            table.concat(after, ", ")
+                        ))
+                    else
+                        -- Fallback: overwrite existing slots in-place if TArray resize failed
+                        pcall(function()
+                            local arr = rec.OwnedWeapons
+                            for i = 1, math.min(#owned, #DESIRED_OWNED_SPWS) do
+                                arr[i] = DESIRED_OWNED_SPWS[i]
+                            end
+                        end)
+                        log(string.format(
+                            "WARN: OwnedWeapons table resize fallback on PlaneID=%d (before={%s}, after={%s})",
+                            TARGET_PLANE_ID,
+                            table.concat(owned, ", "),
+                            table.concat(read_tarray_ints(rec.OwnedWeapons), ", ")
+                        ))
+                    end
+                end
+
+                -- Normalize pilot SPW slots for PlaneID 26010
+                pcall(function()
+                    local pilots = rec.PilotData
+                    if pilots ~= nil then
+                        pilots:ForEach(function(pIdx, pElem)
+                            local p = pElem:get()
+                            if p ~= nil then
+                                if normalize_spw_slots(p, "SpWeaponIDs", string.format("AircraftRecord[%d].PilotData[%d]", idx, pIdx)) then
+                                    anyChanged = true
+                                end
+                            end
+                        end)
+                    end
+                end)
+            end
+        end)
+    end)
+
+    -- 1B. CampaignSaveData.AircraftSets (PlaneID == 26010)
+    pcall(function()
+        local sets = csd.AircraftSets
+        if sets == nil then
+            return
+        end
+        sets:ForEach(function(idx, elem)
+            local s = elem:get()
+            if s ~= nil and s.PlaneID == TARGET_PLANE_ID then
+                if normalize_spw_slots(s, "SpWeaponIDs", string.format("AircraftSets[%d]", idx)) then
+                    anyChanged = true
+                end
+            end
+        end)
+    end)
+
+    return anyChanged
+end
+
+local function sync_all_saves(force)
+    local now = os.clock()
+    if not force and (now - lastSaveSyncClock) < 1.0 then
+        return
+    end
+    lastSaveSyncClock = now
+
+    local seen = {}
+    local function try_save(obj)
+        if not is_valid(obj) then
+            return
+        end
+        local key = get_full_name(obj)
+        if key == "" or seen[key] then
+            return
+        end
+        seen[key] = true
+        sync_campaign_save_game(obj)
+    end
+
+    local ok1, saves = pcall(FindAllOf, "LiveCampaignSaveGame")
+    if ok1 and type(saves) == "table" then
+        for _, s in ipairs(saves) do
+            try_save(s)
+        end
+    end
+
+    local ok2, mgrs = pcall(FindAllOf, "LiveSaveDataManager")
+    if ok2 and type(mgrs) == "table" then
+        for _, m in ipairs(mgrs) do
+            try_save(safe_get(m, "CampaignSaveGame"))
+        end
+    end
+end
+
+--------------------------------------------------------------------------------
+-- 2. PlayerWeaponActivator Binding (BP_PlayerPlane_PP0026_su47_C only)
+--------------------------------------------------------------------------------
+
+local function bind_weapon_activator(activator, sourceLabel, allowLoad)
+    if not is_valid(activator) then
+        return false
+    end
+
+    local clsMap = {}
+    for _, spec in ipairs(SPW_SLOT_SPEC) do
+        local cls = find_class_cached(spec.key, allowLoad)
+        if not is_valid(cls) then
+            return false
+        end
+        clsMap[spec.index] = cls
+    end
+
+    local ok, changed = pcall(function()
+        local configs = activator.SpecialWeaponConfigs
+        if configs == nil then
+            return false
+        end
+        local modified = false
+        for _, spec in ipairs(SPW_SLOT_SPEC) do
+            local entry = configs[spec.index]
+            if entry ~= nil then
+                local curCls = entry.WeaponClass
+                if (not is_valid(curCls)) or get_full_name(curCls) ~= get_full_name(clsMap[spec.index]) then
+                    entry.WeaponClass = clsMap[spec.index]
+                    modified = true
+                end
+                if entry.SpWeaponID ~= spec.wid then
+                    entry.SpWeaponID = spec.wid
+                    modified = true
+                end
+            end
+        end
+        return modified
+    end)
+
+    if ok and changed then
+        log(string.format("Bound SpecialWeaponConfigs[1..3] -> 6AAM / TLS / 8AGM on %s", sourceLabel))
+    end
+    return ok
+end
+
+local function bind_su47_archetype(allowLoad)
+    local cdo = get_cdo_for_key("su47", allowLoad)
+    if not is_valid(cdo) then
+        return false
+    end
+    local act = safe_get(cdo, "PlayerWeaponActivator")
+    if not is_valid(act) then
+        local ok, found = pcall(
+            StaticFindObject,
+            "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.Default__BP_PlayerPlane_PP0026_su47_C:PlayerWeaponActivator"
+        )
+        if ok and is_valid(found) then
+            act = found
+        end
+    end
+    if is_valid(act) and bind_weapon_activator(act, "Su-47 CDO Archetype", allowLoad) then
+        archetypeBound = true
+        return true
+    end
+    return false
+end
+
+--------------------------------------------------------------------------------
+-- 3. Scoped YF-29 Weapon Performance Tuning (Snapshot & Restore)
+--------------------------------------------------------------------------------
+
+local function snapshot_cdo(snapKey, cdo, props)
+    if vanillaSnapshots[snapKey] ~= nil then
+        return
+    end
+    local snap = {}
+    for propName, _ in pairs(props) do
+        local v = safe_get(cdo, propName)
+        if v ~= nil then
+            snap[propName] = v
+        end
+    end
+    vanillaSnapshots[snapKey] = snap
+end
+
+local function apply_props(obj, props)
+    if not is_valid(obj) then
+        return 0
+    end
+    local count = 0
+    for propName, val in pairs(props) do
+        if safe_set(obj, propName, val) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+local function get_sm_comp_class()
+    if is_valid(retainedSmCompClass) then
+        return retainedSmCompClass
+    end
+    local ok, cls = pcall(StaticFindObject, "/Script/Engine.StaticMeshComponent")
+    if ok and is_valid(cls) then
+        retainedSmCompClass = cls
+        return cls
+    end
+    return nil
+end
+
+local function swap_missile_actor_to_micro(weaponObj, allowLoad)
+    if not is_valid(weaponObj) then
+        return false
+    end
+    local microMesh = get_micro_missile_mesh(allowLoad)
+    local smClass = get_sm_comp_class()
+    if not is_valid(microMesh) or not is_valid(smClass) then
+        return false
+    end
+    local swapped = 0
+    pcall(function()
+        local comps = weaponObj:K2_GetComponentsByClass(smClass)
+        if comps == nil then
+            return
+        end
+        comps:ForEach(function(_, elem)
+            local c = elem:get()
+            if is_valid(c) then
+                local ok = pcall(function()
+                    c:SetStaticMesh(microMesh)
+                end)
+                if not ok then
+                    ok = safe_set(c, "StaticMesh", microMesh)
+                end
+                if ok then
+                    swapped = swapped + 1
+                end
+            end
+        end)
+    end)
+    if swapped > 0 and microSwapLogCount < 6 then
+        microSwapLogCount = microSwapLogCount + 1
+        log(string.format("Swapped %d StaticMeshComponent(s) -> SM_YF29_MicroMissile on %s", swapped, get_full_name(weaponObj)))
+    end
+    return swapped > 0
+end
+
+local function swap_all_existing_yf29_missiles()
+    if not yf29Active then
+        return
+    end
+    local ok, list = pcall(FindAllOf, "LiveWeaponBase")
+    if not (ok and type(list) == "table") then
+        return
+    end
+    local count = 0
+    for _, w in ipairs(list) do
+        if is_valid(w) then
+            local fname = get_full_name(w)
+            if fname:find("BP_plwp_", 1, true) and not fname:find("Default__", 1, true) then
+                local wid = safe_get(w, "WeaponID")
+                if MISSILE_SWAP_WIDS[wid] or fname:find("msl", 1, true) or fname:find("6aam", 1, true) or fname:find("8agm", 1, true) then
+                    if swap_missile_actor_to_micro(w, true) then
+                        count = count + 1
+                    end
+                end
+            end
+        end
+    end
+    if count > 0 then
+        log(string.format("Converted %d pre-mounted YF-29 missile actor(s) to SM_YF29_MicroMissile.", count))
+    end
+end
+
+local function hide_yf29_prelaunch_mounts(plane)
+    if not is_valid(plane) then
+        return
+    end
+    -- Hide Su-47 SWP1..SWP6 pylon/bay components & LandingGearOffMesh so zero vanilla boxes float in flight!
+    local hideNames = { "SWP1", "SWP2", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOffMesh", "RefuelOnMesh" }
+    for _, cname in ipairs(hideNames) do
+        local comp = safe_get(plane, cname)
+        if is_valid(comp) then
+            pcall(function()
+                comp:SetHiddenInGame(true, true)
+                comp:SetVisibility(false, true)
+            end)
+        end
+    end
+end
+
+local function sync_6aam_air_ground_collision_cdo(allowLoad)
+    -- Ensure 6AAM CDOs include all Air + Ground + Anti-Ship collision query channels from MSL & 8AGM
+    local mslCdo = get_cdo_for_key("mslBase", allowLoad) or get_cdo_for_key("msl", allowLoad)
+    local agmCdo = get_cdo_for_key("sp3", allowLoad)
+    local mslTypes = is_valid(mslCdo) and read_tarray_ints(safe_get(mslCdo, "ObjectTypes")) or {}
+    local agmTypes = is_valid(agmCdo) and read_tarray_ints(safe_get(agmCdo, "ObjectTypes")) or {}
+    if #mslTypes == 0 and #agmTypes == 0 then
+        return
+    end
+    for _, key in ipairs({ "sp1", "sp1Base" }) do
+        local cdo = get_cdo_for_key(key, allowLoad)
+        if is_valid(cdo) then
+            local curTypes = read_tarray_ints(safe_get(cdo, "ObjectTypes"))
+            if vanillaObjectTypes[key] == nil and #curTypes > 0 then
+                vanillaObjectTypes[key] = curTypes
+            end
+            local merged = {}
+            local seen = {}
+            for _, list in ipairs({ curTypes, mslTypes, agmTypes }) do
+                for _, v in ipairs(list) do
+                    if not seen[v] then
+                        seen[v] = true
+                        table.insert(merged, v)
+                    end
+                end
+            end
+            if #merged > #curTypes then
+                pcall(function()
+                    cdo.ObjectTypes = merged
+                end)
+            end
+        end
+    end
+end
+
+local function restore_6aam_collision_cdo()
+    for key, origTypes in pairs(vanillaObjectTypes) do
+        local cdo = get_cdo_for_key(key, false)
+        if is_valid(cdo) and type(origTypes) == "table" and #origTypes > 0 then
+            pcall(function()
+                cdo.ObjectTypes = origTypes
+            end)
+        end
+    end
+end
+
+local function enable_yf29_weapon_profiles(allowLoad, force)
+    local now = os.clock()
+    if not force and (now - lastProfileApplyClock) < 0.8 then
+        return
+    end
+    lastProfileApplyClock = now
+
+    local appliedTypes = 0
+    for _, spec in pairs(YF29_WEAPON_PROFILES) do
+        local cdo = get_cdo_for_key(spec.classKey, allowLoad)
+        if is_valid(cdo) then
+            snapshot_cdo(spec.classKey, cdo, spec.props)
+            if apply_props(cdo, spec.props) > 0 then
+                appliedTypes = appliedTypes + 1
+            end
+        end
+        if spec.extraClassKeys then
+            for _, extraKey in ipairs(spec.extraClassKeys) do
+                local extraCdo = get_cdo_for_key(extraKey, allowLoad)
+                if is_valid(extraCdo) then
+                    snapshot_cdo(extraKey, extraCdo, spec.props)
+                    apply_props(extraCdo, spec.props)
+                end
+            end
+        end
+    end
+
+    sync_6aam_air_ground_collision_cdo(allowLoad)
+
+    if allowLoad then
+        get_micro_missile_mesh(true)
+    end
+    if appliedTypes >= 5 then
+        lastProfileApplyClock = now
+    else
+        lastProfileApplyClock = 0.0
+    end
+    log(string.format("Applied YF-29 weapon profiles to %d/5 weapon CDOs (SPW1=20-lock Air+Ground Swarm).", appliedTypes))
+end
+
+local function restore_vanilla_weapon_profiles()
+    local restoredTypes = 0
+    for snapKey, snap in pairs(vanillaSnapshots) do
+        local cdo = get_cdo_for_key(snapKey, false)
+        if is_valid(cdo) then
+            if apply_props(cdo, snap) > 0 then
+                restoredTypes = restoredTypes + 1
+            end
+        end
+    end
+    restore_6aam_collision_cdo()
+    lastProfileApplyClock = 0.0
+    microSwapLogCount = 0
+    sixAamSalvoIndex = 0
+    if restoredTypes > 0 then
+        log(string.format("Restored vanilla weapon CDOs for %d class(es) (non-YF29 aircraft active).", restoredTypes))
+    end
+end
+
+local function patch_new_weapon_sync(weaponObj)
+    if not yf29Active or not is_valid(weaponObj) then
+        return
+    end
+    -- Only patch player weapon blueprints (never AI weapons or CDOs)
+    local fname = get_full_name(weaponObj)
+    if (not fname:find("BP_plwp_", 1, true)) or fname:find("Default__", 1, true) then
+        return
+    end
+    -- Skip high-frequency gun bullets
+    if fname:find("gun", 1, true) then
+        return
+    end
+    local wid = safe_get(weaponObj, "WeaponID")
+    local isSixAam = (wid == WID_6AAM) or (fname:find("6aam", 1, true) ~= nil)
+    local spec = wid and YF29_WEAPON_PROFILES[wid] or (isSixAam and YF29_WEAPON_PROFILES[WID_6AAM] or nil)
+    if spec then
+        apply_props(weaponObj, spec.props)
+    end
+    -- Cascading Itano Circus ripple wave: stagger radial bloom & booster ignition across 20 missiles in a salvo
+    if isSixAam then
+        local now = os.clock()
+        if (now - lastSixAamSpawnClock) > 0.22 then
+            sixAamSalvoIndex = 0
+        end
+        lastSixAamSpawnClock = now
+        sixAamSalvoIndex = (sixAamSalvoIndex % 20) + 1
+        local waveStep = sixAamSalvoIndex - 1
+        safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.014))
+        safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.010))
+    end
+    -- Defer 1 GameThread tick so Blueprint SCS StaticMeshComponents ("Static Mesh" / "Hidden Missile Mesh") are constructed!
+    local isMissileBp = (wid and MISSILE_SWAP_WIDS[wid])
+        or fname:find("msl", 1, true)
+        or fname:find("6aam", 1, true)
+        or fname:find("8agm", 1, true)
+    if isMissileBp then
+        ExecuteInGameThread(function()
+            if yf29Active and is_valid(weaponObj) then
+                swap_missile_actor_to_micro(weaponObj, true)
+            end
+        end)
+    end
+end
+
+local function is_su47_player_plane(plane)
+    if not is_valid(plane) then
+        return false
+    end
+    local fullName = get_full_name(plane)
+    if fullName:find("Default__", 1, true) then
+        return false
+    end
+    local planeId = safe_get(plane, "PlaneTypeID")
+    return (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
+end
+
+local function find_live_yf29_plane()
+    local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
+    if not (ok and type(planes) == "table") then
+        return nil
+    end
+    for _, p in ipairs(planes) do
+        if is_su47_player_plane(p) then
+            return p
+        end
+    end
+    return nil
+end
+
+local function handle_player_plane(plane, allowLoad)
+    if not is_valid(plane) then
+        return
+    end
+    local fullName = get_full_name(plane)
+    if fullName:find("Default__", 1, true) then
+        return
+    end
+
+    local planeId = safe_get(plane, "PlaneTypeID")
+    local isSu47 = (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
+
+    if isSu47 then
+        local wasActive = yf29Active
+        yf29Active = true
+
+        -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
+        enable_yf29_weapon_profiles(allowLoad, not wasActive)
+
+        -- Synchronously bind activator using already-loaded classes before BeginPlay constructs EquippedWeapons
+        local act = safe_get(plane, "PlayerWeaponActivator")
+        if is_valid(act) then
+            bind_weapon_activator(act, "Spawned YF-29 PlayerPlane", allowLoad)
+        end
+
+        -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs, mount visibility & initial missiles)
+        ExecuteWithDelay(500, function()
+            ExecuteInGameThread(function()
+                if yf29Active then
+                    preload_all_classes()
+                    bind_su47_archetype(true)
+                    enable_yf29_weapon_profiles(true, true)
+                    hide_yf29_prelaunch_mounts(plane)
+                    swap_all_existing_yf29_missiles()
+                    local sp1Cdo = get_cdo_for_key("sp1", false)
+                    local swp1Comp = safe_get(plane, "SWP1")
+                    local hasTube20 = false
+                    if is_valid(swp1Comp) then
+                        pcall(function()
+                            hasTube20 = swp1Comp:DoesSocketExist(FName("SOC_Swp_1020"))
+                        end)
+                    end
+                    log(string.format(
+                        "YF-29 Swarm Ready: PotentialTargets=%s MaxLoadedCount=%s StackMax=%s TargetType=%s SWP1_Tube20=%s",
+                        tostring(safe_get(sp1Cdo, "PotentialTargets")),
+                        tostring(safe_get(sp1Cdo, "MaxLoadedCount")),
+                        tostring(safe_get(sp1Cdo, "MultipleLockOnMaxNum")),
+                        tostring(safe_get(sp1Cdo, "LockOnTargetType")),
+                        tostring(hasTube20)
+                    ))
+                end
+            end)
+        end)
+    else
+        -- Only restore vanilla CDOs when an actual non-YF29 player aircraft is active and no YF-29 exists
+        if yf29Active and planeId ~= nil and planeId ~= 0 and planeId ~= TARGET_PLANE_ID then
+            if find_live_yf29_plane() == nil then
+                yf29Active = false
+                restore_vanilla_weapon_profiles()
+            end
+        end
+    end
+end
+
+--------------------------------------------------------------------------------
+-- 4. Hooks & Lifecycle
+--------------------------------------------------------------------------------
+
+NotifyOnNewObject("/Script/Live.LiveCampaignSaveGame", function(_)
+    ExecuteWithDelay(150, function()
+        ExecuteInGameThread(function()
+            sync_all_saves(true)
+        end)
+    end)
+end)
+
+NotifyOnNewObject("/Script/Live.LiveMenuBase", function(menuObj)
+    local menuName = get_full_name(menuObj)
+    ExecuteInGameThread(function()
+        sync_all_saves(false)
+        preload_all_classes()
+        if not archetypeBound then
+            bind_su47_archetype(true)
+        end
+        -- Only restore vanilla CDOs when actually back in Hangar/MainMenu with no live YF-29 plane
+        if yf29Active and (menuName:find("Hangar", 1, true) or menuName:find("MainMenu", 1, true) or menuName:find("Title", 1, true)) then
+            if find_live_yf29_plane() == nil then
+                yf29Active = false
+                restore_vanilla_weapon_profiles()
+            end
+        end
+    end)
+end)
+
+NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
+    local fname = get_full_name(act)
+    if fname:find("PP0026_su47", 1, true) then
+        local isInstance = (fname:find("Default__", 1, true) == nil)
+        if isInstance then
+            local wasActive = yf29Active
+            yf29Active = true
+            -- Inject 20-target / 20-slot CDO values synchronously before Activator::BeginPlay initializes EquippedWeapons
+            enable_yf29_weapon_profiles(false, not wasActive)
+        end
+        -- Never call LoadAsset synchronously inside StaticConstructObject
+        if not bind_weapon_activator(act, fname, false) then
+            ExecuteInGameThread(function()
+                preload_all_classes()
+                bind_su47_archetype(true)
+                if yf29Active then
+                    enable_yf29_weapon_profiles(true, true)
+                end
+            end)
+        end
+    end
+end)
+
+NotifyOnNewObject("/Script/Live.LivePlayerPlane", function(plane)
+    handle_player_plane(plane, false)
+end)
+
+NotifyOnNewObject("/Script/Live.LiveWeaponBase", function(weaponObj)
+    -- Synchronous-only property override at construction time: zero timers, zero LoopAsync, zero volatile TArray ForEach
+    patch_new_weapon_sync(weaponObj)
+end)
+
+-- Initial deferred sync once game instance & save data finish loading
+ExecuteWithDelay(2500, function()
+    ExecuteInGameThread(function()
+        sync_all_saves(true)
+        preload_all_classes()
+        bind_su47_archetype(true)
+        local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
+        if ok and type(planes) == "table" then
+            for _, p in ipairs(planes) do
+                handle_player_plane(p, true)
+            end
+        end
+    end)
+end)
+
+log("Loaded v2.0 (YF-29 Durandal: 20-Target Air+Ground Itano Circus Swarm + 4-Stack Multi-Lock + 20-Tube Fan Ripple + SM_YF29_MicroMissile).")

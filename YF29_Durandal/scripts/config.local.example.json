@@ -1,0 +1,10 @@
+{
+  "retoc_exe": "D:/AC8_Tools/retoc.exe",
+  "cook_content_dir": "../ue5_dummy_project/Saved/Cooked/Windows/Live/Content",
+  "staged_legacy_dir": "../data_tables/staged_legacy",
+  "output_dir": "../dist",
+  "mod_name": "99_YF29_Durandal_P",
+  "ue_version": "UE5_4",
+  "sync_dir": "",
+  "extra_stub_exclude_paths": []
+}

@@ -1,0 +1,1611 @@
+{
+  "donor_id": "PP0026_su47",
+  "donor_name": "Su-47 Berkut",
+  "engine_build": "5.4.3-0+UE5-Live",
+  "steam_build_id": 26002268,
+  "body_skeleton": {
+    "asset_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47",
+    "skeletal_mesh_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47",
+    "physics_asset_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/PhysicsAsset/PA_PP0026_su47",
+    "bone_count": 55,
+    "bones": [
+      {
+        "index": 0,
+        "name": "BN_Body",
+        "parent_index": -1,
+        "parent_name": null
+      },
+      {
+        "index": 1,
+        "name": "BN_SWPCover_12",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 2,
+        "name": "BN_SWPCover_13",
+        "parent_index": 1,
+        "parent_name": "BN_SWPCover_12"
+      },
+      {
+        "index": 3,
+        "name": "BN_SWPCover_10",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 4,
+        "name": "BN_SWPCover_11",
+        "parent_index": 3,
+        "parent_name": "BN_SWPCover_10"
+      },
+      {
+        "index": 5,
+        "name": "BN_SWPCover_08",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 6,
+        "name": "BN_SWPCover_09",
+        "parent_index": 5,
+        "parent_name": "BN_SWPCover_08"
+      },
+      {
+        "index": 7,
+        "name": "BN_SWPCover_06",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 8,
+        "name": "BN_SWPCover_07",
+        "parent_index": 7,
+        "parent_name": "BN_SWPCover_06"
+      },
+      {
+        "index": 9,
+        "name": "BN_MissileCover_08",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 10,
+        "name": "BN_MissileCover_09",
+        "parent_index": 9,
+        "parent_name": "BN_MissileCover_08"
+      },
+      {
+        "index": 11,
+        "name": "BN_MissileCover_06",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 12,
+        "name": "BN_MissileCover_07",
+        "parent_index": 11,
+        "parent_name": "BN_MissileCover_06"
+      },
+      {
+        "index": 13,
+        "name": "BN_R_Rudder_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 14,
+        "name": "BN_L_Rudder_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 15,
+        "name": "BN_R_Elevator_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 16,
+        "name": "BN_L_Elevator_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 17,
+        "name": "BN_R_Flap_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 18,
+        "name": "BN_L_Flap_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 19,
+        "name": "BN_R_Aileron_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 20,
+        "name": "BN_L_Aileron_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 21,
+        "name": "BN_R_FrontFlap_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 22,
+        "name": "BN_L_FrontFlap_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 23,
+        "name": "BN_R_AirIntake_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 24,
+        "name": "BN_L_AirIntake_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 25,
+        "name": "BN_LandingAirBrake_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 26,
+        "name": "BN_Canard_01",
+        "parent_index": 25,
+        "parent_name": "BN_LandingAirBrake_01"
+      },
+      {
+        "index": 27,
+        "name": "BN_MissileCover_02",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 28,
+        "name": "BN_MissileCover_03",
+        "parent_index": 27,
+        "parent_name": "BN_MissileCover_02"
+      },
+      {
+        "index": 29,
+        "name": "BN_MissileCover_05",
+        "parent_index": 28,
+        "parent_name": "BN_MissileCover_03"
+      },
+      {
+        "index": 30,
+        "name": "BN_MissileCover_091",
+        "parent_index": 28,
+        "parent_name": "BN_MissileCover_03"
+      },
+      {
+        "index": 31,
+        "name": "BN_MissileCover_11",
+        "parent_index": 28,
+        "parent_name": "BN_MissileCover_03"
+      },
+      {
+        "index": 32,
+        "name": "BN_MissileCover_13",
+        "parent_index": 31,
+        "parent_name": "BN_MissileCover_11"
+      },
+      {
+        "index": 33,
+        "name": "BN_MissileCover_15",
+        "parent_index": 27,
+        "parent_name": "BN_MissileCover_02"
+      },
+      {
+        "index": 34,
+        "name": "BN_MissileCover_17",
+        "parent_index": 33,
+        "parent_name": "BN_MissileCover_15"
+      },
+      {
+        "index": 35,
+        "name": "BN_MissileCover_19",
+        "parent_index": 33,
+        "parent_name": "BN_MissileCover_15"
+      },
+      {
+        "index": 36,
+        "name": "BN_MissileCover_21",
+        "parent_index": 35,
+        "parent_name": "BN_MissileCover_19"
+      },
+      {
+        "index": 37,
+        "name": "BN_MissileCover_23",
+        "parent_index": 27,
+        "parent_name": "BN_MissileCover_02"
+      },
+      {
+        "index": 38,
+        "name": "BN_MissileCover_25",
+        "parent_index": 37,
+        "parent_name": "BN_MissileCover_23"
+      },
+      {
+        "index": 39,
+        "name": "BN_MissileCover_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 40,
+        "name": "BN_MissileCover_04",
+        "parent_index": 39,
+        "parent_name": "BN_MissileCover_01"
+      },
+      {
+        "index": 41,
+        "name": "BN_MissileCover_062",
+        "parent_index": 40,
+        "parent_name": "BN_MissileCover_04"
+      },
+      {
+        "index": 42,
+        "name": "BN_MissileCover_10",
+        "parent_index": 40,
+        "parent_name": "BN_MissileCover_04"
+      },
+      {
+        "index": 43,
+        "name": "BN_MissileCover_12",
+        "parent_index": 40,
+        "parent_name": "BN_MissileCover_04"
+      },
+      {
+        "index": 44,
+        "name": "BN_MissileCover_14",
+        "parent_index": 43,
+        "parent_name": "BN_MissileCover_12"
+      },
+      {
+        "index": 45,
+        "name": "BN_MissileCover_16",
+        "parent_index": 39,
+        "parent_name": "BN_MissileCover_01"
+      },
+      {
+        "index": 46,
+        "name": "BN_MissileCover_18",
+        "parent_index": 45,
+        "parent_name": "BN_MissileCover_16"
+      },
+      {
+        "index": 47,
+        "name": "BN_MissileCover_20",
+        "parent_index": 45,
+        "parent_name": "BN_MissileCover_16"
+      },
+      {
+        "index": 48,
+        "name": "BN_MissileCover_22",
+        "parent_index": 47,
+        "parent_name": "BN_MissileCover_20"
+      },
+      {
+        "index": 49,
+        "name": "BN_MissileCover_24",
+        "parent_index": 39,
+        "parent_name": "BN_MissileCover_01"
+      },
+      {
+        "index": 50,
+        "name": "BN_MissileCover_26",
+        "parent_index": 49,
+        "parent_name": "BN_MissileCover_24"
+      },
+      {
+        "index": 51,
+        "name": "BN_Canopy_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 52,
+        "name": "BN_Canopy_02",
+        "parent_index": 51,
+        "parent_name": "BN_Canopy_01"
+      },
+      {
+        "index": 53,
+        "name": "BN_Canopy_03",
+        "parent_index": 52,
+        "parent_name": "BN_Canopy_02"
+      },
+      {
+        "index": 54,
+        "name": "BN_Canopy_04",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      }
+    ],
+    "morph_targets": [
+      "afterburn",
+      "close"
+    ],
+    "sockets": [
+      {
+        "name": "SOC_Cam_Center",
+        "bone": "BN_Body",
+        "location_cm": [
+          300.0,
+          -0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Cockpit",
+        "bone": "BN_Body",
+        "location_cm": [
+          985.3535,
+          -76.0969,
+          -0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Hip",
+        "bone": "BN_Body",
+        "location_cm": [
+          -744.2398,
+          7.0596,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Nose",
+        "bone": "BN_Body",
+        "location_cm": [
+          1515.3334,
+          98.617,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_NoseTop",
+        "bone": "BN_Body",
+        "location_cm": [
+          1515.3334,
+          98.617,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Nozzle",
+        "bone": "BN_Body",
+        "location_cm": [
+          -606.5865,
+          7.0596,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Pilot",
+        "bone": "BN_Body",
+        "location_cm": [
+          985.3535,
+          -76.0969,
+          -0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Tail_L",
+        "bone": "BN_Body",
+        "location_cm": [
+          -356.2165,
+          -160.3378,
+          -282.0986
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Tail_R",
+        "bone": "BN_Body",
+        "location_cm": [
+          -356.2165,
+          -160.3378,
+          282.1
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_Thrusters",
+        "bone": "BN_Body",
+        "location_cm": [
+          -606.4879,
+          7.0596,
+          -0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_WingL",
+        "bone": "BN_Body",
+        "location_cm": [
+          100.0235,
+          -5.4087,
+          531.781
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Cam_WingR",
+        "bone": "BN_Body",
+        "location_cm": [
+          100.0235,
+          -5.4087,
+          -531.7806
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Burner_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -388.1776,
+          7.0596,
+          -72.0404
+        ],
+        "rotation_deg": [
+          -0.0,
+          -180.0,
+          0.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Burner_02",
+        "bone": "BN_Body",
+        "location_cm": [
+          -388.1776,
+          7.0596,
+          72.04
+        ],
+        "rotation_deg": [
+          -0.0,
+          -180.0,
+          0.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Body",
+        "bone": "BN_Body",
+        "location_cm": [
+          -22.6568,
+          -59.8397,
+          -130.3858
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Body_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -22.6568,
+          -59.8397,
+          -130.3858
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Engine",
+        "bone": "BN_Body",
+        "location_cm": [
+          -390.2989,
+          -65.5814,
+          70.89
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Engine_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -390.2989,
+          -65.5814,
+          70.89
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -280.147,
+          -63.912,
+          -89.0461
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_02",
+        "bone": "BN_Body",
+        "location_cm": [
+          26.0864,
+          -28.7054,
+          -215.2193
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_03",
+        "bone": "BN_Body",
+        "location_cm": [
+          -43.2586,
+          -11.2202,
+          -354.0301
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_04",
+        "bone": "BN_Body",
+        "location_cm": [
+          458.2462,
+          -66.2255,
+          94.4061
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_05",
+        "bone": "BN_Body",
+        "location_cm": [
+          -70.7904,
+          -36.2685,
+          -156.471
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_06",
+        "bone": "BN_Body",
+        "location_cm": [
+          -9.8121,
+          -24.0306,
+          246.6315
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_07",
+        "bone": "BN_Body",
+        "location_cm": [
+          588.1902,
+          -59.7946,
+          118.4714
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_08",
+        "bone": "BN_Body",
+        "location_cm": [
+          13.4281,
+          -17.1816,
+          305.3302
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_09",
+        "bone": "BN_Body",
+        "location_cm": [
+          -121.3453,
+          -56.0052,
+          120.9892
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_10",
+        "bone": "BN_Body",
+        "location_cm": [
+          100.2406,
+          -70.7344,
+          69.5601
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_11",
+        "bone": "BN_Body",
+        "location_cm": [
+          10.706,
+          66.5048,
+          -153.2896
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_12",
+        "bone": "BN_Body",
+        "location_cm": [
+          -71.9814,
+          4.7993,
+          295.4331
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_13",
+        "bone": "BN_Body",
+        "location_cm": [
+          -114.3399,
+          97.5023,
+          68.0347
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_14",
+        "bone": "BN_Body",
+        "location_cm": [
+          50.7284,
+          93.3228,
+          72.0685
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_15",
+        "bone": "BN_Body",
+        "location_cm": [
+          42.5738,
+          5.4308,
+          -331.9194
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_16",
+        "bone": "BN_Body",
+        "location_cm": [
+          721.9947,
+          89.5214,
+          -68.3852
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_17",
+        "bone": "BN_Body",
+        "location_cm": [
+          489.2163,
+          90.675,
+          121.7689
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_18",
+        "bone": "BN_Body",
+        "location_cm": [
+          130.0145,
+          94.3825,
+          -67.4536
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_19",
+        "bone": "BN_Body",
+        "location_cm": [
+          -365.8155,
+          88.9931,
+          80.6617
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_GunHit_20",
+        "bone": "BN_Body",
+        "location_cm": [
+          -432.9592,
+          -55.0544,
+          106.7389
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Wing_L",
+        "bone": "BN_Body",
+        "location_cm": [
+          -58.4109,
+          -10.83,
+          -398.246
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Wing_L_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -58.4109,
+          -24.7254,
+          -220.6076
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Wing_R",
+        "bone": "BN_Body",
+        "location_cm": [
+          147.3959,
+          -10.83,
+          535.878
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Dmg_Wing_R_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          147.3959,
+          -70.2458,
+          81.8828
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -180.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Flare_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          -429.8524,
+          3.3795,
+          -252.8894
+        ],
+        "rotation_deg": [
+          -3.0,
+          90.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Flare_02",
+        "bone": "BN_Body",
+        "location_cm": [
+          -429.8524,
+          3.3795,
+          252.8894
+        ],
+        "rotation_deg": [
+          -3.0,
+          90.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_PitchupBody_L",
+        "bone": "BN_Body",
+        "location_cm": [
+          844.3328,
+          -53.5496,
+          -134.0237
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_PitchupBody_R",
+        "bone": "BN_Body",
+        "location_cm": [
+          844.3328,
+          -53.5496,
+          134.0237
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_PitchupFrtFlap_L",
+        "bone": "BN_Body",
+        "location_cm": [
+          188.6957,
+          -12.5052,
+          -378.1611
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_PitchupFrtFlap_R",
+        "bone": "BN_Body",
+        "location_cm": [
+          188.6957,
+          -12.5052,
+          381.174
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Vapor_L",
+        "bone": "BN_Body",
+        "location_cm": [
+          346.9871,
+          -0.4783,
+          -831.8295
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_EF_Vapor_R",
+        "bone": "BN_Body",
+        "location_cm": [
+          350.3237,
+          -0.0021,
+          832.5452
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_frontL",
+        "bone": "BN_Body",
+        "location_cm": [
+          936.4,
+          38.0,
+          -83.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_frontR",
+        "bone": "BN_Body",
+        "location_cm": [
+          936.4,
+          38.0,
+          83.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_tailL",
+        "bone": "BN_Body",
+        "location_cm": [
+          -379.0,
+          -156.0,
+          -288.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_tailR",
+        "bone": "BN_Body",
+        "location_cm": [
+          -379.0,
+          -156.0,
+          288.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_wingBL",
+        "bone": "BN_Body",
+        "location_cm": [
+          166.1,
+          2.0,
+          -613.5
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_wingBR",
+        "bone": "BN_Body",
+        "location_cm": [
+          166.1,
+          2.0,
+          613.5
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_wingTL",
+        "bone": "BN_Body",
+        "location_cm": [
+          166.3,
+          -10.0,
+          -613.4
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Emb_wingTR",
+        "bone": "BN_Body",
+        "location_cm": [
+          166.3,
+          -10.0,
+          613.4
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Gun_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          712.0469,
+          -50.3263,
+          -103.2557
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_HangerOrigin",
+        "bone": "BN_Body",
+        "location_cm": [
+          474.5964,
+          254.3508,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          2.9559,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Msl_01",
+        "bone": "BN_MissileCover_18",
+        "location_cm": [
+          86.2533,
+          18.1808,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Msl_02",
+        "bone": "BN_MissileCover_17",
+        "location_cm": [
+          86.2533,
+          18.1808,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Pilot_Origin_01",
+        "bone": "BN_Body",
+        "location_cm": [
+          1015.5087,
+          -19.2198,
+          0.0
+        ],
+        "rotation_deg": [
+          -0.0,
+          -0.0,
+          -90.0
+        ]
+      }
+    ],
+    "world_bbox_meters": {
+      "x": [
+        -7.442,
+        17.142
+      ],
+      "y": [
+        -8.347,
+        8.347
+      ],
+      "z": [
+        -1.344,
+        3.333
+      ],
+      "size": [
+        24.585,
+        16.694,
+        4.677
+      ]
+    }
+  },
+  "gear_skeleton": {
+    "asset_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn",
+    "skeletal_mesh_path": "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SK_PP0026_su47_GearOn",
+    "bone_count": 46,
+    "bones": [
+      {
+        "index": 0,
+        "name": "BN_Body",
+        "parent_index": -1,
+        "parent_name": null
+      },
+      {
+        "index": 1,
+        "name": "BN_R_LandingGear_06",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 2,
+        "name": "BN_R_LandingGear_08",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 3,
+        "name": "BN_R_LandingGear_04",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 4,
+        "name": "BN_R_LandingGear_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 5,
+        "name": "BN_R_Suspension_01",
+        "parent_index": 4,
+        "parent_name": "BN_R_LandingGear_01"
+      },
+      {
+        "index": 6,
+        "name": "BN_R_Tire_01",
+        "parent_index": 5,
+        "parent_name": "BN_R_Suspension_01"
+      },
+      {
+        "index": 7,
+        "name": "ikHandle3",
+        "parent_index": 5,
+        "parent_name": "BN_R_Suspension_01"
+      },
+      {
+        "index": 8,
+        "name": "BN_R_LandingGear_02",
+        "parent_index": 4,
+        "parent_name": "BN_R_LandingGear_01"
+      },
+      {
+        "index": 9,
+        "name": "BN_R_LandingGear_03",
+        "parent_index": 8,
+        "parent_name": "BN_R_LandingGear_02"
+      },
+      {
+        "index": 10,
+        "name": "BN_R_Suspension_03",
+        "parent_index": 4,
+        "parent_name": "BN_R_LandingGear_01"
+      },
+      {
+        "index": 11,
+        "name": "BN_R_Suspension_04",
+        "parent_index": 10,
+        "parent_name": "BN_R_Suspension_03"
+      },
+      {
+        "index": 12,
+        "name": "BN_R_Suspension_02",
+        "parent_index": 11,
+        "parent_name": "BN_R_Suspension_04"
+      },
+      {
+        "index": 13,
+        "name": "BN_R_LandingGear_05",
+        "parent_index": 4,
+        "parent_name": "BN_R_LandingGear_01"
+      },
+      {
+        "index": 14,
+        "name": "BN_R_GearCover_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 15,
+        "name": "BN_R_LandingGear_07",
+        "parent_index": 14,
+        "parent_name": "BN_R_GearCover_01"
+      },
+      {
+        "index": 16,
+        "name": "BN_L_LandingGear_06",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 17,
+        "name": "BN_L_LandingGear_08",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 18,
+        "name": "BN_L_LandingGear_04",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 19,
+        "name": "BN_L_LandingGear_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 20,
+        "name": "BN_L_Suspension_01",
+        "parent_index": 19,
+        "parent_name": "BN_L_LandingGear_01"
+      },
+      {
+        "index": 21,
+        "name": "BN_L_Tire_01",
+        "parent_index": 20,
+        "parent_name": "BN_L_Suspension_01"
+      },
+      {
+        "index": 22,
+        "name": "ikHandle2",
+        "parent_index": 20,
+        "parent_name": "BN_L_Suspension_01"
+      },
+      {
+        "index": 23,
+        "name": "BN_L_LandingGear_02",
+        "parent_index": 19,
+        "parent_name": "BN_L_LandingGear_01"
+      },
+      {
+        "index": 24,
+        "name": "BN_L_LandingGear_03",
+        "parent_index": 23,
+        "parent_name": "BN_L_LandingGear_02"
+      },
+      {
+        "index": 25,
+        "name": "BN_L_Suspension_03",
+        "parent_index": 19,
+        "parent_name": "BN_L_LandingGear_01"
+      },
+      {
+        "index": 26,
+        "name": "BN_L_Suspension_04",
+        "parent_index": 25,
+        "parent_name": "BN_L_Suspension_03"
+      },
+      {
+        "index": 27,
+        "name": "BN_L_Suspension_02",
+        "parent_index": 26,
+        "parent_name": "BN_L_Suspension_04"
+      },
+      {
+        "index": 28,
+        "name": "BN_L_LandingGear_05",
+        "parent_index": 19,
+        "parent_name": "BN_L_LandingGear_01"
+      },
+      {
+        "index": 29,
+        "name": "BN_L_GearCover_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 30,
+        "name": "BN_L_LandingGear_07",
+        "parent_index": 29,
+        "parent_name": "BN_L_GearCover_01"
+      },
+      {
+        "index": 31,
+        "name": "BN_F_LandingGear_02",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 32,
+        "name": "BN_F_LandingGear_03",
+        "parent_index": 31,
+        "parent_name": "BN_F_LandingGear_02"
+      },
+      {
+        "index": 33,
+        "name": "BN_F_Suspension_06",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 34,
+        "name": "BN_F_LandingGear_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 35,
+        "name": "BN_F_Steering_01",
+        "parent_index": 34,
+        "parent_name": "BN_F_LandingGear_01"
+      },
+      {
+        "index": 36,
+        "name": "BN_F_Suspension_01",
+        "parent_index": 35,
+        "parent_name": "BN_F_Steering_01"
+      },
+      {
+        "index": 37,
+        "name": "BN_F_Tire_01",
+        "parent_index": 36,
+        "parent_name": "BN_F_Suspension_01"
+      },
+      {
+        "index": 38,
+        "name": "ikHandle1",
+        "parent_index": 36,
+        "parent_name": "BN_F_Suspension_01"
+      },
+      {
+        "index": 39,
+        "name": "BN_F_Suspension_03",
+        "parent_index": 35,
+        "parent_name": "BN_F_Steering_01"
+      },
+      {
+        "index": 40,
+        "name": "BN_F_Suspension_04",
+        "parent_index": 39,
+        "parent_name": "BN_F_Suspension_03"
+      },
+      {
+        "index": 41,
+        "name": "BN_F_Suspension_02",
+        "parent_index": 40,
+        "parent_name": "BN_F_Suspension_04"
+      },
+      {
+        "index": 42,
+        "name": "BN_F_Suspension_07",
+        "parent_index": 34,
+        "parent_name": "BN_F_LandingGear_01"
+      },
+      {
+        "index": 43,
+        "name": "BN_F_Suspension_08",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 44,
+        "name": "BN_F_GearCover_01",
+        "parent_index": 0,
+        "parent_name": "BN_Body"
+      },
+      {
+        "index": 45,
+        "name": "BN_F_Suspension_05",
+        "parent_index": 44,
+        "parent_name": "BN_F_GearCover_01"
+      }
+    ],
+    "sockets": [
+      {
+        "name": "SOC_Tire_Center_Dual_F",
+        "bone": "BN_F_Suspension_01",
+        "location_cm": [
+          0.037,
+          6.5594,
+          -2.243
+        ],
+        "rotation_deg": [
+          90.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Tire_F",
+        "bone": "BN_F_Suspension_01",
+        "location_cm": [
+          0.037,
+          34.5822,
+          -2.2854
+        ],
+        "rotation_deg": [
+          90.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Tire_L",
+        "bone": "BN_L_Suspension_01",
+        "location_cm": [
+          31.0,
+          117.7971,
+          6.8313
+        ],
+        "rotation_deg": [
+          90.0,
+          -0.0,
+          -90.0
+        ]
+      },
+      {
+        "name": "SOC_Tire_R",
+        "bone": "BN_R_Suspension_01",
+        "location_cm": [
+          -31.0,
+          -117.7973,
+          -6.831
+        ],
+        "rotation_deg": [
+          -90.0,
+          -90.0,
+          -180.0
+        ]
+      }
+    ],
+    "world_bbox_meters": {
+      "x": [
+        0.742,
+        11.275
+      ],
+      "y": [
+        -2.264,
+        2.264
+      ],
+      "z": [
+        -2.978,
+        0.27
+      ],
+      "size": [
+        10.533,
+        4.528,
+        3.248
+      ]
+    }
+  }
+}

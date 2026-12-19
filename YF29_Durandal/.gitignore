@@ -1,0 +1,81 @@
+# ==========================================
+# 1. 版权敏感与本地提取物（严禁提交至 Git！）
+# ==========================================
+raw_extracts/
+*.usmap
+*.pak
+*.utoc
+*.ucas
+*.sig
+*.psk
+*.pskx
+
+# ==========================================
+# 2. 大体积美术源文件与本地打包输出
+# ==========================================
+art_source/
+资源/
+dist/
+ac8-yf29-dist/
+*.blend
+*.blend1
+*.blend2
+*.spp
+*.sbsar
+*.psd
+
+# ==========================================
+# 3. 本地机器私有路径配置与本地日志（严禁硬编码共享）
+# ==========================================
+scripts/config.local.json
+*.local.json
+.env
+施工日志/
+ue5_dummy_project/Open_Live_UE54.bat
+
+# ==========================================
+# 4. Unreal Engine 5.4.4 壳工程缓存与烘焙产物
+# ==========================================
+ue5_dummy_project/Binaries/
+ue5_dummy_project/Build/
+ue5_dummy_project/DerivedDataCache/
+ue5_dummy_project/Intermediate/
+ue5_dummy_project/Saved/
+ue5_dummy_project/.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.suo
+*.xcodeproj
+*.xcworkspace
+
+# ==========================================
+# 5. 数据表临时解包二进制文件（仅追踪 JSON 与说明）
+# ==========================================
+data_tables/staged_legacy/
+data_tables/**/*.uasset
+data_tables/**/*.uexp
+data_tables/**/*.ubulk
+data_tables/**/*.uptnl
+
+# ==========================================
+# 6. Python / 编辑器 / 操作系统生成文件
+# ==========================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+*.tmp
+*.temp
+*.swp
+*~
+

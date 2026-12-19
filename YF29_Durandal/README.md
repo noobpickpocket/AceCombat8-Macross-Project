@@ -6,6 +6,8 @@
 
 ## 📌 核心导航（开工必读）
 
+* **[GERWALK 03 原脚掌着地与右手持枪](./docs/YF29_GERWALK_03.md)** 包含 8 秒样片、脚掌和握枪近景、绑定说明及逐帧检查结果。
+
 * **[GERWALK 02 悬停姿态调整](./docs/YF29_GERWALK_02.md)** 包含新版样片、双腿外展与双腕校正的正面对照图及复现步骤。
 
 * **[Fighter → GERWALK 动作研究 01](./docs/YF29_GERWALK_01.md)** 包含 6 秒变形样片、Blender 复现步骤、逐帧验收结果和 Battroid 拆件建议。

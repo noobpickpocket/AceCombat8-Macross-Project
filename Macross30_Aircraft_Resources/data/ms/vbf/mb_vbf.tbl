@@ -1,0 +1,52 @@
+[MODEL]		// ここからモデル
+#000 =mb_vbf		// 000=ハイモデル（必須） 001=ローモデル（未実装・任意）
+
+
+[ANIM]			// ここからモーション
+#000 =mbvbf_00
+#001 =mbvbf_15
+#002 =mbvbf_15
+#003 =mbvbf_15
+#004 =mbvbf_04
+#005 =mbvbf_15
+#006 =mbvbf_15
+#007 =mbvbf_15
+#008 =mbvbf_15
+#009 =mbvbf_15
+#010 =mbvbf_15
+#011 =mbvbf_11
+#012 =mbvbf_12
+#013 =mbvbf_15
+#014 =mbvbf_15
+#015 =mbvbf_15
+#016 =mbvbf_15
+#017 =mbvbf_17
+#018 =mbvbf_15
+#019 =mbvbf_15
+#020 =mbvbf_15
+#021 =mbvbf_15
+#022 =mbvbf_15
+#023 =mbvbf_15
+#024 =mbvbf_15
+#025 =mbvbf_15
+#026 =mbvbf_15
+#027 =mbvbf_15
+#028 =mbvbf_15
+#029 =mbvbf_15
+#030 =mbvbf_15
+#031 =mbvbf_31
+#032 =mbvbf_15
+#033 =mbvbf_15
+#034 =mbvbf_34
+#035 =mbvbf_15
+#036 =mbvbf_15
+#037 =mbvbf_37
+#038 =mbvbf_15
+#039 =mbvbf_15
+#040 =mbvbf_40
+#041 =mbvbf_41
+#042 =mbvbf_15
+#043 =mbvbf_15
+#044 =mbvbf_15
+#045 =mbvbf_15
+

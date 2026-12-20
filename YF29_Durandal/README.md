@@ -35,7 +35,7 @@
 ├── raw_extracts/               # [Git 忽略] 本地存放 FModel 原版提取包、.usmap 与社区 Mod 拆包学习样本
 ├── art_source/                 # [Git 忽略] 本地/网盘存放 Blender (.blend)、Substance (.spp) 与 4K 源贴图
 ├── dist/                       # [Git 忽略] 编译输出的纯净 99_YF29_Durandal_P.pak/.utoc/.ucas 三件套
-├── .gitignore                  # 严格屏蔽原版版权提取物、大体积源文件、UE 缓存与私有路径配置
+├── .gitignore                  # 原版版权提取物、大体积源文件、UE 缓存与私有路径配置需经过许可与商讨进行上传
 └── 项目计划书.md                # 项目总纲（修订版 r3）
 ```
 

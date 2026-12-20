@@ -1,0 +1,44 @@
+{
+  "total_files": 13971,
+  "total_decoded_bytes": 2033647669,
+  "kinds": {
+    "zlib": 10381,
+    "segs": 2922,
+    "raw": 668
+  },
+  "categories": {
+    "data/addpack/": {
+      "files": 2277,
+      "decoded_bytes": 96024682,
+      "unknown": 0
+    },
+    "data/arms/": {
+      "files": 8,
+      "decoded_bytes": 12208656,
+      "unknown": 0
+    },
+    "data/cockpit/": {
+      "files": 1011,
+      "decoded_bytes": 288002988,
+      "unknown": 0
+    },
+    "data/commontexture/": {
+      "files": 4,
+      "decoded_bytes": 1049408,
+      "unknown": 0
+    },
+    "data/ms/": {
+      "files": 10315,
+      "decoded_bytes": 1561212982,
+      "unknown": 0
+    },
+    "data/weapon/": {
+      "files": 356,
+      "decoded_bytes": 75148953,
+      "unknown": 0
+    }
+  },
+  "errors": [],
+  "elapsed_sec": 266.7,
+  "out": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked"
+}

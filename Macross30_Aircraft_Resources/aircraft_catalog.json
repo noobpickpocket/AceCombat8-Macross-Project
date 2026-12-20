@@ -1,0 +1,340 @@
+[
+  {
+    "family": "VF-0 系列（Phoenix）",
+    "key": "VF-0",
+    "dirs": [
+      "000"
+    ],
+    "files": 538,
+    "bytes": 122740350,
+    "modes": {
+      "mb": 18,
+      "mf": 18,
+      "mg": 18,
+      "gb": 17,
+      "gf": 17,
+      "gg": 17
+    },
+    "other_mdl": 0,
+    "dds": 91,
+    "anm": 309,
+    "tbl": 33,
+    "mdl": 105,
+    "roster": "vf0d / vf0a / vf0a_sin / vf0s / vf0s_focker",
+    "note": "mf_000 的白底骷髅涂装与 VF-0S Roy Focker 机一致；同目录含 18 个机体编号及 3 组 *_var.tbl 涂装组。"
+  },
+  {
+    "family": "VF-1 系列（Valkyrie）",
+    "key": "VF-1",
+    "dirs": [
+      "010"
+    ],
+    "files": 666,
+    "bytes": 166745607,
+    "modes": {
+      "mb": 28,
+      "mf": 28,
+      "mg": 28,
+      "gb": 26,
+      "gf": 26,
+      "gg": 26
+    },
+    "other_mdl": 1,
+    "dds": 112,
+    "anm": 296,
+    "tbl": 95,
+    "mdl": 163,
+    "roster": "vf1a / vf1a_skull / vf1j / vf1j_skull / vf1s / vf1s_hikaru / vf1s_skull",
+    "note": "data/addpack/pack_var.tbl 的注释直接列明 vf-1a/j/s 各涂装对应编号（如 010=vf-1s スカル黄）。"
+  },
+  {
+    "family": "VF-11 系列（Thunderbolt）",
+    "key": "VF-11",
+    "dirs": [
+      "110"
+    ],
+    "files": 479,
+    "bytes": 83722727,
+    "modes": {
+      "mb": 13,
+      "mf": 13,
+      "mg": 13,
+      "gb": 12,
+      "gf": 12,
+      "gg": 12
+    },
+    "other_mdl": 0,
+    "dds": 75,
+    "anm": 303,
+    "tbl": 26,
+    "mdl": 75,
+    "roster": "vf11b / vf11b_isamu / vf11c / vf11c_mina",
+    "note": "pack_var.tbl 注释把 11a/11c/11d 等标为 vf11b，11i/112 标为 vf11c。"
+  },
+  {
+    "family": "VF-171 系列（Nightmare Plus）",
+    "key": "VF-171",
+    "dirs": [
+      "171",
+      "17e"
+    ],
+    "files": 1303,
+    "bytes": 113653714,
+    "modes": {
+      "mb": 15,
+      "mf": 15,
+      "mg": 15,
+      "gb": 13,
+      "gf": 13,
+      "gg": 13
+    },
+    "other_mdl": 0,
+    "dds": 120,
+    "anm": 1067,
+    "tbl": 32,
+    "mdl": 84,
+    "roster": "vf171 / vf171ex / rvf171 / vf171ex_ganes",
+    "note": "171/ 为 VF-171 常规组；17e/ 的贴图和材质前缀为 mb171e，渲染呈白底红黑条 VF-171EX 涂装。"
+  },
+  {
+    "family": "YF-19 / VF-19 系列",
+    "key": "YF-19_VF-19",
+    "dirs": [
+      "190"
+    ],
+    "files": 1131,
+    "bytes": 108601949,
+    "modes": {
+      "mb": 21,
+      "mf": 21,
+      "mg": 21,
+      "gb": 19,
+      "gf": 19,
+      "gg": 19
+    },
+    "other_mdl": 0,
+    "dds": 89,
+    "anm": 877,
+    "tbl": 45,
+    "mdl": 120,
+    "roster": "yf19 / yf19_isamu / vf19a_raven / vf19a_aisha / vf19f / vf19s / vf19kai",
+    "note": "190–19o 共 21 个机体编号；mf_190 默认涂装为米白色 YF-19，带前掠翼。"
+  },
+  {
+    "family": "YF-21 系列",
+    "key": "YF-21",
+    "dirs": [
+      "210"
+    ],
+    "files": 411,
+    "bytes": 43489822,
+    "modes": {
+      "mb": 6,
+      "mf": 6,
+      "mg": 6,
+      "gb": 6,
+      "gf": 6,
+      "gg": 6
+    },
+    "other_mdl": 0,
+    "dds": 33,
+    "anm": 329,
+    "tbl": 13,
+    "mdl": 36,
+    "roster": "yf21 / yf21_guldo",
+    "note": "210–21e 共 6 个机体编号；mf_210 渲染为蓝色 YF-21。"
+  },
+  {
+    "family": "VF-22 系列（Sturmvogel II）",
+    "key": "VF-22",
+    "dirs": [
+      "220"
+    ],
+    "files": 523,
+    "bytes": 94639616,
+    "modes": {
+      "mb": 14,
+      "mf": 14,
+      "mg": 14,
+      "gb": 13,
+      "gf": 13,
+      "gg": 13
+    },
+    "other_mdl": 1,
+    "dds": 73,
+    "anm": 330,
+    "tbl": 38,
+    "mdl": 82,
+    "roster": "vf22 / vf22s / vf22s_max / vf22s_miria / vf22s_gamrin",
+    "note": "220–22j 共 14 个机体编号；mf_220 渲染为灰色 VF-22。"
+  },
+  {
+    "family": "VF-25 系列（Messiah）",
+    "key": "VF-25",
+    "dirs": [
+      "250"
+    ],
+    "files": 990,
+    "bytes": 183831332,
+    "modes": {
+      "mb": 23,
+      "mf": 23,
+      "mg": 23,
+      "gb": 21,
+      "gf": 21,
+      "gg": 21
+    },
+    "other_mdl": 0,
+    "dds": 185,
+    "anm": 609,
+    "tbl": 64,
+    "mdl": 132,
+    "roster": "yf25 / vf25a / vf25f / vf25g / rvf25 / vf25s / vf25s_ozuma",
+    "note": "全目录 23 个编号：250–25o 共 22 个（250,252,253,254,255,257,258,25a–25o），另有 25p 痛机；addpack 另有 251/256/25T 装甲包。"
+  },
+  {
+    "family": "VF-27 系列（Lucifer）",
+    "key": "VF-27",
+    "dirs": [
+      "270"
+    ],
+    "files": 451,
+    "bytes": 89879922,
+    "modes": {
+      "mb": 13,
+      "mf": 13,
+      "mg": 13,
+      "gb": 12,
+      "gf": 12,
+      "gg": 12
+    },
+    "other_mdl": 0,
+    "dds": 71,
+    "anm": 279,
+    "tbl": 26,
+    "mdl": 75,
+    "roster": "vf27beta / vf27ganma / vf27ganma_brera / vf27ganma_may",
+    "note": "270–27j 共 13 个机体编号；mf_270 默认渲染为洋红 VF-27。"
+  },
+  {
+    "family": "YF-29 系列（Durandal）",
+    "key": "YF-29",
+    "dirs": [
+      "290"
+    ],
+    "files": 540,
+    "bytes": 92435981,
+    "modes": {
+      "mb": 11,
+      "mf": 11,
+      "mg": 11,
+      "gb": 11,
+      "gf": 11,
+      "gg": 11
+    },
+    "other_mdl": 0,
+    "dds": 115,
+    "anm": 322,
+    "tbl": 37,
+    "mdl": 66,
+    "roster": "yf29 / yf29_alto / yf29_ozuma / yf29_isamu / yf29_rod",
+    "note": "290–29f 共 11 个机体编号；mf_290 默认红白涂装。"
+  },
+  {
+    "family": "YF-30 系列（Chronos）",
+    "key": "YF-30",
+    "dirs": [
+      "300"
+    ],
+    "files": 316,
+    "bytes": 35296466,
+    "modes": {
+      "mb": 5,
+      "mf": 5,
+      "mg": 5,
+      "gb": 5,
+      "gf": 5,
+      "gg": 5
+    },
+    "other_mdl": 0,
+    "dds": 26,
+    "anm": 253,
+    "tbl": 7,
+    "mdl": 30,
+    "roster": "yf30",
+    "note": "300–304 共 5 个机体编号/涂装；mf_300 为白、红、黑涂装。"
+  },
+  {
+    "family": "VF-1S 30 周年特别涂装（305，名称/归属为推断）",
+    "key": "VF-1S_30th",
+    "dirs": [
+      "305"
+    ],
+    "files": 298,
+    "bytes": 6617762,
+    "modes": {
+      "mb": 1,
+      "mf": 1,
+      "mg": 1,
+      "gb": 0,
+      "gf": 0,
+      "gg": 0
+    },
+    "other_mdl": 0,
+    "dds": 10,
+    "anm": 282,
+    "tbl": 3,
+    "mdl": 3,
+    "roster": "vf1s_30th（据机库名称表与贴图推断）",
+    "note": "只有 1 套 mb/mf/mg；贴图带 SMS 030 与 mb_300_dm 深青色涂装，机库列表中另有 vf1s_30th 名称。"
+  },
+  {
+    "family": "SV-51 系列",
+    "key": "SV-51",
+    "dirs": [
+      "510"
+    ],
+    "files": 460,
+    "bytes": 73101942,
+    "modes": {
+      "mb": 13,
+      "mf": 13,
+      "mg": 13,
+      "gb": 12,
+      "gf": 12,
+      "gg": 12
+    },
+    "other_mdl": 0,
+    "dds": 72,
+    "anm": 287,
+    "tbl": 26,
+    "mdl": 75,
+    "roster": "sv51alpha / sv51ganma / sv51fganma_nora / sv51fganma_ivan",
+    "note": "510–51j 共 13 个机体编号；mf_510 为灰白迷彩 SV-51 构型，双发双垂尾，机头带黄色座舱盖。"
+  },
+  {
+    "family": "重型可变轰炸机／重炮机（b61、km0；型号归属为推断）",
+    "key": "VB-6_Monster",
+    "dirs": [
+      "b61",
+      "km0"
+    ],
+    "files": 351,
+    "bytes": 36309998,
+    "modes": {
+      "mb": 6,
+      "mf": 6,
+      "mg": 6,
+      "gb": 5,
+      "gf": 5,
+      "gg": 5
+    },
+    "other_mdl": 0,
+    "dds": 34,
+    "anm": 271,
+    "tbl": 13,
+    "mdl": 33,
+    "roster": "vb6（机库列表）；另有 Monster 图标",
+    "note": "两套外观近似的重炮机模型，但网格/部件不完全相同（如 mb_b61 为 20,490 顶点/14,596 三角面，mb_km0 为 21,138/15,104，包围盒尺寸也不同），贴图与配色不同。外观与 VB-6 König Monster 系一致；机库列表只直接给出 vb6 与 Monster 图标，b61/km0 的逐一名称对应未在本地文本表确认。"
+  }
+]

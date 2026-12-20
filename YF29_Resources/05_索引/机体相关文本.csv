@@ -1,0 +1,43 @@
+﻿来源,前一字符串或标识,日文原文
+data/gop/gop_dictionary.gop,サウンドエナジーシステム,サウンドエナジー（歌エネルギー）を物理的なエネルギーに変換する装置。\nその原理は発明者のDr.千葉の天才的発想に依存しているため、原理的に未解明の部分が多く、\n科学というよりオカルトに近いガジェット。\n歌の波動によってフォールド空間にアクセスし、高次の空間からエネルギーを引き出す。\nYF-29のフォールドウェーブシステムも、サウンドエナジーシステムの理論を元に構築された。\n元々はDr.千葉の師であるマオ・ノーム博士が、\nマヤンの巫女の奇蹟とプロトカルチャーを結びつけたことに端を発する理論である。\nかつてプロトカルチャー時代にプロトデビルンを封印したのも、同様の技術の産物と思われる。
+data/gop/gop_dictionary.gop,フォールドウェーブシステム,YF-29に搭載されている特殊兵器の名称。\n高純度のフォールドクォーツを組み込んだ4基のデバイスからなる\nオーバードライブシステムで、無尽蔵ともいえるエネルギー供給を実現するだけでなく、\nフォールドウェーブの探知・増幅・解析をも可能とする。
+data/gop/gop_item.gop,R_ItemP_SPECIAL4,YF-29オズマ機専用パーツ
+data/gop/gop_item.gop,R_ItemP_SPECIAL5,YF-29イサム機専用パーツ
+data/gop/gop_item.gop,R_ItemP_FRAME051,YF-29フレームパーツⅠ
+data/gop/gop_item.gop,R_ItemP_FRAME052,YF-29フレームパーツⅡ
+data/gop/gop_item.gop,R_ItemP_FRAME053,YF-29フレームパーツⅢ
+data/gop/gop_item.gop,R_ItemP_FRAME054,YF-29フレームパーツⅣ
+data/gop/gop_item.gop,R_ItemP_FRAME055,YF-29フレームパーツⅤ
+data/gop/gop_item.gop,R_ItemP_ARMOR051,YF-29装甲パーツⅠ
+data/gop/gop_item.gop,R_ItemP_ARMOR052,YF-29装甲パーツⅡ
+data/gop/gop_item.gop,R_ItemP_ARMOR053,YF-29装甲パーツⅢ
+data/gop/gop_item.gop,R_ItemP_ARMOR054,YF-29装甲パーツⅣ
+data/gop/gop_item.gop,R_ItemP_ARMOR055,YF-29装甲パーツⅤ
+data/gop/gop_item.gop,R_ItemP_ENGINE051,YF-29熱核タービンST2Ⅰ
+data/gop/gop_item.gop,R_ItemP_ENGINE052,YF-29熱核タービンST2Ⅱ
+data/gop/gop_item.gop,R_ItemP_ENGINE053,YF-29熱核タービンST2Ⅲ
+data/gop/gop_item.gop,R_ItemP_ENGINE054,YF-29熱核タービンST2Ⅳ
+data/gop/gop_item.gop,R_ItemP_ENGINE055,YF-29熱核タービンST2Ⅴ
+data/gop/gop_item.gop,R_ItemU_29A_1,YF-29設計図Ⅰ
+data/gop/gop_item.gop,R_ItemU_29A_2,YF-29設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_29A_3,YF-29設計図Ⅲ
+data/gop/gop_item.gop,R_ItemU_290_1,YF-29 アルト機設計図Ⅰ
+data/gop/gop_item.gop,R_ItemU_290_2,YF-29 アルト機設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_290_3,YF-29 アルト機設計図Ⅲ
+data/gop/gop_item.gop,R_ItemU_291_1,YF-29 オズマ機設計図Ⅰ
+data/gop/gop_item.gop,R_ItemU_291_2,YF-29 オズマ機設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_291_3,YF-29 オズマ機設計図Ⅲ
+data/gop/gop_item.gop,R_ItemU_29Y_P,YF-29スーパーパック設計図
+data/gop/gop_item.gop,R_ItemU_293_2,YF-29 イサム機設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_293_3,YF-29 イサム機設計図Ⅲ
+data/gop/gop_item.gop,R_ItemU_294_2,YF-29B ロッド機設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_294_3,YF-29B ロッド機設計図Ⅲ
+data/gop/gop_item.gop,R_ItemU_29F_2,YF-29（30th）設計図Ⅱ
+data/gop/gop_item.gop,R_ItemU_29F_3,YF-29（30th）設計図Ⅲ
+data/gop/gop_movie.gop,202.pam,9-1B\n◆\n暗いＹＦ－２９のコクピットで、コンソールに光が灯っていく\nゆっくりと眼を冷ますイサム\n語りかけるシャロン
+data/gop/gop_qboard.gop,聖剣,最新鋭機であるＹＦ－２９に乗り、暴れているバンデットがいる。直ちに現場に向かい、取り押さえてくれ。
+data/gop/gop_scenariotext.gop,R_ScenarioText200240,こいつは…、ＹＦ－２９Ｂ“パーツィバル”！？\nＹＦ－２９“デュランダル”の本国型か！
+data/gop/gop_scenariotext.gop,R_ScenarioText200620,…墜落？\n！　…そうか、あのＹＦ－２９に墜とされてオレは……。
+data/gop/gop_scenariotext.gop,R_ScenarioText231130,ジークフリード１！\n自分とオメガ１が上空制圧を行う。\n貴様は、“パーツィバル”を落とせ！
+data/gop/gop_scenariotext.gop,R_ScenarioText243410,ＹＦ－２９！？\nあのカラーリングは……！
+data/gop/gop_subquesttext.gop,R_SubQuestTextSQ_Sp03_0020,ハンターか？　かかって来いよ！！\n俺様のＹＦ－２９でスクラップにしてやるぜぇ！！

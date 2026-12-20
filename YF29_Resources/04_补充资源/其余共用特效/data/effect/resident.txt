@@ -1,0 +1,137 @@
+#-----------------------------------------------------------------------------------------------------
+#	起動時に読み込んで常駐するテクニックのリスト
+#-----------------------------------------------------------------------------------------------------
+
+#	VajuraOpt処理の不具合で正しく列挙できていないマテリアル
+#	もともと basic_nl_xcxexxxx として作成されていたマテリアルを
+#	vajura_nl_xcxexxxx と読み替えてしまっている模様
+
+vajura_nl_xcxexxxx
+
+#	2012/12/22
+#	パーテクル関連のシェーダがファイルセットの読み込みから外れてしまっているようなので、ついでに常駐しておく。
+#
+
+#	2012/12/22
+#	パーテクル
+#	particle/EphemeralParticleShader.cpp
+EphemeralParticle
+
+#	2012/12/22
+#	ポイントスプライト
+#	PointSpriteSystem.cpp
+pointsprite
+
+
+#-----------------------------------------------------------------------------------------------------
+#	material_list_resident
+#	Dec 22 2012 18:16:45
+#-----------------------------------------------------------------------------------------------------
+DistortionMap
+basic_mcneoxxx
+basic_mcnexxxx
+basic_mcnxxxxx
+basic_mcxeoxxx
+basic_mcxexxxx
+basic_mcxxoxxx
+basic_nl_xcneoxxx
+basic_nl_xcnexxxx
+basic_nl_xcxexxxx
+basic_nl_xcxxxxxx
+basic_scneoxxx
+basic_scnexxxx
+basic_scnxxxxx
+basic_scxeoxxx
+basic_scxexxxx
+basic_scxxoxxx
+basic_scxxxxxx
+basic_xcneoxxx
+basic_xcnexxxx
+basic_xcnxxxxx
+basic_xcxexxxx
+basic_xcxxxxxx
+basic_xxxxxxxx
+day_building_mcnel
+day_building_mcnex
+day_building_mcnxl
+day_building_mcnxx
+day_building_mcxel
+day_building_mcxex
+day_building_mcxxx
+day_building_nl_xcxxl
+day_building_nl_xcxxx
+day_building_xcnel
+day_building_xcnex
+day_building_xcnxl
+day_building_xcxex
+day_building_xcxxx
+decal_mcneoxxx
+decal_mcnexxxx
+decal_scneoxxx
+decal_xcxxxxxx
+glow_mcnexxxx
+glow_mcxexxxx
+glow_scxexxxx
+glow_scxxxxxx
+glow_xcxexxxx
+glow_xcxxxxxx
+night_terrain_m01xxl
+night_terrain_m0xnxl
+night_terrain_m0xxxl
+night_terrain_x01xxl
+night_terrain_x0xxxl
+skybox_i
+skybox_maya
+skybox_x
+terrain2_nl_x0xxxxxxxxxx
+terrain2_s01xx01xsxxx
+terrain2_s01xx01xxxxx
+terrain2_s01xxxxxxxxx
+terrain2_s0xxx0xexxxx
+terrain2_s0xxx0xxsxxx
+terrain2_s0xxxxxesxxx
+terrain2_s0xxxxxexxxx
+terrain2_s0xxxxxxxxxx
+terrain2_x010101xsxtx
+terrain2_x010101xsxxx
+terrain2_x010101xxltx
+terrain2_x010101xxxtx
+terrain2_x010101xxxxx
+terrain2_x01010xxxxxx
+terrain2_x0101x1xxxxx
+terrain2_x010x01xsxtx
+terrain2_x010x0xxsxxx
+terrain2_x01x101xsxtx
+terrain2_x01xxxxxxxxx
+terrain2_x0x0x0xesxxx
+terrain2_x0x0x0xexlxx
+terrain2_x0x0x0xexxxx
+terrain2_x0x0x0xxslxx
+terrain2_x0x0x0xxsxxx
+terrain2_x0x0x0xxxlxx
+terrain2_x0x0x0xxxxxx
+terrain2_x0x0xxxxxlxx
+terrain2_x0x0xxxxxxxx
+terrain2_x0xxx0xxxxxx
+terrain2_x0xxxxxxsxxx
+terrain2_x0xxxxxxxlxx
+terrain2_x0xxxxxxxxxx
+terrain3_x010101xsxtx
+terrain3_x010101xsxxx
+terrain3_x0x0x0xxsxxx
+terrain_m01xxl
+terrain_m0xnxl
+terrain_m0xxex
+terrain_m0xxxl
+terrain_m0xxxx
+terrain_x01xxl
+terrain_x0xnxl
+terrain_x0xxxl
+thruster_maya
+vajura_mcnexxxx
+vajura_mcnxxxxx
+vajura_nl_xcnexxxx
+vajura_nl_xcxxxxxx
+vajura_scnexxxx
+vajura_xcxxxxxx
+

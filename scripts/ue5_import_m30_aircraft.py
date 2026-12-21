@@ -21,6 +21,7 @@ TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
 FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
 GEAR_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47_GearOn.fbx"
 SWP2_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2.fbx"
+SWP2_STOWED_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2_Stowed.fbx"
 SWP2_SOCKETS_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "swp2_muzzle_sockets.json"
 
 UE_TEX_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_M30"
@@ -268,9 +269,14 @@ def main() -> int:
 
     unreal.log(f"[M30-UE5] SUCCESS imported {dest_asset} with {len(assigned)} slots: {assigned}")
 
-    # 5. Import deployed dorsal twin quantum beam cannon SM_PP0026_su47_SWP2 + twin muzzle sockets SOC_Swp_2001/2002
-    if SWP2_FBX_PATH.exists():
-        swp2_asset = f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2"
+    # 5. Import deployed & stowed dorsal twin quantum beam cannon StaticMeshes + twin muzzle sockets SOC_Swp_2001/2002
+    for swp2_fbx, swp2_name, swp2_label in [
+        (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "deployed dorsal twin cannon"),
+        (SWP2_STOWED_FBX_PATH, "SM_PP0026_su47_SWP2_Stowed", "stowed dorsal twin cannon"),
+    ]:
+        if not swp2_fbx.exists():
+            continue
+        swp2_asset = f"{UE_MODEL_DIR}/{swp2_name}"
         if eal.does_asset_exist(swp2_asset):
             eal.delete_asset(swp2_asset)
 
@@ -288,9 +294,9 @@ def main() -> int:
             sm_imp.set_editor_property("auto_generate_collision", False)
 
         sm_task = unreal.AssetImportTask()
-        sm_task.set_editor_property("filename", str(SWP2_FBX_PATH).replace("\\", "/"))
+        sm_task.set_editor_property("filename", str(swp2_fbx).replace("\\", "/"))
         sm_task.set_editor_property("destination_path", UE_MODEL_DIR)
-        sm_task.set_editor_property("destination_name", "SM_PP0026_su47_SWP2")
+        sm_task.set_editor_property("destination_name", swp2_name)
         sm_task.set_editor_property("replace_existing", True)
         sm_task.set_editor_property("replace_existing_settings", True)
         sm_task.set_editor_property("automated", True)
@@ -309,7 +315,7 @@ def main() -> int:
             sm_mat.set_editor_property("material_interface", slot_to_mi.get(sname, slot_to_mi["MI_YF29_M30_Body"]))
         swp2_mesh.set_editor_property("static_materials", sm_mats)
 
-        # Add twin muzzle sockets SOC_Swp_2001 (Left) & SOC_Swp_2002 (Right)
+        # Add twin muzzle sockets SOC_Swp_2001 (Left) & SOC_Swp_2002 (Right) at deployed barrel tips
         if SWP2_SOCKETS_PATH.exists():
             sock_spec = json.loads(SWP2_SOCKETS_PATH.read_text(encoding="utf-8"))
             for sname, sinfo in sock_spec.items():
@@ -321,11 +327,11 @@ def main() -> int:
                 sock.set_editor_property("relative_rotation", unreal.Rotator(0.0, 0.0, 0.0))
                 sock.set_editor_property("relative_scale", unreal.Vector(1.0, 1.0, 1.0))
                 swp2_mesh.add_socket(sock)
-                unreal.log(f"[M30-UE5] Added SWP2 muzzle socket {sname} at ({loc[0]}, {-loc[1]}, {loc[2]})")
+                unreal.log(f"[M30-UE5] Added {swp2_name} muzzle socket {sname} at ({loc[0]}, {-loc[1]}, {loc[2]})")
 
         if not eal.save_loaded_asset(swp2_mesh, False):
             raise RuntimeError(f"Failed to save {swp2_asset}")
-        unreal.log(f"[M30-UE5] SUCCESS imported deployed dorsal twin cannon {swp2_asset}")
+        unreal.log(f"[M30-UE5] SUCCESS imported {swp2_label} {swp2_asset}")
 
     # 6. Import gf_290 native landing gear SK_PP0026_su47_GearOn onto S_PP0026_su47_GearOn
     if GEAR_FBX_PATH.exists():
@@ -378,6 +384,7 @@ def main() -> int:
         (f"{UE_MODEL_DIR}/SK_PP0026_su47", 2500.0),
         (f"{UE_MODEL_DIR}/SK_PP0026_su47_GearOn", 1500.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2", 1200.0),
+        (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2_Stowed", 1200.0),
     ]:
         asset = eal.load_asset(check_path)
         b = asset.get_bounds()

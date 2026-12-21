@@ -26,6 +26,7 @@ TEX_OUT_DIR = OUT_DIR / "textures"
 OUT_BLEND = OUT_DIR / "YF29_M30_Rigged.blend"
 OUT_FBX = OUT_DIR / "SK_PP0026_su47.fbx"
 OUT_SWP2_FBX = OUT_DIR / "SM_PP0026_su47_SWP2.fbx"
+OUT_SWP2_STOWED_FBX = OUT_DIR / "SM_PP0026_su47_SWP2_Stowed.fbx"
 OUT_SWP2_SOCKETS = OUT_DIR / "swp2_muzzle_sockets.json"
 PREVIEW_OUT = REPO_ROOT / "yf29_m30_preview.png"
 CANNON_PREVIEW_OUT = REPO_ROOT / "yf29_m30_twincannon_preview.png"
@@ -448,6 +449,47 @@ def main() -> int:
     fin_mn, fin_mx = world_bbox([ob for (ob, _) in flight_entries])
     fin_size = fin_mx - fin_mn
     print(f"[ALIGN] gf_290 aligned: scale={scale_factor:.3f}, min={tuple(round(v,2) for v in fin_mn)} max={tuple(round(v,2) for v in fin_mx)} size={tuple(round(v,2) for v in fin_size)}")
+
+    # 3A. Export NATIVE Fighter-mode STOWED dorsal twin cannon (SM_PP0026_su47_SWP2_Stowed.fbx)
+    # BEFORE posing boom/rack/barrels upward, so the two red pods sit flush on the rear dorsal spine
+    # exactly matching official YF-29 Durandal Fighter-mode artwork when EMLB is not selected.
+    stowed_objs: list[bpy.types.Object] = []
+    for ob, _ in cannon_entries:
+        dup = ob.copy()
+        dup.data = ob.data.copy()
+        scene.collection.objects.link(dup)
+        mw = ob.matrix_world.copy()
+        dup.parent = None
+        dup.matrix_world = mw
+        dup.data.transform(mw)
+        dup.matrix_world = Matrix.Identity(4)
+        stowed_objs.append(dup)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in stowed_objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = stowed_objs[0]
+    bpy.ops.object.join()
+    swp2_stowed_obj = bpy.context.view_layer.objects.active
+    swp2_stowed_obj.name = "SM_PP0026_su47_SWP2_Stowed"
+    swp2_stowed_obj.data.name = "SM_PP0026_su47_SWP2_Stowed"
+    bpy.ops.export_scene.fbx(
+        filepath=str(OUT_SWP2_STOWED_FBX),
+        use_selection=True,
+        object_types={"MESH"},
+        mesh_smooth_type="FACE",
+        axis_forward="X",
+        axis_up="Z",
+        global_scale=1.0,
+        apply_unit_scale=True,
+    )
+    smn, smx = world_bbox([swp2_stowed_obj])
+    print(
+        f"[FBX] Exported stowed dorsal twin cannon -> {OUT_SWP2_STOWED_FBX} "
+        f"({OUT_SWP2_STOWED_FBX.stat().st_size} B, verts={len(swp2_stowed_obj.data.vertices)}, "
+        f"min={tuple(round(v,1) for v in smn)}, max={tuple(round(v,1) for v in smx)})"
+    )
+    bpy.data.objects.remove(swp2_stowed_obj, do_unlink=True)
 
     # 3B. Apply exact build_yf29_twin_cannon_06.py Fighter deployment pose (rise=78 deg, cowls slid, barrels extended +4.1, aimed dead-ahead)
     node_by_short = {n.name[len("gf290_"):]: n for n in gf_nodes if n.name.startswith("gf290_")}

@@ -51,6 +51,8 @@ local CLASS_PATHS = {
 }
 
 local MICRO_MISSILE_MESH_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_YF29_MicroMissile.SM_YF29_MicroMissile"
+local SWP2_DEPLOYED_MESH_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_PP0026_su47_SWP2.SM_PP0026_su47_SWP2"
+local SWP2_STOWED_MESH_PATH   = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_PP0026_su47_SWP2_Stowed.SM_PP0026_su47_SWP2_Stowed"
 local MISSILE_SWAP_KEYS = { "msl", "sp1" }
 local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true }
 
@@ -187,6 +189,8 @@ local YF29_WEAPON_PROFILES = {
 -- Runtime state
 local retainedClasses = {}
 local retainedMicroMissile = nil
+local retainedSwp2DeployedMesh = nil
+local retainedSwp2StowedMesh = nil
 local retainedSmCompClass = nil
 local vanillaSnapshots = {}
 local vanillaObjectTypes = {}
@@ -201,6 +205,7 @@ local emlbSnapLogCount = 0
 local swp2DeployAlpha = 0.0
 local swp2LastTickClock = 0.0
 local swp2LastSelected = nil
+local swp2CurrentPose = nil
 local swp2HudLogDone = false
 local swp2LoopStarted = false
 local mapTransitionPaused = false
@@ -313,8 +318,50 @@ local function get_micro_missile_mesh(allowLoad)
     return nil
 end
 
+local function get_swp2_deployed_mesh(allowLoad)
+    if is_valid(retainedSwp2DeployedMesh) then
+        return retainedSwp2DeployedMesh
+    end
+    local ok, obj = pcall(StaticFindObject, SWP2_DEPLOYED_MESH_PATH)
+    if (not (ok and is_valid(obj))) and allowLoad then
+        local okLoad, loaded = pcall(LoadAsset, SWP2_DEPLOYED_MESH_PATH)
+        if okLoad and is_valid(loaded) then
+            obj = loaded
+        else
+            ok, obj = pcall(StaticFindObject, SWP2_DEPLOYED_MESH_PATH)
+        end
+    end
+    if is_valid(obj) then
+        retainedSwp2DeployedMesh = obj
+        return obj
+    end
+    return nil
+end
+
+local function get_swp2_stowed_mesh(allowLoad)
+    if is_valid(retainedSwp2StowedMesh) then
+        return retainedSwp2StowedMesh
+    end
+    local ok, obj = pcall(StaticFindObject, SWP2_STOWED_MESH_PATH)
+    if (not (ok and is_valid(obj))) and allowLoad then
+        local okLoad, loaded = pcall(LoadAsset, SWP2_STOWED_MESH_PATH)
+        if okLoad and is_valid(loaded) then
+            obj = loaded
+        else
+            ok, obj = pcall(StaticFindObject, SWP2_STOWED_MESH_PATH)
+        end
+    end
+    if is_valid(obj) then
+        retainedSwp2StowedMesh = obj
+        return obj
+    end
+    return nil
+end
+
 local function preload_all_classes()
     local allReady = is_valid(retainedMicroMissile)
+        and is_valid(retainedSwp2DeployedMesh)
+        and is_valid(retainedSwp2StowedMesh)
     for key, _ in pairs(CLASS_PATHS) do
         if not is_valid(retainedClasses[key]) then
             allReady = false
@@ -328,6 +375,8 @@ local function preload_all_classes()
         find_class_cached(key, true)
     end
     get_micro_missile_mesh(true)
+    get_swp2_deployed_mesh(true)
+    get_swp2_stowed_mesh(true)
 end
 
 local function get_cdo_for_key(key, allowLoad)
@@ -747,6 +796,48 @@ local function swap_all_existing_yf29_missiles()
     end
 end
 
+local function apply_swp2_visual_state(swp2, wantDeployed, relZ, allowLoad)
+    if not is_valid(swp2) then
+        return
+    end
+    if wantDeployed then
+        local depMesh = get_swp2_deployed_mesh(allowLoad)
+        if swp2CurrentPose ~= "deployed" and is_valid(depMesh) then
+            pcall(function()
+                swp2:SetStaticMesh(depMesh)
+            end)
+            swp2CurrentPose = "deployed"
+        end
+        pcall(function()
+            swp2:SetHiddenInGame(false, true)
+            swp2:SetVisibility(true, true)
+            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+        end)
+    else
+        local stowedMesh = get_swp2_stowed_mesh(allowLoad)
+        if is_valid(stowedMesh) then
+            if swp2CurrentPose ~= "stowed" then
+                pcall(function()
+                    swp2:SetStaticMesh(stowedMesh)
+                end)
+                swp2CurrentPose = "stowed"
+            end
+            -- Stowed Fighter-mode pose: keep BOTH red twin cannon pods visible and flush on the dorsal spine!
+            pcall(function()
+                swp2:SetHiddenInGame(false, true)
+                swp2:SetVisibility(true, true)
+                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = 0.0 }, false, {}, true)
+            end)
+        else
+            pcall(function()
+                swp2:SetHiddenInGame(true, true)
+                swp2:SetVisibility(false, true)
+                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+            end)
+        end
+    end
+end
+
 local function hide_yf29_prelaunch_mounts(plane)
     if not is_valid(plane) then
         return
@@ -762,17 +853,15 @@ local function hide_yf29_prelaunch_mounts(plane)
             end)
         end
     end
-    -- Default SWP2 (dorsal twin heavy quantum beam cannon) to STOWED (hidden & lowered inside fuselage).
-    -- It smoothly rises out of the dorsal bay when the player selects EMLB (WID_EMLB = 45).
+    -- Default SWP2 (dorsal twin heavy quantum beam cannon) to canon STOWED Fighter-mode pose
+    -- (visible and flush on the rear dorsal spine in Hangar and non-EMLB flight).
+    -- It smoothly swaps to the deployed turret & rises when the player selects EMLB (WID_EMLB = 45).
     local swp2 = safe_get(plane, "SWP2")
     if is_valid(swp2) then
         swp2DeployAlpha = 0.0
         swp2LastSelected = false
-        pcall(function()
-            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
-            swp2:SetHiddenInGame(true, true)
-            swp2:SetVisibility(false, true)
-        end)
+        swp2CurrentPose = nil
+        apply_swp2_visual_state(swp2, false, 0.0, true)
     end
 end
 
@@ -1018,22 +1107,16 @@ local function tick_swp2_deploy_animation()
         swp2DeployAlpha = math.max(target, swp2DeployAlpha - step)
     end
 
-    -- Always enforce visibility/position every tick so AC8 never leaves SWP2 unhidden at stowed Z=-240!
+    -- Always enforce visibility/mesh/position every tick:
+    --   - Deploying/Deployed (EMLB selected): SM_PP0026_su47_SWP2 rising smoothly from Z=-240 to Z=0
+    --   - Stowed (Hangar / MSL / 6AAM / IEWS): SM_PP0026_su47_SWP2_Stowed visible & flush at (0,0,0)
     if swp2DeployAlpha > 0.01 then
         local t = swp2DeployAlpha
         local ease = t * t * (3.0 - 2.0 * t)
         local relZ = SWP2_STOW_Z * (1.0 - ease)
-        pcall(function()
-            swp2:SetHiddenInGame(false, true)
-            swp2:SetVisibility(true, true)
-            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
-        end)
+        apply_swp2_visual_state(swp2, true, relZ, false)
     else
-        pcall(function()
-            swp2:SetHiddenInGame(true, true)
-            swp2:SetVisibility(false, true)
-            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
-        end)
+        apply_swp2_visual_state(swp2, false, 0.0, false)
     end
 end
 
@@ -1065,12 +1148,14 @@ pcall(RegisterLoadMapPreHook, function()
     cachedYf29Plane = nil
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
+    swp2CurrentPose = nil
     swp2HudLogDone = false
 end)
 pcall(RegisterLoadMapPostHook, function()
     cachedYf29Plane = nil
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
+    swp2CurrentPose = nil
     nextPlaneSearchClock = os.clock() + 2.0
     nextHudSearchClock = os.clock() + 2.0
     mapTransitionPaused = false
@@ -1212,11 +1297,11 @@ local function patch_new_weapon_sync(weaponObj)
         safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.018))
         safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.012))
     end
-    -- Snap EMLB twin quantum beam projectile to raised dorsal twin cannon barrels (SOC_Swp_2001 / SOC_Swp_2002)
+    -- EMLB now spawns natively on Frame 0 from patched SOC_Swp_2001/2002 on SWP4/SWP6/SWP2
+    -- (589.513, -133.911/+133.917, 395.841 cm) so muzzle flash NS_emlbMazzle001 + railgun shot align 1:1.
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
-    if isEmlb then
-        emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
-        local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+    if isEmlb and emlbSnapLogCount < 6 then
+        emlbSnapLogCount = emlbSnapLogCount + 1
         ExecuteInGameThread(function()
             if not (yf29Active and is_valid(weaponObj)) then
                 return
@@ -1225,15 +1310,15 @@ local function patch_new_weapon_sync(weaponObj)
             if not is_valid(plane) then
                 return
             end
-            local muzzle = compute_emlb_muzzle_world(plane, barrel)
-            if muzzle ~= nil then
-                pcall(function()
-                    weaponObj:K2_SetActorLocation(muzzle, false, {}, true)
-                end)
-                if emlbSnapLogCount < 6 then
-                    emlbSnapLogCount = emlbSnapLogCount + 1
-                    log(string.format("Snapped EMLB shot -> %s (%.1f, %.1f, %.1f) on %s", barrel.sock, muzzle.X, muzzle.Y, muzzle.Z, fname))
-                end
+            local okLoc, wLoc, pLoc, fwd, rgt, up = pcall(function()
+                return weaponObj:K2_GetActorLocation(), plane:K2_GetActorLocation(), plane:GetActorForwardVector(), plane:GetActorRightVector(), plane:GetActorUpVector()
+            end)
+            if okLoc and wLoc and pLoc and fwd and rgt and up then
+                local dx, dy, dz = wLoc.X - pLoc.X, wLoc.Y - pLoc.Y, wLoc.Z - pLoc.Z
+                local lx = dx * fwd.X + dy * fwd.Y + dz * fwd.Z
+                local ly = dx * rgt.X + dy * rgt.Y + dz * rgt.Z
+                local lz = dx * up.X  + dy * up.Y  + dz * up.Z
+                log(string.format("EMLB native spawn local=(%.1f, %.1f, %.1f) cm on %s", lx, ly, lz, fname))
             end
         end)
     end
@@ -1301,6 +1386,7 @@ local function handle_player_plane(plane, allowLoad)
         yf29Active = true
         cachedYf29Plane = plane
         swp2LastSelected = nil
+        swp2CurrentPose = nil
 
         -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
         enable_yf29_weapon_profiles(allowLoad, not wasActive)
@@ -1428,4 +1514,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.12 (YF-29 Durandal: Direct Live TextBlock HUD Cursor EMLB Turret + Balanced Front Gear).")
+log("Loaded v2.13 (YF-29 Durandal: Canon Stowed Dorsal Twin Cannon Mesh + Native SWP4/SWP6 EMLB Muzzle Sockets).")

@@ -217,6 +217,9 @@ local swp2DeployAlpha = 0.0
 local swp2LastTickClock = 0.0
 local swp2LastSelected = nil
 local swp2CurrentPose = nil
+local swp2StowedApplied = false
+local swp2RigsMoved = false
+local swp2TickQueued = false
 local swp2HudLogDone = false
 local swp2LoopStarted = false
 local mapTransitionPaused = false
@@ -229,6 +232,14 @@ local nextPlaneSearchClock = 0.0
 local nextHudSearchClock = 0.0
 local archetypeBound = false
 local find_live_yf29_plane
+
+-- Persistent reusable structs for hot-path UE calls (minimizes Lua GC churn inside UE4SS!)
+local REUSE_LOC_ZERO  = { X = 0.0, Y = 0.0, Z = 0.0 }
+local REUSE_ROT_ZERO  = { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
+local REUSE_LOC_BOOM  = { X = 0.0, Y = 0.0, Z = 0.0 }
+local REUSE_LOC_SWP2  = { X = 0.0, Y = 0.0, Z = 0.0 }
+local REUSE_ROT_SWP2  = { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
+local REUSE_HIT       = {}
 
 local SWP2_STOW_Z = -240.0
 local SWP2_DEPLOY_DURATION = 0.35
@@ -836,6 +847,15 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
     local pDeg = pitchDeg or 0.0
     local yDeg = yawDeg or 0.0
     if wantDeployed then
+        swp2StowedApplied = false
+        REUSE_LOC_BOOM.Z = relZ
+        REUSE_LOC_SWP2.X = SWP2_GIMBAL_PIVOT.x
+        REUSE_LOC_SWP2.Y = SWP2_GIMBAL_PIVOT.y
+        REUSE_LOC_SWP2.Z = SWP2_GIMBAL_PIVOT.z + relZ
+        REUSE_ROT_SWP2.Pitch = pDeg
+        REUSE_ROT_SWP2.Yaw = yDeg
+        REUSE_ROT_SWP2.Roll = 0.0
+
         if is_valid(stowedComp) then
             pcall(function()
                 stowedComp:SetHiddenInGame(true, true)
@@ -846,34 +866,37 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
             pcall(function()
                 boomComp:SetHiddenInGame(false, true)
                 boomComp:SetVisibility(true, true)
-                boomComp:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+                boomComp:K2_SetRelativeLocation(REUSE_LOC_BOOM, false, {}, true)
             end)
         end
         pcall(function()
             swp2:SetHiddenInGame(false, true)
             swp2:SetVisibility(true, true)
-            swp2:K2_SetRelativeLocationAndRotation(
-                { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + relZ },
-                { Pitch = pDeg, Yaw = yDeg, Roll = 0.0 },
-                false, {}, true
-            )
+            swp2:K2_SetRelativeLocation(REUSE_LOC_SWP2, false, {}, true)
+            swp2:K2_SetRelativeRotation(REUSE_ROT_SWP2, false, {}, true)
         end)
-        -- Mirror exact gimbal pivot & (Pitch, Yaw) rotation onto hidden SWP4 & SWP6 socket rigs so AC8's
-        -- native Frame-0 PlayerWeaponActivator spawns EMLB muzzle flash (NS_emlbMazzle001) + beam directly
-        -- out of the rotated left/right dorsal barrel tips pointing straight along the turret aim axis!
+        -- Mirror gimbal pivot & (Pitch, Yaw) onto hidden SWP4 & SWP6 ONLY during active EMLB flight!
+        -- Never move SkeletalMeshComponents during map load or stowed state.
+        swp2RigsMoved = true
         for _, rigName in ipairs({ "SWP4", "SWP6" }) do
             local rig = safe_get(plane, rigName)
             if is_valid(rig) then
                 pcall(function()
-                    rig:K2_SetRelativeLocationAndRotation(
-                        { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + relZ },
-                        { Pitch = pDeg, Yaw = yDeg, Roll = 0.0 },
-                        false, {}, true
-                    )
+                    rig:K2_SetRelativeLocation(REUSE_LOC_SWP2, false, {}, true)
+                    rig:K2_SetRelativeRotation(REUSE_ROT_SWP2, false, {}, true)
                 end)
             end
         end
     else
+        if swp2StowedApplied then
+            return
+        end
+        swp2StowedApplied = true
+        REUSE_LOC_BOOM.Z = SWP2_STOW_Z
+        REUSE_LOC_SWP2.X = SWP2_GIMBAL_PIVOT.x
+        REUSE_LOC_SWP2.Y = SWP2_GIMBAL_PIVOT.y
+        REUSE_LOC_SWP2.Z = SWP2_GIMBAL_PIVOT.z + SWP2_STOW_Z
+
         if is_valid(stowedComp) then
             pcall(function()
                 stowedComp:SetHiddenInGame(false, true)
@@ -884,29 +907,26 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
             pcall(function()
                 boomComp:SetHiddenInGame(true, true)
                 boomComp:SetVisibility(false, true)
-                boomComp:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+                boomComp:K2_SetRelativeLocation(REUSE_LOC_BOOM, false, {}, true)
             end)
         end
         pcall(function()
             swp2:SetHiddenInGame(true, true)
             swp2:SetVisibility(false, true)
-            swp2:K2_SetRelativeLocationAndRotation(
-                { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + SWP2_STOW_Z },
-                { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 },
-                false, {}, true
-            )
+            swp2:K2_SetRelativeLocation(REUSE_LOC_SWP2, false, {}, true)
+            swp2:K2_SetRelativeRotation(REUSE_ROT_ZERO, false, {}, true)
         end)
-        -- Restore hidden SWP4 & SWP6 back to aircraft origin (0,0,0) when stowed so 6AAM sockets stay centered
-        for _, rigName in ipairs({ "SWP4", "SWP6" }) do
-            local rig = safe_get(plane, rigName)
-            if is_valid(rig) then
-                pcall(function()
-                    rig:K2_SetRelativeLocationAndRotation(
-                        { X = 0.0, Y = 0.0, Z = 0.0 },
-                        { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 },
-                        false, {}, true
-                    )
-                end)
+        -- Only reset SWP4 & SWP6 if we previously moved them for EMLB (never touch them during initial load!)
+        if swp2RigsMoved then
+            swp2RigsMoved = false
+            for _, rigName in ipairs({ "SWP4", "SWP6" }) do
+                local rig = safe_get(plane, rigName)
+                if is_valid(rig) then
+                    pcall(function()
+                        rig:K2_SetRelativeLocation(REUSE_LOC_ZERO, false, {}, true)
+                        rig:K2_SetRelativeRotation(REUSE_ROT_ZERO, false, {}, true)
+                    end)
+                end
             end
         end
     end
@@ -933,6 +953,8 @@ local function hide_yf29_prelaunch_mounts(plane)
         swp2DeployAlpha = 0.0
         swp2LastSelected = false
         swp2CurrentPose = nil
+        swp2StowedApplied = false
+        swp2RigsMoved = false
         swp2CurYaw = 0.0
         swp2CurPitch = 0.0
         emlbAimValid = false
@@ -1274,6 +1296,14 @@ local function tick_swp2_deploy_animation()
         end
     end
     local plane = cachedYf29Plane
+    -- Only drive turret & SWP4/SWP6 on the live player-controlled aircraft (never on loading/cutscene actors!)
+    local isPlayerCtrl = false
+    pcall(function()
+        isPlayerCtrl = (plane:IsPlayerControlled() == true)
+    end)
+    if not isPlayerCtrl then
+        return
+    end
     local swp2 = safe_get(plane, "SWP2")
     if not is_valid(swp2) then
         return
@@ -1281,7 +1311,7 @@ local function tick_swp2_deploy_animation()
 
     local dt = now - swp2LastTickClock
     if dt <= 0.0 or dt > 0.25 then
-        dt = 0.033
+        dt = 0.05
     end
     swp2LastTickClock = now
 
@@ -1340,8 +1370,10 @@ local function tick_swp2_deploy_animation()
     end
 end
 
--- Single persistent function reused every tick (never allocate anonymous closures inside LoopAsync -> avoids UE4SS Lua::Registry corruption!)
+-- Single persistent function reused every tick with in-flight backpressure guard:
+-- NEVER queues multiple ExecuteInGameThread calls during loading-screen hitches (prevents UE4SS Lua stack corruption!).
 local function safe_swp2_tick()
+    swp2TickQueued = false
     if mapTransitionPaused or not yf29Active then
         return
     end
@@ -1354,8 +1386,9 @@ local function ensure_swp2_anim_loop()
     end
     swp2LoopStarted = true
     swp2LastTickClock = os.clock()
-    LoopAsync(33, function()
-        if (not mapTransitionPaused) and yf29Active then
+    LoopAsync(50, function()
+        if (not mapTransitionPaused) and yf29Active and (not swp2TickQueued) then
+            swp2TickQueued = true
             ExecuteInGameThread(safe_swp2_tick)
         end
         return false
@@ -1365,10 +1398,13 @@ end
 -- Map transition protection: pause LoopAsync & drop cached UObject pointers before world teardown!
 pcall(RegisterLoadMapPreHook, function()
     mapTransitionPaused = true
+    swp2TickQueued = false
     cachedYf29Plane = nil
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     swp2CurrentPose = nil
+    swp2StowedApplied = false
+    swp2RigsMoved = false
     swp2CurYaw = 0.0
     swp2CurPitch = 0.0
     emlbAimValid = false
@@ -1380,12 +1416,15 @@ pcall(RegisterLoadMapPostHook, function()
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     swp2CurrentPose = nil
+    swp2StowedApplied = false
+    swp2RigsMoved = false
+    swp2TickQueued = false
     swp2CurYaw = 0.0
     swp2CurPitch = 0.0
     emlbAimValid = false
     emlbAimTarget = nil
-    nextPlaneSearchClock = os.clock() + 2.0
-    nextHudSearchClock = os.clock() + 2.0
+    nextPlaneSearchClock = os.clock() + 2.5
+    nextHudSearchClock = os.clock() + 2.5
     mapTransitionPaused = false
 end)
 
@@ -1691,6 +1730,8 @@ local function handle_player_plane(plane, allowLoad)
         cachedYf29Plane = plane
         swp2LastSelected = nil
         swp2CurrentPose = nil
+        swp2StowedApplied = false
+        swp2RigsMoved = false
 
         -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
         enable_yf29_weapon_profiles(allowLoad, not wasActive)
@@ -1818,4 +1859,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.1 (YF-29 Durandal: Gimbal-Synced SWP4/SWP6 Native Off-Boresight EMLB Firing + 360-Deg Dorsal Turret Tracking).")
+log("Loaded v3.2 (YF-29 Durandal: Backpressure-Guarded 20Hz Turret Tracking + Loading-Safe Gimbal-Synced SWP4/SWP6 EMLB Firing).")

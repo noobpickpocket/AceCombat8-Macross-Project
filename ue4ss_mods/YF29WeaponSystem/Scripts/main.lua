@@ -99,28 +99,48 @@ local YF29_WEAPON_PROFILES = {
     [WID_6AAM] = {
         classKey = "sp1",
         extraClassKeys = { "sp1Base" },
-        checkProp = "MaxRotationAngle",
+        checkProp = "PotentialTargets",
         props = {
-            damage = 115.0,
-            LoadTime = 3.5,                -- rapid Macross salvo cadence (vanilla 24.0 s -> 3.5 s)
-            LockonRange = 650000.0,        -- 6500 m
-            LockonAngle = 48.0,
+            -- 12-Target Air+Ground Omni-Purpose Micro-Missile Swarm (YF-29 Itano Circus; capped at AC8 native 12-slot HUD ceiling)
+            damage = 85.0,
+            AntiShipDamageRate = 1.6,
+            ImpactRadius = 450.0,          -- 4.5 m micro-warhead proximity/ground splash
+            ExplosionRadius = 1200.0,      -- 12.0 m blast envelope
+            LoadTime = 4.5,                -- 4.5 s salvo reload (vanilla 24.0 s)
+            MaxLoadedCount = 12,           -- 12 micro-missiles per ready salvo (AC8 HUD hard cap = 12; 240 ammo = 20 full salvos)
+            bFireAllInOneShot = true,      -- Option 1: single press launches entire locked salvo
+            bCanUseSameSlot = true,        -- allow multi-slot sharing if needed
+            LockOnTargetType = 0,          -- ELiveTargetType::AIR_AND_GROUND (0)
+            PotentialTargets = 12,         -- 12 concurrent seekers (AC8 engine/HUD native ADMM ceiling; >12 triggers 12-N negative TArray resize assert)
             bMultipleLockOn = true,
-            MultipleLockOnMaxNum = 2,
-            LockonInitialSpeed = 140.0,
-            LockonMaximumSpeed = 580.0,
-            MaxHomingAngle = 170.0,        -- sustained multi-target loop tracking
-            MaxRotationAngle = 150.0,      -- crisp micro-missile agility (vanilla 45 deg/s)
+            MultipleLockOnMaxNum = 4,      -- stack up to 4 missiles per target when < 12 enemies
+            LockonRange = 750000.0,        -- 7500 m multi-lock range
+            TargetSelectionMidRange = 1000000.0,
+            LockonAngle = 55.0,            -- 110-deg panoramic Ex-Gear multi-lock cone
+            LockonInitialSpeed = 360.0,
+            LockonMaximumSpeed = 980.0,
+            LockonAccelerationTime = 0.35,
+            LockonDelayBetweenSeekers = 0.035, -- 0.70 s rapid sweep across all 20 seekers (vanilla 0.15 s)
+            LockonReductionInCloud = 0.0,
+            LockonRangeReductionInCloud = 0.0,
+            InitialSpeed = 24000.0,        -- 864 km/h radial ejection out of 20 fanned leg-bay tubes
+            IgnitionInitialSpeed = 28000.0,
+            MaxAngleForDelayedAcc = 180.0,
+            AccelerationDelayFromStart = 0.06,
+            HomingDelayFromStart = 0.16,   -- radial umbrella bloom before snapping onto target
+            MaxHomingAngle = 180.0,        -- full-sphere 360-deg omni-directional seeker retention
+            MaxRotationAngle = 175.0,      -- razor-sharp micro-missile snap turn (vanilla 45 deg/s)
+            MaxHomingAngleNotCaptured = 180.0,
+            MaxRotationAngleNotCaptured = 175.0,
             ReducedHomingDuration = 0.0,
-            ReducedHomingRotationAngle = 150.0,
+            ReducedHomingRotationAngle = 175.0,
             bShouldDetonateOnMiss = false,
-            HomingForesightAmount = 0.65,
+            bIsReactiveToFlare = false,
+            HomingForesightAmount = 0.70,
             HomingReductionInCloud = 0.0,
-            AccelerationDelayFromStart = 0.05,
-            HomingDelayFromStart = 0.05,
-            SpeedMaximum = 200000.0,       -- 7200 km/h
-            Acceleration = 44444.0,        -- 1600 km/h/s
-            LifeTime = 28.0,               -- extended fuel for long-range high-speed tracking (vanilla 22.5 s)
+            SpeedMaximum = 205000.0,       -- 7380 km/h (outruns 5500 km/h YF-29)
+            Acceleration = 52000.0,        -- 1872 km/h/s
+            LifeTime = 28.0,               -- extended fuel for long-range pursuit (vanilla 22.5 s)
         },
     },
     [WID_TLS] = {
@@ -168,10 +188,13 @@ local retainedClasses = {}
 local retainedMicroMissile = nil
 local retainedSmCompClass = nil
 local vanillaSnapshots = {}
+local vanillaObjectTypes = {}
 local yf29Active = false
 local microSwapLogCount = 0
 local lastSaveSyncClock = 0.0
 local lastProfileApplyClock = 0.0
+local lastSixAamSpawnClock = 0.0
+local sixAamSalvoIndex = 0
 local archetypeBound = false
 
 local function log(msg)
@@ -717,6 +740,52 @@ local function hide_yf29_prelaunch_mounts(plane)
     end
 end
 
+local function sync_6aam_air_ground_collision_cdo(allowLoad)
+    -- Ensure 6AAM CDOs include all Air + Ground + Anti-Ship collision query channels from MSL & 8AGM
+    local mslCdo = get_cdo_for_key("mslBase", allowLoad) or get_cdo_for_key("msl", allowLoad)
+    local agmCdo = get_cdo_for_key("sp3", allowLoad)
+    local mslTypes = is_valid(mslCdo) and read_tarray_ints(safe_get(mslCdo, "ObjectTypes")) or {}
+    local agmTypes = is_valid(agmCdo) and read_tarray_ints(safe_get(agmCdo, "ObjectTypes")) or {}
+    if #mslTypes == 0 and #agmTypes == 0 then
+        return
+    end
+    for _, key in ipairs({ "sp1", "sp1Base" }) do
+        local cdo = get_cdo_for_key(key, allowLoad)
+        if is_valid(cdo) then
+            local curTypes = read_tarray_ints(safe_get(cdo, "ObjectTypes"))
+            if vanillaObjectTypes[key] == nil and #curTypes > 0 then
+                vanillaObjectTypes[key] = curTypes
+            end
+            local merged = {}
+            local seen = {}
+            for _, list in ipairs({ curTypes, mslTypes, agmTypes }) do
+                for _, v in ipairs(list) do
+                    if not seen[v] then
+                        seen[v] = true
+                        table.insert(merged, v)
+                    end
+                end
+            end
+            if #merged > #curTypes then
+                pcall(function()
+                    cdo.ObjectTypes = merged
+                end)
+            end
+        end
+    end
+end
+
+local function restore_6aam_collision_cdo()
+    for key, origTypes in pairs(vanillaObjectTypes) do
+        local cdo = get_cdo_for_key(key, false)
+        if is_valid(cdo) and type(origTypes) == "table" and #origTypes > 0 then
+            pcall(function()
+                cdo.ObjectTypes = origTypes
+            end)
+        end
+    end
+end
+
 local function enable_yf29_weapon_profiles(allowLoad, force)
     local now = os.clock()
     if not force and (now - lastProfileApplyClock) < 0.8 then
@@ -744,10 +813,17 @@ local function enable_yf29_weapon_profiles(allowLoad, force)
         end
     end
 
+    sync_6aam_air_ground_collision_cdo(allowLoad)
+
     if allowLoad then
         get_micro_missile_mesh(true)
     end
-    log(string.format("Applied YF-29 weapon profiles to %d/5 weapon CDOs.", appliedTypes))
+    if appliedTypes >= 5 then
+        lastProfileApplyClock = now
+    else
+        lastProfileApplyClock = 0.0
+    end
+    log(string.format("Applied YF-29 weapon profiles to %d/5 weapon CDOs (SPW1=12-lock Air+Ground Swarm).", appliedTypes))
 end
 
 local function restore_vanilla_weapon_profiles()
@@ -760,8 +836,10 @@ local function restore_vanilla_weapon_profiles()
             end
         end
     end
+    restore_6aam_collision_cdo()
     lastProfileApplyClock = 0.0
     microSwapLogCount = 0
+    sixAamSalvoIndex = 0
     if restoredTypes > 0 then
         log(string.format("Restored vanilla weapon CDOs for %d class(es) (non-YF29 aircraft active).", restoredTypes))
     end
@@ -781,9 +859,22 @@ local function patch_new_weapon_sync(weaponObj)
         return
     end
     local wid = safe_get(weaponObj, "WeaponID")
-    local spec = wid and YF29_WEAPON_PROFILES[wid] or nil
+    local isSixAam = (wid == WID_6AAM) or (fname:find("6aam", 1, true) ~= nil)
+    local spec = wid and YF29_WEAPON_PROFILES[wid] or (isSixAam and YF29_WEAPON_PROFILES[WID_6AAM] or nil)
     if spec then
         apply_props(weaponObj, spec.props)
+    end
+    -- Cascading Itano Circus ripple wave: stagger radial bloom & booster ignition across 12 missiles in a salvo
+    if isSixAam then
+        local now = os.clock()
+        if (now - lastSixAamSpawnClock) > 0.22 then
+            sixAamSalvoIndex = 0
+        end
+        lastSixAamSpawnClock = now
+        sixAamSalvoIndex = (sixAamSalvoIndex % 12) + 1
+        local waveStep = sixAamSalvoIndex - 1
+        safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.018))
+        safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.012))
     end
     -- Defer 1 GameThread tick so Blueprint SCS StaticMeshComponents ("Static Mesh" / "Hidden Missile Mesh") are constructed!
     local isMissileBp = (wid and MISSILE_SWAP_WIDS[wid])
@@ -837,14 +928,17 @@ local function handle_player_plane(plane, allowLoad)
     local isSu47 = (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
 
     if isSu47 then
+        local wasActive = yf29Active
         yf29Active = true
+
+        -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
+        enable_yf29_weapon_profiles(allowLoad, not wasActive)
 
         -- Synchronously bind activator using already-loaded classes before BeginPlay constructs EquippedWeapons
         local act = safe_get(plane, "PlayerWeaponActivator")
         if is_valid(act) then
             bind_weapon_activator(act, "Spawned YF-29 PlayerPlane", allowLoad)
         end
-        enable_yf29_weapon_profiles(allowLoad, false)
 
         -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs, mount visibility & initial missiles)
         ExecuteWithDelay(500, function()
@@ -852,9 +946,25 @@ local function handle_player_plane(plane, allowLoad)
                 if yf29Active then
                     preload_all_classes()
                     bind_su47_archetype(true)
-                    enable_yf29_weapon_profiles(true, false)
+                    enable_yf29_weapon_profiles(true, true)
                     hide_yf29_prelaunch_mounts(plane)
                     swap_all_existing_yf29_missiles()
+                    local sp1Cdo = get_cdo_for_key("sp1", false)
+                    local swp1Comp = safe_get(plane, "SWP1")
+                    local hasTube20 = false
+                    if is_valid(swp1Comp) then
+                        pcall(function()
+                            hasTube20 = swp1Comp:DoesSocketExist(FName("SOC_Swp_1020"))
+                        end)
+                    end
+                    log(string.format(
+                        "YF-29 Swarm Ready: PotentialTargets=%s MaxLoadedCount=%s StackMax=%s TargetType=%s SWP1_Tube20=%s",
+                        tostring(safe_get(sp1Cdo, "PotentialTargets")),
+                        tostring(safe_get(sp1Cdo, "MaxLoadedCount")),
+                        tostring(safe_get(sp1Cdo, "MultipleLockOnMaxNum")),
+                        tostring(safe_get(sp1Cdo, "LockOnTargetType")),
+                        tostring(hasTube20)
+                    ))
                 end
             end)
         end)
@@ -902,11 +1012,21 @@ end)
 NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
     local fname = get_full_name(act)
     if fname:find("PP0026_su47", 1, true) then
+        local isInstance = (fname:find("Default__", 1, true) == nil)
+        if isInstance then
+            local wasActive = yf29Active
+            yf29Active = true
+            -- Inject 20-target / 20-slot CDO values synchronously before Activator::BeginPlay initializes EquippedWeapons
+            enable_yf29_weapon_profiles(false, not wasActive)
+        end
         -- Never call LoadAsset synchronously inside StaticConstructObject
         if not bind_weapon_activator(act, fname, false) then
             ExecuteInGameThread(function()
                 preload_all_classes()
                 bind_su47_archetype(true)
+                if yf29Active then
+                    enable_yf29_weapon_profiles(true, true)
+                end
             end)
         end
     end
@@ -936,4 +1056,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v1.5 (YF-29 Durandal: GC-safe weapon profiles + Blueprint SCS SM_YF29_MicroMissile swap + GearOff/SWP hide).")
+log("Loaded v2.1 (YF-29 Durandal: 12-Target Air+Ground Itano Circus Swarm [AC8 HUD-safe] + 4-Stack Multi-Lock + Fan Ripple + SM_YF29_MicroMissile).")

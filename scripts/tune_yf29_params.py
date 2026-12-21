@@ -22,7 +22,9 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_INPUT = REPO_ROOT / "raw_extracts" / "json_refs" / "DT_Param_su47.json"
+_PRIMARY_INPUT = REPO_ROOT / "raw_extracts" / "json_refs" / "DT_Param_su47.json"
+_FALLBACK_INPUT = REPO_ROOT / "raw_extracts" / "patch_check_26581806" / "DT_PlayerParameter_PP0026_su47.json"
+DEFAULT_INPUT = _PRIMARY_INPUT if _PRIMARY_INPUT.exists() else _FALLBACK_INPUT
 DEFAULT_OUTPUT = REPO_ROOT / "data_tables" / "DT_PlayerParameter_PP0026_su47_YF29_M2.json"
 
 
@@ -128,8 +130,8 @@ PRESETS: dict[str, TuningPreset] = {
         graph_mobility_add=28,
         graph_stability_add=20,
         graph_defense_add=10,
-        graph_a2a_add=24,
-        graph_a2g_add=20,
+        graph_a2a_add=26,
+        graph_a2g_add=24,
         high_g_pitch_rate=2.25,
         high_g_yaw_rate=1.65,
         high_g_roll_rate=6.80,
@@ -145,9 +147,9 @@ PRESETS: dict[str, TuningPreset] = {
         speed_graph9=5500.0,
         sp_weapon_ids=("WID_6aam", "WID_tls", "WID_8agm"),
         sp_weapon_loads=(
-            (72, 48, 96, 64),  # SPW1: 6AAM micro-missile swarm (12/8 salvos at Lv00)
-            (24, 16, 36, 24),  # SPW2: TLS dorsal MDE heavy beam cannon
-            (64, 40, 88, 56),  # SPW3: 8AGM multi-target A2G/anti-ship salvo
+            (240, 240, 240, 240),  # SPW1: 20-lock Air+Ground micro-missile swarm (12 full 20-missile salvos = 240)
+            (24, 16, 36, 24),      # SPW2: TLS dorsal MDE heavy beam cannon
+            (64, 40, 88, 56),      # SPW3: 8AGM multi-target A2G/anti-ship salvo
         ),
     ),
     "ace_balanced": TuningPreset(

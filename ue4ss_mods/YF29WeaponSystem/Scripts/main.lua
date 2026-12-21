@@ -233,7 +233,7 @@ local find_live_yf29_plane
 local SWP2_STOW_Z = -240.0
 local SWP2_DEPLOY_DURATION = 0.35
 local SWP2_GIMBAL_PIVOT = { x = 219.499, y = 0.0, z = 375.750 } -- Exact se3 swivel gimbal joint on top of se2 boom
-local SWP2_SLEW_SPEED_DEG = 320.0   -- Snappy Macross turret tracking slew rate (deg/s)
+local SWP2_SLEW_SPEED_DEG = 420.0   -- Snappy Macross turret tracking slew rate (deg/s)
 local SWP2_PITCH_MIN_DEG = -15.0    -- Avoid barrel clipping into nose/cockpit
 local SWP2_PITCH_MAX_DEG = 80.0     -- Full dorsal upper-hemisphere elevation
 local SWP2_TRACK_MAX_RANGE = 1000000.0 -- 10 km auto-aim tracking range
@@ -858,6 +858,21 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
                 false, {}, true
             )
         end)
+        -- Mirror exact gimbal pivot & (Pitch, Yaw) rotation onto hidden SWP4 & SWP6 socket rigs so AC8's
+        -- native Frame-0 PlayerWeaponActivator spawns EMLB muzzle flash (NS_emlbMazzle001) + beam directly
+        -- out of the rotated left/right dorsal barrel tips pointing straight along the turret aim axis!
+        for _, rigName in ipairs({ "SWP4", "SWP6" }) do
+            local rig = safe_get(plane, rigName)
+            if is_valid(rig) then
+                pcall(function()
+                    rig:K2_SetRelativeLocationAndRotation(
+                        { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + relZ },
+                        { Pitch = pDeg, Yaw = yDeg, Roll = 0.0 },
+                        false, {}, true
+                    )
+                end)
+            end
+        end
     else
         if is_valid(stowedComp) then
             pcall(function()
@@ -881,6 +896,19 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
                 false, {}, true
             )
         end)
+        -- Restore hidden SWP4 & SWP6 back to aircraft origin (0,0,0) when stowed so 6AAM sockets stay centered
+        for _, rigName in ipairs({ "SWP4", "SWP6" }) do
+            local rig = safe_get(plane, rigName)
+            if is_valid(rig) then
+                pcall(function()
+                    rig:K2_SetRelativeLocationAndRotation(
+                        { X = 0.0, Y = 0.0, Z = 0.0 },
+                        { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 },
+                        false, {}, true
+                    )
+                end)
+            end
+        end
     end
 end
 
@@ -1557,14 +1585,16 @@ local function patch_new_weapon_sync(weaponObj)
                 Roll  = 0.0,
             }
 
-            -- Check if AC8 native FCS already aimed within 1.5 deg (if so, avoid snapping backwards!)
+            -- Check if AC8 native Frame-0 socket spawn already aimed within 1.5 deg!
             local alreadyAligned = false
+            local angleErrDeg = -1.0
             local okFwd, wFwd = pcall(function()
                 return weaponObj:GetActorForwardVector()
             end)
             if okFwd and wFwd then
-                local dot = (wFwd.X * fx) + (wFwd.Y * fy) + (wFwd.Z * fz)
-                if dot >= 0.99965 then -- cos(1.5 deg)
+                local dot = math.max(-1.0, math.min(1.0, (wFwd.X * fx) + (wFwd.Y * fy) + (wFwd.Z * fz)))
+                angleErrDeg = math.deg(math.acos(dot))
+                if angleErrDeg <= 1.5 then
                     alreadyAligned = true
                 end
             end
@@ -1573,26 +1603,25 @@ local function patch_new_weapon_sync(weaponObj)
                 pcall(function()
                     weaponObj:K2_SetActorLocationAndRotation(muzzle, mRot, false, {}, true)
                 end)
-            else
-                pcall(function()
-                    weaponObj:K2_SetActorRotation(mRot, true)
-                end)
-            end
-
-            local mov = safe_get(weaponObj, "WeaponMovement")
-            if is_valid(mov) then
-                safe_set(mov, "Velocity", {
-                    X = fx * EMLB_BEAM_SPEED,
-                    Y = fy * EMLB_BEAM_SPEED,
-                    Z = fz * EMLB_BEAM_SPEED,
-                })
+                local mov = safe_get(weaponObj, "WeaponMovement")
+                if is_valid(mov) then
+                    -- Use both BlueprintCallable SetVelocityInLocalSpace AND direct Velocity write for max compatibility
+                    pcall(function()
+                        mov:SetVelocityInLocalSpace({ X = EMLB_BEAM_SPEED, Y = 0.0, Z = 0.0 })
+                    end)
+                    safe_set(mov, "Velocity", {
+                        X = fx * EMLB_BEAM_SPEED,
+                        Y = fy * EMLB_BEAM_SPEED,
+                        Z = fz * EMLB_BEAM_SPEED,
+                    })
+                end
             end
 
             if emlbAimLogCount < 8 then
                 emlbAimLogCount = emlbAimLogCount + 1
                 log(string.format(
-                    "EMLB Auto-Aim [%s]: turret=(P=%.1f,Y=%.1f) dist=%.0fm nativeAligned=%s -> %s",
-                    barrel.sock, pDeg, yDeg, mdist / 100.0, tostring(alreadyAligned), get_full_name(tgt)
+                    "EMLB Auto-Aim [%s]: turret=(P=%.1f,Y=%.1f) errDeg=%.2f dist=%.0fm nativeAligned=%s -> %s",
+                    barrel.sock, pDeg, yDeg, angleErrDeg, mdist / 100.0, tostring(alreadyAligned), get_full_name(tgt)
                 ))
             end
         end)
@@ -1789,4 +1818,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.0 (YF-29 Durandal: 360-Deg Gimbal Auto-Tracking Dorsal Twin Quantum Beam Cannon + Lead-Predicted EMLB Auto-Aim).")
+log("Loaded v3.1 (YF-29 Durandal: Gimbal-Synced SWP4/SWP6 Native Off-Boresight EMLB Firing + 360-Deg Dorsal Turret Tracking).")

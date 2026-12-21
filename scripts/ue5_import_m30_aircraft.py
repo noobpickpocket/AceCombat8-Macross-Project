@@ -19,6 +19,7 @@ asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
 FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
+GEAR_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47_GearOn.fbx"
 SWP2_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2.fbx"
 SWP2_SOCKETS_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "swp2_muzzle_sockets.json"
 
@@ -26,6 +27,7 @@ UE_TEX_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_M30"
 UE_MAT_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_M30"
 UE_MODEL_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model"
 SKELETON_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47"
+GEAR_SKELETON_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47_GearOn"
 PHYSICS_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/PhysicsAsset/PA_PP0026_su47"
 
 MP_GEAR_PATH = "/Game/Vehicles/Aircraft/Common/Material/MP/MP_Gear"
@@ -34,7 +36,7 @@ DECAL_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/
 BODY_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/MI_YF29_Alto_Body"
 
 
-def import_texture(png_path: Path, is_normal: bool = False) -> unreal.Texture2D:
+def import_texture(png_path: Path, tex_kind: str = "color") -> unreal.Texture2D:
     dest_name = png_path.stem
     asset_path = f"{UE_TEX_DIR}/{dest_name}"
     eal.make_directory(UE_TEX_DIR)
@@ -54,14 +56,17 @@ def import_texture(png_path: Path, is_normal: bool = False) -> unreal.Texture2D:
         raise RuntimeError(f"Failed to import texture: {asset_path}")
 
     tex.set_editor_property("never_stream", True)
-    if is_normal:
+    if tex_kind == "normal":
         tex.set_editor_property("srgb", False)
         tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+    elif tex_kind == "mask":
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
     else:
         tex.set_editor_property("srgb", True)
         tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)
     eal.save_loaded_asset(tex, False)
-    unreal.log(f"[M30-UE5] Imported texture {asset_path} (normal={is_normal})")
+    unreal.log(f"[M30-UE5] Imported texture {asset_path} (kind={tex_kind})")
     return tex
 
 
@@ -124,43 +129,52 @@ def main() -> int:
     # 2. Import all exported M30 PNG textures
     tex_map: dict[str, unreal.Texture2D] = {}
     for png in sorted(TEX_SRC_DIR.glob("*.png")):
-        is_norm = png.stem.lower().endswith("_n")
-        tex_map[png.stem] = import_texture(png, is_normal=is_norm)
+        sl = png.stem.lower()
+        kind = "normal" if sl.endswith("_n") else ("mask" if sl.endswith("_mro") else "color")
+        tex_map[png.stem] = import_texture(png, tex_kind=kind)
 
-    def find_tex(substr: str, normal: bool = False) -> unreal.Texture2D | None:
+    def find_tex(substr: str, suffix: str = "") -> unreal.Texture2D | None:
         for k, v in tex_map.items():
             kl = k.lower()
-            if substr.lower() in kl and (kl.endswith("_n") == normal):
-                return v
+            if substr.lower() in kl:
+                if suffix:
+                    if kl.endswith(suffix.lower()):
+                        return v
+                elif not kl.endswith("_n") and not kl.endswith("_mro"):
+                    return v
         return None
 
-    t_body = find_tex("gb290_00", False)
-    t_body_n = find_tex("gb290_n", True)
-    t_canopy_in = find_tex("mb290_09", False)
-    t_decal_wr = find_tex("mb290_06", False)
-    t_decal_wl = find_tex("mb290_04", False)
-    t_decal_leg = find_tex("mb290_05", False)
-    t_decal_tail = find_tex("mb290_03", False)
-    t_nose_light = find_tex("mb290_08", False)
-    t_gun = find_tex("we290", False) or t_body
-    t_gun_n = find_tex("we290", True)
+    t_body = find_tex("gb290_00")
+    t_body_n = find_tex("gb290_n", "_n")
+    t_body_mro = find_tex("gb290_mro", "_mro") or eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Alto_White_MRO")
+    t_tire = find_tex("mb250_tire")
+    t_tire_n = find_tex("mb250_tire_n", "_n")
+    t_canopy_in = find_tex("mb290_09")
+    t_decal_wr = find_tex("mb290_06")
+    t_decal_wl = find_tex("mb290_04")
+    t_decal_leg = find_tex("mb290_05")
+    t_decal_tail = find_tex("mb290_03")
+    t_nose_light = find_tex("mb290_08")
+    t_gun = find_tex("we_290") or t_body
+    t_gun_n = find_tex("we_290", "_n")
+    t_gear_tire_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Gear_Tire_MRO") or t_body_mro
+    t_gear_metal_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Gear_Metal_MRO") or t_body_mro
 
-    # Reuse existing neutral MRO livemap from YF29_Alto_White if present (clean satin metallic finish)
-    t_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Alto_White_MRO")
-
-    # 3. Create 11 AC8-safe Material Instances
+    # 3. Create AC8-safe Material Instances (Body + Decals + Gunpod + Landing Gear)
     slot_to_mi: dict[str, unreal.MaterialInterface] = {
-        "MI_YF29_M30_Body": create_or_update_mi("MI_YF29_M30_Body", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_mro}),
-        "MI_YF29_M30_BodyLight": create_or_update_mi("MI_YF29_M30_BodyLight", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_mro}),
-        "MI_YF29_M30_CanopyInner": create_or_update_mi("MI_YF29_M30_CanopyInner", body_parent, {"Basecolor": t_canopy_in, "Livemap": t_mro}),
+        "MI_YF29_M30_Body": create_or_update_mi("MI_YF29_M30_Body", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_BodyLight": create_or_update_mi("MI_YF29_M30_BodyLight", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_CanopyInner": create_or_update_mi("MI_YF29_M30_CanopyInner", body_parent, {"Basecolor": t_canopy_in, "Livemap": t_body_mro}),
         "MI_YF29_M30_Canopy": canopy_mi,
         "MI_YF29_M30_Decal_WingR": create_or_update_mi("MI_YF29_M30_Decal_WingR", decal_parent, {decal_tex_param: t_decal_wr}),
         "MI_YF29_M30_Decal_WingL": create_or_update_mi("MI_YF29_M30_Decal_WingL", decal_parent, {decal_tex_param: t_decal_wl}),
         "MI_YF29_M30_NoseLight": create_or_update_mi("MI_YF29_M30_NoseLight", decal_parent, {decal_tex_param: t_nose_light}),
         "MI_YF29_M30_Decal_Leg": create_or_update_mi("MI_YF29_M30_Decal_Leg", decal_parent, {decal_tex_param: t_decal_leg}),
         "MI_YF29_M30_Decal_Tail": create_or_update_mi("MI_YF29_M30_Decal_Tail", decal_parent, {decal_tex_param: t_decal_tail}),
-        "MI_YF29_M30_we290_cgfxShader1": create_or_update_mi("MI_YF29_M30_we290_cgfxShader1", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_mro}),
-        "MI_YF29_M30_we290_cgfxShader2": create_or_update_mi("MI_YF29_M30_we290_cgfxShader2", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_mro}),
+        "MI_YF29_M30_we290_cgfxShader1": create_or_update_mi("MI_YF29_M30_we290_cgfxShader1", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_we290_cgfxShader2": create_or_update_mi("MI_YF29_M30_we290_cgfxShader2", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_GearTire": create_or_update_mi("MI_YF29_M30_GearTire", body_parent, {"Basecolor": t_tire, "Normalmap": t_tire_n, "Livemap": t_gear_tire_mro}),
+        "MI_YF29_M30_GearStrut": create_or_update_mi("MI_YF29_M30_GearStrut", body_parent, {"Basecolor": t_tire, "Normalmap": t_tire_n, "Livemap": t_gear_metal_mro}),
     }
 
     # 4. Import SK_PP0026_su47.fbx onto locked stub Skeleton & PhysicsAsset
@@ -281,6 +295,52 @@ def main() -> int:
         if not eal.save_loaded_asset(swp2_mesh, False):
             raise RuntimeError(f"Failed to save {swp2_asset}")
         unreal.log(f"[M30-UE5] SUCCESS imported deployed dorsal twin cannon {swp2_asset}")
+
+    # 6. Import gf_290 native landing gear SK_PP0026_su47_GearOn onto S_PP0026_su47_GearOn
+    if GEAR_FBX_PATH.exists():
+        gear_skel = eal.load_asset(GEAR_SKELETON_PATH)
+        if not isinstance(gear_skel, unreal.Skeleton):
+            raise RuntimeError(f"GearOn skeleton not found: {GEAR_SKELETON_PATH}")
+        gear_asset = f"{UE_MODEL_DIR}/SK_PP0026_su47_GearOn"
+        if eal.does_asset_exist(gear_asset):
+            eal.delete_asset(gear_asset)
+
+        g_opts = unreal.FbxImportUI()
+        g_opts.set_editor_property("automated_import_should_detect_type", False)
+        g_opts.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+        g_opts.set_editor_property("import_mesh", True)
+        g_opts.set_editor_property("import_as_skeletal", True)
+        g_opts.set_editor_property("skeleton", gear_skel)
+        g_opts.set_editor_property("create_physics_asset", False)
+        g_opts.set_editor_property("import_materials", False)
+        g_opts.set_editor_property("import_textures", False)
+        g_opts.set_editor_property("import_animations", False)
+        g_sm = g_opts.get_editor_property("skeletal_mesh_import_data")
+        if g_sm is not None:
+            g_sm.set_editor_property("update_skeleton_reference_pose", False)
+
+        g_task = unreal.AssetImportTask()
+        g_task.set_editor_property("filename", str(GEAR_FBX_PATH).replace("\\", "/"))
+        g_task.set_editor_property("destination_path", UE_MODEL_DIR)
+        g_task.set_editor_property("destination_name", "SK_PP0026_su47_GearOn")
+        g_task.set_editor_property("replace_existing", True)
+        g_task.set_editor_property("replace_existing_settings", True)
+        g_task.set_editor_property("automated", True)
+        g_task.set_editor_property("save", False)
+        g_task.set_editor_property("options", g_opts)
+        asset_tools.import_asset_tasks([g_task])
+
+        gear_obj = eal.load_asset(gear_asset)
+        if not isinstance(gear_obj, unreal.SkeletalMesh):
+            raise RuntimeError(f"Failed to import GearOn SkeletalMesh: {gear_asset}")
+        g_mats = list(gear_obj.get_editor_property("materials") or [])
+        for gm in g_mats:
+            gname = str(gm.get_editor_property("material_slot_name"))
+            gm.set_editor_property("material_interface", slot_to_mi.get(gname, slot_to_mi["MI_YF29_M30_GearStrut"]))
+        gear_obj.set_editor_property("materials", g_mats)
+        if not eal.save_loaded_asset(gear_obj, False):
+            raise RuntimeError(f"Failed to save {gear_asset}")
+        unreal.log(f"[M30-UE5] SUCCESS imported gf_290 native landing gear {gear_asset}")
 
     return 0
 

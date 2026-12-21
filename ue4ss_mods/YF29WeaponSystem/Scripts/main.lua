@@ -206,6 +206,9 @@ local swp2LoopStarted = false
 local mapTransitionPaused = false
 local cachedYf29Plane = nil
 local cachedPlayerStateWidget = nil
+local cachedSel0 = nil
+local cachedSel1 = nil
+local cachedSel2 = nil
 local nextPlaneSearchClock = 0.0
 local nextHudSearchClock = 0.0
 local archetypeBound = false
@@ -859,45 +862,96 @@ local function is_live_runtime_widget(w)
     return true
 end
 
-local function get_player_state_widget()
-    if is_live_runtime_widget(cachedPlayerStateWidget) then
-        return cachedPlayerStateWidget
+local function find_cursor_widgets_in_tree(ps)
+    local tree = safe_get(ps, "WidgetTree")
+    if not is_valid(tree) then
+        return nil, nil, nil
     end
-    cachedPlayerStateWidget = nil
+    local s0, s1, s2 = nil, nil, nil
+    pcall(function()
+        s0 = tree:FindWidget(FName("NormalWeaponSel"))
+        s1 = tree:FindWidget(FName("SpecialWeaponSel"))
+        s2 = tree:FindWidget(FName("SpecialWeaponSel2"))
+    end)
+    if is_valid(s0) or is_valid(s1) or is_valid(s2) then
+        return s0, s1, s2
+    end
+    -- Fallback: one-time scan of WidgetTree.AllWidgets (cached once per map, never polled!)
+    local allW = safe_get(tree, "AllWidgets")
+    if allW ~= nil then
+        pcall(function()
+            allW:ForEach(function(_, elem)
+                local w = elem:get()
+                if is_valid(w) then
+                    local fn = get_full_name(w)
+                    if fn:find("NormalWeaponSel", 1, true) then
+                        s0 = w
+                    elseif fn:find("SpecialWeaponSel2", 1, true) then
+                        s2 = w
+                    elseif fn:find("SpecialWeaponSel", 1, true) then
+                        s1 = w
+                    end
+                end
+            end)
+        end)
+    end
+    return s0, s1, s2
+end
+
+local function ensure_hud_cursor_widgets()
+    if is_valid(cachedSel1) or is_valid(cachedSel2) then
+        return true
+    end
     local now = os.clock()
     if now < nextHudSearchClock then
-        return nil
+        return false
     end
     nextHudSearchClock = now + 1.5
 
-    -- 1. Live runtime instance of LivePlayerStateWidget (skip /Game/ WidgetTree templates & Default__ CDOs!)
+    local function try_ps(w)
+        if not is_live_runtime_widget(w) then
+            return false
+        end
+        local s0, s1, s2 = find_cursor_widgets_in_tree(w)
+        if is_valid(s1) or is_valid(s2) then
+            cachedPlayerStateWidget = w
+            cachedSel0, cachedSel1, cachedSel2 = s0, s1, s2
+            return true
+        end
+        return false
+    end
+
+    -- 1. Live runtime instance of LivePlayerStateWidget
     local ok1, list1 = pcall(FindAllOf, "LivePlayerStateWidget")
     if ok1 and type(list1) == "table" then
         for _, w in ipairs(list1) do
-            if is_live_runtime_widget(w) then
-                local sel0 = safe_get(w, "NormalWeaponSel")
-                if is_valid(sel0) then
-                    cachedPlayerStateWidget = w
-                    return w
-                end
+            if try_ps(w) then
+                return true
             end
         end
     end
 
-    -- 2. Fallback: live runtime WBP_HUD_Chronicle_MainFlight_000_C.WBP_PlayerStateWidget
+    -- 2. Fallback: live runtime WBP_HUD_Chronicle_MainFlight_000_C -> WidgetTree -> WBP_PlayerStateWidget
     local ok2, huds = pcall(FindAllOf, "WBP_HUD_Chronicle_MainFlight_000_C")
     if ok2 and type(huds) == "table" then
         for _, h in ipairs(huds) do
             if is_live_runtime_widget(h) then
                 local ps = safe_get(h, "WBP_PlayerStateWidget")
-                if is_live_runtime_widget(ps) then
-                    cachedPlayerStateWidget = ps
-                    return ps
+                if not is_valid(ps) then
+                    local ht = safe_get(h, "WidgetTree")
+                    if is_valid(ht) then
+                        pcall(function()
+                            ps = ht:FindWidget(FName("WBP_PlayerStateWidget"))
+                        end)
+                    end
+                end
+                if try_ps(ps) then
+                    return true
                 end
             end
         end
     end
-    return nil
+    return false
 end
 
 local function is_emlb_selected_on_plane(plane)
@@ -912,21 +966,17 @@ local function is_emlb_selected_on_plane(plane)
         return false
     end
 
-    local ps = get_player_state_widget()
-    if not is_valid(ps) then
+    if not ensure_hud_cursor_widgets() then
         return false
     end
 
-    -- Exact Flight HUD selection cursors on WBP_HUD_SubWidgets_Parts_PlayerState_000_C:
+    -- Exact Flight HUD selection cursors from ps.WidgetTree:
     --   NormalWeaponSel   -> ">" cursor on MSL  (Activator slot 1)
     --   SpecialWeaponSel  -> ">" cursor on SPW1 (Activator slot 2)
     --   SpecialWeaponSel2 -> ">" cursor on SPW2 (Activator slot 3)
-    local sel0 = safe_get(ps, "NormalWeaponSel")
-    local sel1 = safe_get(ps, "SpecialWeaponSel")
-    local sel2 = safe_get(ps, "SpecialWeaponSel2")
-    local vis0, v0, o0, t0 = is_umg_cursor_visible(sel0)
-    local vis1, v1, o1, t1 = is_umg_cursor_visible(sel1)
-    local vis2, v2, o2, t2 = is_umg_cursor_visible(sel2)
+    local vis0, v0, o0, t0 = is_umg_cursor_visible(cachedSel0)
+    local vis1, v1, o1, t1 = is_umg_cursor_visible(cachedSel1)
+    local vis2, v2, o2, t2 = is_umg_cursor_visible(cachedSel2)
 
     local sp1Name = get_weapon_name_slot(act, 2):upper()
     local sp2Name = get_weapon_name_slot(act, 3):upper()
@@ -935,7 +985,7 @@ local function is_emlb_selected_on_plane(plane)
         swp2HudLogDone = true
         log(string.format(
             "HUD Weapon Cursor Ready (%s): MSL(vis=%s,v=%d,op=%.2f,t='%s') SPW1='%s'(vis=%s,v=%d,op=%.2f,t='%s') SPW2='%s'(vis=%s,v=%d,op=%.2f,t='%s')",
-            get_full_name(ps), tostring(vis0), v0, o0, t0, sp1Name, tostring(vis1), v1, o1, t1, sp2Name, tostring(vis2), v2, o2, t2
+            get_full_name(cachedPlayerStateWidget), tostring(vis0), v0, o0, t0, sp1Name, tostring(vis1), v1, o1, t1, sp2Name, tostring(vis2), v2, o2, t2
         ))
     end
 
@@ -1052,11 +1102,13 @@ pcall(RegisterLoadMapPreHook, function()
     mapTransitionPaused = true
     cachedYf29Plane = nil
     cachedPlayerStateWidget = nil
+    cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     swp2HudLogDone = false
 end)
 pcall(RegisterLoadMapPostHook, function()
     cachedYf29Plane = nil
     cachedPlayerStateWidget = nil
+    cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     nextPlaneSearchClock = os.clock() + 2.0
     nextHudSearchClock = os.clock() + 2.0
     mapTransitionPaused = false
@@ -1405,4 +1457,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.10 (YF-29 Durandal: Zero-Leak Persistent Tick + Live HUD Cursor EMLB Turret).")
+log("Loaded v2.11 (YF-29 Durandal: WidgetTree.FindWidget HUD Cursor EMLB Turret + Tuned Front Gear).")

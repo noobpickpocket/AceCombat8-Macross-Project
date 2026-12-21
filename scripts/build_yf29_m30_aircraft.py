@@ -1,0 +1,509 @@
+"""Build AC8-rigged YF-29 Durandal (SK_PP0026_su47) from Macross 30 high-res gf_290.mdl + we_290.mdl
+and render a 4-view studio preview sheet (Top / Oblique / Front / Side).
+
+Usage:
+  blender -b --factory-startup -P scripts/build_yf29_m30_aircraft.py
+"""
+
+from __future__ import annotations
+
+import csv
+import math
+import shutil
+import struct
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Euler, Matrix, Quaternion, Vector
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RES_ROOT = REPO_ROOT / "YF29_Resources"
+STAGEA_BLEND = REPO_ROOT / "art_source" / "stageA_new_model" / "YF29_StageA_Rigged.blend"
+OUT_DIR = REPO_ROOT / "art_source" / "stageB_m30_model"
+TEX_OUT_DIR = OUT_DIR / "textures"
+OUT_BLEND = OUT_DIR / "YF29_M30_Rigged.blend"
+OUT_FBX = OUT_DIR / "SK_PP0026_su47.fbx"
+PREVIEW_OUT = REPO_ROOT / "yf29_m30_preview.png"
+
+# Landing gear nodes excluded from in-flight SK_PP0026_su47 (handled by GearOn mesh)
+GEAR_NODES = {
+    "f_gear_parts00",
+    "f_gear_parts01",
+    "f_gear_parts02",
+    "f_gear_parts03",
+    "f_gear_parts04",
+    "f_gear_parts05",
+    "f_shaft04",
+    "f_tire",
+    "l_r_gear",
+    "l_r_shaft",
+    "l_r_tire",
+    "r_r_gear",
+    "r_r_shaft",
+    "r_r_tire",
+    "l_gear_cover",
+    "r_gear_cover",
+}
+
+# AC8 S_PP0026_su47 control surface bone binding by Macross 30 node name
+NODE_TO_AC8_BONE = {
+    "r_tuno": "BN_Canard_01",
+    "l_tuno": "BN_Canard_01",
+    "r_tuno2": "BN_Canard_01",
+    "l_tuno2": "BN_Canard_01",
+    "r_biyoku2": "BN_R_Rudder_01",
+    "r_biyoku2_decal": "BN_R_Rudder_01",
+    "l_biyoku2": "BN_L_Rudder_01",
+    "l_biyoku2_decal": "BN_L_Rudder_01",
+    "r_hane2": "BN_R_Flap_01",
+    "l_hane2": "BN_L_Flap_01",
+    "r_hane_02": "BN_R_Aileron_01",
+    "r_hane_03": "BN_R_Aileron_01",
+    "l_hane_02": "BN_L_Aileron_01",
+    "l_hane_03": "BN_L_Aileron_01",
+    "r_asi": "BN_R_Elevator_01",
+    "r_kakato": "BN_R_Elevator_01",
+    "r_kakato_cover": "BN_R_Elevator_01",
+    "r_tsume": "BN_R_Elevator_01",
+    "r_tsume_cover": "BN_R_Elevator_01",
+    "l_asi": "BN_L_Elevator_01",
+    "l_kakato": "BN_L_Elevator_01",
+    "l_kakato_cover": "BN_L_Elevator_01",
+    "l_tsume": "BN_L_Elevator_01",
+    "l_tsume_cover": "BN_L_Elevator_01",
+}
+
+# Clean AC8-safe material slot names (avoids MI_su47_Decal dynamic livery override)
+MAT_NAME_MAP = {
+    "body1-fx": "MI_YF29_M30_Body",
+    "body2_light-fx": "MI_YF29_M30_BodyLight",
+    "tire01-fx": "MI_YF29_M30_GearTire",
+    "tire02-fx": "MI_YF29_M30_GearStrut",
+    "cgfxShader9-fx": "MI_YF29_M30_CanopyInner",
+    "canopy-fx": "MI_YF29_M30_Canopy",
+    "d03_hane_r-fx": "MI_YF29_M30_Decal_WingR",
+    "d02_hane_l-fx": "MI_YF29_M30_Decal_WingL",
+    "nose_light-fx": "MI_YF29_M30_NoseLight",
+    "d04_sune-fx": "MI_YF29_M30_Decal_Leg",
+    "d01_biyoku-fx": "MI_YF29_M30_Decal_Tail",
+}
+
+
+def unpack(x: bytes, i: int, fmt: str):
+    return struct.unpack_from(">" + fmt, x, i)
+
+
+def u(x: bytes, i: int) -> int:
+    return unpack(x, i, "I")[0]
+
+
+def find_png(tex_name: str) -> Path | None:
+    stem = tex_name[:-4] if tex_name.lower().endswith(".dds") else tex_name
+    for p in (RES_ROOT / "03_PNG").rglob(stem + ".png"):
+        return p
+    return None
+
+
+def build_material(raw_mname: str, tex_name: str, prefix: str) -> bpy.types.Material:
+    clean_name = MAT_NAME_MAP.get(raw_mname, f"MI_YF29_M30_{prefix}_{raw_mname.replace('-fx', '')}")
+    if clean_name in bpy.data.materials:
+        return bpy.data.materials[clean_name]
+
+    mat = bpy.data.materials.new(clean_name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    link = nt.links.new
+
+    png = find_png(tex_name)
+    if png is not None:
+        # Export texture copy for UE5 import
+        TEX_OUT_DIR.mkdir(parents=True, exist_ok=True)
+        dst_png = TEX_OUT_DIR / f"T_YF29_M30_{png.name}"
+        if not dst_png.exists():
+            shutil.copy2(png, dst_png)
+
+        tex_node = nt.nodes.new("ShaderNodeTexImage")
+        tex_node.image = bpy.data.images.load(str(png), check_existing=True)
+        tex_node.location = (-520, 260)
+        link(tex_node.outputs["Color"], bsdf.inputs["Base Color"])
+
+        # Attach matching normal map if available (e.g. gb290_n.png for gb290_00.png)
+        n_stem = png.stem.replace("_00", "_n")
+        n_png = find_png(n_stem)
+        if n_png is not None and n_png != png:
+            dst_n = TEX_OUT_DIR / f"T_YF29_M30_{n_png.name}"
+            if not dst_n.exists():
+                shutil.copy2(n_png, dst_n)
+            n_node = nt.nodes.new("ShaderNodeTexImage")
+            n_img = bpy.data.images.load(str(n_png), check_existing=True)
+            n_img.colorspace_settings.name = "Non-Color"
+            n_node.image = n_img
+            n_node.location = (-520, -60)
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nmap.inputs["Strength"].default_value = 0.65
+            nmap.location = (-220, -60)
+            link(n_node.outputs["Color"], nmap.inputs["Color"])
+            link(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+        # Material-specific PBR tuning
+        low = raw_mname.lower()
+        if "decal" in low or low.startswith("d0") or "nose_light" in low:
+            link(tex_node.outputs["Alpha"], bsdf.inputs["Alpha"])
+            mat.blend_method = "BLEND" if hasattr(mat, "blend_method") else "HASHED"
+        if "light" in low:
+            link(tex_node.outputs["Color"], bsdf.inputs["Emission Color"])
+            bsdf.inputs["Emission Strength"].default_value = 1.6
+            bsdf.inputs["Metallic"].default_value = 0.15
+            bsdf.inputs["Roughness"].default_value = 0.25
+        elif "canopy" in low:
+            bsdf.inputs["Metallic"].default_value = 0.12
+            bsdf.inputs["Roughness"].default_value = 0.08
+            bsdf.inputs["Coat Weight"].default_value = 1.0
+            bsdf.inputs["Alpha"].default_value = 0.72
+        else:
+            bsdf.inputs["Metallic"].default_value = 0.28
+            bsdf.inputs["Roughness"].default_value = 0.34
+            bsdf.inputs["Coat Weight"].default_value = 0.25
+            bsdf.inputs["Coat Roughness"].default_value = 0.18
+    return mat
+
+
+def read_mdl_objects(mdl_path: Path, csv_rows: list[list[str]], prefix: str) -> tuple[list[bpy.types.Object], list[tuple[bpy.types.Object, str]]]:
+    x = mdl_path.read_bytes()
+    t = x.index(b" XET")
+    textures = [x[k : k + 260].split(b"\x00")[0].decode() for k in range(t + 16, t + 16 + u(x, t + 4), 260)]
+
+    mats: list[bpy.types.Material] = []
+    i = 60
+    for _ in range(u(x, 40)):
+        raw_mname = x[i : i + 64].split(b"\x00")[0].decode(errors="replace")
+        tex_idx = u(x, i + 424)
+        tex_name = textures[tex_idx] if tex_idx < len(textures) else ""
+        mats.append(build_material(raw_mname, tex_name, prefix))
+        i += 16 + u(x, i - 12)
+
+    a = x.index(b"HMTA")
+    binds = {unpack(x, a + 36 + 32 * j, "H")[0]: unpack(x, a + 38 + 32 * j, "HH") for j in range(u(x, a + 8))}
+
+    scene = bpy.context.scene
+    nodes: list[bpy.types.Object] = []
+    node_names: list[str] = []
+    mdl_fname = mdl_path.name
+    for row in csv_rows:
+        if row[0] != mdl_fname:
+            continue
+        nname = row[2] or "root"
+        o = bpy.data.objects.new(f"{prefix}_{nname}", None)
+        scene.collection.objects.link(o)
+        o.empty_display_size = 0.1
+        o.rotation_mode = "QUATERNION"
+        o.location = list(map(float, row[11:14]))
+        o.rotation_quaternion = list(map(float, [row[10]] + row[7:10]))
+        o.scale = list(map(float, row[14:17]))
+        if int(row[3]) >= 0:
+            o.parent = nodes[int(row[3])]
+        nodes.append(o)
+        node_names.append(nname)
+
+    mesh_entries: list[tuple[bpy.types.Object, str]] = []
+    i = x.index(b"2HMG")
+    cnt = u(x, i + 8)
+    i += 16
+    for j in range(cnt):
+        m_idx, b_idx = binds[j]
+        p = i + 96
+        part_name = x[i + 16 : i + 48].split(b"\x00")[0].decode(errors="replace")
+        for _ in range(u(x, i + 8)):
+            h = p + 16
+            nv, nf = unpack(x, h + 6, "IH")
+            f_off = h + unpack(x, h + 18, "H")[0]
+            v_off = h + unpack(x, h + 26, "H")[0]
+            indices = unpack(x, f_off, f"{nf}H")
+            nv_actual = 1 + max(indices)
+            verts = [unpack(x, v_off + l * 28, "3f") for l in range(nv_actual)]
+            uv = [unpack(x, v_off + l * 28 + 24, "2e") for l in range(nv_actual)]
+            faces = [indices[l : l + 3] for l in range(0, nf - 2, 3)]
+
+            mesh = bpy.data.meshes.new(f"{prefix}_{part_name}")
+            mesh.from_pydata(verts, [], faces)
+            mesh.update()
+            normals = []
+            for l in range(nv_actual):
+                bits = u(x, v_off + l * 28 + 12)
+                direction = Vector(
+                    [(((bits >> shift) + sign) % (sign * 2) - sign) / (sign - 1) for shift, sign in [(0, 1024), (11, 1024), (22, 512)]]
+                )
+                normals.append(direction.normalized() if direction.length > 1e-6 else Vector((0, 0, 1)))
+            for poly in mesh.polygons:
+                poly.use_smooth = True
+            mesh.normals_split_custom_set_from_vertices(normals)
+            uv_layer = mesh.uv_layers.new()
+            for loop in mesh.loops:
+                u1, u2 = uv[loop.vertex_index]
+                uv_layer.data[loop.index].uv = (u1, 1.0 - u2)
+
+            ob = bpy.data.objects.new(mesh.name, mesh)
+            scene.collection.objects.link(ob)
+            ob.parent = nodes[b_idx]
+            mesh.materials.append(mats[m_idx])
+            mesh_entries.append((ob, node_names[b_idx]))
+            p += 16 + u(x, p + 4)
+        i += 16 + u(x, i + 4)
+
+    return nodes, mesh_entries
+
+
+def world_bbox(objs: list[bpy.types.Object]) -> tuple[Vector, Vector]:
+    xs, ys, zs = [], [], []
+    for o in objs:
+        for c in o.bound_box:
+            p = o.matrix_world @ Vector(c)
+            xs.append(p.x)
+            ys.append(p.y)
+            zs.append(p.z)
+    return Vector((min(xs), min(ys), min(zs))), Vector((max(xs), max(ys), max(zs)))
+
+
+def render_four_view_preview(mesh_obj: bpy.types.Object, out_path: Path) -> None:
+    """Render a crisp 2x2 studio preview (Top, Oblique Hero, Front, Side) using Cycles CPU."""
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 48
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x = 1200
+    scene.render.resolution_y = 800
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+
+    # Bright studio world
+    world = bpy.data.worlds.new("StudioWorld")
+    scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    bg.inputs["Color"].default_value = (0.09, 0.11, 0.15, 1.0)
+    bg.inputs["Strength"].default_value = 1.15
+
+    # Studio 3-point lighting
+    mn, mx = world_bbox([mesh_obj])
+    center = (mn + mx) * 0.5
+    extent = max(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)
+
+    def add_area_light(name: str, loc: Vector, energy: float, size: float, color=(1.0, 1.0, 1.0)):
+        ld = bpy.data.lights.new(name, type="AREA")
+        ld.energy = energy
+        ld.size = size
+        ld.color = color
+        lo = bpy.data.objects.new(name, ld)
+        scene.collection.objects.link(lo)
+        lo.location = loc
+        lo.rotation_euler = (center - loc).to_track_quat("-Z", "Y").to_euler()
+
+    add_area_light("KeyLight", center + Vector((extent * 0.9, -extent * 0.8, extent * 1.1)), 2.6e7, extent * 0.9, (1.0, 0.98, 0.95))
+    add_area_light("FillLight", center + Vector((-extent * 0.8, extent * 0.9, extent * 0.7)), 1.2e7, extent * 1.2, (0.88, 0.94, 1.0))
+    add_area_light("RimLight", center + Vector((-extent * 1.1, -extent * 0.2, extent * 0.5)), 6.0e6, extent * 0.7, (0.95, 0.97, 1.0))
+    add_area_light("BottomFill", center + Vector((0.0, 0.0, -extent * 0.9)), 4.0e6, extent * 1.2, (0.85, 0.88, 0.95))
+
+    cam_data = bpy.data.cameras.new("PreviewCam")
+    cam_data.type = "ORTHO"
+    cam_data.clip_start = 10.0
+    cam_data.clip_end = extent * 20.0
+    cam = bpy.data.objects.new("PreviewCam", cam_data)
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+
+    dist = extent * 2.5
+    views = [
+        ("top", Vector((0.0, 0.0, 1.0)), Vector((1.0, 0.0, 0.0)), extent * 1.72),
+        ("oblique", Vector((0.72, -0.62, 0.42)).normalized(), Vector((0.0, 0.0, 1.0)), extent * 1.18),
+        ("front", Vector((1.0, 0.0, 0.06)).normalized(), Vector((0.0, 0.0, 1.0)), extent * 0.98),
+        ("side", Vector((0.0, -1.0, 0.03)).normalized(), Vector((0.0, 0.0, 1.0)), extent * 1.22),
+    ]
+
+    tmp_imgs = []
+    for tag, dvec, up_vec, ortho in views:
+        cam.location = center + dvec * dist
+        forward = (center - cam.location).normalized()
+        right = forward.cross(up_vec).normalized()
+        true_up = right.cross(forward).normalized()
+        rot_mat = Matrix((right, true_up, -forward)).transposed().to_4x4()
+        cam.matrix_world = Matrix.Translation(cam.location) @ rot_mat
+        cam_data.ortho_scale = ortho
+        tmp_p = OUT_DIR / f"_preview_{tag}.png"
+        scene.render.filepath = str(tmp_p)
+        bpy.ops.render.render(write_still=True)
+        tmp_imgs.append(tmp_p)
+
+    # Stitch 2x2 grid natively using Blender Image pixels (no Pillow needed)
+    loaded = [bpy.data.images.load(str(p)) for p in tmp_imgs]
+    w, h = loaded[0].size
+    grid = bpy.data.images.new("PreviewGrid", width=w * 2, height=h * 2, alpha=False)
+    arr_out = np.zeros((h * 2, w * 2, 4), dtype=np.float32)
+
+    # Blender images are bottom-up: row 1 (top) = top & oblique, row 0 (bottom) = front & side
+    placements = [(0, 1, 0), (1, 1, 1), (2, 0, 0), (3, 0, 1)]
+    for idx, row_i, col_i in placements:
+        px = np.array(loaded[idx].pixels[:], dtype=np.float32).reshape((h, w, 4))
+        arr_out[row_i * h : (row_i + 1) * h, col_i * w : (col_i + 1) * w, :] = px
+
+    # Draw subtle 2px divider lines
+    arr_out[h - 1 : h + 1, :, :3] = 0.25
+    arr_out[:, w - 1 : w + 1, :3] = 0.25
+    grid.pixels.foreach_set(arr_out.ravel())
+    grid.filepath_raw = str(out_path)
+    grid.file_format = "PNG"
+    grid.save()
+
+    for p in tmp_imgs:
+        p.unlink(missing_ok=True)
+    print(f"[PREVIEW] Saved 4-view render -> {out_path} ({w*2}x{h*2})")
+
+
+def main() -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    TEX_OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. Start from StageA rigged blend so we inherit the exact 55-bone AC8 S_PP0026_su47 Armature
+    bpy.ops.wm.open_mainfile(filepath=str(STAGEA_BLEND))
+    scene = bpy.context.scene
+
+    arm = bpy.data.objects["Armature"]
+    old_mesh = bpy.data.objects["SK_PP0026_su47"]
+    ref_mn, ref_mx = world_bbox([old_mesh])
+    ref_size = ref_mx - ref_mn
+    ref_center = (ref_mn + ref_mx) * 0.5
+    print(f"[REF] StageA SK_PP0026_su47: min={tuple(round(v,2) for v in ref_mn)} max={tuple(round(v,2) for v in ref_mx)} size={tuple(round(v,2) for v in ref_size)}")
+
+    # Remove old StageA mesh (keep exact Armature!)
+    bpy.data.objects.remove(old_mesh, do_unlink=True)
+    bpy.data.orphans_purge(do_recursive=True)
+
+    # 2. Load Macross 30 high-res gf_290.mdl + ventral we_290.mdl gunpod
+    csv_rows = list(csv.reader((RES_ROOT / "05_索引/模型节点与骨架.csv").open(encoding="utf-8-sig")))[1:]
+    gf_nodes, gf_meshes = read_mdl_objects(RES_ROOT / "01_原始资源/data/ms/290/gf_290.mdl", csv_rows, "gf290")
+
+    # Mount gunpod we_290.mdl onto r_buki_fix if present
+    buki_node = next((n for n in gf_nodes if n.name.endswith("_r_buki_fix")), None)
+    we_mdl = RES_ROOT / "01_原始资源/data/weapon/we_290.mdl"
+    we_meshes: list[tuple[bpy.types.Object, str]] = []
+    if buki_node is not None and we_mdl.exists():
+        we_nodes, we_meshes = read_mdl_objects(we_mdl, csv_rows, "we290")
+        we_nodes[0].parent = buki_node
+
+    # 3. Orient gf_290 to Blender Z-up, then check nose direction (+X forward, ±Y wingspan, +Z up)
+    gf_root = gf_nodes[0]
+    gf_root.rotation_mode = "QUATERNION"
+    gf_root.rotation_quaternion = Quaternion((1, 0, 0), math.pi / 2)
+    bpy.context.view_layer.update()
+
+    # Check nose_decal vs l_asi (foot nozzle) to guarantee nose points to +X
+    flight_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname not in GEAR_NODES] + [(ob, "mune") for (ob, _) in we_meshes]
+    gear_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname in GEAR_NODES]
+
+    nose_ob = next((ob for (ob, nn) in flight_entries if nn == "nose_decal"), None)
+    tail_ob = next((ob for (ob, nn) in flight_entries if nn == "l_asi"), None)
+    nose_pos = nose_ob.matrix_world.translation if nose_ob else Vector((0, 1, 0))
+    tail_pos = tail_ob.matrix_world.translation if tail_ob else Vector((0, -1, 0))
+    fwd = nose_pos - tail_pos
+    yaw_to_pos_x = -math.atan2(fwd.y, fwd.x)
+    gf_root.rotation_quaternion = Quaternion((0, 0, 1), yaw_to_pos_x) @ gf_root.rotation_quaternion
+    bpy.context.view_layer.update()
+
+    # Compute uniform scale & offset to match StageA / AC8 Su-47 donor fuselage length & center
+    raw_mn, raw_mx = world_bbox([ob for (ob, _) in flight_entries])
+    raw_size = raw_mx - raw_mn
+    scale_factor = ref_size.x / raw_size.x
+    gf_root.scale = (scale_factor, scale_factor, scale_factor)
+    bpy.context.view_layer.update()
+
+    scaled_mn, scaled_mx = world_bbox([ob for (ob, _) in flight_entries])
+    scaled_center = (scaled_mn + scaled_mx) * 0.5
+    # Align X nose tip to ref_mx.x, Y center to 0, Z center to ref_center.z
+    offset = Vector((ref_mx.x - scaled_mx.x, -scaled_center.y, ref_center.z - scaled_center.z))
+    gf_root.location += offset
+    bpy.context.view_layer.update()
+
+    fin_mn, fin_mx = world_bbox([ob for (ob, _) in flight_entries])
+    fin_size = fin_mx - fin_mn
+    print(f"[ALIGN] gf_290 aligned: scale={scale_factor:.3f}, min={tuple(round(v,2) for v in fin_mn)} max={tuple(round(v,2) for v in fin_mx)} size={tuple(round(v,2) for v in fin_size)}")
+
+    # 4. Bake world transforms and assign rigid AC8 bone vertex groups per part
+    joined_objs: list[bpy.types.Object] = []
+    bone_vert_counts: dict[str, int] = {}
+    for ob, nname in flight_entries:
+        mw = ob.matrix_world.copy()
+        ob.parent = None
+        ob.matrix_world = mw
+        # Apply transform to mesh data so world space == object local space
+        ob.data.transform(mw)
+        ob.matrix_world = Matrix.Identity(4)
+
+        bone_name = NODE_TO_AC8_BONE.get(nname, "BN_Body")
+        vg = ob.vertex_groups.new(name=bone_name)
+        all_v = list(range(len(ob.data.vertices)))
+        vg.add(all_v, 1.0, "REPLACE")
+        bone_vert_counts[bone_name] = bone_vert_counts.get(bone_name, 0) + len(all_v)
+        joined_objs.append(ob)
+
+    # Remove unused gear meshes & empty hierarchy nodes from in-flight scene
+    for ob, _ in gear_entries:
+        bpy.data.objects.remove(ob, do_unlink=True)
+    for o in list(bpy.data.objects):
+        if o.type == "EMPTY":
+            bpy.data.objects.remove(o, do_unlink=True)
+
+    # Join all flight parts into single SK_PP0026_su47 mesh
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in joined_objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = joined_objs[0]
+    bpy.ops.object.join()
+    sk_obj = bpy.context.view_layer.objects.active
+    sk_obj.name = "SK_PP0026_su47"
+    sk_obj.data.name = "SK_PP0026_su47"
+
+    # Ensure all 55 skeleton bones exist as vertex groups & bind Armature modifier
+    for b in arm.data.bones:
+        if b.name not in sk_obj.vertex_groups:
+            sk_obj.vertex_groups.new(name=b.name)
+    sk_obj.parent = arm
+    mod = sk_obj.modifiers.new(name="Armature", type="ARMATURE")
+    mod.object = arm
+
+    print(f"[RIG] SK_PP0026_su47 joined: verts={len(sk_obj.data.vertices)}, polys={len(sk_obj.data.polygons)}, mats={len(sk_obj.data.materials)}")
+    print(f"[RIG] Bone weights: {bone_vert_counts}")
+    print(f"[RIG] Materials: {[m.name for m in sk_obj.data.materials]}")
+
+    # 5. Export FBX (UE 5.4.4 compatible) & save packed .blend
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    sk_obj.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.export_scene.fbx(
+        filepath=str(OUT_FBX),
+        use_selection=True,
+        object_types={"ARMATURE", "MESH"},
+        add_leaf_bones=False,
+        bake_anim=False,
+        mesh_smooth_type="FACE",
+        axis_forward="X",
+        axis_up="Z",
+        global_scale=1.0,
+        apply_unit_scale=False,
+    )
+    print(f"[FBX] Exported -> {OUT_FBX} ({OUT_FBX.stat().st_size} B)")
+
+    bpy.ops.file.pack_all()
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
+    print(f"[BLEND] Saved -> {OUT_BLEND} ({OUT_BLEND.stat().st_size} B)")
+
+    # 6. Render 4-view studio preview
+    render_four_view_preview(sk_obj, PREVIEW_OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

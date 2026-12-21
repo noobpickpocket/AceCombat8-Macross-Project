@@ -150,9 +150,12 @@ def main() -> int:
     body_ref = eal.load_asset(BODY_REF_MI_PATH)
 
     body_parent = body_ref.get_editor_property("parent") if body_ref else mp_gear
-    decal_parent = create_m30_decal_master()
-    decal_tex_param = "DecalTex"
-    unreal.log(f"[M30-UE5] Ref parents: body={body_parent.get_path_name()}, decal={decal_parent.get_path_name()}")
+    # Never cook a custom UE 5.4.4 UMaterial (incompatible with AC8 5.4.3-0+UE5-Live GlobalShaderMap -> renders flat grey).
+    # Delete stale custom M_YF29_M30_Decal if present, and keep all MIs on native AC8 MP_Gear (skin-immune).
+    stale_decal_master = f"{UE_MAT_DIR}/M_YF29_M30_Decal"
+    if eal.does_asset_exist(stale_decal_master):
+        eal.delete_asset(stale_decal_master)
+    unreal.log(f"[M30-UE5] Ref parent: body={body_parent.get_path_name()}")
 
     # 2. Import all exported M30 PNG textures
     tex_map: dict[str, unreal.Texture2D] = {}
@@ -194,11 +197,11 @@ def main() -> int:
         "MI_YF29_M30_BodyLight": create_or_update_mi("MI_YF29_M30_BodyLight", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_CanopyInner": create_or_update_mi("MI_YF29_M30_CanopyInner", body_parent, {"Basecolor": t_canopy_in, "Livemap": t_body_mro}),
         "MI_YF29_M30_Canopy": canopy_mi,
-        "MI_YF29_M30_Decal_WingR": create_or_update_mi("MI_YF29_M30_Decal_WingR", decal_parent, {decal_tex_param: t_decal_wr}),
-        "MI_YF29_M30_Decal_WingL": create_or_update_mi("MI_YF29_M30_Decal_WingL", decal_parent, {decal_tex_param: t_decal_wl}),
-        "MI_YF29_M30_NoseLight": create_or_update_mi("MI_YF29_M30_NoseLight", decal_parent, {decal_tex_param: t_nose_light}),
-        "MI_YF29_M30_Decal_Leg": create_or_update_mi("MI_YF29_M30_Decal_Leg", decal_parent, {decal_tex_param: t_decal_leg}),
-        "MI_YF29_M30_Decal_Tail": create_or_update_mi("MI_YF29_M30_Decal_Tail", decal_parent, {decal_tex_param: t_decal_tail}),
+        "MI_YF29_M30_Decal_WingR": create_or_update_mi("MI_YF29_M30_Decal_WingR", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_Decal_WingL": create_or_update_mi("MI_YF29_M30_Decal_WingL", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_NoseLight": create_or_update_mi("MI_YF29_M30_NoseLight", body_parent, {"Basecolor": t_nose_light, "Livemap": t_body_mro}),
+        "MI_YF29_M30_Decal_Leg": create_or_update_mi("MI_YF29_M30_Decal_Leg", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
+        "MI_YF29_M30_Decal_Tail": create_or_update_mi("MI_YF29_M30_Decal_Tail", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_we290_cgfxShader1": create_or_update_mi("MI_YF29_M30_we290_cgfxShader1", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_we290_cgfxShader2": create_or_update_mi("MI_YF29_M30_we290_cgfxShader2", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_GearTire": create_or_update_mi("MI_YF29_M30_GearTire", body_parent, {"Basecolor": t_tire, "Normalmap": t_tire_n, "Livemap": t_gear_tire_mro}),

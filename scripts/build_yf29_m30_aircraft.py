@@ -513,16 +513,20 @@ def main() -> int:
     joined_objs: list[bpy.types.Object] = []
     bone_vert_counts: dict[str, int] = {}
     for ob, nname in flight_entries:
+        # Skip PS3 alpha-overlay decal quads (Decal_WingL/R, Decal_Tail, Decal_Leg):
+        # AC8's MP_Aircraft_Decal gets overwritten by the vanilla Su-47 emblem system,
+        # while custom UE 5.4.4 UMaterials fall back to flat grey in AC8 5.4.3-0+UE5-Live.
+        # Skipping these overlay quads reveals the crisp red/white/black gb290_00 PBR skin cleanly.
+        mat_names = [m.name for m in ob.data.materials if m is not None]
+        if any("Decal_" in mn for mn in mat_names):
+            bpy.data.objects.remove(ob, do_unlink=True)
+            continue
+
         mw = ob.matrix_world.copy()
         ob.parent = None
         ob.matrix_world = mw
         # Apply transform to mesh data so world space == object local space
         ob.data.transform(mw)
-        # Push thin decal cards +0.25 cm along vertex normals to eliminate Z-fighting flicker in UE5
-        if "decal" in nname.lower():
-            for v in ob.data.vertices:
-                v.co += v.normal * 0.25
-            ob.data.update()
         ob.matrix_world = Matrix.Identity(4)
 
         bone_name = NODE_TO_AC8_BONE.get(nname, "BN_Body")

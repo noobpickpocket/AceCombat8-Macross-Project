@@ -768,53 +768,112 @@ local function hide_yf29_prelaunch_mounts(plane)
     end
 end
 
+local function is_weapon_obj_emlb(w)
+    if not is_valid(w) then
+        return false
+    end
+    local wid = safe_get(w, "WeaponID")
+    if wid == WID_EMLB then
+        return true
+    end
+    local fn = get_full_name(w)
+    return (fn:find("eml", 1, true) ~= nil) or (fn:find("EML", 1, true) ~= nil)
+end
+
 local function is_emlb_selected_on_plane(plane)
     local act = safe_get(plane, "PlayerWeaponActivator")
     if not is_valid(act) then
         return false
     end
-    local activeArr = safe_get(act, "ActiveWeapons")
-    if activeArr == nil then
-        return false
-    end
-    local foundEmlb = false
-    local dbgNames = {}
-    pcall(function()
-        activeArr:ForEach(function(_, elem)
-            local w = elem:get()
-            if is_valid(w) then
-                local wid = safe_get(w, "WeaponID")
-                local fn = get_full_name(w)
-                if not swp2ActiveLogDone then
-                    table.insert(dbgNames, string.format("%s(WID=%s)", fn, tostring(wid)))
-                end
-                if wid == WID_EMLB or fn:find("eml", 1, true) or fn:find("EML", 1, true) then
-                    foundEmlb = true
-                end
-            end
-        end)
-    end)
-    if (not swp2ActiveLogDone) and #dbgNames > 0 then
-        swp2ActiveLogDone = true
-        log("ActiveWeapons sample: " .. table.concat(dbgNames, " | "))
-    end
-    return foundEmlb
-end
 
-local function compute_emlb_muzzle_world(plane, barrelSpec)
-    local swp2 = safe_get(plane, "SWP2")
-    if is_valid(swp2) then
-        local okSock, pos = pcall(function()
-            if swp2:DoesSocketExist(FName(barrelSpec.sock)) then
-                return swp2:GetSocketLocation(FName(barrelSpec.sock))
+    -- 1. Check DummyPredictionWeapon (active while EMLB is selected to drive the EML reticle!)
+    local dummy = safe_get(act, "DummyPredictionWeapon")
+    if is_weapon_obj_emlb(dummy) then
+        return true
+    end
+
+    -- 2. Probe native UFunction weapon-selection getters on LivePlayerWeaponActivator
+    local getterNames = {
+        "GetCurrentWeapon",
+        "GetSelectedWeapon",
+        "GetActiveWeapon",
+        "GetCurrentSpecialWeapon",
+        "GetSelectedSpecialWeapon",
+    }
+    for _, gname in ipairs(getterNames) do
+        local ok, res = pcall(function()
+            local fn = act[gname]
+            if type(fn) == "function" then
+                return fn(act)
             end
             return nil
         end)
-        if okSock and pos ~= nil then
-            -- Ensure socket is at deployed height even if firing mid-animation
-            return { X = pos.X, Y = pos.Y, Z = pos.Z }
+        if ok and res ~= nil then
+            if type(res) == "number" then
+                if res == WID_EMLB then
+                    return true
+                end
+            elseif is_weapon_obj_emlb(res) then
+                return true
+            end
         end
     end
+
+    -- 3. Check WeaponID-returning getters
+    local idGetters = { "GetCurrentWeaponID", "GetSelectedWeaponID", "GetCurrentSpWeaponID", "GetSelectedSpWeaponID" }
+    for _, gname in ipairs(idGetters) do
+        local ok, res = pcall(function()
+            local fn = act[gname]
+            if type(fn) == "function" then
+                return fn(act)
+            end
+            return nil
+        end)
+        if ok and res == WID_EMLB then
+            return true
+        end
+    end
+
+    -- 4. One-time diagnostic dump of DummyPredictionWeapon & LivePlayerWeaponActivator weapon functions
+    if not swp2ActiveLogDone then
+        swp2ActiveLogDone = true
+        local dummyStr = is_valid(dummy) and (get_full_name(dummy) .. "(WID=" .. tostring(safe_get(dummy, "WeaponID")) .. ")") or tostring(dummy)
+        local fnList = {}
+        pcall(function()
+            local cls = act:GetClass()
+            if is_valid(cls) then
+                cls:ForEachFunction(function(fn)
+                    local fnName = get_full_name(fn)
+                    if fnName:find("Weapon", 1, true) or fnName:find("Select", 1, true) or fnName:find("Current", 1, true) or fnName:find("Active", 1, true) then
+                        table.insert(fnList, fnName:match("([^:%.]+)$") or fnName)
+                    end
+                end)
+            end
+        end)
+        log(string.format("EMLB Detect Probe: DummyPredictionWeapon=%s | ActivatorFuncs={%s}", dummyStr, table.concat(fnList, ", ")))
+    end
+
+    -- 5. Fallback: check ActiveWeapons (in-flight EMLB beams)
+    local activeArr = safe_get(act, "ActiveWeapons")
+    if activeArr ~= nil then
+        local foundEmlb = false
+        pcall(function()
+            activeArr:ForEach(function(_, elem)
+                if is_weapon_obj_emlb(elem:get()) then
+                    foundEmlb = true
+                end
+            end)
+        end)
+        if foundEmlb then
+            return true
+        end
+    end
+    return false
+end
+
+local function compute_emlb_muzzle_world(plane, barrelSpec)
+    -- Always compute the DEPLOYED dorsal twin barrel world position relative to the aircraft
+    -- (never use SWP2:GetSocketLocation while SWP2 may still be mid-rise from SWP2_STOW_Z!).
     local okTf, loc, fwd, rgt, up = pcall(function()
         return plane:K2_GetActorLocation(), plane:GetActorForwardVector(), plane:GetActorRightVector(), plane:GetActorUpVector()
     end)

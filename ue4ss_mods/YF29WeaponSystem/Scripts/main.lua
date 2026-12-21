@@ -854,102 +854,51 @@ local function is_live_runtime_widget(w)
         return false
     end
     local fn = get_full_name(w)
-    -- Reject Blueprint CDOs & Blueprint asset WidgetTree templates (/Game/Blueprints/...),
-    -- while accepting live runtime instances (Transient.* or /Game/Maps/...).
-    if fn == "" or fn:find("Default__", 1, true) or fn:find("/Game/Blueprints/", 1, true) then
+    if fn == "" or fn:find("Default__", 1, true) then
         return false
     end
-    return true
-end
-
-local function find_cursor_widgets_in_tree(ps)
-    local tree = safe_get(ps, "WidgetTree")
-    if not is_valid(tree) then
-        return nil, nil, nil
-    end
-    local s0, s1, s2 = nil, nil, nil
-    pcall(function()
-        s0 = tree:FindWidget(FName("NormalWeaponSel"))
-        s1 = tree:FindWidget(FName("SpecialWeaponSel"))
-        s2 = tree:FindWidget(FName("SpecialWeaponSel2"))
-    end)
-    if is_valid(s0) or is_valid(s1) or is_valid(s2) then
-        return s0, s1, s2
-    end
-    -- Fallback: one-time scan of WidgetTree.AllWidgets (cached once per map, never polled!)
-    local allW = safe_get(tree, "AllWidgets")
-    if allW ~= nil then
-        pcall(function()
-            allW:ForEach(function(_, elem)
-                local w = elem:get()
-                if is_valid(w) then
-                    local fn = get_full_name(w)
-                    if fn:find("NormalWeaponSel", 1, true) then
-                        s0 = w
-                    elseif fn:find("SpecialWeaponSel2", 1, true) then
-                        s2 = w
-                    elseif fn:find("SpecialWeaponSel", 1, true) then
-                        s1 = w
-                    end
-                end
-            end)
-        end)
-    end
-    return s0, s1, s2
+    -- Exact proven AC8 runtime check (matches ReloadGauge): live UMG widgets live under /Engine/Transient or PersistentLevel
+    return (fn:find("/Engine/Transient", 1, true) ~= nil) or (fn:find("PersistentLevel", 1, true) ~= nil)
 end
 
 local function ensure_hud_cursor_widgets()
-    if is_valid(cachedSel1) or is_valid(cachedSel2) then
+    if is_live_runtime_widget(cachedSel1) or is_live_runtime_widget(cachedSel2) then
         return true
     end
+    cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
+    cachedPlayerStateWidget = nil
     local now = os.clock()
     if now < nextHudSearchClock then
         return false
     end
     nextHudSearchClock = now + 1.5
 
-    local function try_ps(w)
-        if not is_live_runtime_widget(w) then
-            return false
-        end
-        local s0, s1, s2 = find_cursor_widgets_in_tree(w)
-        if is_valid(s1) or is_valid(s2) then
-            cachedPlayerStateWidget = w
-            cachedSel0, cachedSel1, cachedSel2 = s0, s1, s2
-            return true
-        end
-        return false
-    end
-
-    -- 1. Live runtime instance of LivePlayerStateWidget
-    local ok1, list1 = pcall(FindAllOf, "LivePlayerStateWidget")
-    if ok1 and type(list1) == "table" then
-        for _, w in ipairs(list1) do
-            if try_ps(w) then
-                return true
-            end
-        end
-    end
-
-    -- 2. Fallback: live runtime WBP_HUD_Chronicle_MainFlight_000_C -> WidgetTree -> WBP_PlayerStateWidget
-    local ok2, huds = pcall(FindAllOf, "WBP_HUD_Chronicle_MainFlight_000_C")
-    if ok2 and type(huds) == "table" then
-        for _, h in ipairs(huds) do
-            if is_live_runtime_widget(h) then
-                local ps = safe_get(h, "WBP_PlayerStateWidget")
-                if not is_valid(ps) then
-                    local ht = safe_get(h, "WidgetTree")
-                    if is_valid(ht) then
-                        pcall(function()
-                            ps = ht:FindWidget(FName("WBP_PlayerStateWidget"))
-                        end)
+    -- Direct one-time TextBlock lookup (UWidgetTree::FindWidget is not a UFunction in UE5.4 AC8;
+    -- scanning FindAllOf("TextBlock") once per map for live WBP_PlayerStateWidget cursors is 100% reliable!).
+    local s0, s1, s2 = nil, nil, nil
+    local ok, list = pcall(FindAllOf, "TextBlock")
+    if ok and type(list) == "table" then
+        for _, tb in ipairs(list) do
+            if is_live_runtime_widget(tb) then
+                local fn = get_full_name(tb)
+                if fn:find("PlayerState", 1, true) or fn:find("WeaponSel", 1, true) then
+                    local leaf = fn:match("([^:%.]+)$") or ""
+                    if leaf == "NormalWeaponSel" then
+                        s0 = tb
+                    elseif leaf == "SpecialWeaponSel" then
+                        s1 = tb
+                    elseif leaf == "SpecialWeaponSel2" then
+                        s2 = tb
                     end
                 end
-                if try_ps(ps) then
-                    return true
-                end
             end
         end
+    end
+
+    if is_valid(s1) or is_valid(s2) then
+        cachedSel0, cachedSel1, cachedSel2 = s0, s1, s2
+        cachedPlayerStateWidget = s1 or s2
+        return true
     end
     return false
 end
@@ -1019,7 +968,20 @@ local function tick_swp2_deploy_animation()
         return
     end
     local now = os.clock()
-    if not is_valid(cachedYf29Plane) then
+    local planeOk = is_valid(cachedYf29Plane)
+    if planeOk then
+        local isCtrl = false
+        pcall(function()
+            isCtrl = (cachedYf29Plane:IsPlayerControlled() == true)
+        end)
+        if not isCtrl and now >= nextPlaneSearchClock then
+            nextPlaneSearchClock = now + 2.0
+            local better = find_live_yf29_plane()
+            if is_valid(better) then
+                cachedYf29Plane = better
+            end
+        end
+    else
         if now < nextPlaneSearchClock then
             return
         end
@@ -1306,12 +1268,20 @@ find_live_yf29_plane = function()
     if not (ok and type(planes) == "table") then
         return nil
     end
+    local fallback = nil
     for _, p in ipairs(planes) do
         if is_su47_player_plane(p) then
-            return p
+            local isCtrl = false
+            pcall(function()
+                isCtrl = (p:IsPlayerControlled() == true)
+            end)
+            if isCtrl then
+                return p
+            end
+            fallback = p
         end
     end
-    return nil
+    return fallback
 end
 
 local function handle_player_plane(plane, allowLoad)
@@ -1330,6 +1300,7 @@ local function handle_player_plane(plane, allowLoad)
         local wasActive = yf29Active
         yf29Active = true
         cachedYf29Plane = plane
+        swp2LastSelected = nil
 
         -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
         enable_yf29_weapon_profiles(allowLoad, not wasActive)
@@ -1457,4 +1428,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.11 (YF-29 Durandal: WidgetTree.FindWidget HUD Cursor EMLB Turret + Tuned Front Gear).")
+log("Loaded v2.12 (YF-29 Durandal: Direct Live TextBlock HUD Cursor EMLB Turret + Balanced Front Gear).")

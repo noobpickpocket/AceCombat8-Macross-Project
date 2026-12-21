@@ -29,11 +29,13 @@ local WID_HPAA = 14
 local WID_SAAM = 23
 local WID_TLS  = 28
 local WID_UGB  = 30
+local WID_IEWS = 41
+local WID_EMLB = 45
 
-local DESIRED_OWNED_SPWS = { WID_6AAM, WID_TLS, WID_8AGM }
-local DEFAULT_EQUIP_SPWS = { WID_6AAM, WID_TLS }
-local VALID_YF29_SPW_SET = { [WID_6AAM] = true, [WID_TLS] = true, [WID_8AGM] = true }
-local STALE_SU47_SPW_SET = { [WID_SAAM] = true, [WID_UGB] = true, [WID_HPAA] = true }
+local DESIRED_OWNED_SPWS = { WID_6AAM, WID_EMLB, WID_IEWS }
+local DEFAULT_EQUIP_SPWS = { WID_6AAM, WID_EMLB }
+local VALID_YF29_SPW_SET = { [WID_6AAM] = true, [WID_EMLB] = true, [WID_IEWS] = true }
+local STALE_SU47_SPW_SET = { [WID_SAAM] = true, [WID_UGB] = true, [WID_HPAA] = true, [WID_TLS] = true, [WID_8AGM] = true }
 
 local CLASS_PATHS = {
     su47    = "/Game/Blueprints/Vehicle/Player/Plane/PP0026_su47/BP_PlayerPlane_PP0026_su47.BP_PlayerPlane_PP0026_su47_C",
@@ -42,18 +44,20 @@ local CLASS_PATHS = {
     mslBase = "/Game/Blueprints/Weapons/MSL/Player/Msl/BP_plwp_msl_a0.BP_plwp_msl_a0_C",
     sp1     = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_r0.BP_plwp_6aam_r0_C",
     sp1Base = "/Game/Blueprints/Weapons/MSL/Player/6aam/BP_plwp_6aam_a0.BP_plwp_6aam_a0_C",
-    sp2     = "/Game/Blueprints/Weapons/Laser/Tls/Player/BP_plwp_tls_x0.BP_plwp_tls_x0_C",
-    sp3     = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
+    sp2     = "/Game/Blueprints/Weapons/EML/Player/BP_plwp_eml_x3.BP_plwp_eml_x3_C",
+    sp2Base = "/Game/Blueprints/Weapons/EML/Player/BP_plwp_eml_x0.BP_plwp_eml_x0_C",
+    sp3     = "/Game/Blueprints/Weapons/Electronic/IEWS/Player/BP_plwp_iews_x0.BP_plwp_iews_x0_C",
+    agmRef  = "/Game/Blueprints/Weapons/MSL/Player/8agm/BP_plwp_8agm_a0.BP_plwp_8agm_a0_C",
 }
 
 local MICRO_MISSILE_MESH_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model/SM_YF29_MicroMissile.SM_YF29_MicroMissile"
-local MISSILE_SWAP_KEYS = { "msl", "sp1", "sp3" }
-local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true, [WID_8AGM] = true }
+local MISSILE_SWAP_KEYS = { "msl", "sp1" }
+local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true }
 
 local SPW_SLOT_SPEC = {
     { index = 1, key = "sp1", wid = WID_6AAM },
-    { index = 2, key = "sp2", wid = WID_TLS  },
-    { index = 3, key = "sp3", wid = WID_8AGM },
+    { index = 2, key = "sp2", wid = WID_EMLB },
+    { index = 3, key = "sp3", wid = WID_IEWS },
 }
 
 -- Verified against AC8 C++ UProperty schema & vanilla CDO units (cm, cm/s, deg, sec)
@@ -143,42 +147,39 @@ local YF29_WEAPON_PROFILES = {
             LifeTime = 28.0,               -- extended fuel for long-range pursuit (vanilla 22.5 s)
         },
     },
-    [WID_TLS] = {
+    [WID_EMLB] = {
         classKey = "sp2",
-        checkProp = "SlipDamage",
+        extraClassKeys = { "sp2Base" },
+        checkProp = "damage",
         props = {
-            damage = 95.0,
-            SlipDamage = 55.0,             -- vanilla 18.0 / 0.4s -> ~305 DPS MDE heavy beam
-            DamageInterval = 0.18,
-            DamageStartDelay = 0.02,
-            WeaponWarmUpTime = 0.35,       -- vanilla 0.95 s
-            DamageDistance = 900000.0,     -- 9000 m
-            DamageRadiusCampaign = 2600.0, -- 26 m beam envelope
-            LifeTime = 8.5,
-            LoadTime = 6.5,                -- vanilla 13.0 s
+            -- YF-29 Dorsal Deployed Twin Heavy Quantum Beam Cannon (X-40 EMLB dual-barrel burst)
+            damage = 125.0,
+            LoadTime = 5.5,                -- vanilla 10.5 s -> 5.5 s
+            MaxLoadedCount = 2,            -- dual dorsal barrels SOC_Swp_2001 & SOC_Swp_2002
+            bBurstShot = true,
+            BurstShotCount = 2,            -- twin synchronized EMLB quantum beams per trigger pull
+            bFireAllInOneShot = true,
+            bReloadOnFire = false,
+            bReloadAfterAllFired = true,
+            bCanUseSameSlot = true,
+            SpeedInitial = 1111111.125,    -- 40,000 km/h instant quantum beam
+            RayCastRadius = 600.0,         -- 6.0 m beam hit envelope (vanilla 4.0 m)
+            EffectiveTime = 1.15,
+            LifeTime = 2.8,
+            TrailTime = 1.6,
+            AntiShipDamageRate = 2.2,
         },
     },
-    [WID_8AGM] = {
+    [WID_IEWS] = {
         classKey = "sp3",
-        checkProp = "MaxRotationAngle",
+        checkProp = "JammingEffectRangeMeter",
         props = {
-            damage = 130.0,
-            LoadTime = 6.0,                -- vanilla 26.5 s -> 6.0 s
-            LockonRange = 600000.0,        -- 6000 m
-            LockonAngle = 48.0,
-            bMultipleLockOn = true,
-            MultipleLockOnMaxNum = 2,
-            MaxHomingAngle = 160.0,
-            MaxRotationAngle = 125.0,      -- vanilla 60.0 deg/s
-            ReducedHomingDuration = 0.0,
-            ReducedHomingRotationAngle = 125.0,
-            bShouldDetonateOnMiss = false,
-            HomingForesightAmount = 0.55,
-            HomingDelayFromStart = 0.05,
-            SpeedMaximum = 175000.0,       -- 6300 km/h
-            Acceleration = 38889.0,        -- 1400 km/h/s
-            LifeTime = 20.0,               -- extended fuel (vanilla 9.0 s)
-            AntiShipDamageRate = 1.6,
+            -- YF-29 Fold-Wave Integrated Electronic Warfare System (IEWS)
+            SupportTimeCampaign = 30.0,    -- vanilla 26.0 s
+            JammingTimeCampaign = 30.0,    -- vanilla 26.0 s
+            JammingEffectRangeMeter = 5000.0, -- vanilla 3200 m -> 5.0 km Fold-Wave dome
+            LifeTime = 34.0,               -- vanilla 30.0 s
+            LoadTime = 24.0,               -- vanilla 42.0 s -> 24.0 s
         },
     },
 }
@@ -589,7 +590,7 @@ local function bind_weapon_activator(activator, sourceLabel, allowLoad)
     end)
 
     if ok and changed then
-        log(string.format("Bound SpecialWeaponConfigs[1..3] -> 6AAM / TLS / 8AGM on %s", sourceLabel))
+        log(string.format("Bound SpecialWeaponConfigs[1..3] -> 6AAM / EMLB / IEWS on %s", sourceLabel))
     end
     return ok
 end
@@ -727,8 +728,8 @@ local function hide_yf29_prelaunch_mounts(plane)
     if not is_valid(plane) then
         return
     end
-    -- Hide Su-47 SWP1..SWP6 pylon/bay components & LandingGearOffMesh so zero vanilla boxes float in flight!
-    local hideNames = { "SWP1", "SWP2", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOffMesh", "RefuelOnMesh" }
+    -- Keep SWP2 visible (deployed dorsal twin quantum beam cannon SM_PP0026_su47_SWP2); hide unused Su-47 pylons & GearOff
+    local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOffMesh", "RefuelOnMesh" }
     for _, cname in ipairs(hideNames) do
         local comp = safe_get(plane, cname)
         if is_valid(comp) then
@@ -743,7 +744,7 @@ end
 local function sync_6aam_air_ground_collision_cdo(allowLoad)
     -- Ensure 6AAM CDOs include all Air + Ground + Anti-Ship collision query channels from MSL & 8AGM
     local mslCdo = get_cdo_for_key("mslBase", allowLoad) or get_cdo_for_key("msl", allowLoad)
-    local agmCdo = get_cdo_for_key("sp3", allowLoad)
+    local agmCdo = get_cdo_for_key("agmRef", allowLoad)
     local mslTypes = is_valid(mslCdo) and read_tarray_ints(safe_get(mslCdo, "ObjectTypes")) or {}
     local agmTypes = is_valid(agmCdo) and read_tarray_ints(safe_get(agmCdo, "ObjectTypes")) or {}
     if #mslTypes == 0 and #agmTypes == 0 then
@@ -1056,4 +1057,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.1 (YF-29 Durandal: 12-Target Air+Ground Itano Circus Swarm [AC8 HUD-safe] + 3-Stack Multi-Lock + Fan Ripple + SM_YF29_MicroMissile).")
+log("Loaded v2.2 (YF-29 Durandal: SPW1=12-Lock 6AAM Swarm [3-Stack] + SPW2=Dorsal Twin EMLB Quantum Cannon + SPW3=IEWS Fold-Wave Jammer).")

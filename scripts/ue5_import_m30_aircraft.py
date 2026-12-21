@@ -6,6 +6,7 @@ Run via:
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -18,6 +19,8 @@ asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
 FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
+SWP2_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2.fbx"
+SWP2_SOCKETS_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "swp2_muzzle_sockets.json"
 
 UE_TEX_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_M30"
 UE_MAT_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_M30"
@@ -219,6 +222,66 @@ def main() -> int:
         raise RuntimeError(f"Failed to save {dest_asset}")
 
     unreal.log(f"[M30-UE5] SUCCESS imported {dest_asset} with {len(assigned)} slots: {assigned}")
+
+    # 5. Import deployed dorsal twin quantum beam cannon SM_PP0026_su47_SWP2 + twin muzzle sockets SOC_Swp_2001/2002
+    if SWP2_FBX_PATH.exists():
+        swp2_asset = f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2"
+        if eal.does_asset_exist(swp2_asset):
+            eal.delete_asset(swp2_asset)
+
+        sm_opts = unreal.FbxImportUI()
+        sm_opts.set_editor_property("automated_import_should_detect_type", False)
+        sm_opts.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
+        sm_opts.set_editor_property("import_mesh", True)
+        sm_opts.set_editor_property("import_as_skeletal", False)
+        sm_opts.set_editor_property("import_materials", False)
+        sm_opts.set_editor_property("import_textures", False)
+        sm_opts.set_editor_property("import_animations", False)
+        sm_imp = sm_opts.get_editor_property("static_mesh_import_data")
+        if sm_imp is not None:
+            sm_imp.set_editor_property("combine_meshes", True)
+            sm_imp.set_editor_property("auto_generate_collision", False)
+
+        sm_task = unreal.AssetImportTask()
+        sm_task.set_editor_property("filename", str(SWP2_FBX_PATH).replace("\\", "/"))
+        sm_task.set_editor_property("destination_path", UE_MODEL_DIR)
+        sm_task.set_editor_property("destination_name", "SM_PP0026_su47_SWP2")
+        sm_task.set_editor_property("replace_existing", True)
+        sm_task.set_editor_property("replace_existing_settings", True)
+        sm_task.set_editor_property("automated", True)
+        sm_task.set_editor_property("save", False)
+        sm_task.set_editor_property("options", sm_opts)
+        asset_tools.import_asset_tasks([sm_task])
+
+        swp2_mesh = eal.load_asset(swp2_asset)
+        if not isinstance(swp2_mesh, unreal.StaticMesh):
+            raise RuntimeError(f"Failed to import StaticMesh: {swp2_asset}")
+
+        # Assign MI_YF29_M30_Body to all material slots on dorsal twin cannon
+        sm_mats = list(swp2_mesh.get_editor_property("static_materials") or [])
+        for sm_mat in sm_mats:
+            sname = str(sm_mat.get_editor_property("material_slot_name"))
+            sm_mat.set_editor_property("material_interface", slot_to_mi.get(sname, slot_to_mi["MI_YF29_M30_Body"]))
+        swp2_mesh.set_editor_property("static_materials", sm_mats)
+
+        # Add twin muzzle sockets SOC_Swp_2001 (Left) & SOC_Swp_2002 (Right)
+        if SWP2_SOCKETS_PATH.exists():
+            sock_spec = json.loads(SWP2_SOCKETS_PATH.read_text(encoding="utf-8"))
+            for sname, sinfo in sock_spec.items():
+                loc = sinfo["location_cm"]
+                # Blender +Y (left) -> UE5 -Y (left)
+                sock = unreal.StaticMeshSocket(swp2_mesh)
+                sock.set_editor_property("socket_name", unreal.Name(sname))
+                sock.set_editor_property("relative_location", unreal.Vector(float(loc[0]), -float(loc[1]), float(loc[2])))
+                sock.set_editor_property("relative_rotation", unreal.Rotator(0.0, 0.0, 0.0))
+                sock.set_editor_property("relative_scale", unreal.Vector(1.0, 1.0, 1.0))
+                swp2_mesh.add_socket(sock)
+                unreal.log(f"[M30-UE5] Added SWP2 muzzle socket {sname} at ({loc[0]}, {-loc[1]}, {loc[2]})")
+
+        if not eal.save_loaded_asset(swp2_mesh, False):
+            raise RuntimeError(f"Failed to save {swp2_asset}")
+        unreal.log(f"[M30-UE5] SUCCESS imported deployed dorsal twin cannon {swp2_asset}")
+
     return 0
 
 

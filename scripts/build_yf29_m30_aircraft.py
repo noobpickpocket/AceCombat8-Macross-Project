@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import csv
+import json
 import math
 import shutil
 import struct
@@ -24,7 +25,26 @@ OUT_DIR = REPO_ROOT / "art_source" / "stageB_m30_model"
 TEX_OUT_DIR = OUT_DIR / "textures"
 OUT_BLEND = OUT_DIR / "YF29_M30_Rigged.blend"
 OUT_FBX = OUT_DIR / "SK_PP0026_su47.fbx"
+OUT_SWP2_FBX = OUT_DIR / "SM_PP0026_su47_SWP2.fbx"
+OUT_SWP2_SOCKETS = OUT_DIR / "swp2_muzzle_sockets.json"
 PREVIEW_OUT = REPO_ROOT / "yf29_m30_preview.png"
+CANNON_PREVIEW_OUT = REPO_ROOT / "yf29_m30_twincannon_preview.png"
+
+# Dorsal twin heavy quantum beam cannon nodes (moved to deployed SM_PP0026_su47_SWP2)
+DORSAL_CANNON_NODES = {
+    "se2",
+    "se3",
+    "se2_decal",
+    "se3_decal",
+    "l_can_huta",
+    "r_can_huta",
+    "l_can_huta2",
+    "r_can_huta2",
+    "l_can_naka",
+    "r_can_naka",
+    "l_cannon",
+    "r_cannon",
+}
 
 # Landing gear nodes excluded from in-flight SK_PP0026_su47 (handled by GearOn mesh)
 GEAR_NODES = {
@@ -400,7 +420,8 @@ def main() -> int:
     bpy.context.view_layer.update()
 
     # Check nose_decal vs l_asi (foot nozzle) to guarantee nose points to +X
-    flight_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname not in GEAR_NODES] + [(ob, "mune") for (ob, _) in we_meshes]
+    flight_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname not in GEAR_NODES and nname not in DORSAL_CANNON_NODES] + [(ob, "mune") for (ob, _) in we_meshes]
+    cannon_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname in DORSAL_CANNON_NODES]
     gear_entries = [(ob, nname) for (ob, nname) in gf_meshes if nname in GEAR_NODES]
 
     nose_ob = next((ob for (ob, nn) in flight_entries if nn == "nose_decal"), None)
@@ -408,7 +429,8 @@ def main() -> int:
     nose_pos = nose_ob.matrix_world.translation if nose_ob else Vector((0, 1, 0))
     tail_pos = tail_ob.matrix_world.translation if tail_ob else Vector((0, -1, 0))
     fwd = nose_pos - tail_pos
-    yaw_to_pos_x = -math.atan2(fwd.y, fwd.x)
+    # Snap strictly to exact 90-degree multiple so aircraft centerline is 0.0000 deg aligned to +X
+    yaw_to_pos_x = round(-math.atan2(fwd.y, fwd.x) / (math.pi / 2.0)) * (math.pi / 2.0)
     gf_root.rotation_quaternion = Quaternion((0, 0, 1), yaw_to_pos_x) @ gf_root.rotation_quaternion
     bpy.context.view_layer.update()
 
@@ -429,6 +451,66 @@ def main() -> int:
     fin_mn, fin_mx = world_bbox([ob for (ob, _) in flight_entries])
     fin_size = fin_mx - fin_mn
     print(f"[ALIGN] gf_290 aligned: scale={scale_factor:.3f}, min={tuple(round(v,2) for v in fin_mn)} max={tuple(round(v,2) for v in fin_mx)} size={tuple(round(v,2) for v in fin_size)}")
+
+    # 3B. Apply exact build_yf29_twin_cannon_06.py Fighter deployment pose (rise=78 deg, cowls slid, barrels extended +4.1, aimed dead-ahead)
+    node_by_short = {n.name[len("gf290_"):]: n for n in gf_nodes if n.name.startswith("gf290_")}
+    boom = node_by_short.get("se2")
+    rack = node_by_short.get("se3")
+    if boom is not None and rack is not None:
+        boom.rotation_mode = "XYZ"
+        rack.rotation_mode = "XYZ"
+        boom.rotation_euler.x = boom.rotation_euler.x + math.radians(78.0)
+        rack.delta_rotation_euler.x = -math.radians(78.0)
+        for side in ("l", "r"):
+            for part, dz in (("can_huta", -1.0), ("can_huta2", 0.38), ("cannon", 4.1)):
+                pn = node_by_short.get(f"{side}_{part}")
+                if pn is not None:
+                    pn.location.z = pn.location.z + dz
+        bpy.context.view_layer.update()
+
+    # Record exact deployed Left/Right muzzle world coordinates (AC8 cm, +X forward)
+    muzzle_sockets = {}
+    for sock_name, node_key in (("SOC_Swp_2001", "sub_05_fix"), ("SOC_Swp_2002", "sub_06_fix")):
+        mn_node = node_by_short.get(node_key)
+        if mn_node is not None:
+            pos = mn_node.matrix_world.translation
+            muzzle_sockets[sock_name] = {
+                "location_cm": [round(float(pos.x), 3), round(float(pos.y), 3), round(float(pos.z), 3)],
+                "rotation_deg": [0.0, 0.0, 0.0],
+                "source_node": node_key,
+            }
+    OUT_SWP2_SOCKETS.write_text(json.dumps(muzzle_sockets, indent=2), encoding="utf-8")
+    print(f"[SWP2] Deployed twin cannon muzzle sockets -> {OUT_SWP2_SOCKETS}: {muzzle_sockets}")
+
+    # Bake & join deployed dorsal twin cannon into SM_PP0026_su47_SWP2
+    cannon_objs: list[bpy.types.Object] = []
+    for ob, _ in cannon_entries:
+        mw = ob.matrix_world.copy()
+        ob.parent = None
+        ob.matrix_world = mw
+        ob.data.transform(mw)
+        ob.matrix_world = Matrix.Identity(4)
+        cannon_objs.append(ob)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in cannon_objs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = cannon_objs[0]
+    bpy.ops.object.join()
+    swp2_obj = bpy.context.view_layer.objects.active
+    swp2_obj.name = "SM_PP0026_su47_SWP2"
+    swp2_obj.data.name = "SM_PP0026_su47_SWP2"
+    bpy.ops.export_scene.fbx(
+        filepath=str(OUT_SWP2_FBX),
+        use_selection=True,
+        object_types={"MESH"},
+        mesh_smooth_type="FACE",
+        axis_forward="X",
+        axis_up="Z",
+        global_scale=1.0,
+        apply_unit_scale=False,
+    )
+    print(f"[FBX] Exported deployed dorsal twin cannon -> {OUT_SWP2_FBX} ({OUT_SWP2_FBX.stat().st_size} B, verts={len(swp2_obj.data.vertices)})")
 
     # 4. Bake world transforms and assign rigid AC8 bone vertex groups per part
     joined_objs: list[bpy.types.Object] = []
@@ -500,8 +582,8 @@ def main() -> int:
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
     print(f"[BLEND] Saved -> {OUT_BLEND} ({OUT_BLEND.stat().st_size} B)")
 
-    # 6. Render 4-view studio preview
-    render_four_view_preview(sk_obj, PREVIEW_OUT)
+    # 6. Render 4-view studio preview (both SK_PP0026_su47 + deployed SM_PP0026_su47_SWP2 visible!)
+    render_four_view_preview(sk_obj, CANNON_PREVIEW_OUT)
     return 0
 
 

@@ -145,11 +145,11 @@ PRESETS: dict[str, TuningPreset] = {
         speed_graph7=3800.0,
         speed_graph8=4400.0,
         speed_graph9=5500.0,
-        sp_weapon_ids=("WID_6aam", "WID_tls", "WID_8agm"),
+        sp_weapon_ids=("WID_6aam", "WID_emlb", "WID_iews"),
         sp_weapon_loads=(
-            (240, 240, 240, 240),  # SPW1: 20-lock Air+Ground micro-missile swarm (12 full 20-missile salvos = 240)
-            (24, 16, 36, 24),      # SPW2: TLS dorsal MDE heavy beam cannon
-            (64, 40, 88, 56),      # SPW3: 8AGM multi-target A2G/anti-ship salvo
+            (240, 240, 240, 240),  # SPW1: 12-lock Air+Ground micro-missile swarm (20 full 12-missile salvos = 240)
+            (48, 36, 64, 48),      # SPW2: EMLB dorsal twin heavy quantum beam cannon (X-40 EMLB burst/twin salvo)
+            (12, 8, 16, 12),       # SPW3: IEWS Fold-Wave electronic warfare & jamming support
         ),
     ),
     "ace_balanced": TuningPreset(

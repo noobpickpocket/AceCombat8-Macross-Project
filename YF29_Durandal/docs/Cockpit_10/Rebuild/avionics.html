@@ -1,0 +1,79 @@
+<!doctype html><meta charset=utf-8><canvas id="p" width="2400" height="1024"></canvas><script>
+const c=p.getContext('2d'),pi=Math.PI,tau=2*pi;
+let seed=171;
+function rng(){seed=seed*16807%2147483647;return seed/2147483647}
+const pale='#ccf6ff',cyan='#5bcef7',mid='#5086a9',muted='#33536b',blue='#245774',green='#aaf790',gold='#ffb970',pink='#ff449a';
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function outline(x,y,w,h,f=mid,t=2){c.strokeStyle=f;c.lineWidth=t;c.strokeRect(x,y,w,h)}
+function line(x,y,X,Y,f,t=2){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=f;c.lineWidth=t;c.stroke()}
+function path(a,f,t=2,fill=false){c.beginPath();for(let [x,y] of a)c.lineTo(x,y);c.lineWidth=t;if(fill){c.closePath();c.fillStyle=f;c.fill()}else{c.strokeStyle=f;c.stroke()}}
+function txt(str,x,y,size=20,f=pale,align='left',style=0){c.textBaseline='middle';c.textAlign=align;c.fillStyle=f;c.font=(style?'bold ':'')+size+'px '+(style?'Arial':'Consolas, monospace');c.fillText(str,x,y)}
+function arc(x,y,r,f,w=2,a=0,b=tau){c.beginPath();c.arc(x,y,r,a,b);c.lineWidth=w;c.strokeStyle=f;c.stroke()}
+function disk(x,y,r,f){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=f;c.fill()}
+function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,'transparent');rect(x-r,y-r,r*2,r*2,g)}
+function grad(x,y,u,v,a,b){let g=c.createLinearGradient(x,y,u,v);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function grid(x,y,w,h,step=30){for(let i=step;i<w;i+=step)line(x+i,y,x+i,y+h,'#5bc4ff22',1.3);for(let j=step;j<h;j+=step)line(x,y+j,x+w,y+j,'#5bc4ff22',1.3)}
+function panel(x,y,w,h,head,s=''){rect(x,y,w,h,grad(x,y,x,y+h,'#0c2b41','#051423'));outline(x,y,w,h,'#5488a5',2);rect(x,y,w,38,'#134466');txt(head,x+14,y+20,21,pale,'left',1);txt(s,x+w-14,y+20,19,cyan,'right');grid(x,y+38,w,h-38,38)}
+function meter(x,y,r,v,title,num,color=cyan){
+ disk(x,y,r+8,'#07182b');arc(x,y,r+8,muted,3);arc(x,y,r-14,'#193a54',16,.74*pi,2.26*pi);
+ arc(x,y,r-14,color,13,.74*pi,(.74+v*1.52)*pi);
+ for(let i=0;i<=48;i++){let a=(.74+1.52*i/48)*pi;line(x+(r-1)*Math.cos(a),y+(r-1)*Math.sin(a),x+(r-(i%4?6:18))*Math.cos(a),y+(r-(i%4?6:18))*Math.sin(a),i/48<v?pale:mid,2)}
+ txt(title,x,y-18,r*.24,color,'center');txt(num,x,y+r*.24,r*.42,pale,'center',1);arc(x,y,r*.56,muted,2)
+}
+function waveform(x,y,w,h,i,col){
+ rect(x,y,w,h,grad(x,y,x,y+h,'#040e1f','#0c1832'));grid(x,y,w,h,31);
+ for(let k=0;k<17;k++){
+ let a=[];for(let u=0;u<w;u+=1.5){
+ let t=u/w,z=Math.sin(t*62+i*8+k*.065)*.16+Math.sin(t*19+i)*.14+Math.sin(t*134)*.12;
+ if(i>0)z=(.5+.48*Math.sin(41*t))*Math.sin(179*t+i)*.45+Math.sin(28*t)*.08;
+ a.push([x+u,y+h*(.5+(z*(.46+rng()*.51)+(rng()-.5)*.07)+.035*Math.sin(t*33+k*.3))])}
+ c.globalAlpha=k==0?.93:.12;c.shadowBlur=k==0?14:7;c.shadowColor=col;path(a,col,k==0?3:1.8);c.shadowBlur=0;c.globalAlpha=1}
+ line(x,y+h*.5,x+w,y+h*.5,col+'88',1.5);
+}
+function radar(x,y,r){
+ c.save();c.translate(x,y);
+ disk(0,0,r+25,'#01101e');disk(0,0,r+7,'#052137');glow(0,-45,r,'#14546b');
+ c.save();c.beginPath();c.arc(0,0,r-2,0,tau);c.clip();
+ for(let i=0;i<2;i++){let a=[];for(let j=0;j<400;j++){
+ let t=j/399,b=(i?1:-1);let X=b*(r*.53+54*Math.sin(t*13+6*i)+35*Math.sin(t*27)+15*Math.sin(t*88)+9*rng())
+ a.push([X,(2*t-1)*r])}a.push([(i?1:-1)*r,r],[(i?1:-1)*r,-r]);path(a,'#277d9233',1,true);path(a,'#51a6c95a',1.3)}
+ grid(-r,-r,r*2,r*2,r/8)
+ for(let i=0;i<50;i++){let a=-.69-.014*i;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,a-.015,a);c.lineTo(0,0);c.fillStyle='rgba(84,221,255,'+(.004*(50-i))+')';c.fill()}
+ c.restore();
+ for(let i=0;i<5;i++)arc(0,0,r*(1-i*.2),i?mid:cyan,i?1.6:4);
+ for(let i=0;i<24;i++){let a=i*tau/24;line(0,0,r*Math.cos(a),r*Math.sin(a),i%6?'#70cfee48':'#7ab8cc',i%6?1.4:2)}
+ for(let i=0;i<180;i++){let a=i*tau/180;let z=r+(i%5?7:18);line(r*Math.cos(a),r*Math.sin(a),z*Math.cos(a),z*Math.sin(a),i%15?mid:pale,2)}
+ for(let i=0;i<12;i++){let a=i*tau/12;txt(['N','03','06','E','12','15','S','21','24','W','30','33'][i],(r-31)*Math.sin(a),-(r-31)*Math.cos(a),21,i%3?cyan:pale,'center')}
+ line(-86,-r*.95,0,0,'#b4cc7166');line(86,-r*.95,0,0,'#b4cc7166')
+ arc(0,0,46,green,1.5);path([[-25,16],[0,-18],[25,16],[0,5],[-25,16]],green,4)
+ for(let [x,y,f,num] of [[.46,-.33,pink,'04'],[.37,-.5,pink,'02'],[-.53,-.17,cyan,'07'],[-.23,.47,cyan,'03'],[.27,.3,gold,'01']]){
+ x*=r;y*=r;glow(x,y,40,f+'bb');path([[x-12,y],[x,y-12],[x+12,y],[x,y+12],[x-12,y]],f,3);line(x,y-13,x+8,y-35,f,2);txt(num,x+19,y+9,16,f)}
+ c.restore()
+}
+function main(){
+ rect(0,0,2400,1024,grad(0,0,0,1024,'#102b3b','#030f1c'))
+ grid(0,0,2400,1024,64);line(130,66,2270,66,cyan,3)
+ txt('YF-29',333,40,30,pale,'left',1);txt('DURANDAL    /    FLIGHT CONTROL',470,39,22,cyan)
+ txt('F  01      NAV      LINK  04      INS   AUTO',1160,39,22,green,'center')
+ txt('SYS  NOMINAL    09:42:16',2030,39,23,pale,'right')
+ panel(319,88,363,804,'FLIGHT','ADC  01')
+ for(let i=0;i<3;i++){let y=176+i*127;txt(['AIRSPEED','ALTITUDE','HEADING'][i],340,y,20,cyan);txt(['KM/H','M','DEG'][i],653,y,18,mid,'right');txt(['1 248','3 720','082'][i],485,y+53,58,pale,'center',1);line(342,y+96,659,y+96,mid,2)}
+ for(let i=0;i<4;i++){let y=580+i*67;txt('ENG 0'+(i+1),340,y,19,pale);txt([92,93,89,90][i]+' %',650,y,20,cyan,'right');for(let j=0;j<34;j++)rect(342+j*9.3,y+19,6,15,j>[30,31,29,30][i]?muted:j<27?cyan:green)}
+ txt('A / B     STBY',345,864,21,gold)
+ panel(701,88,850,804,'TACTICAL  /  PLAN','RANGE   40 KM');
+ radar(1126,507,343);txt('TWS',723,158,21,green);txt('A/A',1518,158,21,cyan,'right');txt('NORM',724,851,20,cyan);txt('TRK   05',1529,850,20,pale,'right')
+ panel(1571,88,505,804,'ESM   /   SPECTRUM','RX  02')
+ for(let i=0;i<3;i++){let y=144+246*i;rect(1586,y,474,200,grad(1586,y,1586,y+200,'#12234b','#300d44'));waveform(1586,y+31,474,154,i,['#c661ff','#ff3394','#ff4b7b'][i]);txt(['01   WIDE   /   4.8 GHz','02   PULSE   /   36.6 kHz','03   WAVE   /   16.2 kHz'][i],1602,y+16,18,cyan)}
+ for(let i=0;i<2;i++){let x=i?2225:172;meter(x,367,108,i?.68:.76,i?'TEMP':'FUEL',i?'638':'76');meter(x,630,102,i?.99:.42,i?'LINK':'LOAD',i?'99':'1.2',i?green:cyan)}
+ for(let i=0;i<8;i++){let x=335+217*i;rect(x,918,210,60,i===2?'#257396':'#122c43');rect(x,918,210,4,i===2?pale:mid);txt(['FLIGHT','NAV','RADAR','ESM','MDE','COMM','SYS','DATA'][i],x+105,950,24,i===2?pale:cyan,'center',1)}
+}
+function strip(which){
+ p.width=1600;p.height=640;rect(0,0,1600,640,'#071421');
+ panel(12,12,1576,616,which?'WEAPON SYSTEM   /   MDE':'ENGINE MANAGEMENT   /   THRUST',which?'DUAL    •    STANDBY':'4    /    NOMINAL');
+ for(let i=0;i<4;i++){
+ let x=210+390*i;meter(x,262,147,[.93,.86,.72,.91][i],(which?['L PWR','R PWR','CHG','AUX']:['ENG 1','ENG 2','ENG 3','ENG 4'])[i],[93,86,72,91][i]+'%',i===2?gold:cyan);
+ waveform(x-161,443,322,130,i+1,which?pink:cyan)}
+}
+function save(id){for(let i=1;i<p.height;i+=5)rect(0,i,p.width,1,'#00061155');return p.toDataURL().split(',')[1]}
+main();window.imgs=[save()];strip(false);imgs.push(save());strip(true);imgs.push(save())
+</script>

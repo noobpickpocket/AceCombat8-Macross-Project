@@ -1,0 +1,2 @@
+# 此目录存放经 UAssetGUI（加载 .usmap）导出的纯文本 JSON 数据表修改稿与 UE4SS 脚本配置。
+# 注意：反序列化还原出的二进制 .uasset / .uexp 临时文件请放入 data_tables/staged_legacy/（已被 .gitignore 屏蔽，不进 Git）。

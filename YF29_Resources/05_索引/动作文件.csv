@@ -1,0 +1,367 @@
+﻿类别,动作文件,动作提示,依据,头部秒数,帧率绝对值,采样帧数,关节数,引用槽位数,路径,源路径
+特效,ef004_00.anm,,,0.0667,30.0,3,3,0,01_原始资源/data/effect/ef004_00.anm,data/effect/ef004_00.anm
+特效,ef006_00.anm,,,0.0667,30.0,3,3,0,01_原始资源/data/effect/ef006_00.anm,data/effect/ef006_00.anm
+特效,ef010_00.anm,,,0.0667,30.0,3,5,0,01_原始资源/data/effect/ef010_00.anm,data/effect/ef010_00.anm
+特效,ef012_00.anm,,,0.1,30.0,4,7,0,01_原始资源/data/effect/ef012_00.anm,data/effect/ef012_00.anm
+特效,ef020_00.anm,,,0.3333,30.0,11,4,0,01_原始资源/data/effect/ef020_00.anm,data/effect/ef020_00.anm
+特效,ef022_00.anm,,,0.0333,30.0,2,5,0,01_原始资源/data/effect/ef022_00.anm,data/effect/ef022_00.anm
+特效,ef068_00.anm,,,0.1333,30.0,5,3,0,01_原始资源/data/effect/ef068_00.anm,data/effect/ef068_00.anm
+特效,ef069_00.anm,,,0.1333,30.0,5,3,0,01_原始资源/data/effect/ef069_00.anm,data/effect/ef069_00.anm
+特效,ef113_00.anm,,,0.0667,30.0,3,4,0,01_原始资源/data/effect/ef113_00.anm,data/effect/ef113_00.anm
+特效,ef300_00.anm,,,0.0667,30.0,3,5,0,01_原始资源/data/effect/ef300_00.anm,data/effect/ef300_00.anm
+特效,ef303_00.anm,,,0.3333,30.0,11,4,0,01_原始资源/data/effect/ef303_00.anm,data/effect/ef303_00.anm
+特效,ef304_00.anm,,,0.0333,30.0,2,5,0,01_原始资源/data/effect/ef304_00.anm,data/effect/ef304_00.anm
+特效,ef306_00.anm,,,0.0667,30.0,3,6,0,01_原始资源/data/effect/ef306_00.anm,data/effect/ef306_00.anm
+特效,ef320_00.anm,,,0.0667,30.0,3,4,0,01_原始资源/data/effect/ef320_00.anm,data/effect/ef320_00.anm
+特效,ef323_00.anm,,,0.0667,30.0,3,4,0,01_原始资源/data/effect/ef323_00.anm,data/effect/ef323_00.anm
+特效,ef340_00.anm,,,0.0667,30.0,3,6,0,01_原始资源/data/effect/ef340_00.anm,data/effect/ef340_00.anm
+特效,ef341_00.anm,,,0.0667,30.0,3,4,0,01_原始资源/data/effect/ef341_00.anm,data/effect/ef341_00.anm
+人形 B,gb290_04.anm,,,0.0667,30.0,3,110,0,01_原始资源/data/ms/290/gb290_04.anm,data/ms/290/gb290_04.anm
+战机 F,gf290_00.anm,,,1.9583,0.511,1,104,6,01_原始资源/data/ms/290/gf290_00.anm,data/ms/290/gf290_00.anm
+战机 F,gf290_01.anm,,,0.0667,30.0,3,102,0,01_原始资源/data/ms/290/gf290_01.anm,data/ms/290/gf290_01.anm
+战机 F,gf290_10.anm,,,1.9583,0.511,1,104,6,01_原始资源/data/ms/290/gf290_10.anm,data/ms/290/gf290_10.anm
+战机 F,gf290_11.anm,,,1.3333,30.0,41,102,0,01_原始资源/data/ms/290/gf290_11.anm,data/ms/290/gf290_11.anm
+战机 F,gf290_12.anm,,,1.3333,30.0,41,102,0,01_原始资源/data/ms/290/gf290_12.anm,data/ms/290/gf290_12.anm
+战机 F,gf290_13.anm,,,42.0,30.0,1261,102,0,01_原始资源/data/ms/290/gf290_13.anm,data/ms/290/gf290_13.anm
+战机 F,gf290_14.anm,,,51.0,30.0,1531,102,0,01_原始资源/data/ms/290/gf290_14.anm,data/ms/290/gf290_14.anm
+中间形态 G,gg290_15.anm,,,0.0667,30.0,3,117,0,01_原始资源/data/ms/290/gg290_15.anm,data/ms/290/gg290_15.anm
+中间形态 G,gg290_40.anm,,,0.4,30.0,13,117,0,01_原始资源/data/ms/290/gg290_40.anm,data/ms/290/gg290_40.anm
+中间形态 G,gg290_41.anm,,,0.3333,30.0,11,117,0,01_原始资源/data/ms/290/gg290_41.anm,data/ms/290/gg290_41.anm
+中间形态 G,gg290_44.anm,,,0.3333,30.0,11,117,0,01_原始资源/data/ms/290/gg290_44.anm,data/ms/290/gg290_44.anm
+人形 B,mb290_00.anm,基础姿势,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_00.anm,data/ms/290/mb290_00.anm
+人形 B,mb290_01.anm,起跳前下蹲,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_01.anm,data/ms/290/mb290_01.anm
+人形 B,mb290_02.anm,跳跃,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_02.anm,data/ms/290/mb290_02.anm
+人形 B,mb290_03.anm,下落,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_03.anm,data/ms/290/mb290_03.anm
+人形 B,mb290_04.anm,地面 · 正面轻伤,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_04.anm,data/ms/290/mb290_04.anm
+人形 B,mb290_05.anm,地面 · 正面受击,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_05.anm,data/ms/290/mb290_05.anm
+人形 B,mb290_06.anm,地面 · 背面受击,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_06.anm,data/ms/290/mb290_06.anm
+人形 B,mb290_07.anm,地面 · 向前踏步,动作表原注,0.9333,30.0,29,130,6,01_原始资源/data/ms/290/mb290_07.anm,data/ms/290/mb290_07.anm
+人形 B,mb290_08.anm,地面 · 向后踏步,动作表原注,0.9333,30.0,29,130,6,01_原始资源/data/ms/290/mb290_08.anm,data/ms/290/mb290_08.anm
+人形 B,mb290_09.anm,地面 · 向左侧步,动作表原注,0.9333,30.0,29,130,6,01_原始资源/data/ms/290/mb290_09.anm,data/ms/290/mb290_09.anm
+人形 B,mb290_10.anm,地面 · 向右侧步,动作表原注,0.9333,30.0,29,130,6,01_原始资源/data/ms/290/mb290_10.anm,data/ms/290/mb290_10.anm
+人形 B,mb290_11.anm,地面 · 左转,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_11.anm,data/ms/290/mb290_11.anm
+人形 B,mb290_12.anm,地面 · 右转,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_12.anm,data/ms/290/mb290_12.anm
+人形 B,mb290_13.anm,地面 · 向前行走,动作表原注,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_13.anm,data/ms/290/mb290_13.anm
+人形 B,mb290_14.anm,地面 · 向后行走,动作表原注,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_14.anm,data/ms/290/mb290_14.anm
+人形 B,mb290_15.anm,地面 · 向左行走,动作表原注,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_15.anm,data/ms/290/mb290_15.anm
+人形 B,mb290_16.anm,地面 · 向右行走,动作表原注,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_16.anm,data/ms/290/mb290_16.anm
+人形 B,mb290_17.anm,地面 · 精确射击下蹲,动作表原注,1.0,1.0,1,130,6,01_原始资源/data/ms/290/mb290_17.anm,data/ms/290/mb290_17.anm
+人形 B,mb290_18.anm,地面 · 倒地开始,动作表原注,0.2,30.0,7,130,6,01_原始资源/data/ms/290/mb290_18.anm,data/ms/290/mb290_18.anm
+人形 B,mb290_19.anm,地面 · 倒地着陆,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_19.anm,data/ms/290/mb290_19.anm
+人形 B,mb290_20.anm,地面 · 倒地结束,动作表原注,0.8667,30.0,27,130,6,01_原始资源/data/ms/290/mb290_20.anm,data/ms/290/mb290_20.anm
+人形 B,mb290_21.anm,地面 · 起身,动作表原注,2.4333,30.0,74,130,6,01_原始资源/data/ms/290/mb290_21.anm,data/ms/290/mb290_21.anm
+人形 B,mb290_22.anm,地面 · 防御,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_22.anm,data/ms/290/mb290_22.anm
+人形 B,mb290_23.anm,地面 · 奔跑,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_23.anm,data/ms/290/mb290_23.anm
+人形 B,mb290_24.anm,地面 · 近战被弹开,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_24.anm,data/ms/290/mb290_24.anm
+人形 B,mb290_25.anm,地面 · 搬运物资,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_25.anm,data/ms/290/mb290_25.anm
+人形 B,mb290_26.anm,地面 · 防御击退,动作表原注,0.6667,30.0,21,130,6,01_原始资源/data/ms/290/mb290_26.anm,data/ms/290/mb290_26.anm
+人形 B,mb290_27.anm,空中 · 正面轻伤,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_27.anm,data/ms/290/mb290_27.anm
+人形 B,mb290_28.anm,空中 · 正面受击,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_28.anm,data/ms/290/mb290_28.anm
+人形 B,mb290_29.anm,空中 · 背面受击,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_29.anm,data/ms/290/mb290_29.anm
+人形 B,mb290_30.anm,空中 · 向前踏步,动作表原注,1.0667,30.0,33,130,6,01_原始资源/data/ms/290/mb290_30.anm,data/ms/290/mb290_30.anm
+人形 B,mb290_31.anm,空中 · 向后踏步,动作表原注,1.0667,30.0,33,130,6,01_原始资源/data/ms/290/mb290_31.anm,data/ms/290/mb290_31.anm
+人形 B,mb290_32.anm,空中 · 向左侧步,动作表原注,1.0667,30.0,33,130,6,01_原始资源/data/ms/290/mb290_32.anm,data/ms/290/mb290_32.anm
+人形 B,mb290_33.anm,空中 · 向右侧步,动作表原注,1.0667,30.0,33,130,6,01_原始资源/data/ms/290/mb290_33.anm,data/ms/290/mb290_33.anm
+人形 B,mb290_34.anm,空中 · 左转,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_34.anm,data/ms/290/mb290_34.anm
+人形 B,mb290_35.anm,空中 · 右转,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_35.anm,data/ms/290/mb290_35.anm
+人形 B,mb290_36.anm,空中 · 向前慢速悬浮,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_36.anm,data/ms/290/mb290_36.anm
+人形 B,mb290_37.anm,空中 · 向后慢速悬浮,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_37.anm,data/ms/290/mb290_37.anm
+人形 B,mb290_38.anm,空中 · 向左慢速悬浮,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_38.anm,data/ms/290/mb290_38.anm
+人形 B,mb290_39.anm,空中 · 向右慢速悬浮,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_39.anm,data/ms/290/mb290_39.anm
+人形 B,mb290_40.anm,空中 · 精确射击姿势,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_40.anm,data/ms/290/mb290_40.anm
+人形 B,mb290_41.anm,空中 · 倒地开始,动作表原注,0.3333,30.0,11,130,6,01_原始资源/data/ms/290/mb290_41.anm,data/ms/290/mb290_41.anm
+人形 B,mb290_42.anm,空中 · 倒地着陆,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_42.anm,data/ms/290/mb290_42.anm
+人形 B,mb290_43.anm,空中 · 倒地结束,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_43.anm,data/ms/290/mb290_43.anm
+人形 B,mb290_44.anm,空中 · 起身,动作表原注,1.8667,30.0,57,130,6,01_原始资源/data/ms/290/mb290_44.anm,data/ms/290/mb290_44.anm
+人形 B,mb290_45.anm,空中 · 防御,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_45.anm,data/ms/290/mb290_45.anm
+人形 B,mb290_46.anm,空中 · 移动与前倾飞行,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_46.anm,data/ms/290/mb290_46.anm
+人形 B,mb290_47.anm,变形后姿势,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_47.anm,data/ms/290/mb290_47.anm
+人形 B,mb290_48.anm,空中 · 近战被弹开,动作表原注,0.0333,30.0,1,130,6,01_原始资源/data/ms/290/mb290_48.anm,data/ms/290/mb290_48.anm
+人形 B,mb290_49.anm,空中 · 防御击退,动作表原注,0.6667,30.0,21,130,6,01_原始资源/data/ms/290/mb290_49.anm,data/ms/290/mb290_49.anm
+人形 B,mb290_50.anm,地面 · 着陆后下蹲,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_50.anm,data/ms/290/mb290_50.anm
+人形 B,mb290_51.anm,,,0.6667,30.0,21,130,6,01_原始资源/data/ms/290/mb290_51.anm,data/ms/290/mb290_51.anm
+人形 B,mb290_52.anm,,,2.0,30.0,61,110,0,01_原始资源/data/ms/290/mb290_52.anm,data/ms/290/mb290_52.anm
+人形 B,mb290_53.anm,,,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_53.anm,data/ms/290/mb290_53.anm
+人形 B,mb290_54.anm,,,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_54.anm,data/ms/290/mb290_54.anm
+人形 B,mb290_55.anm,,,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_55.anm,data/ms/290/mb290_55.anm
+人形 B,mb290_56.anm,地面 · 跨越高差,动作表原注,1.5333,30.0,47,130,6,01_原始资源/data/ms/290/mb290_56.anm,data/ms/290/mb290_56.anm
+人形 B,mb290_57.anm,从地面起跳,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_57.anm,data/ms/290/mb290_57.anm
+人形 B,mb290_58.anm,,,1.1667,30.0,36,130,6,01_原始资源/data/ms/290/mb290_58.anm,data/ms/290/mb290_58.anm
+人形 B,mb290_59.anm,,,1.8667,30.0,57,130,0,01_原始资源/data/ms/290/mb290_59.anm,data/ms/290/mb290_59.anm
+人形 B,mb290_60.anm,切换武器,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_60.anm,data/ms/290/mb290_60.anm
+人形 B,mb290_61.anm,导弹发射,动作表原注,1.0,30.0,31,130,6,01_原始资源/data/ms/290/mb290_61.anm,data/ms/290/mb290_61.anm
+人形 B,mb290_62.anm,基础姿势 / 基础悬浮（右） / 射击 · 待机,动作表原注,3.3333,30.0,101,130,60,01_原始资源/data/ms/290/mb290_62.anm,data/ms/290/mb290_62.anm
+人形 B,mb290_63.anm,射击 · 空中待机,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_63.anm,data/ms/290/mb290_63.anm
+人形 B,mb290_64.anm,射击 · 向前,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_64.anm,data/ms/290/mb290_64.anm
+人形 B,mb290_65.anm,射击 · 左后方,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_65.anm,data/ms/290/mb290_65.anm
+人形 B,mb290_66.anm,射击 · 向左,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_66.anm,data/ms/290/mb290_66.anm
+人形 B,mb290_67.anm,射击 · 向右,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_67.anm,data/ms/290/mb290_67.anm
+人形 B,mb290_68.anm,精确射击,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_68.anm,data/ms/290/mb290_68.anm
+人形 B,mb290_69.anm,换弹,动作表原注,2.0,30.0,61,130,6,01_原始资源/data/ms/290/mb290_69.anm,data/ms/290/mb290_69.anm
+人形 B,mb290_70.anm,格斗 · 待机,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_70.anm,data/ms/290/mb290_70.anm
+人形 B,mb290_71.anm,格斗 · 空中待机,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_71.anm,data/ms/290/mb290_71.anm
+人形 B,mb290_72.anm,格斗 · 蓄力攻击,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_72.anm,data/ms/290/mb290_72.anm
+人形 B,mb290_73.anm,格斗 · 空中蓄力攻击,动作表原注,4.0,30.0,121,130,6,01_原始资源/data/ms/290/mb290_73.anm,data/ms/290/mb290_73.anm
+人形 B,mb290_74.anm,格斗 · 普通攻击,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_74.anm,data/ms/290/mb290_74.anm
+人形 B,mb290_75.anm,格斗 · 空中普通攻击,动作表原注,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_75.anm,data/ms/290/mb290_75.anm
+人形 B,mb290_76.anm,格斗 · 蓄力,动作表原注,0.6667,30.0,21,130,6,01_原始资源/data/ms/290/mb290_76.anm,data/ms/290/mb290_76.anm
+人形 B,mb290_77.anm,格斗 · 奔跑,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_77.anm,data/ms/290/mb290_77.anm
+人形 B,mb290_78.anm,,,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_78.anm,data/ms/290/mb290_78.anm
+人形 B,mb290_79.anm,,,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_79.anm,data/ms/290/mb290_79.anm
+人形 B,mb290_80.anm,,,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_80.anm,data/ms/290/mb290_80.anm
+人形 B,mb290_81.anm,,,1.2,30.0,37,130,6,01_原始资源/data/ms/290/mb290_81.anm,data/ms/290/mb290_81.anm
+人形 B,mb290_82.anm,向前快走,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_82.anm,data/ms/290/mb290_82.anm
+人形 B,mb290_83.anm,向后快走,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_83.anm,data/ms/290/mb290_83.anm
+人形 B,mb290_84.anm,向左快走,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_84.anm,data/ms/290/mb290_84.anm
+人形 B,mb290_85.anm,向右快走,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_85.anm,data/ms/290/mb290_85.anm
+人形 B,mb290_86.anm,,,0.9333,30.0,29,130,6,01_原始资源/data/ms/290/mb290_86.anm,data/ms/290/mb290_86.anm
+人形 B,mb290_87.anm,坐姿,动作表原注,0.0333,30.0,2,130,6,01_原始资源/data/ms/290/mb290_87.anm,data/ms/290/mb290_87.anm
+人形 B,mb290_88.anm,麻痹 · 地面,动作表原注,1.6667,30.0,51,130,6,01_原始资源/data/ms/290/mb290_88.anm,data/ms/290/mb290_88.anm
+人形 B,mb290_89.anm,麻痹 · 空中,动作表原注,1.6667,30.0,51,130,6,01_原始资源/data/ms/290/mb290_89.anm,data/ms/290/mb290_89.anm
+人形 B,mb290_90.anm,射击 · 右后方,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_90.anm,data/ms/290/mb290_90.anm
+人形 B,mb290_91.anm,空中射击 · 向前,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_91.anm,data/ms/290/mb290_91.anm
+人形 B,mb290_92.anm,空中射击 · 左后方,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_92.anm,data/ms/290/mb290_92.anm
+人形 B,mb290_93.anm,空中射击 · 向左,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_93.anm,data/ms/290/mb290_93.anm
+人形 B,mb290_94.anm,空中射击 · 向右,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_94.anm,data/ms/290/mb290_94.anm
+人形 B,mb290_95.anm,空中射击 · 右后方,动作表原注,0.7333,30.0,23,130,6,01_原始资源/data/ms/290/mb290_95.anm,data/ms/290/mb290_95.anm
+人形 B,mb290_96.anm,跑步结束,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_96.anm,data/ms/290/mb290_96.anm
+人形 B,mb290_97.anm,180° 转身,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_97.anm,data/ms/290/mb290_97.anm
+人形 B,mb290_98.anm,反向 180° 转身,动作表原注,0.8,30.0,25,130,6,01_原始资源/data/ms/290/mb290_98.anm,data/ms/290/mb290_98.anm
+人形 B,mb290_a0.anm,,,0.6,30.0,19,130,0,01_原始资源/data/ms/290/mb290_a0.anm,data/ms/290/mb290_a0.anm
+人形 B,mb290_a1.anm,,,0.6667,30.0,21,130,0,01_原始资源/data/ms/290/mb290_a1.anm,data/ms/290/mb290_a1.anm
+人形 B,mb290_a2.anm,,,0.5,30.0,16,130,0,01_原始资源/data/ms/290/mb290_a2.anm,data/ms/290/mb290_a2.anm
+人形 B,mb290_a3.anm,格斗连击第4段,动作表原注,0.6,30.0,19,130,6,01_原始资源/data/ms/290/mb290_a3.anm,data/ms/290/mb290_a3.anm
+人形 B,mb290_a4.anm,格斗连击第5段,动作表原注,0.8667,30.0,27,130,6,01_原始资源/data/ms/290/mb290_a4.anm,data/ms/290/mb290_a4.anm
+人形 B,mb290_a5.anm,,,0.6,30.0,19,130,0,01_原始资源/data/ms/290/mb290_a5.anm,data/ms/290/mb290_a5.anm
+人形 B,mb290_a6.anm,,,0.5,30.0,16,130,0,01_原始资源/data/ms/290/mb290_a6.anm,data/ms/290/mb290_a6.anm
+人形 B,mb290_a7.anm,,,0.7,30.0,22,130,0,01_原始资源/data/ms/290/mb290_a7.anm,data/ms/290/mb290_a7.anm
+人形 B,mb290_a8.anm,,,0.6,30.0,19,130,0,01_原始资源/data/ms/290/mb290_a8.anm,data/ms/290/mb290_a8.anm
+人形 B,mb290_a9.anm,倒地格斗,动作表原注,1.2667,30.0,39,130,6,01_原始资源/data/ms/290/mb290_a9.anm,data/ms/290/mb290_a9.anm
+人形 B,mb290_b0.anm,,,1.3333,30.0,41,130,6,01_原始资源/data/ms/290/mb290_b0.anm,data/ms/290/mb290_b0.anm
+人形 B,mb290_b1.anm,,,1.3333,30.0,41,130,6,01_原始资源/data/ms/290/mb290_b1.anm,data/ms/290/mb290_b1.anm
+人形 B,mb290_c0.anm,,,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_c0.anm,data/ms/290/mb290_c0.anm
+人形 B,mb290_c1.anm,,,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_c1.anm,data/ms/290/mb290_c1.anm
+人形 B,mb290_c2.anm,,,3.3333,30.0,101,130,6,01_原始资源/data/ms/290/mb290_c2.anm,data/ms/290/mb290_c2.anm
+人形 B,mb290_full_addpack.anm,全装背包,文件名推断,1.3333,30.0,41,130,8,01_原始资源/data/ms/290/mb290_full_addpack.anm,data/ms/290/mb290_full_addpack.anm
+人形 B,mb290_fullburst.anm,全弹齐射,文件名推断,2.0,30.0,61,130,4,01_原始资源/data/ms/290/mb290_fullburst.anm,data/ms/290/mb290_fullburst.anm
+人形 B,mb290_gpd01.anm,机炮舱,文件名推断,0.0333,30.0,1,130,0,01_原始资源/data/ms/290/mb290_gpd01.anm,data/ms/290/mb290_gpd01.anm
+人形 B,mb290_gpd02.anm,机炮舱,文件名推断,0.0333,30.0,1,130,0,01_原始资源/data/ms/290/mb290_gpd02.anm,data/ms/290/mb290_gpd02.anm
+人形 B,mb290_gpd03.anm,机炮舱,文件名推断,0.0333,30.0,1,130,0,01_原始资源/data/ms/290/mb290_gpd03.anm,data/ms/290/mb290_gpd03.anm
+人形 B,mb290_gpd07.anm,机炮舱,文件名推断,0.9333,30.0,29,130,0,01_原始资源/data/ms/290/mb290_gpd07.anm,data/ms/290/mb290_gpd07.anm
+人形 B,mb290_gpd08.anm,机炮舱,文件名推断,0.9333,30.0,29,130,0,01_原始资源/data/ms/290/mb290_gpd08.anm,data/ms/290/mb290_gpd08.anm
+人形 B,mb290_gpd09.anm,机炮舱,文件名推断,0.9333,30.0,29,130,0,01_原始资源/data/ms/290/mb290_gpd09.anm,data/ms/290/mb290_gpd09.anm
+人形 B,mb290_gpd10.anm,机炮舱,文件名推断,0.9333,30.0,29,130,0,01_原始资源/data/ms/290/mb290_gpd10.anm,data/ms/290/mb290_gpd10.anm
+人形 B,mb290_gpd30.anm,机炮舱,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_gpd30.anm,data/ms/290/mb290_gpd30.anm
+人形 B,mb290_gpd31.anm,机炮舱,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_gpd31.anm,data/ms/290/mb290_gpd31.anm
+人形 B,mb290_gpd32.anm,机炮舱,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_gpd32.anm,data/ms/290/mb290_gpd32.anm
+人形 B,mb290_gpd33.anm,机炮舱,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_gpd33.anm,data/ms/290/mb290_gpd33.anm
+人形 B,mb290_gpd46.anm,机炮舱,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_gpd46.anm,data/ms/290/mb290_gpd46.anm
+人形 B,mb290_gpd57.anm,机炮舱,文件名推断,1.0,30.0,31,130,0,01_原始资源/data/ms/290/mb290_gpd57.anm,data/ms/290/mb290_gpd57.anm
+人形 B,mb290_gpd62.anm,机炮舱,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_gpd62.anm,data/ms/290/mb290_gpd62.anm
+人形 B,mb290_gpd63.anm,机炮舱,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_gpd63.anm,data/ms/290/mb290_gpd63.anm
+人形 B,mb290_gpd64.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd64.anm,data/ms/290/mb290_gpd64.anm
+人形 B,mb290_gpd65.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd65.anm,data/ms/290/mb290_gpd65.anm
+人形 B,mb290_gpd66.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd66.anm,data/ms/290/mb290_gpd66.anm
+人形 B,mb290_gpd67.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd67.anm,data/ms/290/mb290_gpd67.anm
+人形 B,mb290_gpd68.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd68.anm,data/ms/290/mb290_gpd68.anm
+人形 B,mb290_gpd69.anm,机炮舱,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_gpd69.anm,data/ms/290/mb290_gpd69.anm
+人形 B,mb290_gpd86.anm,机炮舱,文件名推断,0.9333,30.0,29,130,0,01_原始资源/data/ms/290/mb290_gpd86.anm,data/ms/290/mb290_gpd86.anm
+人形 B,mb290_gpd90.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd90.anm,data/ms/290/mb290_gpd90.anm
+人形 B,mb290_gpd91.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd91.anm,data/ms/290/mb290_gpd91.anm
+人形 B,mb290_gpd92.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd92.anm,data/ms/290/mb290_gpd92.anm
+人形 B,mb290_gpd93.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd93.anm,data/ms/290/mb290_gpd93.anm
+人形 B,mb290_gpd94.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd94.anm,data/ms/290/mb290_gpd94.anm
+人形 B,mb290_gpd95.anm,机炮舱,文件名推断,0.7333,30.0,23,130,0,01_原始资源/data/ms/290/mb290_gpd95.anm,data/ms/290/mb290_gpd95.anm
+人形 B,mb290_gpd96.anm,机炮舱,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_gpd96.anm,data/ms/290/mb290_gpd96.anm
+人形 B,mb290_gpd97.anm,机炮舱,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_gpd97.anm,data/ms/290/mb290_gpd97.anm
+人形 B,mb290_gpd98.anm,机炮舱,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_gpd98.anm,data/ms/290/mb290_gpd98.anm
+人形 B,mb290_juken_3step.anm,冲刺格斗第1段,动作表原注,0.6667,30.0,21,130,2,01_原始资源/data/ms/290/mb290_juken_3step.anm,data/ms/290/mb290_juken_3step.anm
+人形 B,mb290_juken_naname.anm,冲刺格斗第2段,动作表原注,0.7667,30.0,24,130,2,01_原始资源/data/ms/290/mb290_juken_naname.anm,data/ms/290/mb290_juken_naname.anm
+人形 B,mb290_juken_tate.anm,格斗连击第2段,动作表原注,0.7667,30.0,24,130,2,01_原始资源/data/ms/290/mb290_juken_tate.anm,data/ms/290/mb290_juken_tate.anm
+人形 B,mb290_juken_tsuki.anm,格斗连击第1段,动作表原注,0.5,30.0,16,130,2,01_原始资源/data/ms/290/mb290_juken_tsuki.anm,data/ms/290/mb290_juken_tsuki.anm
+人形 B,mb290_juken_yoko.anm,格斗连击第3段 / 蓄力格斗,动作表原注,0.8333,30.0,26,130,4,01_原始资源/data/ms/290/mb290_juken_yoko.anm,data/ms/290/mb290_juken_yoko.anm
+人形 B,mb290_k_r_hik.anm,冲刺格斗第2段,动作表原注,0.7333,30.0,23,130,4,01_原始资源/data/ms/290/mb290_k_r_hik.anm,data/ms/290/mb290_k_r_hik.anm
+人形 B,mb290_k_samar.anm,击飞,动作表原注,1.0,30.0,31,130,4,01_原始资源/data/ms/290/mb290_k_samar.anm,data/ms/290/mb290_k_samar.anm
+人形 B,mb290_k_venus.anm,击飞,动作表原注,0.8667,30.0,27,130,2,01_原始资源/data/ms/290/mb290_k_venus.anm,data/ms/290/mb290_k_venus.anm
+人形 B,mb290_knife_1step.anm,短刀,文件名推断,0.5667,30.0,18,130,0,01_原始资源/data/ms/290/mb290_knife_1step.anm,data/ms/290/mb290_knife_1step.anm
+人形 B,mb290_knife_3step.anm,格斗连击第3段 / 冲刺格斗第1段,动作表原注,0.7333,30.0,23,130,8,01_原始资源/data/ms/290/mb290_knife_3step.anm,data/ms/290/mb290_knife_3step.anm
+人形 B,mb290_knife_tate.anm,格斗连击第2段,动作表原注,0.5667,30.0,18,130,4,01_原始资源/data/ms/290/mb290_knife_tate.anm,data/ms/290/mb290_knife_tate.anm
+人形 B,mb290_knife_yoko.anm,蓄力格斗,动作表原注,0.8333,30.0,26,130,4,01_原始资源/data/ms/290/mb290_knife_yoko.anm,data/ms/290/mb290_knife_yoko.anm
+人形 B,mb290_knife_yoko_n.anm,格斗连击第1段,动作表原注,0.5667,30.0,18,130,4,01_原始资源/data/ms/290/mb290_knife_yoko_n.anm,data/ms/290/mb290_knife_yoko_n.anm
+人形 B,mb290_rfl01.anm,步枪,文件名推断,0.0333,30.0,1,130,0,01_原始资源/data/ms/290/mb290_rfl01.anm,data/ms/290/mb290_rfl01.anm
+人形 B,mb290_rfl07.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl07.anm,data/ms/290/mb290_rfl07.anm
+人形 B,mb290_rfl08.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl08.anm,data/ms/290/mb290_rfl08.anm
+人形 B,mb290_rfl09.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl09.anm,data/ms/290/mb290_rfl09.anm
+人形 B,mb290_rfl10.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl10.anm,data/ms/290/mb290_rfl10.anm
+人形 B,mb290_rfl23.anm,步枪,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_rfl23.anm,data/ms/290/mb290_rfl23.anm
+人形 B,mb290_rfl30.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl30.anm,data/ms/290/mb290_rfl30.anm
+人形 B,mb290_rfl31.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl31.anm,data/ms/290/mb290_rfl31.anm
+人形 B,mb290_rfl32.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl32.anm,data/ms/290/mb290_rfl32.anm
+人形 B,mb290_rfl33.anm,步枪,文件名推断,1.0667,30.0,33,130,0,01_原始资源/data/ms/290/mb290_rfl33.anm,data/ms/290/mb290_rfl33.anm
+人形 B,mb290_rfl46.anm,步枪,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_rfl46.anm,data/ms/290/mb290_rfl46.anm
+人形 B,mb290_rfl57.anm,步枪,文件名推断,1.0,30.0,31,130,0,01_原始资源/data/ms/290/mb290_rfl57.anm,data/ms/290/mb290_rfl57.anm
+人形 B,mb290_rfl62.anm,步枪,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_rfl62.anm,data/ms/290/mb290_rfl62.anm
+人形 B,mb290_rfl63.anm,步枪,文件名推断,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_rfl63.anm,data/ms/290/mb290_rfl63.anm
+人形 B,mb290_rfl64.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl64.anm,data/ms/290/mb290_rfl64.anm
+人形 B,mb290_rfl65.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl65.anm,data/ms/290/mb290_rfl65.anm
+人形 B,mb290_rfl66.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl66.anm,data/ms/290/mb290_rfl66.anm
+人形 B,mb290_rfl67.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl67.anm,data/ms/290/mb290_rfl67.anm
+人形 B,mb290_rfl68.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl68.anm,data/ms/290/mb290_rfl68.anm
+人形 B,mb290_rfl69.anm,步枪,文件名推断,1.7333,30.0,53,130,0,01_原始资源/data/ms/290/mb290_rfl69.anm,data/ms/290/mb290_rfl69.anm
+人形 B,mb290_rfl86.anm,步枪,文件名推断,1.2667,30.0,39,130,0,01_原始资源/data/ms/290/mb290_rfl86.anm,data/ms/290/mb290_rfl86.anm
+人形 B,mb290_rfl90.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl90.anm,data/ms/290/mb290_rfl90.anm
+人形 B,mb290_rfl91.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl91.anm,data/ms/290/mb290_rfl91.anm
+人形 B,mb290_rfl92.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl92.anm,data/ms/290/mb290_rfl92.anm
+人形 B,mb290_rfl93.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl93.anm,data/ms/290/mb290_rfl93.anm
+人形 B,mb290_rfl94.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl94.anm,data/ms/290/mb290_rfl94.anm
+人形 B,mb290_rfl95.anm,步枪,文件名推断,2.0,30.0,61,130,0,01_原始资源/data/ms/290/mb290_rfl95.anm,data/ms/290/mb290_rfl95.anm
+人形 B,mb290_rfl96.anm,步枪,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_rfl96.anm,data/ms/290/mb290_rfl96.anm
+人形 B,mb290_rfl97.anm,步枪,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_rfl97.anm,data/ms/290/mb290_rfl97.anm
+人形 B,mb290_rfl98.anm,步枪,文件名推断,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_rfl98.anm,data/ms/290/mb290_rfl98.anm
+人形 B,mb290_slt61.anm,,,1.1667,30.0,36,130,0,01_原始资源/data/ms/290/mb290_slt61.anm,data/ms/290/mb290_slt61.anm
+人形 B,mb290_ths01.anm,,,0.0667,15.0,1,130,0,01_原始资源/data/ms/290/mb290_ths01.anm,data/ms/290/mb290_ths01.anm
+人形 B,mb290_ths07.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths07.anm,data/ms/290/mb290_ths07.anm
+人形 B,mb290_ths08.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths08.anm,data/ms/290/mb290_ths08.anm
+人形 B,mb290_ths09.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths09.anm,data/ms/290/mb290_ths09.anm
+人形 B,mb290_ths10.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths10.anm,data/ms/290/mb290_ths10.anm
+人形 B,mb290_ths30.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths30.anm,data/ms/290/mb290_ths30.anm
+人形 B,mb290_ths31.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths31.anm,data/ms/290/mb290_ths31.anm
+人形 B,mb290_ths32.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths32.anm,data/ms/290/mb290_ths32.anm
+人形 B,mb290_ths33.anm,,,1.3333,30.0,41,130,0,01_原始资源/data/ms/290/mb290_ths33.anm,data/ms/290/mb290_ths33.anm
+人形 B,mb290_ths46.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths46.anm,data/ms/290/mb290_ths46.anm
+人形 B,mb290_ths70.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths70.anm,data/ms/290/mb290_ths70.anm
+人形 B,mb290_ths71.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths71.anm,data/ms/290/mb290_ths71.anm
+人形 B,mb290_ths72.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths72.anm,data/ms/290/mb290_ths72.anm
+人形 B,mb290_ths73.anm,,,4.0,30.0,121,130,0,01_原始资源/data/ms/290/mb290_ths73.anm,data/ms/290/mb290_ths73.anm
+人形 B,mb290_ths74.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths74.anm,data/ms/290/mb290_ths74.anm
+人形 B,mb290_ths75.anm,,,3.3333,30.0,101,130,0,01_原始资源/data/ms/290/mb290_ths75.anm,data/ms/290/mb290_ths75.anm
+人形 B,mb290_ths76.anm,,,0.6667,30.0,21,130,0,01_原始资源/data/ms/290/mb290_ths76.anm,data/ms/290/mb290_ths76.anm
+人形 B,mb290_ths77.anm,,,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_ths77.anm,data/ms/290/mb290_ths77.anm
+人形 B,mb290_ths78.anm,,,1.2,30.0,37,130,0,01_原始资源/data/ms/290/mb290_ths78.anm,data/ms/290/mb290_ths78.anm
+人形 B,mb290_ths79.anm,,,1.2,30.0,37,130,0,01_原始资源/data/ms/290/mb290_ths79.anm,data/ms/290/mb290_ths79.anm
+人形 B,mb290_ths80.anm,,,1.2,30.0,37,130,0,01_原始资源/data/ms/290/mb290_ths80.anm,data/ms/290/mb290_ths80.anm
+人形 B,mb290_ths81.anm,,,1.2,30.0,37,130,0,01_原始资源/data/ms/290/mb290_ths81.anm,data/ms/290/mb290_ths81.anm
+人形 B,mb290_ths96.anm,,,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_ths96.anm,data/ms/290/mb290_ths96.anm
+人形 B,mb290_ths97.anm,,,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_ths97.anm,data/ms/290/mb290_ths97.anm
+人形 B,mb290_ths98.anm,,,0.8,30.0,25,130,0,01_原始资源/data/ms/290/mb290_ths98.anm,data/ms/290/mb290_ths98.anm
+战机 F,mf290_00.anm,,,1.9583,0.511,1,90,48,01_原始资源/data/ms/290/mf290_00.anm,data/ms/290/mf290_00.anm
+战机 F,mf290_01.anm,,,0.0667,30.0,3,86,0,01_原始资源/data/ms/290/mf290_01.anm,data/ms/290/mf290_01.anm
+战机 F,mf290_02.anm,,,0.0667,30.0,3,86,0,01_原始资源/data/ms/290/mf290_02.anm,data/ms/290/mf290_02.anm
+战机 F,mf290_03.anm,,,0.6667,30.0,21,90,6,01_原始资源/data/ms/290/mf290_03.anm,data/ms/290/mf290_03.anm
+战机 F,mf290_04.anm,,,0.0667,30.0,3,86,0,01_原始资源/data/ms/290/mf290_04.anm,data/ms/290/mf290_04.anm
+战机 F,mf290_07.anm,,,0.0667,30.0,3,86,0,01_原始资源/data/ms/290/mf290_07.anm,data/ms/290/mf290_07.anm
+战机 F,mf290_08.anm,,,0.0667,30.0,3,86,0,01_原始资源/data/ms/290/mf290_08.anm,data/ms/290/mf290_08.anm
+中间形态 G,mg290_00.anm,基础姿势,动作表原注,0.0333,30.0,1,136,18,01_原始资源/data/ms/290/mg290_00.anm,data/ms/290/mg290_00.anm
+中间形态 G,mg290_01.anm,下蹲,动作表原注,0.0333,30.0,1,136,12,01_原始资源/data/ms/290/mg290_01.anm,data/ms/290/mg290_01.anm
+中间形态 G,mg290_02.anm,跳跃,动作表原注,1.0,1.0,1,136,12,01_原始资源/data/ms/290/mg290_02.anm,data/ms/290/mg290_02.anm
+中间形态 G,mg290_03.anm,下落,动作表原注,0.0667,15.0,1,136,6,01_原始资源/data/ms/290/mg290_03.anm,data/ms/290/mg290_03.anm
+中间形态 G,mg290_04.anm,地面 · 正面轻伤,动作表原注,0.6667,30.0,21,136,6,01_原始资源/data/ms/290/mg290_04.anm,data/ms/290/mg290_04.anm
+中间形态 G,mg290_05.anm,地面 · 正面受击,动作表原注,0.7667,30.0,24,136,12,01_原始资源/data/ms/290/mg290_05.anm,data/ms/290/mg290_05.anm
+中间形态 G,mg290_06.anm,地面 · 背面受击,动作表原注,0.7667,30.0,24,136,12,01_原始资源/data/ms/290/mg290_06.anm,data/ms/290/mg290_06.anm
+中间形态 G,mg290_07.anm,地面 · 向前踏步,动作表原注,1.0667,30.0,33,136,12,01_原始资源/data/ms/290/mg290_07.anm,data/ms/290/mg290_07.anm
+中间形态 G,mg290_08.anm,地面 · 向后踏步,动作表原注,1.0667,30.0,33,136,12,01_原始资源/data/ms/290/mg290_08.anm,data/ms/290/mg290_08.anm
+中间形态 G,mg290_09.anm,地面 · 向左侧步,动作表原注,1.0667,30.0,33,136,12,01_原始资源/data/ms/290/mg290_09.anm,data/ms/290/mg290_09.anm
+中间形态 G,mg290_10.anm,地面 · 向右侧步,动作表原注,1.2,30.0,37,136,12,01_原始资源/data/ms/290/mg290_10.anm,data/ms/290/mg290_10.anm
+中间形态 G,mg290_11.anm,地面 · 左转,动作表原注,3.3333,30.0,101,136,12,01_原始资源/data/ms/290/mg290_11.anm,data/ms/290/mg290_11.anm
+中间形态 G,mg290_12.anm,地面 · 右转,动作表原注,3.3333,30.0,101,136,12,01_原始资源/data/ms/290/mg290_12.anm,data/ms/290/mg290_12.anm
+中间形态 G,mg290_13.anm,向前平移悬浮,动作表原注,3.3333,30.0,101,136,18,01_原始资源/data/ms/290/mg290_13.anm,data/ms/290/mg290_13.anm
+中间形态 G,mg290_14.anm,向后平移悬浮,动作表原注,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_14.anm,data/ms/290/mg290_14.anm
+中间形态 G,mg290_15.anm,向左平移悬浮,动作表原注,3.3333,30.0,101,136,12,01_原始资源/data/ms/290/mg290_15.anm,data/ms/290/mg290_15.anm
+中间形态 G,mg290_16.anm,向右平移悬浮,动作表原注,3.3333,30.0,101,136,12,01_原始资源/data/ms/290/mg290_16.anm,data/ms/290/mg290_16.anm
+中间形态 G,mg290_17.anm,地面 · 精确射击姿势,动作表原注,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_17.anm,data/ms/290/mg290_17.anm
+中间形态 G,mg290_18.anm,地面 · 倒地,动作表原注,1.3333,30.0,41,136,6,01_原始资源/data/ms/290/mg290_18.anm,data/ms/290/mg290_18.anm
+中间形态 G,mg290_19.anm,,,0.0333,30.0,1,136,24,01_原始资源/data/ms/290/mg290_19.anm,data/ms/290/mg290_19.anm
+中间形态 G,mg290_20.anm,,,0.0333,30.0,1,136,6,01_原始资源/data/ms/290/mg290_20.anm,data/ms/290/mg290_20.anm
+中间形态 G,mg290_22.anm,防御,动作表原注,0.0333,30.0,1,136,12,01_原始资源/data/ms/290/mg290_22.anm,data/ms/290/mg290_22.anm
+中间形态 G,mg290_23.anm,悬浮移动,动作表原注,3.3333,30.0,101,136,12,01_原始资源/data/ms/290/mg290_23.anm,data/ms/290/mg290_23.anm
+中间形态 G,mg290_24.anm,近战被弹开,动作表原注,0.0667,15.0,1,136,6,01_原始资源/data/ms/290/mg290_24.anm,data/ms/290/mg290_24.anm
+中间形态 G,mg290_25.anm,搬运物资,动作表原注,0.0667,15.0,1,136,6,01_原始资源/data/ms/290/mg290_25.anm,data/ms/290/mg290_25.anm
+中间形态 G,mg290_26.anm,,,0.0667,30.0,3,117,0,01_原始资源/data/ms/290/mg290_26.anm,data/ms/290/mg290_26.anm
+中间形态 G,mg290_27.anm,,,0.0667,30.0,3,117,0,01_原始资源/data/ms/290/mg290_27.anm,data/ms/290/mg290_27.anm
+中间形态 G,mg290_28.anm,,,0.7333,30.0,23,117,0,01_原始资源/data/ms/290/mg290_28.anm,data/ms/290/mg290_28.anm
+中间形态 G,mg290_29.anm,,,0.7333,30.0,23,117,0,01_原始资源/data/ms/290/mg290_29.anm,data/ms/290/mg290_29.anm
+中间形态 G,mg290_30.anm,,,0.7333,30.0,23,117,0,01_原始资源/data/ms/290/mg290_30.anm,data/ms/290/mg290_30.anm
+中间形态 G,mg290_31.anm,,,0.8333,30.0,26,117,0,01_原始资源/data/ms/290/mg290_31.anm,data/ms/290/mg290_31.anm
+中间形态 G,mg290_33.anm,,,0.8333,30.0,26,117,0,01_原始资源/data/ms/290/mg290_33.anm,data/ms/290/mg290_33.anm
+中间形态 G,mg290_35.anm,,,0.0667,30.0,3,117,0,01_原始资源/data/ms/290/mg290_35.anm,data/ms/290/mg290_35.anm
+中间形态 G,mg290_36.anm,,,0.8,30.0,25,117,0,01_原始资源/data/ms/290/mg290_36.anm,data/ms/290/mg290_36.anm
+中间形态 G,mg290_39.anm,,,0.0667,30.0,3,117,0,01_原始资源/data/ms/290/mg290_39.anm,data/ms/290/mg290_39.anm
+中间形态 G,mg290_40.anm,空中 · 精确射击姿势,动作表原注,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_40.anm,data/ms/290/mg290_40.anm
+中间形态 G,mg290_41.anm,空中 · 倒地,动作表原注,1.6667,30.0,51,136,12,01_原始资源/data/ms/290/mg290_41.anm,data/ms/290/mg290_41.anm
+中间形态 G,mg290_42.anm,,,0.0333,30.0,1,136,12,01_原始资源/data/ms/290/mg290_42.anm,data/ms/290/mg290_42.anm
+中间形态 G,mg290_43.anm,,,0.6667,30.0,21,117,0,01_原始资源/data/ms/290/mg290_43.anm,data/ms/290/mg290_43.anm
+中间形态 G,mg290_44.anm,,,1.6667,30.0,51,136,0,01_原始资源/data/ms/290/mg290_44.anm,data/ms/290/mg290_44.anm
+中间形态 G,mg290_47.anm,变形（战机）,动作表原注,0.8,30.0,25,136,12,01_原始资源/data/ms/290/mg290_47.anm,data/ms/290/mg290_47.anm
+中间形态 G,mg290_48.anm,变形（人形）,动作表原注,0.6667,30.0,21,136,10,01_原始资源/data/ms/290/mg290_48.anm,data/ms/290/mg290_48.anm
+中间形态 G,mg290_49.anm,变形（战机 → 人形）,动作表原注,0.6667,30.0,21,136,10,01_原始资源/data/ms/290/mg290_49.anm,data/ms/290/mg290_49.anm
+中间形态 G,mg290_50.anm,着陆,动作表原注,1.3333,30.0,41,136,6,01_原始资源/data/ms/290/mg290_50.anm,data/ms/290/mg290_50.anm
+中间形态 G,mg290_51.anm,,,0.8333,30.0,26,136,6,01_原始资源/data/ms/290/mg290_51.anm,data/ms/290/mg290_51.anm
+中间形态 G,mg290_52.anm,,,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_52.anm,data/ms/290/mg290_52.anm
+中间形态 G,mg290_58.anm,,,1.2,30.0,37,136,6,01_原始资源/data/ms/290/mg290_58.anm,data/ms/290/mg290_58.anm
+中间形态 G,mg290_60.anm,切换武器,动作表原注,1.0,30.0,31,136,6,01_原始资源/data/ms/290/mg290_60.anm,data/ms/290/mg290_60.anm
+中间形态 G,mg290_61.anm,导弹发射,动作表原注,0.8333,30.0,26,136,6,01_原始资源/data/ms/290/mg290_61.anm,data/ms/290/mg290_61.anm
+中间形态 G,mg290_62.anm,基础姿势 / 射击 · 待机,动作表原注,3.3333,30.0,101,136,24,01_原始资源/data/ms/290/mg290_62.anm,data/ms/290/mg290_62.anm
+中间形态 G,mg290_63.anm,射击 · 空中待机,动作表原注,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_63.anm,data/ms/290/mg290_63.anm
+中间形态 G,mg290_64.anm,射击 · 向前,动作表原注,0.7333,30.0,23,136,12,01_原始资源/data/ms/290/mg290_64.anm,data/ms/290/mg290_64.anm
+中间形态 G,mg290_65.anm,射击 · 向后,动作表原注,0.7333,30.0,23,136,12,01_原始资源/data/ms/290/mg290_65.anm,data/ms/290/mg290_65.anm
+中间形态 G,mg290_66.anm,射击 · 向左,动作表原注,0.7333,30.0,23,136,12,01_原始资源/data/ms/290/mg290_66.anm,data/ms/290/mg290_66.anm
+中间形态 G,mg290_67.anm,射击 · 向右,动作表原注,0.7333,30.0,23,136,12,01_原始资源/data/ms/290/mg290_67.anm,data/ms/290/mg290_67.anm
+中间形态 G,mg290_68.anm,精确射击,动作表原注,3.3333,30.0,101,136,6,01_原始资源/data/ms/290/mg290_68.anm,data/ms/290/mg290_68.anm
+中间形态 G,mg290_69.anm,格斗连击第3段 / 格斗连击第4段 / 格斗连击第5段 / 冲刺格斗第2段 / 击飞 / 倒地格斗,动作表原注,2.0,30.0,61,136,180,01_原始资源/data/ms/290/mg290_69.anm,data/ms/290/mg290_69.anm
+中间形态 G,mg290_86.anm,,,1.1,30.0,34,136,6,01_原始资源/data/ms/290/mg290_86.anm,data/ms/290/mg290_86.anm
+中间形态 G,mg290_90.anm,射击 · 右后方,动作表原注,0.7333,30.0,23,136,12,01_原始资源/data/ms/290/mg290_90.anm,data/ms/290/mg290_90.anm
+中间形态 G,mg290_a0.anm,,,1.3333,30.0,41,136,0,01_原始资源/data/ms/290/mg290_a0.anm,data/ms/290/mg290_a0.anm
+中间形态 G,mg290_a1.anm,,,1.3333,30.0,41,136,0,01_原始资源/data/ms/290/mg290_a1.anm,data/ms/290/mg290_a1.anm
+中间形态 G,mg290_a5.anm,,,1.3333,30.0,41,136,0,01_原始资源/data/ms/290/mg290_a5.anm,data/ms/290/mg290_a5.anm
+中间形态 G,mg290_a7.anm,,,1.3333,30.0,41,136,0,01_原始资源/data/ms/290/mg290_a7.anm,data/ms/290/mg290_a7.anm
+中间形态 G,mg290_gpd62.anm,机炮舱,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_gpd62.anm,data/ms/290/mg290_gpd62.anm
+中间形态 G,mg290_gpd63.anm,机炮舱,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_gpd63.anm,data/ms/290/mg290_gpd63.anm
+中间形态 G,mg290_gpd64.anm,机炮舱,文件名推断,0.7333,30.0,23,136,0,01_原始资源/data/ms/290/mg290_gpd64.anm,data/ms/290/mg290_gpd64.anm
+中间形态 G,mg290_gpd65.anm,机炮舱,文件名推断,0.7333,30.0,23,136,0,01_原始资源/data/ms/290/mg290_gpd65.anm,data/ms/290/mg290_gpd65.anm
+中间形态 G,mg290_gpd66.anm,机炮舱,文件名推断,0.7333,30.0,23,136,0,01_原始资源/data/ms/290/mg290_gpd66.anm,data/ms/290/mg290_gpd66.anm
+中间形态 G,mg290_gpd67.anm,机炮舱,文件名推断,0.7333,30.0,23,136,0,01_原始资源/data/ms/290/mg290_gpd67.anm,data/ms/290/mg290_gpd67.anm
+中间形态 G,mg290_gpd68.anm,机炮舱,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_gpd68.anm,data/ms/290/mg290_gpd68.anm
+中间形态 G,mg290_gpd69.anm,机炮舱,文件名推断,2.0,30.0,61,136,0,01_原始资源/data/ms/290/mg290_gpd69.anm,data/ms/290/mg290_gpd69.anm
+中间形态 G,mg290_gpd86.anm,机炮舱,文件名推断,1.1,30.0,34,136,0,01_原始资源/data/ms/290/mg290_gpd86.anm,data/ms/290/mg290_gpd86.anm
+中间形态 G,mg290_gpd90.anm,机炮舱,文件名推断,0.7333,30.0,23,136,0,01_原始资源/data/ms/290/mg290_gpd90.anm,data/ms/290/mg290_gpd90.anm
+中间形态 G,mg290_k_dash.anm,格斗连击第2段,动作表原注,1.2,30.0,37,136,6,01_原始资源/data/ms/290/mg290_k_dash.anm,data/ms/290/mg290_k_dash.anm
+中间形态 G,mg290_k_r_mk.anm,,,0.7,30.0,22,136,0,01_原始资源/data/ms/290/mg290_k_r_mk.anm,data/ms/290/mg290_k_r_mk.anm
+中间形态 G,mg290_k_r_mkw.anm,格斗连击第1段 / 蓄力格斗,动作表原注,1.2667,30.0,39,136,12,01_原始资源/data/ms/290/mg290_k_r_mkw.anm,data/ms/290/mg290_k_r_mkw.anm
+中间形态 G,mg290_k_r_p.anm,冲刺格斗第1段,动作表原注,0.7333,30.0,23,136,6,01_原始资源/data/ms/290/mg290_k_r_p.anm,data/ms/290/mg290_k_r_p.anm
+中间形态 G,mg290_rfl62.anm,步枪,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_rfl62.anm,data/ms/290/mg290_rfl62.anm
+中间形态 G,mg290_rfl63.anm,步枪,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_rfl63.anm,data/ms/290/mg290_rfl63.anm
+中间形态 G,mg290_rfl64.anm,步枪,文件名推断,2.0,30.0,61,136,0,01_原始资源/data/ms/290/mg290_rfl64.anm,data/ms/290/mg290_rfl64.anm
+中间形态 G,mg290_rfl66.anm,步枪,文件名推断,2.0,30.0,61,136,0,01_原始资源/data/ms/290/mg290_rfl66.anm,data/ms/290/mg290_rfl66.anm
+中间形态 G,mg290_rfl67.anm,步枪,文件名推断,2.0,30.0,61,136,0,01_原始资源/data/ms/290/mg290_rfl67.anm,data/ms/290/mg290_rfl67.anm
+中间形态 G,mg290_rfl68.anm,步枪,文件名推断,3.3333,30.0,101,136,0,01_原始资源/data/ms/290/mg290_rfl68.anm,data/ms/290/mg290_rfl68.anm
+中间形态 G,mg290_rfl69.anm,步枪,文件名推断,2.0,30.0,61,136,0,01_原始资源/data/ms/290/mg290_rfl69.anm,data/ms/290/mg290_rfl69.anm
+中间形态 G,mg290_rfl86.anm,步枪,文件名推断,1.1,30.0,34,136,0,01_原始资源/data/ms/290/mg290_rfl86.anm,data/ms/290/mg290_rfl86.anm
+中间形态 G,mg293_48.anm,变形（人形）,动作表原注,0.6667,30.0,21,136,2,01_原始资源/data/ms/290/mg293_48.anm,data/ms/290/mg293_48.anm
+中间形态 G,mg293_49.anm,变形（战机 → 人形）,动作表原注,0.6667,30.0,21,136,2,01_原始资源/data/ms/290/mg293_49.anm,data/ms/290/mg293_49.anm
+超级背包,sb_291_r_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,22,0,01_原始资源/data/addpack/29Y/sb_291_r_hane_02_02.anm,data/addpack/29Y/sb_291_r_hane_02_02.anm
+超级背包,sb_29y_l_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_l_hane_02_00.anm,data/addpack/29Y/sb_29y_l_hane_02_00.anm
+超级背包,sb_29y_l_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_l_hane_02_01.anm,data/addpack/29Y/sb_29y_l_hane_02_01.anm
+超级背包,sb_29y_l_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_l_hane_02_02.anm,data/addpack/29Y/sb_29y_l_hane_02_02.anm
+超级背包,sb_29y_r_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_r_hane_02_00.anm,data/addpack/29Y/sb_29y_r_hane_02_00.anm
+超级背包,sb_29y_r_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_r_hane_02_01.anm,data/addpack/29Y/sb_29y_r_hane_02_01.anm
+超级背包,sb_29y_r_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,22,8,01_原始资源/data/addpack/29Y/sb_29y_r_hane_02_02.anm,data/addpack/29Y/sb_29y_r_hane_02_02.anm
+超级背包,sf_29y_l_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_l_hane_02_00.anm,data/addpack/29Y/sf_29y_l_hane_02_00.anm
+超级背包,sf_29y_l_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_l_hane_02_01.anm,data/addpack/29Y/sf_29y_l_hane_02_01.anm
+超级背包,sf_29y_l_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_l_hane_02_02.anm,data/addpack/29Y/sf_29y_l_hane_02_02.anm
+超级背包,sf_29y_r_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_r_hane_02_00.anm,data/addpack/29Y/sf_29y_r_hane_02_00.anm
+超级背包,sf_29y_r_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_r_hane_02_01.anm,data/addpack/29Y/sf_29y_r_hane_02_01.anm
+超级背包,sf_29y_r_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sf_29y_r_hane_02_02.anm,data/addpack/29Y/sf_29y_r_hane_02_02.anm
+超级背包,sg_291_r_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,21,0,01_原始资源/data/addpack/29Y/sg_291_r_hane_02_00.anm,data/addpack/29Y/sg_291_r_hane_02_00.anm
+超级背包,sg_29y_l_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_l_hane_02_00.anm,data/addpack/29Y/sg_29y_l_hane_02_00.anm
+超级背包,sg_29y_l_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_l_hane_02_01.anm,data/addpack/29Y/sg_29y_l_hane_02_01.anm
+超级背包,sg_29y_l_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_l_hane_02_02.anm,data/addpack/29Y/sg_29y_l_hane_02_02.anm
+超级背包,sg_29y_r_hane_02_00.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_r_hane_02_00.anm,data/addpack/29Y/sg_29y_r_hane_02_00.anm
+超级背包,sg_29y_r_hane_02_01.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_r_hane_02_01.anm,data/addpack/29Y/sg_29y_r_hane_02_01.anm
+超级背包,sg_29y_r_hane_02_02.anm,翼部,文件名推断,0.0667,30.0,3,21,8,01_原始资源/data/addpack/29Y/sg_29y_r_hane_02_02.anm,data/addpack/29Y/sg_29y_r_hane_02_02.anm
+武器,we290_00.anm,打开,动作表原注,0.0667,30.0,3,8,2,01_原始资源/data/weapon/we290_00.anm,data/weapon/we290_00.anm
+武器,we290_01.anm,关闭,动作表原注,0.0667,30.0,3,8,2,01_原始资源/data/weapon/we290_01.anm,data/weapon/we290_01.anm
+武器,we293_00.anm,打开,动作表原注,0.0667,30.0,3,10,1,01_原始资源/data/weapon/we293_00.anm,data/weapon/we293_00.anm
+武器,we293_01.anm,关闭,动作表原注,0.0667,30.0,3,10,1,01_原始资源/data/weapon/we293_01.anm,data/weapon/we293_01.anm
+武器,we293_02.anm,刺刀,动作表原注,0.0667,30.0,3,10,1,01_原始资源/data/weapon/we293_02.anm,data/weapon/we293_02.anm
+武器,we_290_00.anm,,,0.0667,30.0,3,8,0,01_原始资源/data/weapon/we_290_00.anm,data/weapon/we_290_00.anm
+武器,we_290_01.anm,,,0.0667,30.0,3,8,0,01_原始资源/data/weapon/we_290_01.anm,data/weapon/we_290_01.anm

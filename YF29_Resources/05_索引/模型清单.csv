@@ -1,0 +1,209 @@
+﻿类别,模型文件,节点数,贴图引用,路径
+超级背包,sb_291_l_hane_02.mdl,22,291_00.dds 291_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_291_l_hane_02.mdl
+超级背包,sb_291_l_wing_body.mdl,4,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_291_l_wing_body.mdl
+超级背包,sb_291_r_hane_02.mdl,22,291_00.dds 291_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_291_r_hane_02.mdl
+超级背包,sb_291_r_wing_body.mdl,4,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_291_r_wing_body.mdl
+超级背包,sb_291_tate.mdl,2,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_291_tate.mdl
+超级背包,sb_292_l_hane_02.mdl,22,292_00.dds 292_03.dds 292_sms.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_292_l_hane_02.mdl
+超级背包,sb_292_l_wing_body.mdl,4,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_292_l_wing_body.mdl
+超级背包,sb_292_r_hane_02.mdl,22,292_00.dds 292_03.dds 292_sms.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_292_r_hane_02.mdl
+超级背包,sb_292_r_wing_body.mdl,4,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_292_r_wing_body.mdl
+超级背包,sb_292_tate.mdl,2,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_292_tate.mdl
+超级背包,sb_293_l_hane_02.mdl,22,293_00.dds 293_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_293_l_hane_02.mdl
+超级背包,sb_293_l_wing_body.mdl,4,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_293_l_wing_body.mdl
+超级背包,sb_293_r_hane_02.mdl,22,293_00.dds 293_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_293_r_hane_02.mdl
+超级背包,sb_293_r_wing_body.mdl,4,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_293_r_wing_body.mdl
+超级背包,sb_293_tate.mdl,2,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_293_tate.mdl
+超级背包,sb_294_l_hane_02.mdl,22,294_00.dds 294_02.dds 294_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_294_l_hane_02.mdl
+超级背包,sb_294_l_wing_body.mdl,4,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_294_l_wing_body.mdl
+超级背包,sb_294_r_hane_02.mdl,22,294_00.dds 294_02.dds 294_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_294_r_hane_02.mdl
+超级背包,sb_294_r_wing_body.mdl,4,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_294_r_wing_body.mdl
+超级背包,sb_294_tate.mdl,2,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_294_tate.mdl
+超级背包,sb_29b_l_hane_02.mdl,22,29b_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29b_l_hane_02.mdl
+超级背包,sb_29b_l_wing_body.mdl,4,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29b_l_wing_body.mdl
+超级背包,sb_29b_r_hane_02.mdl,22,29b_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29b_r_hane_02.mdl
+超级背包,sb_29b_r_wing_body.mdl,4,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29b_r_wing_body.mdl
+超级背包,sb_29b_tate.mdl,2,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29b_tate.mdl
+超级背包,sb_29c_l_hane_02.mdl,22,29c_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29c_l_hane_02.mdl
+超级背包,sb_29c_l_wing_body.mdl,4,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29c_l_wing_body.mdl
+超级背包,sb_29c_r_hane_02.mdl,22,29c_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29c_r_hane_02.mdl
+超级背包,sb_29c_r_wing_body.mdl,4,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29c_r_wing_body.mdl
+超级背包,sb_29c_tate.mdl,2,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29c_tate.mdl
+超级背包,sb_29e_l_hane_02.mdl,22,29e_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29e_l_hane_02.mdl
+超级背包,sb_29e_l_wing_body.mdl,4,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29e_l_wing_body.mdl
+超级背包,sb_29e_r_hane_02.mdl,22,29e_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29e_r_hane_02.mdl
+超级背包,sb_29e_r_wing_body.mdl,4,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29e_r_wing_body.mdl
+超级背包,sb_29e_tate.mdl,2,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29e_tate.mdl
+超级背包,sb_29y_l_hane_02.mdl,22,29y_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29y_l_hane_02.mdl
+超级背包,sb_29y_l_wing_body.mdl,4,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29y_l_wing_body.mdl
+超级背包,sb_29y_r_hane_02.mdl,22,29y_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29y_r_hane_02.mdl
+超级背包,sb_29y_r_wing_body.mdl,4,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29y_r_wing_body.mdl
+超级背包,sb_29y_tate.mdl,2,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sb_29y_tate.mdl
+超级背包,sf_291_l_hane_02.mdl,21,291_00.dds 291_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_291_l_hane_02.mdl
+超级背包,sf_291_l_mune.mdl,5,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_291_l_mune.mdl
+超级背包,sf_291_mune.mdl,2,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_291_mune.mdl
+超级背包,sf_291_r_hane_02.mdl,21,291_00.dds 291_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_291_r_hane_02.mdl
+超级背包,sf_291_r_mune.mdl,5,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_291_r_mune.mdl
+超级背包,sf_292_l_hane_02.mdl,21,292_00.dds 292_03.dds 292_sms.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_292_l_hane_02.mdl
+超级背包,sf_292_l_mune.mdl,5,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_292_l_mune.mdl
+超级背包,sf_292_mune.mdl,2,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_292_mune.mdl
+超级背包,sf_292_r_hane_02.mdl,21,292_00.dds 292_03.dds 292_sms.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_292_r_hane_02.mdl
+超级背包,sf_292_r_mune.mdl,5,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_292_r_mune.mdl
+超级背包,sf_293_l_hane_02.mdl,21,293_00.dds 293_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_293_l_hane_02.mdl
+超级背包,sf_293_l_mune.mdl,5,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_293_l_mune.mdl
+超级背包,sf_293_mune.mdl,2,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_293_mune.mdl
+超级背包,sf_293_r_hane_02.mdl,21,293_00.dds 293_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_293_r_hane_02.mdl
+超级背包,sf_293_r_mune.mdl,5,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_293_r_mune.mdl
+超级背包,sf_294_l_hane_02.mdl,21,294_00.dds 294_02.dds 294_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_294_l_hane_02.mdl
+超级背包,sf_294_l_mune.mdl,5,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_294_l_mune.mdl
+超级背包,sf_294_mune.mdl,2,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_294_mune.mdl
+超级背包,sf_294_r_hane_02.mdl,21,294_00.dds 294_02.dds 294_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_294_r_hane_02.mdl
+超级背包,sf_294_r_mune.mdl,5,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_294_r_mune.mdl
+超级背包,sf_29b_l_hane_02.mdl,21,29b_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29b_l_hane_02.mdl
+超级背包,sf_29b_l_mune.mdl,5,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29b_l_mune.mdl
+超级背包,sf_29b_mune.mdl,2,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29b_mune.mdl
+超级背包,sf_29b_r_hane_02.mdl,21,29b_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29b_r_hane_02.mdl
+超级背包,sf_29b_r_mune.mdl,5,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29b_r_mune.mdl
+超级背包,sf_29c_l_hane_02.mdl,21,29c_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29c_l_hane_02.mdl
+超级背包,sf_29c_l_mune.mdl,5,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29c_l_mune.mdl
+超级背包,sf_29c_mune.mdl,2,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29c_mune.mdl
+超级背包,sf_29c_r_hane_02.mdl,21,29c_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29c_r_hane_02.mdl
+超级背包,sf_29c_r_mune.mdl,5,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29c_r_mune.mdl
+超级背包,sf_29e_l_hane_02.mdl,21,29e_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29e_l_hane_02.mdl
+超级背包,sf_29e_l_mune.mdl,5,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29e_l_mune.mdl
+超级背包,sf_29e_mune.mdl,2,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29e_mune.mdl
+超级背包,sf_29e_r_hane_02.mdl,21,29e_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29e_r_hane_02.mdl
+超级背包,sf_29e_r_mune.mdl,5,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29e_r_mune.mdl
+超级背包,sf_29y_l_hane_02.mdl,21,29y_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29y_l_hane_02.mdl
+超级背包,sf_29y_l_mune.mdl,5,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29y_l_mune.mdl
+超级背包,sf_29y_mune.mdl,2,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29y_mune.mdl
+超级背包,sf_29y_r_hane_02.mdl,21,29y_00.dds 29y_03.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29y_r_hane_02.mdl
+超级背包,sf_29y_r_mune.mdl,5,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sf_29y_r_mune.mdl
+超级背包,sg_291_l_hane_02.mdl,21,291_00.dds 291_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_291_l_hane_02.mdl
+超级背包,sg_291_l_wing_body.mdl,4,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_291_l_wing_body.mdl
+超级背包,sg_291_r_hane_02.mdl,21,291_00.dds 291_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_291_r_hane_02.mdl
+超级背包,sg_291_r_wing_body.mdl,4,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_291_r_wing_body.mdl
+超级背包,sg_291_tate.mdl,2,291_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_291_tate.mdl
+超级背包,sg_292_l_hane_02.mdl,21,292_00.dds 292_03.dds 292_sms.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_292_l_hane_02.mdl
+超级背包,sg_292_l_wing_body.mdl,4,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_292_l_wing_body.mdl
+超级背包,sg_292_r_hane_02.mdl,21,292_00.dds 292_03.dds 292_sms.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_292_r_hane_02.mdl
+超级背包,sg_292_r_wing_body.mdl,4,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_292_r_wing_body.mdl
+超级背包,sg_292_tate.mdl,2,292_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_292_tate.mdl
+超级背包,sg_293_l_hane_02.mdl,21,293_00.dds 293_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_293_l_hane_02.mdl
+超级背包,sg_293_l_wing_body.mdl,4,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_293_l_wing_body.mdl
+超级背包,sg_293_r_hane_02.mdl,21,293_00.dds 293_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_293_r_hane_02.mdl
+超级背包,sg_293_r_wing_body.mdl,4,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_293_r_wing_body.mdl
+超级背包,sg_293_tate.mdl,2,293_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_293_tate.mdl
+超级背包,sg_294_l_hane_02.mdl,21,294_00.dds 294_02.dds 294_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_294_l_hane_02.mdl
+超级背包,sg_294_l_wing_body.mdl,4,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_294_l_wing_body.mdl
+超级背包,sg_294_r_hane_02.mdl,21,294_00.dds 294_02.dds 294_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_294_r_hane_02.mdl
+超级背包,sg_294_r_wing_body.mdl,4,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_294_r_wing_body.mdl
+超级背包,sg_294_tate.mdl,2,294_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_294_tate.mdl
+超级背包,sg_29b_l_hane_02.mdl,21,29b_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29b_l_hane_02.mdl
+超级背包,sg_29b_l_wing_body.mdl,4,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29b_l_wing_body.mdl
+超级背包,sg_29b_r_hane_02.mdl,21,29b_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29b_r_hane_02.mdl
+超级背包,sg_29b_r_wing_body.mdl,4,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29b_r_wing_body.mdl
+超级背包,sg_29b_tate.mdl,2,29b_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29b_tate.mdl
+超级背包,sg_29c_l_hane_02.mdl,21,29c_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29c_l_hane_02.mdl
+超级背包,sg_29c_l_wing_body.mdl,4,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29c_l_wing_body.mdl
+超级背包,sg_29c_r_hane_02.mdl,21,29c_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29c_r_hane_02.mdl
+超级背包,sg_29c_r_wing_body.mdl,4,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29c_r_wing_body.mdl
+超级背包,sg_29c_tate.mdl,2,29c_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29c_tate.mdl
+超级背包,sg_29e_l_hane_02.mdl,21,29e_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29e_l_hane_02.mdl
+超级背包,sg_29e_l_wing_body.mdl,4,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29e_l_wing_body.mdl
+超级背包,sg_29e_r_hane_02.mdl,21,29e_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29e_r_hane_02.mdl
+超级背包,sg_29e_r_wing_body.mdl,4,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29e_r_wing_body.mdl
+超级背包,sg_29e_tate.mdl,2,29e_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29e_tate.mdl
+超级背包,sg_29y_l_hane_02.mdl,21,29y_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29y_l_hane_02.mdl
+超级背包,sg_29y_l_wing_body.mdl,4,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29y_l_wing_body.mdl
+超级背包,sg_29y_r_hane_02.mdl,21,29y_00.dds 29y_03.dds 29y_inner.dds 29y_missile.dds 29y_missile_n.dds 29y_n.dds 29y_sms.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29y_r_hane_02.mdl
+超级背包,sg_29y_r_wing_body.mdl,4,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29y_r_wing_body.mdl
+超级背包,sg_29y_tate.mdl,2,29y_00.dds 29y_n.dds cmn_envmap00.dds,01_原始资源/data/addpack/29Y/sg_29y_tate.mdl
+特效,ef004_00.mdl,3,bani00.dds,01_原始资源/data/effect/ef004_00.mdl
+特效,ef006_00.mdl,3,bani00.dds,01_原始资源/data/effect/ef006_00.mdl
+特效,ef010_00.mdl,5,bani00.dds ef_cmn_800.dds ef_hika01.dds,01_原始资源/data/effect/ef010_00.mdl
+特效,ef012_00.mdl,7,bani00.dds ef_cmn_800.dds ef_hika01.dds ef_kira03.dds ef_wa01.dds,01_原始资源/data/effect/ef012_00.mdl
+特效,ef020_00.mdl,4,ef_hika01.dds,01_原始资源/data/effect/ef020_00.mdl
+特效,ef022_00.mdl,5,ef_hika01.dds,01_原始资源/data/effect/ef022_00.mdl
+特效,ef025_00.mdl,2,cmn_envmap00.dds ef025_00.dds ef025_00_n.dds,01_原始资源/data/effect/ef025_00.mdl
+特效,ef068_00.mdl,3,ef_hika01.dds,01_原始资源/data/effect/ef068_00.mdl
+特效,ef069_00.mdl,3,ef_hika01.dds,01_原始资源/data/effect/ef069_00.mdl
+特效,ef113_00.mdl,4,ef_hika01.dds ef_kira03.dds,01_原始资源/data/effect/ef113_00.mdl
+特效,ef300_00.mdl,5,bani00.dds ef_cmn_800.dds ef_hika01.dds,01_原始资源/data/effect/ef300_00.mdl
+特效,ef303_00.mdl,4,ef_hika01.dds,01_原始资源/data/effect/ef303_00.mdl
+特效,ef304_00.mdl,5,ef_hika01.dds,01_原始资源/data/effect/ef304_00.mdl
+特效,ef306_00.mdl,6,ef_cmn_800.dds ef_hika01.dds efkaminari01.dds,01_原始资源/data/effect/ef306_00.mdl
+特效,ef320_00.mdl,4,ef_hika01.dds ef_kira03.dds,01_原始资源/data/effect/ef320_00.mdl
+特效,ef323_00.mdl,4,ef_hika01.dds ef_kira03.dds,01_原始资源/data/effect/ef323_00.mdl
+特效,ef340_00.mdl,6,ef_cmn_800.dds ef_hika01.dds efkaminari01.dds,01_原始资源/data/effect/ef340_00.mdl
+特效,ef341_00.mdl,4,ef_hika01.dds,01_原始资源/data/effect/ef341_00.mdl
+机体,gb_290.mdl,130,cmn_envmap00.dds gb290_00.dds gb290_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_290.mdl
+机体,gb_291.mdl,130,cmn_envmap00.dds gb291_00.dds gb291_n.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_07.dds mb291_08.dds mb291_missile.dds mb291_s.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_291.mdl
+机体,gb_292.mdl,130,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb290_08.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_292.mdl
+机体,gb_293.mdl,130,cmn_envmap00.dds gb293_00.dds gb293_n.dds mb290_04.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb293_02.dds mb293_05.dds mb293_07.dds mb293_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_293.mdl
+机体,gb_294.mdl,130,cmn_envmap00.dds gb290_n.dds gb294_00.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_kata.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_294.mdl
+机体,gb_29a.mdl,130,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb290_08.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29a.mdl
+机体,gb_29b.mdl,130,cmn_envmap00.dds gb290_n.dds gb29b_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29b.mdl
+机体,gb_29c.mdl,130,cmn_envmap00.dds gb290_n.dds gb29c_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29c.mdl
+机体,gb_29d.mdl,130,cmn_envmap00.dds gb290_n.dds gb29d_00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv02_number.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb290_02.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29d.mdl
+机体,gb_29e.mdl,130,cmn_envmap00.dds gb290_n.dds gb29e_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29e.mdl
+机体,gb_29f.mdl,130,cmn_envmap00.dds gb290_n.dds gb29f_00.dds gb29f_00_o.dds gb29f_ita00.dds mb290_inner.dds mb291_missile.dds mb29f_01.dds mb29f_canopy.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_m06.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gb_29f.mdl
+机体,gf_290.mdl,104,cmn_envmap00.dds gb290_00.dds gb290_n.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_290.mdl
+机体,gf_291.mdl,104,cmn_envmap00.dds gb291_00.dds gb291_n.dds gb291_s.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_08.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_291.mdl
+机体,gf_292.mdl,104,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb250_tire.dds mb250_tire_n.dds mb290_08.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_292.mdl
+机体,gf_293.mdl,104,cmn_envmap00.dds gb293_00.dds gb293_n.dds mb250_tire.dds mb250_tire_n.dds mb290_08.dds mb290_inner.dds mb293_02.dds mb293_04.dds mb293_05.dds mb293_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_293.mdl
+机体,gf_294.mdl,104,cmn_envmap00.dds gb290_n.dds gb294_00.dds mb250_tire.dds mb250_tire_n.dds mb290_08.dds mb290_inner.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_294.mdl
+机体,gf_29a.mdl,104,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb250_tire.dds mb250_tire_n.dds mb290_08.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29a.mdl
+机体,gf_29b.mdl,104,cmn_envmap00.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29b_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29b.mdl
+机体,gf_29c.mdl,104,cmn_envmap00.dds gb290_n.dds gb29c_00.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29c.mdl
+机体,gf_29d.mdl,104,cmn_envmap00.dds gb290_n.dds gb29d_00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_08.dds mb290_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29d.mdl
+机体,gf_29e.mdl,104,cmn_envmap00.dds gb290_n.dds gb29e_00.dds mb250_tire.dds mb250_tire_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29e.mdl
+机体,gf_29f.mdl,104,cmn_envmap00.dds gb290_n.dds gb29f_00.dds gb29f_00_o.dds gb29f_ita00.dds mb250_tire.dds mb250_tire_n.dds mb29f_01.dds mb29f_canopy.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gf_29f.mdl
+机体,gg_290.mdl,136,cmn_envmap00.dds gb290_00.dds gb290_n.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_290.mdl
+机体,gg_291.mdl,136,cmn_envmap00.dds gb291_00.dds gb291_n.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_07.dds mb291_08.dds mb291_missile.dds mb291_s.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_291.mdl
+机体,gg_292.mdl,136,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb290_08.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_292.mdl
+机体,gg_293.mdl,136,cmn_envmap00.dds gb293_00.dds gb293_n.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb293_02.dds mb293_04.dds mb293_05.dds mb293_07.dds mb293_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_293.mdl
+机体,gg_294.mdl,136,cmn_envmap00.dds gb290_n.dds gb294_00.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_kata.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_294.mdl
+机体,gg_29a.mdl,136,cmn_envmap00.dds gb290_n.dds gb29t_00.dds mb290_08.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29a.mdl
+机体,gg_29b.mdl,136,cmn_envmap00.dds gb290_n.dds gb29b_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29b.mdl
+机体,gg_29c.mdl,136,cmn_envmap00.dds gb290_n.dds gb29c_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29c.mdl
+机体,gg_29d.mdl,136,cmn_envmap00.dds gb290_n.dds gb29d_00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv02_number.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb290_02.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29d.mdl
+机体,gg_29e.mdl,136,cmn_envmap00.dds gb290_n.dds gb29e_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29e.mdl
+机体,gg_29f.mdl,136,cmn_envmap00.dds gb290_n.dds gb29f_00.dds gb29f_00_o.dds gb29f_ita00.dds mb290_inner.dds mb291_missile.dds mb29f_01.dds mb29f_canopy.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_m06.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/gg_29f.mdl
+机体,mb_290.mdl,130,cmn_envmap00.dds mb290_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_290.mdl
+机体,mb_291.mdl,130,cmn_envmap00.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_00.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_07.dds mb291_08.dds mb291_missile.dds mb291_n.dds mb291_s.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_291.mdl
+机体,mb_292.mdl,130,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_292.mdl
+机体,mb_293.mdl,130,cmn_envmap00.dds mb290_04.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb293_00.dds mb293_02.dds mb293_05.dds mb293_07.dds mb293_09.dds mb293_n.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_293.mdl
+机体,mb_294.mdl,130,cmn_envmap00.dds mb290_08.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb294_00.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_kata.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_294.mdl
+机体,mb_29a.mdl,130,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29a.mdl
+机体,mb_29b.mdl,130,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29b_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29b.mdl
+机体,mb_29c.mdl,130,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29c_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29c.mdl
+机体,mb_29d.mdl,130,cmn_envmap00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv02_number.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb290_02.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29d_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29d.mdl
+机体,mb_29e.mdl,130,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29e_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29e.mdl
+机体,mb_29f.mdl,130,cmn_envmap00.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29f_00.dds mb29f_00_o.dds mb29f_01.dds mb29f_canopy.dds mb29f_ita00.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_m06.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mb_29f.mdl
+机体,mf_290.mdl,90,cmn_envmap00.dds mb290_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_290.mdl
+机体,mf_291.mdl,90,cmn_envmap00.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_00.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_08.dds mb291_n.dds mb291_s.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_291.mdl
+机体,mf_292.mdl,90,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_292.mdl
+机体,mf_293.mdl,90,cmn_envmap00.dds mb290_08.dds mb290_inner.dds mb293_00.dds mb293_02.dds mb293_04.dds mb293_05.dds mb293_09.dds mb293_n.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_293.mdl
+机体,mf_294.mdl,90,cmn_envmap00.dds mb290_08.dds mb290_inner.dds mb290_n.dds mb294_00.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_294.mdl
+机体,mf_29a.mdl,90,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29a.mdl
+机体,mf_29b.mdl,90,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29b_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29b.mdl
+机体,mf_29c.mdl,90,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29c_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29c.mdl
+机体,mf_29d.mdl,90,cmn_envmap00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb290_02.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29d_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29d.mdl
+机体,mf_29e.mdl,90,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_08.dds mb290_09.dds mb290_n.dds mb29e_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29e.mdl
+机体,mf_29f.mdl,90,cmn_envmap00.dds mb290_n.dds mb29f_00.dds mb29f_00_o.dds mb29f_01.dds mb29f_canopy.dds mb29f_ita00.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mf_29f.mdl
+机体,mg_290.mdl,136,cmn_envmap00.dds mb290_00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_290.mdl
+机体,mg_291.mdl,136,cmn_envmap00.dds mb290_02.dds mb290_09.dds mb290_inner.dds mb291_00.dds mb291_01.dds mb291_03.dds mb291_04.dds mb291_05.dds mb291_06.dds mb291_07.dds mb291_08.dds mb291_missile.dds mb291_n.dds mb291_s.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_291.mdl
+机体,mg_292.mdl,136,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_292.mdl
+机体,mg_293.mdl,136,cmn_envmap00.dds mb290_08.dds mb290_inner.dds mb291_missile.dds mb293_00.dds mb293_02.dds mb293_04.dds mb293_05.dds mb293_07.dds mb293_09.dds mb293_n.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_293.mdl
+机体,mg_294.mdl,136,cmn_envmap00.dds mb290_08.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb294_00.dds mb294_canopy.dds mb294_hv_mark00.dds mb294_kata.dds mb294_mune_window.dds mb294_nuns_mark.dds mb294_nunstext.dds mb294_nunstext02.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_294.mdl
+机体,mg_29a.mdl,136,cmn_envmap00.dds mb290_08.dds mb290_n.dds mb291_missile.dds mb292_02.dds mb292_03.dds mb292_04.dds mb292_05.dds mb292_06.dds mb292_07.dds mb292_inner.dds mb29t_00.dds mb29t_09.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29a.mdl
+机体,mg_29b.mdl,136,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29b_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29b.mdl
+机体,mg_29c.mdl,136,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29c_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29c.mdl
+机体,mg_29d.mdl,136,cmn_envmap00.dds gb_hv00_hvmark00.dds gb_hv01_mark.dds gb_hv02_number.dds gb_hv03_nuns.dds gb_hv04_nunspacy.dds mb290_02.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29d_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29d.mdl
+机体,mg_29e.mdl,136,cmn_envmap00.dds mb290_02.dds mb290_03.dds mb290_04.dds mb290_05.dds mb290_06.dds mb290_07.dds mb290_08.dds mb290_09.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29e_00.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29e.mdl
+机体,mg_29f.mdl,136,cmn_envmap00.dds mb290_inner.dds mb290_n.dds mb291_missile.dds mb29f_00.dds mb29f_00_o.dds mb29f_01.dds mb29f_canopy.dds mb29f_ita00.dds mb29f_m01.dds mb29f_m02.dds mb29f_m03.dds mb29f_m06.dds mb29f_nose.dds mb29t_09_n.dds,01_原始资源/data/ms/290/mg_29f.mdl
+武器,we_250_g.mdl,2,cmn_envmap00.dds we_250_g.dds we_250_g_n.dds,01_原始资源/data/weapon/we_250_g.mdl
+武器,we_290.mdl,8,cmn_envmap00.dds we_290.dds we_290_n.dds we_290_o.dds we_290_s.dds,01_原始资源/data/weapon/we_290.mdl
+武器,we_291.mdl,8,cmn_envmap00.dds we_290_n.dds we_290_o.dds we_291.dds we_291_s.dds,01_原始资源/data/weapon/we_291.mdl
+武器,we_293.mdl,10,cmn_envmap00.dds we_290.dds we_290_n.dds we_290_o.dds we_290_s.dds we_293_2.dds we_293_2_o.dds,01_原始资源/data/weapon/we_293.mdl

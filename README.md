@@ -1,4 +1,8 @@
-# AC8 YF-29 Durandal Mod
+# AceCombat8-Macross-Project
+
+拿来搓一些 AC8 的模组用的仓库，基本上是以超时空要塞为主。本仓库为开源项目分享，接受一切公开资料且最终成品不会用于商用。
+
+## AC8 YF-29 Durandal Mod
 
 将《超时空要塞F》（*Macross Frontier*）剧场版登场的 **YF-29 杜兰达尔（Durandal）** 添加至 PC（Steam）版 **《皇牌空战8：希孚之翼》（*Ace Combat 8: Wings of Theve*）** 的双人协作模组开发仓库。
 
@@ -20,15 +24,19 @@
 
 ```text
 .
-├── docs/                       # [Git 追踪] 基线档案、骨骼/Socket/材质契约表、测试检查单与调研记录
-├── scripts/                    # [Git 追踪] 自动化打包拦截与 Blender 质检脚本目录（阶段 1/3 按真数据编写）
-├── data_tables/                # [Git 追踪] UAssetGUI(配 .usmap) 导出的 JSON 数据修改稿与 UE4SS 配置
-├── ue5_dummy_project/          # [部分追踪] UE 5.4.4 空白壳工程说明与轻量配置（缓存与Saved已忽略）
-├── raw_extracts/               # [Git 忽略] 本地存放 FModel 原版提取包、.usmap 与社区 Mod 拆包学习样本
-├── art_source/                 # [Git 忽略] 本地/网盘存放 Blender (.blend)、Substance (.spp) 与 4K 源贴图
-├── dist/                       # [Git 忽略] 编译输出的纯净 99_YF29_Durandal_P.pak/.utoc/.ucas 三件套
-├── .gitignore                  # 严格屏蔽原版版权提取物、大体积源文件、UE 缓存与私有路径配置
-└── 项目计划书.md                # 项目总纲（修订版 r3）
+├── Macross30_Aircraft_Resources/ # [Git 追踪] Macross 30 机体解包资源、目录索引与 GLB 预览工具
+├── YF29_Durandal/                # [Git 追踪] YF-29 杜兰达尔模型、变形动画与座舱预览资源
+├── YF29_Resources/               # [Git 追踪] YF-29 解包补充资产与音频资源
+├── docs/                         # [Git 追踪] 基线档案、骨骼/Socket/材质契约表、测试检查单与调研记录
+├── scripts/                      # [Git 追踪] 自动化打包拦截与 Blender 质检脚本目录（阶段 1/3 按真数据编写）
+├── data_tables/                  # [Git 追踪] UAssetGUI(配 .usmap) 导出的 JSON 数据修改稿与 UE4SS 配置
+├── ue4ss_mods/                   # [Git 追踪] UE4SS Lua 武器系统与运行时模组脚本
+├── ue5_dummy_project/            # [部分追踪] UE 5.4.4 空白壳工程说明与轻量配置（缓存与Saved已忽略）
+├── raw_extracts/                 # [Git 忽略] 本地存放 FModel 原版提取包、.usmap 与社区 Mod 拆包学习样本
+├── art_source/                   # [Git 忽略] 本地/网盘存放 Blender (.blend)、Substance (.spp) 与 4K 源贴图
+├── dist/                         # [Git 忽略] 编译输出的纯净 99_YF29_Durandal_P.pak/.utoc/.ucas 三件套
+├── .gitignore                    # 严格屏蔽原版版权提取物、大体积源文件、UE 缓存与私有路径配置
+└── 项目计划书.md                  # 项目总纲（修订版 r3）
 ```
 
 ---

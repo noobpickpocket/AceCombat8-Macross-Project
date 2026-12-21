@@ -1,0 +1,322 @@
+[
+  {
+    "pid": "000",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_000.glb",
+    "bytes": 1250448,
+    "materials": 10,
+    "images": 9,
+    "primitives": 10,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\000\\mb_000.mdl"
+  },
+  {
+    "pid": "010",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_010.glb",
+    "bytes": 1132556,
+    "materials": 8,
+    "images": 6,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\010\\mb_010.mdl"
+  },
+  {
+    "pid": "110",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_110.glb",
+    "bytes": 1280616,
+    "materials": 8,
+    "images": 7,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\110\\mb_110.mdl"
+  },
+  {
+    "pid": "171",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_171.glb",
+    "bytes": 1281776,
+    "materials": 9,
+    "images": 8,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\171\\mb_171.mdl"
+  },
+  {
+    "pid": "17e",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_17e.glb",
+    "bytes": 1301648,
+    "materials": 9,
+    "images": 8,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\17e\\mb_17e.mdl"
+  },
+  {
+    "pid": "190",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_190.glb",
+    "bytes": 842340,
+    "materials": 7,
+    "images": 5,
+    "primitives": 7,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\190\\mb_190.mdl"
+  },
+  {
+    "pid": "210",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_210.glb",
+    "bytes": 1204612,
+    "materials": 9,
+    "images": 6,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\210\\mb_210.mdl"
+  },
+  {
+    "pid": "220",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_220.glb",
+    "bytes": 1212328,
+    "materials": 8,
+    "images": 6,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\220\\mb_220.mdl"
+  },
+  {
+    "pid": "250",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_250.glb",
+    "bytes": 1162956,
+    "materials": 8,
+    "images": 7,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\250\\mb_250.mdl"
+  },
+  {
+    "pid": "270",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_270.glb",
+    "bytes": 1276500,
+    "materials": 6,
+    "images": 5,
+    "primitives": 6,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\270\\mb_270.mdl"
+  },
+  {
+    "pid": "290",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_290.glb",
+    "bytes": 1431116,
+    "materials": 13,
+    "images": 11,
+    "primitives": 13,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\290\\mb_290.mdl"
+  },
+  {
+    "pid": "300",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_300.glb",
+    "bytes": 1211172,
+    "materials": 10,
+    "images": 9,
+    "primitives": 10,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\300\\mb_300.mdl"
+  },
+  {
+    "pid": "305",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_305.glb",
+    "bytes": 1105540,
+    "materials": 8,
+    "images": 6,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\305\\mb_305.mdl"
+  },
+  {
+    "pid": "510",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_510.glb",
+    "bytes": 894912,
+    "materials": 4,
+    "images": 3,
+    "primitives": 4,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\510\\mb_510.mdl"
+  },
+  {
+    "pid": "b61",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_b61.glb",
+    "bytes": 1899244,
+    "materials": 5,
+    "images": 4,
+    "primitives": 5,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\b61\\mb_b61.mdl"
+  },
+  {
+    "pid": "km0",
+    "pre": "mb",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mb_km0.glb",
+    "bytes": 1368304,
+    "materials": 5,
+    "images": 4,
+    "primitives": 5,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\km0\\mb_km0.mdl"
+  },
+  {
+    "pid": "000",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_000.glb",
+    "bytes": 1273376,
+    "materials": 12,
+    "images": 9,
+    "primitives": 12,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\000\\mg_000.mdl"
+  },
+  {
+    "pid": "010",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_010.glb",
+    "bytes": 1129944,
+    "materials": 9,
+    "images": 6,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\010\\mg_010.mdl"
+  },
+  {
+    "pid": "110",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_110.glb",
+    "bytes": 1319376,
+    "materials": 8,
+    "images": 7,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\110\\mg_110.mdl"
+  },
+  {
+    "pid": "171",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_171.glb",
+    "bytes": 1287452,
+    "materials": 10,
+    "images": 8,
+    "primitives": 10,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\171\\mg_171.mdl"
+  },
+  {
+    "pid": "17e",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_17e.glb",
+    "bytes": 1293912,
+    "materials": 9,
+    "images": 8,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\17e\\mg_17e.mdl"
+  },
+  {
+    "pid": "190",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_190.glb",
+    "bytes": 885108,
+    "materials": 7,
+    "images": 5,
+    "primitives": 7,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\190\\mg_190.mdl"
+  },
+  {
+    "pid": "210",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_210.glb",
+    "bytes": 1203440,
+    "materials": 8,
+    "images": 6,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\210\\mg_210.mdl"
+  },
+  {
+    "pid": "220",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_220.glb",
+    "bytes": 1212444,
+    "materials": 8,
+    "images": 6,
+    "primitives": 8,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\220\\mg_220.mdl"
+  },
+  {
+    "pid": "250",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_250.glb",
+    "bytes": 1180608,
+    "materials": 9,
+    "images": 8,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\250\\mg_250.mdl"
+  },
+  {
+    "pid": "270",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_270.glb",
+    "bytes": 1287704,
+    "materials": 7,
+    "images": 6,
+    "primitives": 7,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\270\\mg_270.mdl"
+  },
+  {
+    "pid": "290",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_290.glb",
+    "bytes": 1320008,
+    "materials": 13,
+    "images": 11,
+    "primitives": 13,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\290\\mg_290.mdl"
+  },
+  {
+    "pid": "300",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_300.glb",
+    "bytes": 1211816,
+    "materials": 10,
+    "images": 9,
+    "primitives": 10,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\300\\mg_300.mdl"
+  },
+  {
+    "pid": "305",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_305.glb",
+    "bytes": 1102928,
+    "materials": 9,
+    "images": 6,
+    "primitives": 9,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\305\\mg_305.mdl"
+  },
+  {
+    "pid": "510",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_510.glb",
+    "bytes": 901884,
+    "materials": 4,
+    "images": 3,
+    "primitives": 4,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\510\\mg_510.mdl"
+  },
+  {
+    "pid": "b61",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_b61.glb",
+    "bytes": 1945108,
+    "materials": 5,
+    "images": 4,
+    "primitives": 5,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\b61\\mg_b61.mdl"
+  },
+  {
+    "pid": "km0",
+    "pre": "mg",
+    "glb": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\aircraft_viewer\\glb\\mg_km0.glb",
+    "bytes": 1390304,
+    "materials": 5,
+    "images": 4,
+    "primitives": 5,
+    "source": "D:\\新建文件夹\\MC ac8 mod\\0051_PS3_unpacked\\data\\ms\\km0\\mg_km0.mdl"
+  }
+]

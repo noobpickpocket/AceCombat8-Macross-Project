@@ -1,0 +1,50 @@
+﻿[we_000_gpd]
+00m =we_001_gpd		//nuns
+00f =we_002_gpd		//sms
+00i =we_001_gpd		//nuns
+00a =we_002_gpd		//sms
+00d =we_001_gpd		//nuns
+
+[we_010_gpd]
+01a =we_012_gpd		//sms
+01f =we_012_gpd		//sms
+01g =we_013_gpd		//hunter
+01i =we_011_gpd		//nuns
+01k =we_012_gpd		//sms
+01n =we_011_gpd		//nuns
+01d =we_011_gpd		//nuns
+
+
+[we_110_gpd]
+11a =we_11a_gpd
+11c =we_11c_gpd
+11d =we_11d_gpd
+
+
+[we_290]
+291 =we_291
+293 =we_293 
+
+[we_210]
+220=we_220
+221=we_220
+222=we_220
+
+
+[we_en1]
+en1=we_en1
+enk=we_enk
+
+
+[we_egg]
+en1=we_egg
+enk=we_egk
+
+
+
+[we_ng0]
+ng0=we_ng0
+ng1=we_ng1
+ng2=we_ng2
+ng3=we_ng3
+ng4=we_ng4

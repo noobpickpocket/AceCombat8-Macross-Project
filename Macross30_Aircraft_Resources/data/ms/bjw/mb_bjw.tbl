@@ -1,0 +1,56 @@
+[MODEL]		// ここからモデル
+#000 =mb_bjw		// 000=ハイモデル（必須） 001=ローモデル（未実装・任意）
+
+[ANIM]			// ここからモーション
+#000 =mbbjw_00
+#001 =mbbjw_01
+#002 =mbbjw_02
+#003 =mbbjw_03
+#004 =mbbjw_04
+#005 =mbbjw_05
+#006 =mbbjw_06
+#007 =mbbjw_07
+#008 =mbbjw_08
+#009 =mbbjw_09
+#010 =mbbjw_10
+#011 =mbbjw_11
+#012 =mbbjw_12
+#013 =mbbjw_13
+#014 =mbbjw_14
+#015 =mbbjw_15
+#016 =mbbjw_16
+#017 =mbbjw_17
+#018 =mbbjw_18
+#019 =mbbjw_18
+#020 =mbbjw_20
+#021 =mbbjw_15
+#022 =mbbjw_22
+#023 =mbbjw_20
+#024 =mbbjw_20
+#025 =mbbjw_25
+#026 =mbbjw_26
+#027 =mbbjw_27
+#028 =mbbjw_28
+#029 =mbbjw_29
+#030 =mbbjw_30
+#031 =mbbjw_15
+#032 =mbbjw_32
+#033 =mbbjw_28
+#034 =mbbjw_32
+#035 =mbbjw_35
+#036 =mbbjw_36
+#037 =mbbjw_15
+#038 =mbbjw_15
+#039 =mbbjw_39
+#040 =mbbjw_00
+#041 =mbbjw_00
+#042 =mbbjw_18
+#043 =mbbjw_15
+#044 =mbbjw_25
+#045 =mbbjw_45
+#046 =mbbjw_15
+#047 =mbbjw_15
+#048 =mbbjw_15
+#049 =mbbjw_15
+#050 =mbbjw_15
+#051 =mbbjw_15

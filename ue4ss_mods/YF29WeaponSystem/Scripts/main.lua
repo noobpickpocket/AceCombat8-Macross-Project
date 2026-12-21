@@ -196,7 +196,22 @@ local lastSaveSyncClock = 0.0
 local lastProfileApplyClock = 0.0
 local lastSixAamSpawnClock = 0.0
 local sixAamSalvoIndex = 0
+local emlbBarrelIndex = 0
+local emlbSnapLogCount = 0
+local swp2DeployAlpha = 0.0
+local swp2LastTickClock = 0.0
+local swp2LastSelected = nil
+local swp2ActiveLogDone = false
+local swp2LoopStarted = false
 local archetypeBound = false
+local find_live_yf29_plane
+
+local SWP2_STOW_Z = -240.0
+local SWP2_DEPLOY_DURATION = 0.35
+local EMLB_MUZZLE_LOCAL = {
+    { x = 589.513, y = -133.911, z = 395.841, sock = "SOC_Swp_2001" }, -- Left dorsal barrel
+    { x = 589.513, y =  133.917, z = 395.841, sock = "SOC_Swp_2002" }, -- Right dorsal barrel
+}
 
 local function log(msg)
     print(string.format("%s %s\n", MOD_TAG, tostring(msg)))
@@ -739,14 +754,150 @@ local function hide_yf29_prelaunch_mounts(plane)
             end)
         end
     end
-    -- Explicitly show SWP2 (deployed dorsal twin heavy quantum beam cannon SM_PP0026_su47_SWP2)
+    -- Default SWP2 (dorsal twin heavy quantum beam cannon) to STOWED (hidden & lowered inside fuselage).
+    -- It smoothly rises out of the dorsal bay when the player selects EMLB (WID_EMLB = 45).
     local swp2 = safe_get(plane, "SWP2")
     if is_valid(swp2) then
+        swp2DeployAlpha = 0.0
+        swp2LastSelected = false
         pcall(function()
-            swp2:SetHiddenInGame(false, true)
-            swp2:SetVisibility(true, true)
+            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+            swp2:SetHiddenInGame(true, true)
+            swp2:SetVisibility(false, true)
         end)
     end
+end
+
+local function is_emlb_selected_on_plane(plane)
+    local act = safe_get(plane, "PlayerWeaponActivator")
+    if not is_valid(act) then
+        return false
+    end
+    local activeArr = safe_get(act, "ActiveWeapons")
+    if activeArr == nil then
+        return false
+    end
+    local foundEmlb = false
+    local dbgNames = {}
+    pcall(function()
+        activeArr:ForEach(function(_, elem)
+            local w = elem:get()
+            if is_valid(w) then
+                local wid = safe_get(w, "WeaponID")
+                local fn = get_full_name(w)
+                if not swp2ActiveLogDone then
+                    table.insert(dbgNames, string.format("%s(WID=%s)", fn, tostring(wid)))
+                end
+                if wid == WID_EMLB or fn:find("eml", 1, true) or fn:find("EML", 1, true) then
+                    foundEmlb = true
+                end
+            end
+        end)
+    end)
+    if (not swp2ActiveLogDone) and #dbgNames > 0 then
+        swp2ActiveLogDone = true
+        log("ActiveWeapons sample: " .. table.concat(dbgNames, " | "))
+    end
+    return foundEmlb
+end
+
+local function compute_emlb_muzzle_world(plane, barrelSpec)
+    local swp2 = safe_get(plane, "SWP2")
+    if is_valid(swp2) then
+        local okSock, pos = pcall(function()
+            if swp2:DoesSocketExist(FName(barrelSpec.sock)) then
+                return swp2:GetSocketLocation(FName(barrelSpec.sock))
+            end
+            return nil
+        end)
+        if okSock and pos ~= nil then
+            -- Ensure socket is at deployed height even if firing mid-animation
+            return { X = pos.X, Y = pos.Y, Z = pos.Z }
+        end
+    end
+    local okTf, loc, fwd, rgt, up = pcall(function()
+        return plane:K2_GetActorLocation(), plane:GetActorForwardVector(), plane:GetActorRightVector(), plane:GetActorUpVector()
+    end)
+    if okTf and loc and fwd and rgt and up then
+        return {
+            X = loc.X + fwd.X * barrelSpec.x + rgt.X * barrelSpec.y + up.X * barrelSpec.z,
+            Y = loc.Y + fwd.Y * barrelSpec.x + rgt.Y * barrelSpec.y + up.Y * barrelSpec.z,
+            Z = loc.Z + fwd.Z * barrelSpec.x + rgt.Z * barrelSpec.y + up.Z * barrelSpec.z,
+        }
+    end
+    return nil
+end
+
+local function tick_swp2_deploy_animation()
+    if not yf29Active then
+        return
+    end
+    local plane = find_live_yf29_plane()
+    if not is_valid(plane) then
+        return
+    end
+    local swp2 = safe_get(plane, "SWP2")
+    if not is_valid(swp2) then
+        return
+    end
+
+    local now = os.clock()
+    local dt = now - swp2LastTickClock
+    if dt <= 0.0 or dt > 0.25 then
+        dt = 0.05
+    end
+    swp2LastTickClock = now
+
+    local selected = is_emlb_selected_on_plane(plane)
+    if selected ~= swp2LastSelected then
+        swp2LastSelected = selected
+        log(string.format("Dorsal Twin Quantum Cannon -> %s", selected and "DEPLOYING (EMLB active)" or "STOWING"))
+    end
+
+    local target = selected and 1.0 or 0.0
+    local step = dt / SWP2_DEPLOY_DURATION
+    local prevAlpha = swp2DeployAlpha
+    if swp2DeployAlpha < target then
+        swp2DeployAlpha = math.min(target, swp2DeployAlpha + step)
+    elseif swp2DeployAlpha > target then
+        swp2DeployAlpha = math.max(target, swp2DeployAlpha - step)
+    end
+
+    -- Apply transform/visibility whenever animating or right after state change
+    if swp2DeployAlpha ~= prevAlpha or (selected and swp2DeployAlpha >= 0.99) or ((not selected) and swp2DeployAlpha <= 0.01) then
+        if swp2DeployAlpha > 0.01 then
+            local t = swp2DeployAlpha
+            local ease = t * t * (3.0 - 2.0 * t)
+            local relZ = SWP2_STOW_Z * (1.0 - ease)
+            pcall(function()
+                swp2:SetHiddenInGame(false, true)
+                swp2:SetVisibility(true, true)
+                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+            end)
+        else
+            pcall(function()
+                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+                swp2:SetHiddenInGame(true, true)
+                swp2:SetVisibility(false, true)
+            end)
+        end
+    end
+end
+
+local function ensure_swp2_anim_loop()
+    if swp2LoopStarted then
+        return
+    end
+    swp2LoopStarted = true
+    swp2LastTickClock = os.clock()
+    LoopAsync(50, function()
+        if yf29Active then
+            ExecuteInGameThread(function()
+                pcall(tick_swp2_deploy_animation)
+            end)
+        end
+        return false
+    end)
 end
 
 local function sync_6aam_air_ground_collision_cdo(allowLoad)
@@ -885,6 +1036,31 @@ local function patch_new_weapon_sync(weaponObj)
         safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.018))
         safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.012))
     end
+    -- Snap EMLB twin quantum beam projectile to raised dorsal twin cannon barrels (SOC_Swp_2001 / SOC_Swp_2002)
+    local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
+    if isEmlb then
+        emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
+        local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+        ExecuteInGameThread(function()
+            if not (yf29Active and is_valid(weaponObj)) then
+                return
+            end
+            local plane = find_live_yf29_plane()
+            if not is_valid(plane) then
+                return
+            end
+            local muzzle = compute_emlb_muzzle_world(plane, barrel)
+            if muzzle ~= nil then
+                pcall(function()
+                    weaponObj:K2_SetActorLocation(muzzle, false, {}, true)
+                end)
+                if emlbSnapLogCount < 6 then
+                    emlbSnapLogCount = emlbSnapLogCount + 1
+                    log(string.format("Snapped EMLB shot -> %s (%.1f, %.1f, %.1f) on %s", barrel.sock, muzzle.X, muzzle.Y, muzzle.Z, fname))
+                end
+            end
+        end)
+    end
     -- Defer 1 GameThread tick so Blueprint SCS StaticMeshComponents ("Static Mesh" / "Hidden Missile Mesh") are constructed!
     local isMissileBp = (wid and MISSILE_SWAP_WIDS[wid])
         or fname:find("msl", 1, true)
@@ -911,7 +1087,7 @@ local function is_su47_player_plane(plane)
     return (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
 end
 
-local function find_live_yf29_plane()
+find_live_yf29_plane = function()
     local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
     if not (ok and type(planes) == "table") then
         return nil
@@ -957,6 +1133,7 @@ local function handle_player_plane(plane, allowLoad)
                     bind_su47_archetype(true)
                     enable_yf29_weapon_profiles(true, true)
                     hide_yf29_prelaunch_mounts(plane)
+                    ensure_swp2_anim_loop()
                     swap_all_existing_yf29_missiles()
                     local sp1Cdo = get_cdo_for_key("sp1", false)
                     local swp1Comp = safe_get(plane, "SWP1")
@@ -1065,4 +1242,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.2 (YF-29 Durandal: SPW1=12-Lock 6AAM Swarm [3-Stack] + SPW2=Dorsal Twin EMLB Quantum Cannon + SPW3=IEWS Fold-Wave Jammer).")
+log("Loaded v2.3 (YF-29 Durandal: SPW1=12-Lock 6AAM Swarm + SPW2=Animated Dorsal Twin EMLB Quantum Cannon + SPW3=IEWS Fold-Wave Jammer).")

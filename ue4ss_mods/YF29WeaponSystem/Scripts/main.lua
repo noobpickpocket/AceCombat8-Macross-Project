@@ -728,7 +728,7 @@ local function hide_yf29_prelaunch_mounts(plane)
     if not is_valid(plane) then
         return
     end
-    -- Keep SWP2 visible (deployed dorsal twin quantum beam cannon SM_PP0026_su47_SWP2); hide unused Su-47 pylons & GearOff
+    -- Hide unused Su-47 pylons & GearOff
     local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOffMesh", "RefuelOnMesh" }
     for _, cname in ipairs(hideNames) do
         local comp = safe_get(plane, cname)
@@ -738,6 +738,14 @@ local function hide_yf29_prelaunch_mounts(plane)
                 comp:SetVisibility(false, true)
             end)
         end
+    end
+    -- Explicitly show SWP2 (deployed dorsal twin heavy quantum beam cannon SM_PP0026_su47_SWP2)
+    local swp2 = safe_get(plane, "SWP2")
+    if is_valid(swp2) then
+        pcall(function()
+            swp2:SetHiddenInGame(false, true)
+            swp2:SetVisibility(true, true)
+        end)
     end
 end
 

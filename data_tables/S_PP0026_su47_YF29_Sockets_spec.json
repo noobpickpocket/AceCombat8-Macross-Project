@@ -6,12 +6,14 @@
     "location_cm": [-365.0, 45.8, 134.3]
   },
   "SOC_EF_PitchupBody_L": {
-    "location_cm": [-87.0, -18.0, -581.7],
-    "rotation_deg": [0.0, -180.0, 0.0]
+    "bone": "BN_L_Aileron_01",
+    "location_cm": [57.5, -38.3, -310.9],
+    "aircraft_target_blender_cm": [-135.0, 592.5, 57.5]
   },
   "SOC_EF_PitchupBody_R": {
-    "location_cm": [-87.0, -18.0, 581.7],
-    "rotation_deg": [0.0, -180.0, 0.0]
+    "bone": "BN_R_Aileron_01",
+    "location_cm": [57.5, -38.3, 310.9],
+    "aircraft_target_blender_cm": [-135.0, -592.5, 57.5]
   },
   "SOC_EF_Vapor_L": {
     "location_cm": [443.1, -2.3, -810.2]

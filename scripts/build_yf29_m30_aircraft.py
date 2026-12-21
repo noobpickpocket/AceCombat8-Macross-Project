@@ -67,11 +67,8 @@ GEAR_NODES = {
 }
 
 # AC8 S_PP0026_su47 control surface bone binding by Macross 30 node name
+# Note: r_tuno / l_tuno are Battroid head lasers (NOT canards!), so they stay rigidly on BN_Body!
 NODE_TO_AC8_BONE = {
-    "r_tuno": "BN_Canard_01",
-    "l_tuno": "BN_Canard_01",
-    "r_tuno2": "BN_Canard_01",
-    "l_tuno2": "BN_Canard_01",
     "r_biyoku2": "BN_R_Rudder_01",
     "r_biyoku2_decal": "BN_R_Rudder_01",
     "l_biyoku2": "BN_L_Rudder_01",
@@ -521,6 +518,11 @@ def main() -> int:
         ob.matrix_world = mw
         # Apply transform to mesh data so world space == object local space
         ob.data.transform(mw)
+        # Push thin decal cards +0.25 cm along vertex normals to eliminate Z-fighting flicker in UE5
+        if "decal" in nname.lower():
+            for v in ob.data.vertices:
+                v.co += v.normal * 0.25
+            ob.data.update()
         ob.matrix_world = Matrix.Identity(4)
 
         bone_name = NODE_TO_AC8_BONE.get(nname, "BN_Body")

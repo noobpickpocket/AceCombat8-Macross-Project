@@ -70,6 +70,45 @@ def import_texture(png_path: Path, tex_kind: str = "color") -> unreal.Texture2D:
     return tex
 
 
+def create_m30_decal_master() -> unreal.Material:
+    """Create a self-contained, skin-immune BLEND_Masked master material for YF-29 M30 decals (zero AC8 skin override!)."""
+    eal.make_directory(UE_MAT_DIR)
+    mat_name = "M_YF29_M30_Decal"
+    mat_path = f"{UE_MAT_DIR}/{mat_name}"
+    if eal.does_asset_exist(mat_path):
+        eal.delete_asset(mat_path)
+
+    factory = unreal.MaterialFactoryNew()
+    mat = asset_tools.create_asset(mat_name, UE_MAT_DIR, unreal.Material, factory)
+    if not isinstance(mat, unreal.Material):
+        raise RuntimeError(f"Failed to create master decal material: {mat_path}")
+
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+    mat.set_editor_property("opacity_mask_clip_value", 0.35)
+    mat.set_editor_property("two_sided", False)
+    mat.set_editor_property("used_with_skeletal_mesh", True)
+    mat.set_editor_property("used_with_static_lighting", False)
+
+    tex_param = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSampleParameter2D, -450, 0)
+    tex_param.set_editor_property("parameter_name", unreal.Name("DecalTex"))
+    tex_param.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+
+    rough = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -220, 180)
+    rough.set_editor_property("r", 0.38)
+    metal = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -220, 100)
+    metal.set_editor_property("r", 0.15)
+
+    mel.connect_material_property(tex_param, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(tex_param, "A", unreal.MaterialProperty.MP_OPACITY_MASK)
+    mel.connect_material_property(metal, "", unreal.MaterialProperty.MP_METALLIC)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat, False)
+    unreal.log(f"[M30-UE5] Created skin-immune BLEND_Masked master decal material: {mat_path}")
+    return mat
+
+
 def create_or_update_mi(
     mi_name: str,
     parent_mat: unreal.MaterialInterface,
@@ -105,26 +144,15 @@ def main() -> int:
     if not TEX_SRC_DIR.exists():
         raise FileNotFoundError(f"Missing textures dir: {TEX_SRC_DIR}")
 
-    # 1. Inspect reference materials so we inherit exact AC8-verified parents & param names
+    # 1. Inspect reference materials & create skin-immune BLEND_Masked decal master (never inherit MP_Aircraft_Decal!)
     mp_gear = eal.load_asset(MP_GEAR_PATH)
     canopy_mi = eal.load_asset(CANOPY_MI_PATH)
-    decal_ref = eal.load_asset(DECAL_REF_MI_PATH)
     body_ref = eal.load_asset(BODY_REF_MI_PATH)
 
-    decal_parent = decal_ref.get_editor_property("parent") if decal_ref else mp_gear
     body_parent = body_ref.get_editor_property("parent") if body_ref else mp_gear
+    decal_parent = create_m30_decal_master()
+    decal_tex_param = "DecalTex"
     unreal.log(f"[M30-UE5] Ref parents: body={body_parent.get_path_name()}, decal={decal_parent.get_path_name()}")
-
-    # Discover texture parameter name on decal_ref (fallback: Basecolor)
-    decal_tex_param = "Basecolor"
-    if decal_ref:
-        tpvs = decal_ref.get_editor_property("texture_parameter_values") or []
-        for tp in tpvs:
-            pinfo = tp.get_editor_property("parameter_info")
-            if pinfo:
-                decal_tex_param = str(pinfo.get_editor_property("name"))
-                unreal.log(f"[M30-UE5] Detected decal texture param: {decal_tex_param}")
-                break
 
     # 2. Import all exported M30 PNG textures
     tex_map: dict[str, unreal.Texture2D] = {}

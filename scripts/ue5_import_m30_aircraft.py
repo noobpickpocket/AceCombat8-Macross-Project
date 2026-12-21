@@ -1,0 +1,230 @@
+"""Headless UE 5.4.4 importer for Macross 30 YF-29 (gf_290 + we_290) textures, materials, and SK_PP0026_su47.
+
+Run via:
+  UnrealEditor-Cmd.exe ue5_dummy_project/Live.uproject -run=pythonscript -script=scripts/ue5_import_m30_aircraft.py -unattended -nop4 -nosplash -NullRHI
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import unreal
+
+eal = unreal.EditorAssetLibrary
+mel = unreal.MaterialEditingLibrary
+asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
+FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
+
+UE_TEX_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_M30"
+UE_MAT_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_M30"
+UE_MODEL_DIR = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Model"
+SKELETON_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Skeleton/S_PP0026_su47"
+PHYSICS_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/PhysicsAsset/PA_PP0026_su47"
+
+MP_GEAR_PATH = "/Game/Vehicles/Aircraft/Common/Material/MP/MP_Gear"
+CANOPY_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/MI_YF29_Canopy"
+DECAL_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/MI_YF29_Decal_SMS"
+BODY_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/MI_YF29_Alto_Body"
+
+
+def import_texture(png_path: Path, is_normal: bool = False) -> unreal.Texture2D:
+    dest_name = png_path.stem
+    asset_path = f"{UE_TEX_DIR}/{dest_name}"
+    eal.make_directory(UE_TEX_DIR)
+
+    task = unreal.AssetImportTask()
+    task.set_editor_property("filename", str(png_path).replace("\\", "/"))
+    task.set_editor_property("destination_path", UE_TEX_DIR)
+    task.set_editor_property("destination_name", dest_name)
+    task.set_editor_property("replace_existing", True)
+    task.set_editor_property("replace_existing_settings", True)
+    task.set_editor_property("automated", True)
+    task.set_editor_property("save", False)
+    asset_tools.import_asset_tasks([task])
+
+    tex = eal.load_asset(asset_path)
+    if not isinstance(tex, unreal.Texture2D):
+        raise RuntimeError(f"Failed to import texture: {asset_path}")
+
+    tex.set_editor_property("never_stream", True)
+    if is_normal:
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+    else:
+        tex.set_editor_property("srgb", True)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)
+    eal.save_loaded_asset(tex, False)
+    unreal.log(f"[M30-UE5] Imported texture {asset_path} (normal={is_normal})")
+    return tex
+
+
+def create_or_update_mi(
+    mi_name: str,
+    parent_mat: unreal.MaterialInterface,
+    tex_params: dict[str, unreal.Texture2D],
+    scalar_params: dict[str, float] | None = None,
+) -> unreal.MaterialInstanceConstant:
+    eal.make_directory(UE_MAT_DIR)
+    mi_path = f"{UE_MAT_DIR}/{mi_name}"
+    if eal.does_asset_exist(mi_path):
+        mi = eal.load_asset(mi_path)
+    else:
+        factory = unreal.MaterialInstanceConstantFactoryNew()
+        mi = asset_tools.create_asset(mi_name, UE_MAT_DIR, unreal.MaterialInstanceConstant, factory)
+    if not isinstance(mi, unreal.MaterialInstanceConstant):
+        raise RuntimeError(f"Failed to create/load MaterialInstanceConstant: {mi_path}")
+
+    mel.set_material_instance_parent(mi, parent_mat)
+    for pname, tex_obj in tex_params.items():
+        if tex_obj is not None:
+            mel.set_material_instance_texture_parameter_value(mi, pname, tex_obj)
+    for pname, sval in (scalar_params or {}).items():
+        mel.set_material_instance_scalar_parameter_value(mi, pname, float(sval))
+
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, False)
+    unreal.log(f"[M30-UE5] Saved MI {mi_path} (parent={parent_mat.get_path_name()})")
+    return mi
+
+
+def main() -> int:
+    if not FBX_PATH.exists():
+        raise FileNotFoundError(f"Missing FBX: {FBX_PATH}")
+    if not TEX_SRC_DIR.exists():
+        raise FileNotFoundError(f"Missing textures dir: {TEX_SRC_DIR}")
+
+    # 1. Inspect reference materials so we inherit exact AC8-verified parents & param names
+    mp_gear = eal.load_asset(MP_GEAR_PATH)
+    canopy_mi = eal.load_asset(CANOPY_MI_PATH)
+    decal_ref = eal.load_asset(DECAL_REF_MI_PATH)
+    body_ref = eal.load_asset(BODY_REF_MI_PATH)
+
+    decal_parent = decal_ref.get_editor_property("parent") if decal_ref else mp_gear
+    body_parent = body_ref.get_editor_property("parent") if body_ref else mp_gear
+    unreal.log(f"[M30-UE5] Ref parents: body={body_parent.get_path_name()}, decal={decal_parent.get_path_name()}")
+
+    # Discover texture parameter name on decal_ref (fallback: Basecolor)
+    decal_tex_param = "Basecolor"
+    if decal_ref:
+        tpvs = decal_ref.get_editor_property("texture_parameter_values") or []
+        for tp in tpvs:
+            pinfo = tp.get_editor_property("parameter_info")
+            if pinfo:
+                decal_tex_param = str(pinfo.get_editor_property("name"))
+                unreal.log(f"[M30-UE5] Detected decal texture param: {decal_tex_param}")
+                break
+
+    # 2. Import all exported M30 PNG textures
+    tex_map: dict[str, unreal.Texture2D] = {}
+    for png in sorted(TEX_SRC_DIR.glob("*.png")):
+        is_norm = png.stem.lower().endswith("_n")
+        tex_map[png.stem] = import_texture(png, is_normal=is_norm)
+
+    def find_tex(substr: str, normal: bool = False) -> unreal.Texture2D | None:
+        for k, v in tex_map.items():
+            kl = k.lower()
+            if substr.lower() in kl and (kl.endswith("_n") == normal):
+                return v
+        return None
+
+    t_body = find_tex("gb290_00", False)
+    t_body_n = find_tex("gb290_n", True)
+    t_canopy_in = find_tex("mb290_09", False)
+    t_decal_wr = find_tex("mb290_06", False)
+    t_decal_wl = find_tex("mb290_04", False)
+    t_decal_leg = find_tex("mb290_05", False)
+    t_decal_tail = find_tex("mb290_03", False)
+    t_nose_light = find_tex("mb290_08", False)
+    t_gun = find_tex("we290", False) or t_body
+    t_gun_n = find_tex("we290", True)
+
+    # Reuse existing neutral MRO livemap from YF29_Alto_White if present (clean satin metallic finish)
+    t_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Alto_White_MRO")
+
+    # 3. Create 11 AC8-safe Material Instances
+    slot_to_mi: dict[str, unreal.MaterialInterface] = {
+        "MI_YF29_M30_Body": create_or_update_mi("MI_YF29_M30_Body", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_mro}),
+        "MI_YF29_M30_BodyLight": create_or_update_mi("MI_YF29_M30_BodyLight", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_mro}),
+        "MI_YF29_M30_CanopyInner": create_or_update_mi("MI_YF29_M30_CanopyInner", body_parent, {"Basecolor": t_canopy_in, "Livemap": t_mro}),
+        "MI_YF29_M30_Canopy": canopy_mi,
+        "MI_YF29_M30_Decal_WingR": create_or_update_mi("MI_YF29_M30_Decal_WingR", decal_parent, {decal_tex_param: t_decal_wr}),
+        "MI_YF29_M30_Decal_WingL": create_or_update_mi("MI_YF29_M30_Decal_WingL", decal_parent, {decal_tex_param: t_decal_wl}),
+        "MI_YF29_M30_NoseLight": create_or_update_mi("MI_YF29_M30_NoseLight", decal_parent, {decal_tex_param: t_nose_light}),
+        "MI_YF29_M30_Decal_Leg": create_or_update_mi("MI_YF29_M30_Decal_Leg", decal_parent, {decal_tex_param: t_decal_leg}),
+        "MI_YF29_M30_Decal_Tail": create_or_update_mi("MI_YF29_M30_Decal_Tail", decal_parent, {decal_tex_param: t_decal_tail}),
+        "MI_YF29_M30_we290_cgfxShader1": create_or_update_mi("MI_YF29_M30_we290_cgfxShader1", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_mro}),
+        "MI_YF29_M30_we290_cgfxShader2": create_or_update_mi("MI_YF29_M30_we290_cgfxShader2", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_mro}),
+    }
+
+    # 4. Import SK_PP0026_su47.fbx onto locked stub Skeleton & PhysicsAsset
+    skel_obj = eal.load_asset(SKELETON_PATH)
+    pa_obj = eal.load_asset(PHYSICS_PATH)
+    if not isinstance(skel_obj, unreal.Skeleton):
+        raise RuntimeError(f"Skeleton not found: {SKELETON_PATH}")
+
+    dest_asset = f"{UE_MODEL_DIR}/SK_PP0026_su47"
+    if eal.does_asset_exist(dest_asset):
+        eal.delete_asset(dest_asset)
+
+    opts = unreal.FbxImportUI()
+    opts.set_editor_property("automated_import_should_detect_type", False)
+    opts.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+    opts.set_editor_property("import_mesh", True)
+    opts.set_editor_property("import_as_skeletal", True)
+    opts.set_editor_property("skeleton", skel_obj)
+    opts.set_editor_property("create_physics_asset", False)
+    if pa_obj is not None:
+        opts.set_editor_property("physics_asset", pa_obj)
+    opts.set_editor_property("import_materials", False)
+    opts.set_editor_property("import_textures", False)
+    opts.set_editor_property("import_animations", False)
+
+    sm_data = opts.get_editor_property("skeletal_mesh_import_data")
+    if sm_data is not None:
+        sm_data.set_editor_property("import_morph_targets", True)
+        sm_data.set_editor_property("update_skeleton_reference_pose", False)
+
+    task = unreal.AssetImportTask()
+    task.set_editor_property("filename", str(FBX_PATH).replace("\\", "/"))
+    task.set_editor_property("destination_path", UE_MODEL_DIR)
+    task.set_editor_property("destination_name", "SK_PP0026_su47")
+    task.set_editor_property("replace_existing", True)
+    task.set_editor_property("replace_existing_settings", True)
+    task.set_editor_property("automated", True)
+    task.set_editor_property("save", False)
+    task.set_editor_property("options", opts)
+    asset_tools.import_asset_tasks([task])
+
+    mesh_obj = eal.load_asset(dest_asset)
+    if not isinstance(mesh_obj, unreal.SkeletalMesh):
+        raise RuntimeError(f"Failed to import SkeletalMesh: {dest_asset}")
+    if pa_obj is not None:
+        mesh_obj.set_editor_property("physics_asset", pa_obj)
+
+    skeletal_materials = list(mesh_obj.get_editor_property("materials") or [])
+    assigned = []
+    for sm in skeletal_materials:
+        sname = str(sm.get_editor_property("material_slot_name"))
+        mi = slot_to_mi.get(sname)
+        if mi is not None:
+            sm.set_editor_property("material_interface", mi)
+        assigned.append((sname, mi.get_path_name() if mi else "UNMAPPED"))
+
+    mesh_obj.set_editor_property("materials", skeletal_materials)
+    if not eal.save_loaded_asset(mesh_obj, False):
+        raise RuntimeError(f"Failed to save {dest_asset}")
+
+    unreal.log(f"[M30-UE5] SUCCESS imported {dest_asset} with {len(assigned)} slots: {assigned}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        unreal.log_error(f"[M30-UE5] FAILED: {exc}")
+        raise

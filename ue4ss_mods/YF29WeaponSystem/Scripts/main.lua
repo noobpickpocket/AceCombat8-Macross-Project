@@ -113,7 +113,7 @@ local YF29_WEAPON_PROFILES = {
             LockOnTargetType = 0,          -- ELiveTargetType::AIR_AND_GROUND (0)
             PotentialTargets = 12,         -- 12 concurrent seekers (AC8 engine/HUD native ADMM ceiling; >12 triggers 12-N negative TArray resize assert)
             bMultipleLockOn = true,
-            MultipleLockOnMaxNum = 4,      -- stack up to 4 missiles per target when < 12 enemies
+            MultipleLockOnMaxNum = 3,      -- stack up to 3 missiles per target when < 12 enemies
             LockonRange = 750000.0,        -- 7500 m multi-lock range
             TargetSelectionMidRange = 1000000.0,
             LockonAngle = 55.0,            -- 110-deg panoramic Ex-Gear multi-lock cone
@@ -1056,4 +1056,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.1 (YF-29 Durandal: 12-Target Air+Ground Itano Circus Swarm [AC8 HUD-safe] + 4-Stack Multi-Lock + Fan Ripple + SM_YF29_MicroMissile).")
+log("Loaded v2.1 (YF-29 Durandal: 12-Target Air+Ground Itano Circus Swarm [AC8 HUD-safe] + 3-Stack Multi-Lock + Fan Ripple + SM_YF29_MicroMissile).")

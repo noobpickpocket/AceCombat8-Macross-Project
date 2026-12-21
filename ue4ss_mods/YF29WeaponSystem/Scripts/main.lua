@@ -796,17 +796,20 @@ local function swap_all_existing_yf29_missiles()
     end
 end
 
-local function apply_swp2_visual_state(swp2, wantDeployed, relZ, allowLoad)
+local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ)
     if not is_valid(swp2) then
         return
     end
+    -- Native always-loaded RefuelOffMesh holds SM_PP0026_su47_RefuelOff (canon STOWED dorsal twin cannon pods).
+    -- Native SWP2 holds SM_PP0026_su47_SWP2 (DEPLOYED raised dorsal twin cannon turret).
+    -- Zero LoadAsset / SetStaticMesh calls needed -> 100% guaranteed visibility in Hangar, Runway, Cutscenes, and Flight!
+    local stowedComp = safe_get(plane, "RefuelOffMesh")
     if wantDeployed then
-        local depMesh = get_swp2_deployed_mesh(allowLoad)
-        if swp2CurrentPose ~= "deployed" and is_valid(depMesh) then
+        if is_valid(stowedComp) then
             pcall(function()
-                swp2:SetStaticMesh(depMesh)
+                stowedComp:SetHiddenInGame(true, true)
+                stowedComp:SetVisibility(false, true)
             end)
-            swp2CurrentPose = "deployed"
         end
         pcall(function()
             swp2:SetHiddenInGame(false, true)
@@ -814,27 +817,17 @@ local function apply_swp2_visual_state(swp2, wantDeployed, relZ, allowLoad)
             swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
         end)
     else
-        local stowedMesh = get_swp2_stowed_mesh(allowLoad)
-        if is_valid(stowedMesh) then
-            if swp2CurrentPose ~= "stowed" then
-                pcall(function()
-                    swp2:SetStaticMesh(stowedMesh)
-                end)
-                swp2CurrentPose = "stowed"
-            end
-            -- Stowed Fighter-mode pose: keep BOTH red twin cannon pods visible and flush on the dorsal spine!
+        if is_valid(stowedComp) then
             pcall(function()
-                swp2:SetHiddenInGame(false, true)
-                swp2:SetVisibility(true, true)
-                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = 0.0 }, false, {}, true)
-            end)
-        else
-            pcall(function()
-                swp2:SetHiddenInGame(true, true)
-                swp2:SetVisibility(false, true)
-                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+                stowedComp:SetHiddenInGame(false, true)
+                stowedComp:SetVisibility(true, true)
             end)
         end
+        pcall(function()
+            swp2:SetHiddenInGame(true, true)
+            swp2:SetVisibility(false, true)
+            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+        end)
     end
 end
 
@@ -842,8 +835,8 @@ local function hide_yf29_prelaunch_mounts(plane)
     if not is_valid(plane) then
         return
     end
-    -- Hide unused Su-47 pylons & GearOff
-    local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOffMesh", "RefuelOnMesh" }
+    -- Hide unused Su-47 pylons & GearOff/RefuelOn (KEEP RefuelOffMesh visible: it IS the stowed dorsal twin cannon!)
+    local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOnMesh" }
     for _, cname in ipairs(hideNames) do
         local comp = safe_get(plane, cname)
         if is_valid(comp) then
@@ -853,15 +846,13 @@ local function hide_yf29_prelaunch_mounts(plane)
             end)
         end
     end
-    -- Default SWP2 (dorsal twin heavy quantum beam cannon) to canon STOWED Fighter-mode pose
-    -- (visible and flush on the rear dorsal spine in Hangar and non-EMLB flight).
-    -- It smoothly swaps to the deployed turret & rises when the player selects EMLB (WID_EMLB = 45).
+    -- Default to canon STOWED Fighter-mode pose (RefuelOffMesh visible flush on spine, SWP2 hidden)
     local swp2 = safe_get(plane, "SWP2")
     if is_valid(swp2) then
         swp2DeployAlpha = 0.0
         swp2LastSelected = false
         swp2CurrentPose = nil
-        apply_swp2_visual_state(swp2, false, 0.0, true)
+        apply_swp2_visual_state(plane, swp2, false, 0.0)
     end
 end
 
@@ -1107,16 +1098,16 @@ local function tick_swp2_deploy_animation()
         swp2DeployAlpha = math.max(target, swp2DeployAlpha - step)
     end
 
-    -- Always enforce visibility/mesh/position every tick:
-    --   - Deploying/Deployed (EMLB selected): SM_PP0026_su47_SWP2 rising smoothly from Z=-240 to Z=0
-    --   - Stowed (Hangar / MSL / 6AAM / IEWS): SM_PP0026_su47_SWP2_Stowed visible & flush at (0,0,0)
+    -- Always enforce visibility/position every tick:
+    --   - Deploying/Deployed (EMLB selected): hide RefuelOffMesh, show SWP2 rising smoothly from Z=-240 to Z=0
+    --   - Stowed (Hangar / Runway / MSL / 6AAM / IEWS): show native RefuelOffMesh (stowed pods), hide SWP2
     if swp2DeployAlpha > 0.01 then
         local t = swp2DeployAlpha
         local ease = t * t * (3.0 - 2.0 * t)
         local relZ = SWP2_STOW_Z * (1.0 - ease)
-        apply_swp2_visual_state(swp2, true, relZ, false)
+        apply_swp2_visual_state(plane, swp2, true, relZ)
     else
-        apply_swp2_visual_state(swp2, false, 0.0, false)
+        apply_swp2_visual_state(plane, swp2, false, 0.0)
     end
 end
 
@@ -1514,4 +1505,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.13 (YF-29 Durandal: Canon Stowed Dorsal Twin Cannon Mesh + Native SWP4/SWP6 EMLB Muzzle Sockets).")
+log("Loaded v2.14 (YF-29 Durandal: Native RefuelOffMesh Stowed Dorsal Twin Cannon + SWP2 Deployed Turret + SWP4/SWP6 EMLB Muzzle Sockets).")

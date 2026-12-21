@@ -269,10 +269,12 @@ def main() -> int:
 
     unreal.log(f"[M30-UE5] SUCCESS imported {dest_asset} with {len(assigned)} slots: {assigned}")
 
-    # 5. Import deployed & stowed dorsal twin quantum beam cannon StaticMeshes + twin muzzle sockets SOC_Swp_2001/2002
-    for swp2_fbx, swp2_name, swp2_label in [
-        (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "deployed dorsal twin cannon"),
-        (SWP2_STOWED_FBX_PATH, "SM_PP0026_su47_SWP2_Stowed", "stowed dorsal twin cannon"),
+    # 5. Import deployed dorsal twin cannon (SM_PP0026_su47_SWP2) AND stowed dorsal twin cannon directly
+    # into AC8's native always-loaded SM_PP0026_su47_RefuelOff (attached to PlaneBodyMesh at 0,0,0, visible by default!).
+    # Using native SM_PP0026_su47_RefuelOff avoids UE4SS LoadAsset failures on unreferenced StaticMesh paths.
+    for swp2_fbx, swp2_name, swp2_label, add_sockets in [
+        (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "deployed dorsal twin cannon", True),
+        (SWP2_STOWED_FBX_PATH, "SM_PP0026_su47_RefuelOff", "stowed dorsal twin cannon (native RefuelOffMesh)", False),
     ]:
         if not swp2_fbx.exists():
             continue
@@ -316,7 +318,7 @@ def main() -> int:
         swp2_mesh.set_editor_property("static_materials", sm_mats)
 
         # Add twin muzzle sockets SOC_Swp_2001 (Left) & SOC_Swp_2002 (Right) at deployed barrel tips
-        if SWP2_SOCKETS_PATH.exists():
+        if add_sockets and SWP2_SOCKETS_PATH.exists():
             sock_spec = json.loads(SWP2_SOCKETS_PATH.read_text(encoding="utf-8"))
             for sname, sinfo in sock_spec.items():
                 loc = sinfo["location_cm"]
@@ -332,6 +334,11 @@ def main() -> int:
         if not eal.save_loaded_asset(swp2_mesh, False):
             raise RuntimeError(f"Failed to save {swp2_asset}")
         unreal.log(f"[M30-UE5] SUCCESS imported {swp2_label} {swp2_asset}")
+
+    # Remove unused SM_PP0026_su47_SWP2_Stowed if present (superseded by native SM_PP0026_su47_RefuelOff)
+    stale_stowed = f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2_Stowed"
+    if eal.does_asset_exist(stale_stowed):
+        eal.delete_asset(stale_stowed)
 
     # 6. Import gf_290 native landing gear SK_PP0026_su47_GearOn onto S_PP0026_su47_GearOn
     if GEAR_FBX_PATH.exists():
@@ -384,7 +391,7 @@ def main() -> int:
         (f"{UE_MODEL_DIR}/SK_PP0026_su47", 2500.0),
         (f"{UE_MODEL_DIR}/SK_PP0026_su47_GearOn", 1500.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2", 1200.0),
-        (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2_Stowed", 1200.0),
+        (f"{UE_MODEL_DIR}/SM_PP0026_su47_RefuelOff", 1200.0),
     ]:
         asset = eal.load_asset(check_path)
         b = asset.get_bounds()

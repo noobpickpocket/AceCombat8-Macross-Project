@@ -202,7 +202,7 @@ local swp2DeployAlpha = 0.0
 local swp2LastTickClock = 0.0
 local swp2LastSelected = nil
 local swp2LastWeaponName = nil
-local swp2ActiveLogDone = false
+local swp2MissionProbeDone = false
 local swp2LoopStarted = false
 local archetypeBound = false
 local find_live_yf29_plane
@@ -781,55 +781,121 @@ local function is_weapon_obj_emlb(w)
     return (fn:find("eml", 1, true) ~= nil) or (fn:find("EML", 1, true) ~= nil)
 end
 
+local function to_lua_str(raw)
+    if raw == nil then
+        return ""
+    end
+    if type(raw) == "string" then
+        return raw
+    end
+    local okStr, conv = pcall(function()
+        return raw:ToString()
+    end)
+    if okStr and type(conv) == "string" then
+        return conv
+    end
+    return tostring(raw)
+end
+
 local function get_selected_weapon_name(act)
     if not is_valid(act) then
-        return ""
+        return "", nil
     end
     local ok, raw = pcall(function()
         return act:GetWeaponNameString()
     end)
-    if not ok or raw == nil then
-        return ""
-    end
-    local s = ""
-    if type(raw) == "string" then
-        s = raw
-    else
-        local okStr, conv = pcall(function()
-            return raw:ToString()
-        end)
-        if okStr and type(conv) == "string" then
-            s = conv
-        else
-            s = tostring(raw)
+    if ok and raw ~= nil then
+        local s = to_lua_str(raw)
+        if s ~= "" then
+            return s, nil
         end
     end
-    return s
+    return "", (not ok) and tostring(raw) or "empty"
+end
+
+local function get_lockon_seeker_count(plane)
+    local ts = safe_get(plane, "TargetSelectionComponent")
+    if not is_valid(ts) then
+        return -1
+    end
+    local seekers = safe_get(ts, "LockonSeekers")
+    if seekers == nil then
+        return -1
+    end
+    local okN, n = pcall(function()
+        return seekers:GetArrayNum()
+    end)
+    if okN and type(n) == "number" then
+        return n
+    end
+    local okLen, len = pcall(function()
+        return #seekers
+    end)
+    if okLen and type(len) == "number" then
+        return len
+    end
+    return -1
 end
 
 local function is_emlb_selected_on_plane(plane)
+    -- Never deploy dorsal turret in Hangar
+    local pName = get_full_name(plane)
+    if pName:find("Hangar", 1, true) ~= nil then
+        return false
+    end
+
     local act = safe_get(plane, "PlayerWeaponActivator")
     if not is_valid(act) then
         return false
     end
 
     -- 1. Primary: native AC8 UFunction LivePlayerWeaponActivator:GetWeaponNameString()
-    -- Returns currently selected weapon name (e.g. "MSL", "6AAM", "EMLB", "IEWS") immediately on weapon switch!
-    local wname = get_selected_weapon_name(act)
+    local wname, werr = get_selected_weapon_name(act)
+    local seekerCount = get_lockon_seeker_count(plane)
+
+    -- One-time in-mission diagnostic probe (never runs in Hangar)
+    if not swp2MissionProbeDone then
+        swp2MissionProbeDone = true
+        local sp1 = safe_get(plane, "PlaneSpWeaponID1")
+        local sp2 = safe_get(plane, "PlaneSpWeaponID2")
+        local eq = safe_get(act, "EquippedWeapons")
+        local eqFuncs = {}
+        if is_valid(eq) then
+            pcall(function()
+                eq:GetClass():ForEachFunction(function(fn)
+                    local fnName = get_full_name(fn)
+                    table.insert(eqFuncs, fnName:match("([^:%.]+)$") or fnName)
+                end)
+            end)
+        end
+        log(string.format(
+            "In-Mission EMLB Probe: GetWeaponNameString='%s' (err=%s) | LockonSeekers=%d | PlaneSpW=(%s,%s) | EqFuncs={%s}",
+            wname, tostring(werr), seekerCount, tostring(sp1), tostring(sp2), table.concat(eqFuncs, ", ")
+        ))
+    end
+
     if wname ~= "" then
         if wname ~= swp2LastWeaponName then
             swp2LastWeaponName = wname
-            log(string.format("Selected weapon changed -> '%s'", wname))
+            log(string.format("Selected weapon changed -> '%s' (seekers=%d)", wname, seekerCount))
         end
         local upper = wname:upper()
         if upper:find("EML", 1, true) ~= nil then
             return true
         end
-        -- Definitive non-EML weapon string (e.g. MSL, 6AAM, IEWS): stow cannon unless a beam is still in flight
         return false
     end
 
-    -- 2. Fallback: check ActiveWeapons (in-flight EMLB beams) if GetWeaponNameString returned empty
+    -- 2. Deterministic in-mission fallback:
+    -- On YF-29 (MSL=2 seekers, 6AAM=12 seekers, EMLB=0 seekers), if EMLB is equipped and LockonSeekers == 0, EMLB is selected!
+    local sp1 = safe_get(plane, "PlaneSpWeaponID1")
+    local sp2 = safe_get(plane, "PlaneSpWeaponID2")
+    local hasEmlbEquipped = (sp1 == WID_EMLB) or (sp2 == WID_EMLB)
+    if hasEmlbEquipped and seekerCount == 0 then
+        return true
+    end
+
+    -- 3. ActiveWeapons fallback (in-flight EMLB beams)
     local activeArr = safe_get(act, "ActiveWeapons")
     if activeArr ~= nil then
         local foundEmlb = false
@@ -1277,4 +1343,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.4 (YF-29 Durandal: SPW1=12-Lock 6AAM + SPW2=GetWeaponNameString-Driven Dorsal Twin EMLB + SPW3=IEWS).")
+log("Loaded v2.5 (YF-29 Durandal: SPW1=12-Lock 6AAM + SPW2=Persistent Dorsal Twin EMLB Turret + SPW3=IEWS).")

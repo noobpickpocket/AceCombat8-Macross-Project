@@ -201,6 +201,7 @@ local emlbSnapLogCount = 0
 local swp2DeployAlpha = 0.0
 local swp2LastTickClock = 0.0
 local swp2LastSelected = nil
+local swp2LastWeaponName = nil
 local swp2ActiveLogDone = false
 local swp2LoopStarted = false
 local archetypeBound = false
@@ -780,80 +781,55 @@ local function is_weapon_obj_emlb(w)
     return (fn:find("eml", 1, true) ~= nil) or (fn:find("EML", 1, true) ~= nil)
 end
 
+local function get_selected_weapon_name(act)
+    if not is_valid(act) then
+        return ""
+    end
+    local ok, raw = pcall(function()
+        return act:GetWeaponNameString()
+    end)
+    if not ok or raw == nil then
+        return ""
+    end
+    local s = ""
+    if type(raw) == "string" then
+        s = raw
+    else
+        local okStr, conv = pcall(function()
+            return raw:ToString()
+        end)
+        if okStr and type(conv) == "string" then
+            s = conv
+        else
+            s = tostring(raw)
+        end
+    end
+    return s
+end
+
 local function is_emlb_selected_on_plane(plane)
     local act = safe_get(plane, "PlayerWeaponActivator")
     if not is_valid(act) then
         return false
     end
 
-    -- 1. Check DummyPredictionWeapon (active while EMLB is selected to drive the EML reticle!)
-    local dummy = safe_get(act, "DummyPredictionWeapon")
-    if is_weapon_obj_emlb(dummy) then
-        return true
-    end
-
-    -- 2. Probe native UFunction weapon-selection getters on LivePlayerWeaponActivator
-    local getterNames = {
-        "GetCurrentWeapon",
-        "GetSelectedWeapon",
-        "GetActiveWeapon",
-        "GetCurrentSpecialWeapon",
-        "GetSelectedSpecialWeapon",
-    }
-    for _, gname in ipairs(getterNames) do
-        local ok, res = pcall(function()
-            local fn = act[gname]
-            if type(fn) == "function" then
-                return fn(act)
-            end
-            return nil
-        end)
-        if ok and res ~= nil then
-            if type(res) == "number" then
-                if res == WID_EMLB then
-                    return true
-                end
-            elseif is_weapon_obj_emlb(res) then
-                return true
-            end
+    -- 1. Primary: native AC8 UFunction LivePlayerWeaponActivator:GetWeaponNameString()
+    -- Returns currently selected weapon name (e.g. "MSL", "6AAM", "EMLB", "IEWS") immediately on weapon switch!
+    local wname = get_selected_weapon_name(act)
+    if wname ~= "" then
+        if wname ~= swp2LastWeaponName then
+            swp2LastWeaponName = wname
+            log(string.format("Selected weapon changed -> '%s'", wname))
         end
-    end
-
-    -- 3. Check WeaponID-returning getters
-    local idGetters = { "GetCurrentWeaponID", "GetSelectedWeaponID", "GetCurrentSpWeaponID", "GetSelectedSpWeaponID" }
-    for _, gname in ipairs(idGetters) do
-        local ok, res = pcall(function()
-            local fn = act[gname]
-            if type(fn) == "function" then
-                return fn(act)
-            end
-            return nil
-        end)
-        if ok and res == WID_EMLB then
+        local upper = wname:upper()
+        if upper:find("EML", 1, true) ~= nil then
             return true
         end
+        -- Definitive non-EML weapon string (e.g. MSL, 6AAM, IEWS): stow cannon unless a beam is still in flight
+        return false
     end
 
-    -- 4. One-time diagnostic dump of DummyPredictionWeapon & LivePlayerWeaponActivator weapon functions
-    if not swp2ActiveLogDone then
-        swp2ActiveLogDone = true
-        local dummyStr = is_valid(dummy) and (get_full_name(dummy) .. "(WID=" .. tostring(safe_get(dummy, "WeaponID")) .. ")") or tostring(dummy)
-        local fnList = {}
-        pcall(function()
-            local cls = act:GetClass()
-            if is_valid(cls) then
-                cls:ForEachFunction(function(fn)
-                    local fnName = get_full_name(fn)
-                    if fnName:find("Weapon", 1, true) or fnName:find("Select", 1, true) or fnName:find("Current", 1, true) or fnName:find("Active", 1, true) then
-                        table.insert(fnList, fnName:match("([^:%.]+)$") or fnName)
-                    end
-                end)
-            end
-        end)
-        log(string.format("EMLB Detect Probe: DummyPredictionWeapon=%s | ActivatorFuncs={%s}", dummyStr, table.concat(fnList, ", ")))
-    end
-
-    -- 5. Fallback: check ActiveWeapons (in-flight EMLB beams)
+    -- 2. Fallback: check ActiveWeapons (in-flight EMLB beams) if GetWeaponNameString returned empty
     local activeArr = safe_get(act, "ActiveWeapons")
     if activeArr ~= nil then
         local foundEmlb = false
@@ -1301,4 +1277,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.3 (YF-29 Durandal: SPW1=12-Lock 6AAM Swarm + SPW2=Animated Dorsal Twin EMLB Quantum Cannon + SPW3=IEWS Fold-Wave Jammer).")
+log("Loaded v2.4 (YF-29 Durandal: SPW1=12-Lock 6AAM + SPW2=GetWeaponNameString-Driven Dorsal Twin EMLB + SPW3=IEWS).")

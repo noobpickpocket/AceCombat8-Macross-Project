@@ -851,8 +851,9 @@ local function is_live_runtime_widget(w)
         return false
     end
     local fn = get_full_name(w)
-    -- Reject Blueprint CDOs & WidgetTree asset templates (/Game/...:WidgetTree.*) — only accept live runtime instances!
-    if fn == "" or fn:find("Default__", 1, true) or fn:find("/Game/", 1, true) then
+    -- Reject Blueprint CDOs & Blueprint asset WidgetTree templates (/Game/Blueprints/...),
+    -- while accepting live runtime instances (Transient.* or /Game/Maps/...).
+    if fn == "" or fn:find("Default__", 1, true) or fn:find("/Game/Blueprints/", 1, true) then
         return false
     end
     return true
@@ -1024,19 +1025,23 @@ local function tick_swp2_deploy_animation()
     end
 end
 
+-- Single persistent function reused every tick (never allocate anonymous closures inside LoopAsync -> avoids UE4SS Lua::Registry corruption!)
+local function safe_swp2_tick()
+    if mapTransitionPaused or not yf29Active then
+        return
+    end
+    pcall(tick_swp2_deploy_animation)
+end
+
 local function ensure_swp2_anim_loop()
     if swp2LoopStarted then
         return
     end
     swp2LoopStarted = true
     swp2LastTickClock = os.clock()
-    LoopAsync(50, function()
+    LoopAsync(100, function()
         if (not mapTransitionPaused) and yf29Active then
-            ExecuteInGameThread(function()
-                if not mapTransitionPaused then
-                    pcall(tick_swp2_deploy_animation)
-                end
-            end)
+            ExecuteInGameThread(safe_swp2_tick)
         end
         return false
     end)
@@ -1400,4 +1405,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.9 (YF-29 Durandal: Live Runtime HUD Cursor EMLB Turret + Inward Burners + Raised Gear).")
+log("Loaded v2.10 (YF-29 Durandal: Zero-Leak Persistent Tick + Live HUD Cursor EMLB Turret).")

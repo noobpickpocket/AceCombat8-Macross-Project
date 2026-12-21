@@ -846,23 +846,36 @@ local function is_umg_cursor_visible(w)
     return shown, vis, op, txt
 end
 
+local function is_live_runtime_widget(w)
+    if not is_valid(w) then
+        return false
+    end
+    local fn = get_full_name(w)
+    -- Reject Blueprint CDOs & WidgetTree asset templates (/Game/...:WidgetTree.*) — only accept live runtime instances!
+    if fn == "" or fn:find("Default__", 1, true) or fn:find("/Game/", 1, true) then
+        return false
+    end
+    return true
+end
+
 local function get_player_state_widget()
-    if is_valid(cachedPlayerStateWidget) then
+    if is_live_runtime_widget(cachedPlayerStateWidget) then
         return cachedPlayerStateWidget
     end
+    cachedPlayerStateWidget = nil
     local now = os.clock()
     if now < nextHudSearchClock then
         return nil
     end
     nextHudSearchClock = now + 1.5
 
-    -- 1. LivePlayerStateWidget (C++ base of WBP_HUD_SubWidgets_Parts_PlayerState_000_C), skipping Default__ CDO!
+    -- 1. Live runtime instance of LivePlayerStateWidget (skip /Game/ WidgetTree templates & Default__ CDOs!)
     local ok1, list1 = pcall(FindAllOf, "LivePlayerStateWidget")
     if ok1 and type(list1) == "table" then
         for _, w in ipairs(list1) do
-            if is_valid(w) then
-                local fn = get_full_name(w)
-                if not fn:find("Default__", 1, true) then
+            if is_live_runtime_widget(w) then
+                local sel0 = safe_get(w, "NormalWeaponSel")
+                if is_valid(sel0) then
                     cachedPlayerStateWidget = w
                     return w
                 end
@@ -870,13 +883,13 @@ local function get_player_state_widget()
         end
     end
 
-    -- 2. Fallback: WBP_HUD_Chronicle_MainFlight_000_C.WBP_PlayerStateWidget
+    -- 2. Fallback: live runtime WBP_HUD_Chronicle_MainFlight_000_C.WBP_PlayerStateWidget
     local ok2, huds = pcall(FindAllOf, "WBP_HUD_Chronicle_MainFlight_000_C")
     if ok2 and type(huds) == "table" then
         for _, h in ipairs(huds) do
-            if is_valid(h) and not get_full_name(h):find("Default__", 1, true) then
+            if is_live_runtime_widget(h) then
                 local ps = safe_get(h, "WBP_PlayerStateWidget")
-                if is_valid(ps) then
+                if is_live_runtime_widget(ps) then
                     cachedPlayerStateWidget = ps
                     return ps
                 end
@@ -992,24 +1005,22 @@ local function tick_swp2_deploy_animation()
         swp2DeployAlpha = math.max(target, swp2DeployAlpha - step)
     end
 
-    -- Apply transform/visibility whenever animating or right after state change
-    if swp2DeployAlpha ~= prevAlpha or (selected and swp2DeployAlpha >= 0.99) or ((not selected) and swp2DeployAlpha <= 0.01) then
-        if swp2DeployAlpha > 0.01 then
-            local t = swp2DeployAlpha
-            local ease = t * t * (3.0 - 2.0 * t)
-            local relZ = SWP2_STOW_Z * (1.0 - ease)
-            pcall(function()
-                swp2:SetHiddenInGame(false, true)
-                swp2:SetVisibility(true, true)
-                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
-            end)
-        else
-            pcall(function()
-                swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
-                swp2:SetHiddenInGame(true, true)
-                swp2:SetVisibility(false, true)
-            end)
-        end
+    -- Always enforce visibility/position every tick so AC8 never leaves SWP2 unhidden at stowed Z=-240!
+    if swp2DeployAlpha > 0.01 then
+        local t = swp2DeployAlpha
+        local ease = t * t * (3.0 - 2.0 * t)
+        local relZ = SWP2_STOW_Z * (1.0 - ease)
+        pcall(function()
+            swp2:SetHiddenInGame(false, true)
+            swp2:SetVisibility(true, true)
+            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+        end)
+    else
+        pcall(function()
+            swp2:SetHiddenInGame(true, true)
+            swp2:SetVisibility(false, true)
+            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+        end)
     end
 end
 
@@ -1389,4 +1400,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.8 (YF-29 Durandal: LivePlayerStateWidget Cursor-Driven Dorsal EMLB Turret + Flush Rear Gear).")
+log("Loaded v2.9 (YF-29 Durandal: Live Runtime HUD Cursor EMLB Turret + Inward Burners + Raised Gear).")

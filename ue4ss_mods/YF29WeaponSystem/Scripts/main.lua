@@ -816,19 +816,34 @@ end
 
 local function is_umg_cursor_visible(w)
     if not is_valid(w) then
-        return false, -1, 0.0
+        return false, -1, 0.0, ""
     end
     local vis = -1
     local op = 1.0
+    local txt = ""
+    local hasTextFn = false
     pcall(function()
         vis = w:GetVisibility()
     end)
     pcall(function()
         op = w:GetRenderOpacity()
     end)
+    pcall(function()
+        local raw = w:GetText()
+        if raw ~= nil then
+            hasTextFn = true
+            txt = to_lua_str(raw)
+        end
+    end)
     -- ESlateVisibility: 0=Visible, 1=Collapsed, 2=Hidden, 3=HitTestInvisible, 4=SelfHitTestInvisible
     local shown = (vis == 0 or vis == 3 or vis == 4) and (op > 0.1)
-    return shown, vis, op
+    if shown and hasTextFn then
+        -- If AC8 hides a TextBlock cursor by clearing its text to "" / whitespace, require non-empty trimmed text
+        if txt:gsub("%s+", "") == "" then
+            shown = false
+        end
+    end
+    return shown, vis, op, txt
 end
 
 local function get_player_state_widget()
@@ -840,10 +855,33 @@ local function get_player_state_widget()
         return nil
     end
     nextHudSearchClock = now + 1.5
-    local ok, w = pcall(FindFirstOf, "WBP_HUD_SubWidgets_Parts_PlayerState_000_C")
-    if ok and is_valid(w) then
-        cachedPlayerStateWidget = w
-        return w
+
+    -- 1. LivePlayerStateWidget (C++ base of WBP_HUD_SubWidgets_Parts_PlayerState_000_C), skipping Default__ CDO!
+    local ok1, list1 = pcall(FindAllOf, "LivePlayerStateWidget")
+    if ok1 and type(list1) == "table" then
+        for _, w in ipairs(list1) do
+            if is_valid(w) then
+                local fn = get_full_name(w)
+                if not fn:find("Default__", 1, true) then
+                    cachedPlayerStateWidget = w
+                    return w
+                end
+            end
+        end
+    end
+
+    -- 2. Fallback: WBP_HUD_Chronicle_MainFlight_000_C.WBP_PlayerStateWidget
+    local ok2, huds = pcall(FindAllOf, "WBP_HUD_Chronicle_MainFlight_000_C")
+    if ok2 and type(huds) == "table" then
+        for _, h in ipairs(huds) do
+            if is_valid(h) and not get_full_name(h):find("Default__", 1, true) then
+                local ps = safe_get(h, "WBP_PlayerStateWidget")
+                if is_valid(ps) then
+                    cachedPlayerStateWidget = ps
+                    return ps
+                end
+            end
+        end
     end
     return nil
 end
@@ -866,12 +904,15 @@ local function is_emlb_selected_on_plane(plane)
     end
 
     -- Exact Flight HUD selection cursors on WBP_HUD_SubWidgets_Parts_PlayerState_000_C:
+    --   NormalWeaponSel   -> ">" cursor on MSL  (Activator slot 1)
     --   SpecialWeaponSel  -> ">" cursor on SPW1 (Activator slot 2)
     --   SpecialWeaponSel2 -> ">" cursor on SPW2 (Activator slot 3)
+    local sel0 = safe_get(ps, "NormalWeaponSel")
     local sel1 = safe_get(ps, "SpecialWeaponSel")
     local sel2 = safe_get(ps, "SpecialWeaponSel2")
-    local vis1, v1, o1 = is_umg_cursor_visible(sel1)
-    local vis2, v2, o2 = is_umg_cursor_visible(sel2)
+    local vis0, v0, o0, t0 = is_umg_cursor_visible(sel0)
+    local vis1, v1, o1, t1 = is_umg_cursor_visible(sel1)
+    local vis2, v2, o2, t2 = is_umg_cursor_visible(sel2)
 
     local sp1Name = get_weapon_name_slot(act, 2):upper()
     local sp2Name = get_weapon_name_slot(act, 3):upper()
@@ -879,8 +920,8 @@ local function is_emlb_selected_on_plane(plane)
     if not swp2HudLogDone then
         swp2HudLogDone = true
         log(string.format(
-            "HUD Weapon Cursor Ready: SPW1='%s'(vis=%s,v=%d,op=%.2f) SPW2='%s'(vis=%s,v=%d,op=%.2f)",
-            sp1Name, tostring(vis1), v1, o1, sp2Name, tostring(vis2), v2, o2
+            "HUD Weapon Cursor Ready (%s): MSL(vis=%s,v=%d,op=%.2f,t='%s') SPW1='%s'(vis=%s,v=%d,op=%.2f,t='%s') SPW2='%s'(vis=%s,v=%d,op=%.2f,t='%s')",
+            get_full_name(ps), tostring(vis0), v0, o0, t0, sp1Name, tostring(vis1), v1, o1, t1, sp2Name, tostring(vis2), v2, o2, t2
         ))
     end
 
@@ -1348,4 +1389,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.7 (YF-29 Durandal: Exact HUD SpecialWeaponSel/Sel2 Driven Dorsal EMLB Turret + Flush Gear).")
+log("Loaded v2.8 (YF-29 Durandal: LivePlayerStateWidget Cursor-Driven Dorsal EMLB Turret + Flush Rear Gear).")

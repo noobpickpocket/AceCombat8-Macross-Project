@@ -204,6 +204,10 @@ local swp2LastSelected = nil
 local swp2LastWeaponName = nil
 local swp2MissionProbeDone = false
 local swp2LoopStarted = false
+local swp2EmlbHoldUntil = 0.0
+local mapTransitionPaused = false
+local cachedYf29Plane = nil
+local nextPlaneSearchClock = 0.0
 local archetypeBound = false
 local find_live_yf29_plane
 
@@ -797,44 +801,17 @@ local function to_lua_str(raw)
     return tostring(raw)
 end
 
-local function get_selected_weapon_name(act)
+local function get_weapon_name_slot(act, slot)
     if not is_valid(act) then
-        return "", nil
+        return ""
     end
     local ok, raw = pcall(function()
-        return act:GetWeaponNameString()
+        return act:GetWeaponNameString(slot)
     end)
     if ok and raw ~= nil then
-        local s = to_lua_str(raw)
-        if s ~= "" then
-            return s, nil
-        end
+        return to_lua_str(raw)
     end
-    return "", (not ok) and tostring(raw) or "empty"
-end
-
-local function get_lockon_seeker_count(plane)
-    local ts = safe_get(plane, "TargetSelectionComponent")
-    if not is_valid(ts) then
-        return -1
-    end
-    local seekers = safe_get(ts, "LockonSeekers")
-    if seekers == nil then
-        return -1
-    end
-    local okN, n = pcall(function()
-        return seekers:GetArrayNum()
-    end)
-    if okN and type(n) == "number" then
-        return n
-    end
-    local okLen, len = pcall(function()
-        return #seekers
-    end)
-    if okLen and type(len) == "number" then
-        return len
-    end
-    return -1
+    return ""
 end
 
 local function is_emlb_selected_on_plane(plane)
@@ -849,66 +826,43 @@ local function is_emlb_selected_on_plane(plane)
         return false
     end
 
-    -- 1. Primary: native AC8 UFunction LivePlayerWeaponActivator:GetWeaponNameString()
-    local wname, werr = get_selected_weapon_name(act)
-    local seekerCount = get_lockon_seeker_count(plane)
-
-    -- One-time in-mission diagnostic probe (never runs in Hangar)
+    -- One-time in-mission diagnostic probe of LivePlayerPlane UFunctions & GetWeaponNameString(0..3)
     if not swp2MissionProbeDone then
         swp2MissionProbeDone = true
-        local sp1 = safe_get(plane, "PlaneSpWeaponID1")
-        local sp2 = safe_get(plane, "PlaneSpWeaponID2")
-        local eq = safe_get(act, "EquippedWeapons")
-        local eqFuncs = {}
-        if is_valid(eq) then
-            pcall(function()
-                eq:GetClass():ForEachFunction(function(fn)
-                    local fnName = get_full_name(fn)
-                    table.insert(eqFuncs, fnName:match("([^:%.]+)$") or fnName)
-                end)
-            end)
+        local slots = {}
+        for s = 0, 3 do
+            table.insert(slots, string.format("[%d]='%s'", s, get_weapon_name_slot(act, s)))
         end
-        log(string.format(
-            "In-Mission EMLB Probe: GetWeaponNameString='%s' (err=%s) | LockonSeekers=%d | PlaneSpW=(%s,%s) | EqFuncs={%s}",
-            wname, tostring(werr), seekerCount, tostring(sp1), tostring(sp2), table.concat(eqFuncs, ", ")
-        ))
-    end
-
-    if wname ~= "" then
-        if wname ~= swp2LastWeaponName then
-            swp2LastWeaponName = wname
-            log(string.format("Selected weapon changed -> '%s' (seekers=%d)", wname, seekerCount))
-        end
-        local upper = wname:upper()
-        if upper:find("EML", 1, true) ~= nil then
-            return true
-        end
-        return false
-    end
-
-    -- 2. Deterministic in-mission fallback:
-    -- On YF-29 (MSL=2 seekers, 6AAM=12 seekers, EMLB=0 seekers), if EMLB is equipped and LockonSeekers == 0, EMLB is selected!
-    local sp1 = safe_get(plane, "PlaneSpWeaponID1")
-    local sp2 = safe_get(plane, "PlaneSpWeaponID2")
-    local hasEmlbEquipped = (sp1 == WID_EMLB) or (sp2 == WID_EMLB)
-    if hasEmlbEquipped and seekerCount == 0 then
-        return true
-    end
-
-    -- 3. ActiveWeapons fallback (in-flight EMLB beams)
-    local activeArr = safe_get(act, "ActiveWeapons")
-    if activeArr ~= nil then
-        local foundEmlb = false
+        local planeFuncs = {}
         pcall(function()
-            activeArr:ForEach(function(_, elem)
-                if is_weapon_obj_emlb(elem:get()) then
-                    foundEmlb = true
+            plane:GetClass():ForEachFunction(function(fn)
+                local fnName = get_full_name(fn)
+                if fnName:find("Weapon", 1, true) or fnName:find("Select", 1, true) or fnName:find("Change", 1, true) or fnName:find("Switch", 1, true) then
+                    table.insert(planeFuncs, fnName:match("([^:%.]+)$") or fnName)
                 end
             end)
         end)
-        if foundEmlb then
+        log(string.format(
+            "In-Mission Plane Probe: Slots={%s} | PlaneFuncs={%s}",
+            table.concat(slots, ", "), table.concat(planeFuncs, ", ")
+        ))
+    end
+
+    -- Check slot 0 (if engine returns current weapon in slot 0)
+    local slot0 = get_weapon_name_slot(act, 0)
+    if slot0 ~= "" then
+        if slot0 ~= swp2LastWeaponName then
+            swp2LastWeaponName = slot0
+            log(string.format("Slot0 weapon -> '%s'", slot0))
+        end
+        if slot0:upper():find("EML", 1, true) ~= nil then
             return true
         end
+    end
+
+    -- Safe timer hold when EMLB has been fired (zero volatile TArray:ForEach in LoopAsync!)
+    if os.clock() < swp2EmlbHoldUntil then
+        return true
     end
     return false
 end
@@ -930,19 +884,26 @@ local function compute_emlb_muzzle_world(plane, barrelSpec)
 end
 
 local function tick_swp2_deploy_animation()
-    if not yf29Active then
+    if mapTransitionPaused or not yf29Active then
         return
     end
-    local plane = find_live_yf29_plane()
-    if not is_valid(plane) then
-        return
+    local now = os.clock()
+    if not is_valid(cachedYf29Plane) then
+        if now < nextPlaneSearchClock then
+            return
+        end
+        nextPlaneSearchClock = now + 2.0
+        cachedYf29Plane = find_live_yf29_plane()
+        if not is_valid(cachedYf29Plane) then
+            return
+        end
     end
+    local plane = cachedYf29Plane
     local swp2 = safe_get(plane, "SWP2")
     if not is_valid(swp2) then
         return
     end
 
-    local now = os.clock()
     local dt = now - swp2LastTickClock
     if dt <= 0.0 or dt > 0.25 then
         dt = 0.05
@@ -992,14 +953,29 @@ local function ensure_swp2_anim_loop()
     swp2LoopStarted = true
     swp2LastTickClock = os.clock()
     LoopAsync(50, function()
-        if yf29Active then
+        if (not mapTransitionPaused) and yf29Active then
             ExecuteInGameThread(function()
-                pcall(tick_swp2_deploy_animation)
+                if not mapTransitionPaused then
+                    pcall(tick_swp2_deploy_animation)
+                end
             end)
         end
         return false
     end)
 end
+
+-- Map transition protection: pause LoopAsync & drop cached UObject pointers before world teardown!
+pcall(RegisterLoadMapPreHook, function()
+    mapTransitionPaused = true
+    cachedYf29Plane = nil
+    swp2EmlbHoldUntil = 0.0
+    swp2MissionProbeDone = false
+end)
+pcall(RegisterLoadMapPostHook, function()
+    cachedYf29Plane = nil
+    nextPlaneSearchClock = os.clock() + 2.0
+    mapTransitionPaused = false
+end)
 
 local function sync_6aam_air_ground_collision_cdo(allowLoad)
     -- Ensure 6AAM CDOs include all Air + Ground + Anti-Ship collision query channels from MSL & 8AGM
@@ -1140,6 +1116,7 @@ local function patch_new_weapon_sync(weaponObj)
     -- Snap EMLB twin quantum beam projectile to raised dorsal twin cannon barrels (SOC_Swp_2001 / SOC_Swp_2002)
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
     if isEmlb then
+        swp2EmlbHoldUntil = os.clock() + 8.0
         emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
         local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
         ExecuteInGameThread(function()
@@ -1216,6 +1193,7 @@ local function handle_player_plane(plane, allowLoad)
     if isSu47 then
         local wasActive = yf29Active
         yf29Active = true
+        cachedYf29Plane = plane
 
         -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
         enable_yf29_weapon_profiles(allowLoad, not wasActive)
@@ -1343,4 +1321,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.5 (YF-29 Durandal: SPW1=12-Lock 6AAM + SPW2=Persistent Dorsal Twin EMLB Turret + SPW3=IEWS).")
+log("Loaded v2.6 (YF-29 Durandal: Map-Transition-Safe Loop + Centered Burners + Flush Gear + EMLB Plane Probe).")

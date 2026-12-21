@@ -1,21 +1,21 @@
 {
   "SOC_EF_Burner_01": {
     "bone": "BN_L_Elevator_01",
-    "location_cm": [0.0, 56.0, -155.0]
+    "location_cm": [0.0, 40.0, -145.0]
   },
   "SOC_EF_Burner_02": {
     "bone": "BN_R_Elevator_01",
-    "location_cm": [0.0, -56.0, -155.0]
+    "location_cm": [0.0, -40.0, -145.0]
   },
   "SOC_EF_PitchupBody_L": {
     "bone": "BN_L_Aileron_01",
-    "location_cm": [57.1, -69.5, -310.9],
-    "aircraft_target_blender_cm": [-135.0, 592.1, 88.7]
+    "location_cm": [57.1, -61.0, -310.9],
+    "aircraft_target_blender_cm": [-135.0, 592.1, 80.2]
   },
   "SOC_EF_PitchupBody_R": {
     "bone": "BN_R_Aileron_01",
-    "location_cm": [57.1, -69.5, 310.9],
-    "aircraft_target_blender_cm": [-135.0, -592.1, 88.7]
+    "location_cm": [57.1, -61.0, 310.9],
+    "aircraft_target_blender_cm": [-135.0, -592.1, 80.2]
   },
   "SOC_EF_Vapor_L": {
     "location_cm": [443.1, -2.3, -810.2]

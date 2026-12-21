@@ -201,13 +201,13 @@ local emlbSnapLogCount = 0
 local swp2DeployAlpha = 0.0
 local swp2LastTickClock = 0.0
 local swp2LastSelected = nil
-local swp2LastWeaponName = nil
-local swp2MissionProbeDone = false
+local swp2HudLogDone = false
 local swp2LoopStarted = false
-local swp2EmlbHoldUntil = 0.0
 local mapTransitionPaused = false
 local cachedYf29Plane = nil
+local cachedPlayerStateWidget = nil
 local nextPlaneSearchClock = 0.0
+local nextHudSearchClock = 0.0
 local archetypeBound = false
 local find_live_yf29_plane
 
@@ -814,6 +814,40 @@ local function get_weapon_name_slot(act, slot)
     return ""
 end
 
+local function is_umg_cursor_visible(w)
+    if not is_valid(w) then
+        return false, -1, 0.0
+    end
+    local vis = -1
+    local op = 1.0
+    pcall(function()
+        vis = w:GetVisibility()
+    end)
+    pcall(function()
+        op = w:GetRenderOpacity()
+    end)
+    -- ESlateVisibility: 0=Visible, 1=Collapsed, 2=Hidden, 3=HitTestInvisible, 4=SelfHitTestInvisible
+    local shown = (vis == 0 or vis == 3 or vis == 4) and (op > 0.1)
+    return shown, vis, op
+end
+
+local function get_player_state_widget()
+    if is_valid(cachedPlayerStateWidget) then
+        return cachedPlayerStateWidget
+    end
+    local now = os.clock()
+    if now < nextHudSearchClock then
+        return nil
+    end
+    nextHudSearchClock = now + 1.5
+    local ok, w = pcall(FindFirstOf, "WBP_HUD_SubWidgets_Parts_PlayerState_000_C")
+    if ok and is_valid(w) then
+        cachedPlayerStateWidget = w
+        return w
+    end
+    return nil
+end
+
 local function is_emlb_selected_on_plane(plane)
     -- Never deploy dorsal turret in Hangar
     local pName = get_full_name(plane)
@@ -826,42 +860,34 @@ local function is_emlb_selected_on_plane(plane)
         return false
     end
 
-    -- One-time in-mission diagnostic probe of LivePlayerPlane UFunctions & GetWeaponNameString(0..3)
-    if not swp2MissionProbeDone then
-        swp2MissionProbeDone = true
-        local slots = {}
-        for s = 0, 3 do
-            table.insert(slots, string.format("[%d]='%s'", s, get_weapon_name_slot(act, s)))
-        end
-        local planeFuncs = {}
-        pcall(function()
-            plane:GetClass():ForEachFunction(function(fn)
-                local fnName = get_full_name(fn)
-                if fnName:find("Weapon", 1, true) or fnName:find("Select", 1, true) or fnName:find("Change", 1, true) or fnName:find("Switch", 1, true) then
-                    table.insert(planeFuncs, fnName:match("([^:%.]+)$") or fnName)
-                end
-            end)
-        end)
+    local ps = get_player_state_widget()
+    if not is_valid(ps) then
+        return false
+    end
+
+    -- Exact Flight HUD selection cursors on WBP_HUD_SubWidgets_Parts_PlayerState_000_C:
+    --   SpecialWeaponSel  -> ">" cursor on SPW1 (Activator slot 2)
+    --   SpecialWeaponSel2 -> ">" cursor on SPW2 (Activator slot 3)
+    local sel1 = safe_get(ps, "SpecialWeaponSel")
+    local sel2 = safe_get(ps, "SpecialWeaponSel2")
+    local vis1, v1, o1 = is_umg_cursor_visible(sel1)
+    local vis2, v2, o2 = is_umg_cursor_visible(sel2)
+
+    local sp1Name = get_weapon_name_slot(act, 2):upper()
+    local sp2Name = get_weapon_name_slot(act, 3):upper()
+
+    if not swp2HudLogDone then
+        swp2HudLogDone = true
         log(string.format(
-            "In-Mission Plane Probe: Slots={%s} | PlaneFuncs={%s}",
-            table.concat(slots, ", "), table.concat(planeFuncs, ", ")
+            "HUD Weapon Cursor Ready: SPW1='%s'(vis=%s,v=%d,op=%.2f) SPW2='%s'(vis=%s,v=%d,op=%.2f)",
+            sp1Name, tostring(vis1), v1, o1, sp2Name, tostring(vis2), v2, o2
         ))
     end
 
-    -- Check slot 0 (if engine returns current weapon in slot 0)
-    local slot0 = get_weapon_name_slot(act, 0)
-    if slot0 ~= "" then
-        if slot0 ~= swp2LastWeaponName then
-            swp2LastWeaponName = slot0
-            log(string.format("Slot0 weapon -> '%s'", slot0))
-        end
-        if slot0:upper():find("EML", 1, true) ~= nil then
-            return true
-        end
+    if vis1 and sp1Name:find("EML", 1, true) ~= nil then
+        return true
     end
-
-    -- Safe timer hold when EMLB has been fired (zero volatile TArray:ForEach in LoopAsync!)
-    if os.clock() < swp2EmlbHoldUntil then
+    if vis2 and sp2Name:find("EML", 1, true) ~= nil then
         return true
     end
     return false
@@ -968,12 +994,14 @@ end
 pcall(RegisterLoadMapPreHook, function()
     mapTransitionPaused = true
     cachedYf29Plane = nil
-    swp2EmlbHoldUntil = 0.0
-    swp2MissionProbeDone = false
+    cachedPlayerStateWidget = nil
+    swp2HudLogDone = false
 end)
 pcall(RegisterLoadMapPostHook, function()
     cachedYf29Plane = nil
+    cachedPlayerStateWidget = nil
     nextPlaneSearchClock = os.clock() + 2.0
+    nextHudSearchClock = os.clock() + 2.0
     mapTransitionPaused = false
 end)
 
@@ -1116,7 +1144,6 @@ local function patch_new_weapon_sync(weaponObj)
     -- Snap EMLB twin quantum beam projectile to raised dorsal twin cannon barrels (SOC_Swp_2001 / SOC_Swp_2002)
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
     if isEmlb then
-        swp2EmlbHoldUntil = os.clock() + 8.0
         emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
         local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
         ExecuteInGameThread(function()
@@ -1321,4 +1348,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.6 (YF-29 Durandal: Map-Transition-Safe Loop + Centered Burners + Flush Gear + EMLB Plane Probe).")
+log("Loaded v2.7 (YF-29 Durandal: Exact HUD SpecialWeaponSel/Sel2 Driven Dorsal EMLB Turret + Flush Gear).")

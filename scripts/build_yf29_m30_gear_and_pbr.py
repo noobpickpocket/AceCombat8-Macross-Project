@@ -26,7 +26,7 @@ OUT_DIR = REPO_ROOT / "art_source" / "stageB_m30_model"
 TEX_OUT_DIR = OUT_DIR / "textures"
 OUT_GEAR_FBX = OUT_DIR / "SK_PP0026_su47_GearOn.fbx"
 GROUND_Z_FRONT_CM = -290.80
-GROUND_Z_REAR_CM = -269.18
+GROUND_Z_REAR_CM = -255.18
 
 
 def save_np_png(arr: np.ndarray, out_path: Path, is_data: bool = True) -> None:

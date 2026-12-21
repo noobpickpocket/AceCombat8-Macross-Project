@@ -21,6 +21,7 @@ TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
 FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
 GEAR_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47_GearOn.fbx"
 SWP2_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2.fbx"
+SWP2_BOOM_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2_Boom.fbx"
 SWP2_STOWED_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2_Stowed.fbx"
 SWP2_SOCKETS_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "swp2_muzzle_sockets.json"
 
@@ -269,11 +270,13 @@ def main() -> int:
 
     unreal.log(f"[M30-UE5] SUCCESS imported {dest_asset} with {len(assigned)} slots: {assigned}")
 
-    # 5. Import deployed dorsal twin cannon (SM_PP0026_su47_SWP2) AND stowed dorsal twin cannon directly
-    # into AC8's native always-loaded SM_PP0026_su47_RefuelOff (attached to PlaneBodyMesh at 0,0,0, visible by default!).
-    # Using native SM_PP0026_su47_RefuelOff avoids UE4SS LoadAsset failures on unreferenced StaticMesh paths.
+    # 5. Import 3-piece native dorsal twin quantum beam cannon assembly (ZERO LoadAsset dependency!):
+    #   - SM_PP0026_su47_SWP2      (SWP2):          Gimbal-centered rotating twin cannon turret head + muzzle sockets
+    #   - SM_PP0026_su47_RefuelOn  (RefuelOnMesh):  Non-rotating vertical support boom (se2)
+    #   - SM_PP0026_su47_RefuelOff (RefuelOffMesh): Canon Fighter-mode stowed twin cannon pods
     for swp2_fbx, swp2_name, swp2_label, add_sockets in [
-        (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "deployed dorsal twin cannon", True),
+        (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "gimbal-centered dorsal twin cannon turret", True),
+        (SWP2_BOOM_FBX_PATH, "SM_PP0026_su47_RefuelOn", "deployed vertical support boom (native RefuelOnMesh)", False),
         (SWP2_STOWED_FBX_PATH, "SM_PP0026_su47_RefuelOff", "stowed dorsal twin cannon (native RefuelOffMesh)", False),
     ]:
         if not swp2_fbx.exists():
@@ -391,6 +394,7 @@ def main() -> int:
         (f"{UE_MODEL_DIR}/SK_PP0026_su47", 2500.0),
         (f"{UE_MODEL_DIR}/SK_PP0026_su47_GearOn", 1500.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2", 1200.0),
+        (f"{UE_MODEL_DIR}/SM_PP0026_su47_RefuelOn", 1200.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_RefuelOff", 1200.0),
     ]:
         asset = eal.load_asset(check_path)

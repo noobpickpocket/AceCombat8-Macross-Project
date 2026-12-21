@@ -154,7 +154,7 @@ local YF29_WEAPON_PROFILES = {
         extraClassKeys = { "sp2Base" },
         checkProp = "damage",
         props = {
-            -- YF-29 Dorsal Deployed Twin Heavy Quantum Beam Cannon (X-40 EMLB dual-barrel burst)
+            -- YF-29 Dorsal Deployed Twin Heavy Quantum Beam Cannon (X-40 EMLB dual-barrel auto-tracking burst)
             damage = 125.0,
             LoadTime = 5.5,                -- vanilla 10.5 s -> 5.5 s
             MaxLoadedCount = 2,            -- dual dorsal barrels SOC_Swp_2001 & SOC_Swp_2002
@@ -165,11 +165,22 @@ local YF29_WEAPON_PROFILES = {
             bReloadAfterAllFired = true,
             bCanUseSameSlot = true,
             SpeedInitial = 1111111.125,    -- 40,000 km/h instant quantum beam
-            RayCastRadius = 600.0,         -- 6.0 m beam hit envelope (vanilla 4.0 m)
+            SpeedInitialRandRate = 0.0,    -- pinpoint quantum beam velocity (zero random scatter)
+            MaxSpawnAngle = 0.0,           -- zero random dispersion
+            RayCastRadius = 750.0,         -- 7.5 m generous quantum beam hit envelope (vanilla 4.0 m)
             EffectiveTime = 1.15,
             LifeTime = 2.8,
             TrailTime = 1.6,
             AntiShipDamageRate = 2.2,
+            -- Native AC8 EML Selection Assist & FCS auto-aim enhancement (paired with 360-deg turret tracking!)
+            SelectionAssistType = 1,       -- ELiveSelectionAssistType::UNGUIDED_MGP
+            SelectionAssistRange = 1000000.0, -- 10 km tracking & auto-aim range
+            SelectionAssistAngle = 45.0,   -- widened from vanilla 0.5 deg -> 45 deg forward cone
+            SelectionAssistRadius = 1500.0,
+            bFCSUseBaseLockOn = true,
+            bFCSUseObjectLockOn = true,
+            FCSAngleLimit = 65.0,
+            FCSForesightAmount = 1.0,
         },
     },
     [WID_IEWS] = {
@@ -221,9 +232,25 @@ local find_live_yf29_plane
 
 local SWP2_STOW_Z = -240.0
 local SWP2_DEPLOY_DURATION = 0.35
+local SWP2_GIMBAL_PIVOT = { x = 219.499, y = 0.0, z = 375.750 } -- Exact se3 swivel gimbal joint on top of se2 boom
+local SWP2_SLEW_SPEED_DEG = 320.0   -- Snappy Macross turret tracking slew rate (deg/s)
+local SWP2_PITCH_MIN_DEG = -15.0    -- Avoid barrel clipping into nose/cockpit
+local SWP2_PITCH_MAX_DEG = 80.0     -- Full dorsal upper-hemisphere elevation
+local SWP2_TRACK_MAX_RANGE = 1000000.0 -- 10 km auto-aim tracking range
+local EMLB_BEAM_SPEED = 1111111.125 -- cm/s (40,000 km/h)
+
+local swp2CurYaw = 0.0
+local swp2CurPitch = 0.0
+local emlbAimValid = false
+local emlbAimTarget = nil
+local emlbAimWorldDir = nil
+local emlbAimWorldRot = nil
+local emlbAimLeadPos = nil
+local emlbAimLogCount = 0
+
 local EMLB_MUZZLE_LOCAL = {
-    { x = 589.513, y = -133.911, z = 395.841, sock = "SOC_Swp_2001" }, -- Left dorsal barrel
-    { x = 589.513, y =  133.917, z = 395.841, sock = "SOC_Swp_2002" }, -- Right dorsal barrel
+    { x = 370.014, y = -133.911, z = 20.090, sock = "SOC_Swp_2001" }, -- Left dorsal barrel relative to gimbal
+    { x = 370.014, y =  133.917, z = 20.090, sock = "SOC_Swp_2002" }, -- Right dorsal barrel relative to gimbal
 }
 
 local function log(msg)
@@ -796,14 +823,18 @@ local function swap_all_existing_yf29_missiles()
     end
 end
 
-local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ)
+local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg, yawDeg)
     if not is_valid(swp2) then
         return
     end
-    -- Native always-loaded RefuelOffMesh holds SM_PP0026_su47_RefuelOff (canon STOWED dorsal twin cannon pods).
-    -- Native SWP2 holds SM_PP0026_su47_SWP2 (DEPLOYED raised dorsal twin cannon turret).
-    -- Zero LoadAsset / SetStaticMesh calls needed -> 100% guaranteed visibility in Hangar, Runway, Cutscenes, and Flight!
+    -- 3-piece native static mesh assembly (zero LoadAsset / SetStaticMesh dependency!):
+    --   RefuelOffMesh (SM_PP0026_su47_RefuelOff): Canon STOWED dorsal twin cannon pods (visible when not EMLB)
+    --   RefuelOnMesh  (SM_PP0026_su47_RefuelOn):  Non-rotating vertical support boom se2 (rises straight vertically)
+    --   SWP2          (SM_PP0026_su47_SWP2):      Gimbal-centered rotating twin cannon turret head (tracks locked target!)
     local stowedComp = safe_get(plane, "RefuelOffMesh")
+    local boomComp = safe_get(plane, "RefuelOnMesh")
+    local pDeg = pitchDeg or 0.0
+    local yDeg = yawDeg or 0.0
     if wantDeployed then
         if is_valid(stowedComp) then
             pcall(function()
@@ -811,10 +842,21 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ)
                 stowedComp:SetVisibility(false, true)
             end)
         end
+        if is_valid(boomComp) then
+            pcall(function()
+                boomComp:SetHiddenInGame(false, true)
+                boomComp:SetVisibility(true, true)
+                boomComp:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+            end)
+        end
         pcall(function()
             swp2:SetHiddenInGame(false, true)
             swp2:SetVisibility(true, true)
-            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = relZ }, false, {}, true)
+            swp2:K2_SetRelativeLocationAndRotation(
+                { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + relZ },
+                { Pitch = pDeg, Yaw = yDeg, Roll = 0.0 },
+                false, {}, true
+            )
         end)
     else
         if is_valid(stowedComp) then
@@ -823,10 +865,21 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ)
                 stowedComp:SetVisibility(true, true)
             end)
         end
+        if is_valid(boomComp) then
+            pcall(function()
+                boomComp:SetHiddenInGame(true, true)
+                boomComp:SetVisibility(false, true)
+                boomComp:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+            end)
+        end
         pcall(function()
             swp2:SetHiddenInGame(true, true)
             swp2:SetVisibility(false, true)
-            swp2:K2_SetRelativeLocation({ X = 0.0, Y = 0.0, Z = SWP2_STOW_Z }, false, {}, true)
+            swp2:K2_SetRelativeLocationAndRotation(
+                { X = SWP2_GIMBAL_PIVOT.x, Y = SWP2_GIMBAL_PIVOT.y, Z = SWP2_GIMBAL_PIVOT.z + SWP2_STOW_Z },
+                { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 },
+                false, {}, true
+            )
         end)
     end
 end
@@ -835,8 +888,8 @@ local function hide_yf29_prelaunch_mounts(plane)
     if not is_valid(plane) then
         return
     end
-    -- Hide unused Su-47 pylons & GearOff/RefuelOn (KEEP RefuelOffMesh visible: it IS the stowed dorsal twin cannon!)
-    local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh", "RefuelOnMesh" }
+    -- Hide unused Su-47 pylons & GearOff (RefuelOffMesh = stowed pods, RefuelOnMesh = boom, SWP2 = turret head)
+    local hideNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6", "LandingGearOffMesh" }
     for _, cname in ipairs(hideNames) do
         local comp = safe_get(plane, cname)
         if is_valid(comp) then
@@ -846,13 +899,17 @@ local function hide_yf29_prelaunch_mounts(plane)
             end)
         end
     end
-    -- Default to canon STOWED Fighter-mode pose (RefuelOffMesh visible flush on spine, SWP2 hidden)
+    -- Default to canon STOWED Fighter-mode pose (RefuelOffMesh visible flush on spine, boom & turret hidden)
     local swp2 = safe_get(plane, "SWP2")
     if is_valid(swp2) then
         swp2DeployAlpha = 0.0
         swp2LastSelected = false
         swp2CurrentPose = nil
-        apply_swp2_visual_state(plane, swp2, false, 0.0)
+        swp2CurYaw = 0.0
+        swp2CurPitch = 0.0
+        emlbAimValid = false
+        emlbAimTarget = nil
+        apply_swp2_visual_state(plane, swp2, false, 0.0, 0.0, 0.0)
     end
 end
 
@@ -1043,6 +1100,123 @@ local function compute_emlb_muzzle_world(plane, barrelSpec)
     return nil
 end
 
+local atan2 = math.atan2 or math.atan
+
+local function normalize_angle_deg(a)
+    while a > 180.0 do
+        a = a - 360.0
+    end
+    while a < -180.0 do
+        a = a + 360.0
+    end
+    return a
+end
+
+local function approach_angle_deg(cur, target, maxStep)
+    local diff = normalize_angle_deg(target - cur)
+    if math.abs(diff) <= maxStep then
+        return normalize_angle_deg(target)
+    end
+    if diff > 0.0 then
+        return normalize_angle_deg(cur + maxStep)
+    end
+    return normalize_angle_deg(cur - maxStep)
+end
+
+local function get_active_locked_target(plane)
+    local tsc = safe_get(plane, "TargetSelectionComponent")
+    if not is_valid(tsc) then
+        return nil
+    end
+    local candidates = {
+        safe_get(tsc, "SelectedTarget"),
+        safe_get(tsc, "SelectedEmlTarget"),
+        safe_get(tsc, "CurrentSelectionAssistLockTarget"),
+    }
+    for _, tgt in ipairs(candidates) do
+        if is_valid(tgt) and tgt ~= plane then
+            local activated = safe_get(tgt, "bIsActivated")
+            local hp = safe_get(tgt, "HealthInternal")
+            if activated ~= false and (type(hp) ~= "number" or hp > 0) then
+                return tgt
+            end
+        end
+    end
+    return nil
+end
+
+local function compute_turret_aim_solution(plane, tgt)
+    if not (is_valid(plane) and is_valid(tgt)) then
+        return false, 0.0, 0.0, nil, nil, nil
+    end
+    local okTf, pLoc, fwd, rgt, up, tLoc = pcall(function()
+        return plane:K2_GetActorLocation(),
+               plane:GetActorForwardVector(),
+               plane:GetActorRightVector(),
+               plane:GetActorUpVector(),
+               tgt:K2_GetActorLocation()
+    end)
+    if not (okTf and pLoc and fwd and rgt and up and tLoc) then
+        return false, 0.0, 0.0, nil, nil, nil
+    end
+
+    -- Turret swivel gimbal world position
+    local gx = pLoc.X + fwd.X * SWP2_GIMBAL_PIVOT.x + up.X * SWP2_GIMBAL_PIVOT.z
+    local gy = pLoc.Y + fwd.Y * SWP2_GIMBAL_PIVOT.x + up.Y * SWP2_GIMBAL_PIVOT.z
+    local gz = pLoc.Z + fwd.Z * SWP2_GIMBAL_PIVOT.x + up.Z * SWP2_GIMBAL_PIVOT.z
+
+    local dx0, dy0, dz0 = tLoc.X - gx, tLoc.Y - gy, tLoc.Z - gz
+    local dist0 = math.sqrt(dx0 * dx0 + dy0 * dy0 + dz0 * dz0)
+    if dist0 < 2000.0 or dist0 > SWP2_TRACK_MAX_RANGE then
+        return false, 0.0, 0.0, nil, nil, nil
+    end
+
+    -- Lead prediction for moving targets at 40,000 km/h EMLB speed
+    local vx, vy, vz = 0.0, 0.0, 0.0
+    local okVel, tVel = pcall(function()
+        return tgt:GetVelocity()
+    end)
+    if okVel and tVel then
+        vx, vy, vz = tVel.X or 0.0, tVel.Y or 0.0, tVel.Z or 0.0
+    end
+    local tof = math.min(dist0 / EMLB_BEAM_SPEED, 1.0)
+    local leadPos = {
+        X = tLoc.X + vx * tof,
+        Y = tLoc.Y + vy * tof,
+        Z = tLoc.Z + vz * tof,
+    }
+
+    local ax, ay, az = leadPos.X - gx, leadPos.Y - gy, leadPos.Z - gz
+    local dist = math.sqrt(ax * ax + ay * ay + az * az)
+    if dist < 100.0 then
+        return false, 0.0, 0.0, nil, nil, nil
+    end
+    local invD = 1.0 / dist
+    local dirW = { X = ax * invD, Y = ay * invD, Z = az * invD }
+
+    -- Transform world aim direction into aircraft local axes (UE5: +X fwd, +Y right, +Z up)
+    local lx = dirW.X * fwd.X + dirW.Y * fwd.Y + dirW.Z * fwd.Z
+    local ly = dirW.X * rgt.X + dirW.Y * rgt.Y + dirW.Z * rgt.Z
+    local lz = dirW.X * up.X  + dirW.Y * up.Y  + dirW.Z * up.Z
+    local horizLocal = math.sqrt(lx * lx + ly * ly)
+    local localYaw = math.deg(atan2(ly, lx))
+    local localPitch = math.deg(atan2(lz, horizLocal))
+
+    -- Reject targets far below the ventral fuselage (cannot shoot through our own belly)
+    if localPitch < -25.0 then
+        return false, 0.0, 0.0, nil, nil, nil
+    end
+    local clampedPitch = math.max(SWP2_PITCH_MIN_DEG, math.min(SWP2_PITCH_MAX_DEG, localPitch))
+
+    local horizW = math.sqrt(dirW.X * dirW.X + dirW.Y * dirW.Y)
+    local worldRot = {
+        Pitch = math.deg(atan2(dirW.Z, horizW)),
+        Yaw   = math.deg(atan2(dirW.Y, dirW.X)),
+        Roll  = 0.0,
+    }
+    return true, clampedPitch, localYaw, dirW, worldRot, leadPos
+end
+
 local function tick_swp2_deploy_animation()
     if mapTransitionPaused or not yf29Active then
         return
@@ -1079,35 +1253,62 @@ local function tick_swp2_deploy_animation()
 
     local dt = now - swp2LastTickClock
     if dt <= 0.0 or dt > 0.25 then
-        dt = 0.05
+        dt = 0.033
     end
     swp2LastTickClock = now
 
     local selected = is_emlb_selected_on_plane(plane)
     if selected ~= swp2LastSelected then
         swp2LastSelected = selected
-        log(string.format("Dorsal Twin Quantum Cannon -> %s", selected and "DEPLOYING (EMLB active)" or "STOWING"))
+        log(string.format("Dorsal Twin Quantum Cannon -> %s", selected and "DEPLOYING (EMLB auto-track active)" or "STOWING"))
     end
 
-    local target = selected and 1.0 or 0.0
+    local targetAlpha = selected and 1.0 or 0.0
     local step = dt / SWP2_DEPLOY_DURATION
-    local prevAlpha = swp2DeployAlpha
-    if swp2DeployAlpha < target then
-        swp2DeployAlpha = math.min(target, swp2DeployAlpha + step)
-    elseif swp2DeployAlpha > target then
-        swp2DeployAlpha = math.max(target, swp2DeployAlpha - step)
+    if swp2DeployAlpha < targetAlpha then
+        swp2DeployAlpha = math.min(targetAlpha, swp2DeployAlpha + step)
+    elseif swp2DeployAlpha > targetAlpha then
+        swp2DeployAlpha = math.max(targetAlpha, swp2DeployAlpha - step)
     end
 
-    -- Always enforce visibility/position every tick:
-    --   - Deploying/Deployed (EMLB selected): hide RefuelOffMesh, show SWP2 rising smoothly from Z=-240 to Z=0
-    --   - Stowed (Hangar / Runway / MSL / 6AAM / IEWS): show native RefuelOffMesh (stowed pods), hide SWP2
+    -- Compute real-time 360-deg turret tracking solution onto currently selected/locked target
+    local wantPitch, wantYaw = 0.0, 0.0
+    emlbAimValid = false
+    emlbAimTarget = nil
+    emlbAimWorldDir = nil
+    emlbAimWorldRot = nil
+    emlbAimLeadPos = nil
+
+    if selected and swp2DeployAlpha > 0.45 then
+        local tgt = get_active_locked_target(plane)
+        if is_valid(tgt) then
+            local okAim, pDeg, yDeg, dirW, rotW, leadPos = compute_turret_aim_solution(plane, tgt)
+            if okAim then
+                wantPitch = pDeg
+                wantYaw = yDeg
+                emlbAimValid = true
+                emlbAimTarget = tgt
+                emlbAimWorldDir = dirW
+                emlbAimWorldRot = rotW
+                emlbAimLeadPos = leadPos
+            end
+        end
+    end
+
+    local maxSlew = SWP2_SLEW_SPEED_DEG * dt
+    swp2CurYaw = approach_angle_deg(swp2CurYaw, wantYaw, maxSlew)
+    swp2CurPitch = approach_angle_deg(swp2CurPitch, wantPitch, maxSlew)
+
+    -- Enforce 3-piece native mesh visibility, lift & gimbal rotation every tick
     if swp2DeployAlpha > 0.01 then
         local t = swp2DeployAlpha
         local ease = t * t * (3.0 - 2.0 * t)
         local relZ = SWP2_STOW_Z * (1.0 - ease)
-        apply_swp2_visual_state(plane, swp2, true, relZ)
+        apply_swp2_visual_state(plane, swp2, true, relZ, swp2CurPitch, swp2CurYaw)
     else
-        apply_swp2_visual_state(plane, swp2, false, 0.0)
+        swp2CurYaw = 0.0
+        swp2CurPitch = 0.0
+        apply_swp2_visual_state(plane, swp2, false, 0.0, 0.0, 0.0)
     end
 end
 
@@ -1125,7 +1326,7 @@ local function ensure_swp2_anim_loop()
     end
     swp2LoopStarted = true
     swp2LastTickClock = os.clock()
-    LoopAsync(100, function()
+    LoopAsync(33, function()
         if (not mapTransitionPaused) and yf29Active then
             ExecuteInGameThread(safe_swp2_tick)
         end
@@ -1140,6 +1341,10 @@ pcall(RegisterLoadMapPreHook, function()
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     swp2CurrentPose = nil
+    swp2CurYaw = 0.0
+    swp2CurPitch = 0.0
+    emlbAimValid = false
+    emlbAimTarget = nil
     swp2HudLogDone = false
 end)
 pcall(RegisterLoadMapPostHook, function()
@@ -1147,6 +1352,10 @@ pcall(RegisterLoadMapPostHook, function()
     cachedPlayerStateWidget = nil
     cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
     swp2CurrentPose = nil
+    swp2CurYaw = 0.0
+    swp2CurPitch = 0.0
+    emlbAimValid = false
+    emlbAimTarget = nil
     nextPlaneSearchClock = os.clock() + 2.0
     nextHudSearchClock = os.clock() + 2.0
     mapTransitionPaused = false
@@ -1288,28 +1497,103 @@ local function patch_new_weapon_sync(weaponObj)
         safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.018))
         safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.012))
     end
-    -- EMLB now spawns natively on Frame 0 from patched SOC_Swp_2001/2002 on SWP4/SWP6/SWP2
-    -- (589.513, -133.911/+133.917, 395.841 cm) so muzzle flash NS_emlbMazzle001 + railgun shot align 1:1.
+    -- Auto-aim EMLB shot directly from the rotated dorsal twin cannon barrel tips toward the locked target's
+    -- lead-predicted intercept point (pairs with native AC8 SelectionAssist/FCS for true 360-deg dorsal off-boresight sniping!).
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
-    if isEmlb and emlbSnapLogCount < 6 then
-        emlbSnapLogCount = emlbSnapLogCount + 1
+    if isEmlb then
+        emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
+        local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+        if emlbAimValid and is_valid(emlbAimTarget) then
+            safe_set(weaponObj, "TargetToHome", emlbAimTarget)
+            safe_set(weaponObj, "cachedTarget", emlbAimTarget)
+        end
         ExecuteInGameThread(function()
             if not (yf29Active and is_valid(weaponObj)) then
                 return
             end
-            local plane = find_live_yf29_plane()
+            local plane = is_valid(cachedYf29Plane) and cachedYf29Plane or find_live_yf29_plane()
             if not is_valid(plane) then
                 return
             end
-            local okLoc, wLoc, pLoc, fwd, rgt, up = pcall(function()
-                return weaponObj:K2_GetActorLocation(), plane:K2_GetActorLocation(), plane:GetActorForwardVector(), plane:GetActorRightVector(), plane:GetActorUpVector()
+            local tgt = get_active_locked_target(plane)
+            local okAim, pDeg, yDeg, dirW, rotW, leadPos = compute_turret_aim_solution(plane, tgt)
+            if not (okAim and dirW and rotW and leadPos) then
+                return
+            end
+            -- Compute exact rotated barrel tip world position from SWP2 socket (falls back to gimbal + barrel offset)
+            local swp2 = safe_get(plane, "SWP2")
+            local muzzle = nil
+            if is_valid(swp2) then
+                local okSock, sLoc = pcall(function()
+                    return swp2:GetSocketLocation(FName(barrel.sock))
+                end)
+                if okSock and sLoc then
+                    muzzle = { X = sLoc.X, Y = sLoc.Y, Z = sLoc.Z }
+                end
+            end
+            if muzzle == nil then
+                muzzle = compute_emlb_muzzle_world(plane, {
+                    x = SWP2_GIMBAL_PIVOT.x + barrel.x,
+                    y = SWP2_GIMBAL_PIVOT.y + barrel.y,
+                    z = SWP2_GIMBAL_PIVOT.z + barrel.z,
+                })
+            end
+            if muzzle == nil then
+                return
+            end
+
+            -- Recompute exact vector from actual barrel muzzle to leadPos so parallax is 0.0 cm!
+            local mdx, mdy, mdz = leadPos.X - muzzle.X, leadPos.Y - muzzle.Y, leadPos.Z - muzzle.Z
+            local mdist = math.sqrt(mdx * mdx + mdy * mdy + mdz * mdz)
+            if mdist < 100.0 then
+                return
+            end
+            local invM = 1.0 / mdist
+            local fx, fy, fz = mdx * invM, mdy * invM, mdz * invM
+            local mHoriz = math.sqrt(fx * fx + fy * fy)
+            local mRot = {
+                Pitch = math.deg(atan2(fz, mHoriz)),
+                Yaw   = math.deg(atan2(fy, fx)),
+                Roll  = 0.0,
+            }
+
+            -- Check if AC8 native FCS already aimed within 1.5 deg (if so, avoid snapping backwards!)
+            local alreadyAligned = false
+            local okFwd, wFwd = pcall(function()
+                return weaponObj:GetActorForwardVector()
             end)
-            if okLoc and wLoc and pLoc and fwd and rgt and up then
-                local dx, dy, dz = wLoc.X - pLoc.X, wLoc.Y - pLoc.Y, wLoc.Z - pLoc.Z
-                local lx = dx * fwd.X + dy * fwd.Y + dz * fwd.Z
-                local ly = dx * rgt.X + dy * rgt.Y + dz * rgt.Z
-                local lz = dx * up.X  + dy * up.Y  + dz * up.Z
-                log(string.format("EMLB native spawn local=(%.1f, %.1f, %.1f) cm on %s", lx, ly, lz, fname))
+            if okFwd and wFwd then
+                local dot = (wFwd.X * fx) + (wFwd.Y * fy) + (wFwd.Z * fz)
+                if dot >= 0.99965 then -- cos(1.5 deg)
+                    alreadyAligned = true
+                end
+            end
+
+            if not alreadyAligned then
+                pcall(function()
+                    weaponObj:K2_SetActorLocationAndRotation(muzzle, mRot, false, {}, true)
+                end)
+            else
+                pcall(function()
+                    weaponObj:K2_SetActorRotation(mRot, true)
+                end)
+            end
+
+            local mov = safe_get(weaponObj, "WeaponMovement")
+            if is_valid(mov) then
+                safe_set(mov, "Velocity", {
+                    X = fx * EMLB_BEAM_SPEED,
+                    Y = fy * EMLB_BEAM_SPEED,
+                    Z = fz * EMLB_BEAM_SPEED,
+                })
+            end
+
+            if emlbAimLogCount < 8 then
+                emlbAimLogCount = emlbAimLogCount + 1
+                log(string.format(
+                    "EMLB Auto-Aim [%s]: turret=(P=%.1f,Y=%.1f) dist=%.0fm nativeAligned=%s -> %s",
+                    barrel.sock, pDeg, yDeg, mdist / 100.0, tostring(alreadyAligned), get_full_name(tgt)
+                ))
             end
         end)
     end
@@ -1505,4 +1789,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v2.14 (YF-29 Durandal: Native RefuelOffMesh Stowed Dorsal Twin Cannon + SWP2 Deployed Turret + SWP4/SWP6 EMLB Muzzle Sockets).")
+log("Loaded v3.0 (YF-29 Durandal: 360-Deg Gimbal Auto-Tracking Dorsal Twin Quantum Beam Cannon + Lead-Predicted EMLB Auto-Aim).")

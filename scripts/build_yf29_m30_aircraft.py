@@ -26,6 +26,7 @@ TEX_OUT_DIR = OUT_DIR / "textures"
 OUT_BLEND = OUT_DIR / "YF29_M30_Rigged.blend"
 OUT_FBX = OUT_DIR / "SK_PP0026_su47.fbx"
 OUT_SWP2_FBX = OUT_DIR / "SM_PP0026_su47_SWP2.fbx"
+OUT_SWP2_BOOM_FBX = OUT_DIR / "SM_PP0026_su47_SWP2_Boom.fbx"
 OUT_SWP2_STOWED_FBX = OUT_DIR / "SM_PP0026_su47_SWP2_Stowed.fbx"
 OUT_SWP2_SOCKETS = OUT_DIR / "swp2_muzzle_sockets.json"
 PREVIEW_OUT = REPO_ROOT / "yf29_m30_preview.png"
@@ -507,38 +508,79 @@ def main() -> int:
                     pn.location.z = pn.location.z + dz
         bpy.context.view_layer.update()
 
-    # Record exact deployed Left/Right muzzle world coordinates (AC8 cm, +X forward)
+    # Record exact deployed gimbal pivot (se3 rack swivel joint on top of se2 boom) & twin muzzle offsets
+    # relative to the gimbal pivot so SM_PP0026_su47_SWP2 rotates cleanly in 360-deg Yaw & Pitch!
+    gimbal_pivot = rack.matrix_world.translation.copy() if rack is not None else Vector((219.499, 0.0, 360.312))
     muzzle_sockets = {}
     for sock_name, node_key in (("SOC_Swp_2001", "sub_05_fix"), ("SOC_Swp_2002", "sub_06_fix")):
         mn_node = node_by_short.get(node_key)
         if mn_node is not None:
             pos = mn_node.matrix_world.translation
+            rel_pos = pos - gimbal_pivot
             muzzle_sockets[sock_name] = {
-                "location_cm": [round(float(pos.x), 3), round(float(pos.y), 3), round(float(pos.z), 3)],
+                "location_cm": [round(float(rel_pos.x), 3), round(float(rel_pos.y), 3), round(float(rel_pos.z), 3)],
+                "world_location_cm": [round(float(pos.x), 3), round(float(pos.y), 3), round(float(pos.z), 3)],
+                "gimbal_pivot_cm": [round(float(gimbal_pivot.x), 3), round(float(gimbal_pivot.y), 3), round(float(gimbal_pivot.z), 3)],
                 "rotation_deg": [0.0, 0.0, 0.0],
                 "source_node": node_key,
             }
     OUT_SWP2_SOCKETS.write_text(json.dumps(muzzle_sockets, indent=2), encoding="utf-8")
-    print(f"[SWP2] Deployed twin cannon muzzle sockets -> {OUT_SWP2_SOCKETS}: {muzzle_sockets}")
+    print(f"[SWP2] Gimbal pivot={tuple(round(v, 3) for v in gimbal_pivot)} | muzzle sockets -> {OUT_SWP2_SOCKETS}: {muzzle_sockets}")
 
-    # Bake & join deployed dorsal twin cannon into SM_PP0026_su47_SWP2
-    cannon_objs: list[bpy.types.Object] = []
-    for ob, _ in cannon_entries:
+    # Split deployed dorsal twin cannon into:
+    #   1. SM_PP0026_su47_SWP2_Boom.fbx (vertical support boom se2 ONLY, world-space origin -> mounted on RefuelOnMesh)
+    #   2. SM_PP0026_su47_SWP2.fbx (swiveling turret head se3 + pods + barrels, centered at gimbal_pivot -> mounted on SWP2)
+    boom_objs: list[bpy.types.Object] = []
+    turret_objs: list[bpy.types.Object] = []
+    pivot_shift = Matrix.Translation(-gimbal_pivot)
+    for ob, nname in cannon_entries:
         mw = ob.matrix_world.copy()
         ob.parent = None
         ob.matrix_world = mw
-        ob.data.transform(mw)
-        ob.matrix_world = Matrix.Identity(4)
-        cannon_objs.append(ob)
+        if nname in ("se2", "se2_decal"):
+            ob.data.transform(mw)
+            ob.matrix_world = Matrix.Identity(4)
+            boom_objs.append(ob)
+        else:
+            # Bake vertices into gimbal-pivot-centered local space for clean Yaw/Pitch turret tracking!
+            ob.data.transform(pivot_shift @ mw)
+            ob.matrix_world = Matrix.Translation(gimbal_pivot)
+            turret_objs.append(ob)
+
+    if boom_objs:
+        bpy.ops.object.select_all(action="DESELECT")
+        for ob in boom_objs:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = boom_objs[0]
+        if len(boom_objs) > 1:
+            bpy.ops.object.join()
+        boom_obj = bpy.context.view_layer.objects.active
+        boom_obj.name = "SM_PP0026_su47_SWP2_Boom"
+        boom_obj.data.name = "SM_PP0026_su47_SWP2_Boom"
+        bpy.ops.export_scene.fbx(
+            filepath=str(OUT_SWP2_BOOM_FBX),
+            use_selection=True,
+            object_types={"MESH"},
+            mesh_smooth_type="FACE",
+            axis_forward="X",
+            axis_up="Z",
+            global_scale=1.0,
+            apply_unit_scale=True,
+        )
+        print(f"[FBX] Exported dorsal cannon vertical boom -> {OUT_SWP2_BOOM_FBX} ({OUT_SWP2_BOOM_FBX.stat().st_size} B, verts={len(boom_obj.data.vertices)})")
 
     bpy.ops.object.select_all(action="DESELECT")
-    for ob in cannon_objs:
+    for ob in turret_objs:
         ob.select_set(True)
-    bpy.context.view_layer.objects.active = cannon_objs[0]
+    bpy.context.view_layer.objects.active = turret_objs[0]
     bpy.ops.object.join()
     swp2_obj = bpy.context.view_layer.objects.active
     swp2_obj.name = "SM_PP0026_su47_SWP2"
     swp2_obj.data.name = "SM_PP0026_su47_SWP2"
+    # Export turret head at local origin (0,0,0) == gimbal_pivot so UE5 rotation pivots around the swivel joint!
+    saved_turret_loc = swp2_obj.location.copy()
+    swp2_obj.location = Vector((0.0, 0.0, 0.0))
+    bpy.context.view_layer.update()
     bpy.ops.export_scene.fbx(
         filepath=str(OUT_SWP2_FBX),
         use_selection=True,
@@ -549,7 +591,9 @@ def main() -> int:
         global_scale=1.0,
         apply_unit_scale=True,
     )
-    print(f"[FBX] Exported deployed dorsal twin cannon -> {OUT_SWP2_FBX} ({OUT_SWP2_FBX.stat().st_size} B, verts={len(swp2_obj.data.vertices)})")
+    swp2_obj.location = saved_turret_loc
+    bpy.context.view_layer.update()
+    print(f"[FBX] Exported gimbal-centered dorsal twin cannon turret -> {OUT_SWP2_FBX} ({OUT_SWP2_FBX.stat().st_size} B, verts={len(swp2_obj.data.vertices)})")
 
     # 4. Bake world transforms and assign rigid AC8 bone vertex groups per part
     joined_objs: list[bpy.types.Object] = []

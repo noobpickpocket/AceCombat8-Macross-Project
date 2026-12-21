@@ -25,7 +25,8 @@ STAGEA_GEAR_BLEND = REPO_ROOT / "art_source" / "stageA_new_model" / "YF29_StageA
 OUT_DIR = REPO_ROOT / "art_source" / "stageB_m30_model"
 TEX_OUT_DIR = OUT_DIR / "textures"
 OUT_GEAR_FBX = OUT_DIR / "SK_PP0026_su47_GearOn.fbx"
-GROUND_Z_CM = -297.80
+GROUND_Z_FRONT_CM = -297.80
+GROUND_Z_REAR_CM = -287.18
 
 
 def save_np_png(arr: np.ndarray, out_path: Path, is_data: bool = True) -> None:
@@ -134,22 +135,51 @@ def build_gear_on_fbx() -> None:
     gf_root.location += offset
     bpy.context.view_layer.update()
 
-    g_mn, g_mx = m30.world_bbox([ob for (ob, _) in gear_entries])
-    print(f"[GEAR] Raw aligned gf_290 gear bbox: min={tuple(round(v,2) for v in g_mn)} max={tuple(round(v,2) for v in g_mx)}")
+    # Measure raw front vs rear tire bottoms and strut tops
+    front_strut_names = {"f_gear_parts00", "f_gear_parts01", "f_gear_parts02", "f_gear_parts03", "f_gear_parts04", "f_gear_parts05"}
+    front_wheel_names = {"f_shaft04", "f_tire"}
+    rear_strut_names = {"l_r_gear", "r_r_gear"}
+    rear_wheel_names = {"l_r_shaft", "l_r_tire", "r_r_shaft", "r_r_tire"}
+    door_names = {"l_gear_cover", "r_gear_cover"}
 
-    # Calibrate tire contact plane to AC8 runway ground Z = -297.80 cm
-    dz = GROUND_Z_CM - g_mn.z
-    print(f"[GEAR] Ground Z shift dz={dz:+.2f} cm to touch Z={GROUND_Z_CM} cm")
+    f_tire_mn, _ = m30.world_bbox([ob for (ob, nn) in gear_entries if nn == "f_tire"])
+    r_tire_mn, _ = m30.world_bbox([ob for (ob, nn) in gear_entries if nn in ("l_r_tire", "r_r_tire")])
+    _, f_top_mx = m30.world_bbox([ob for (ob, nn) in gear_entries if nn in front_strut_names])
+    _, r_top_mx = m30.world_bbox([ob for (ob, nn) in gear_entries if nn in rear_strut_names])
 
-    # Bake world transforms for gear parts and remove non-gear objects
+    dz_front = GROUND_Z_FRONT_CM - f_tire_mn.z
+    dz_rear = GROUND_Z_REAR_CM - r_tire_mn.z
+    # Scale struts vertically from their fuselage top anchor so they stay flush in the bay while reaching the lowered wheels
+    f_strut_scale = (f_top_mx.z - GROUND_Z_FRONT_CM) / max(1.0, (f_top_mx.z - f_tire_mn.z))
+    r_strut_scale = (r_top_mx.z - GROUND_Z_REAR_CM) / max(1.0, (r_top_mx.z - r_tire_mn.z))
+    print(
+        f"[GEAR] Front tire Z={f_tire_mn.z:.1f} -> {GROUND_Z_FRONT_CM} (dz={dz_front:+.1f}, strut_scale={f_strut_scale:.3f}); "
+        f"Rear tire Z={r_tire_mn.z:.1f} -> {GROUND_Z_REAR_CM} (dz={dz_rear:+.1f}, strut_scale={r_strut_scale:.3f}); doors dz=0"
+    )
+
+    # Bake world transforms for gear parts: doors stay flush (dz=0), wheels translate cleanly (un-squashed), struts stretch from top anchor
     gear_objs = []
-    for ob, _ in gear_entries:
+    for ob, nn in gear_entries:
         mw = ob.matrix_world.copy()
         ob.parent = None
         ob.matrix_world = mw
         ob.data.transform(mw)
-        if abs(dz) > 0.01:
-            ob.data.transform(Matrix.Translation((0.0, 0.0, dz)))
+        if nn in door_names:
+            pass  # 100% flush with nose bay!
+        elif nn in front_wheel_names:
+            ob.data.transform(Matrix.Translation((0.0, 0.0, dz_front)))
+        elif nn in rear_wheel_names:
+            ob.data.transform(Matrix.Translation((0.0, 0.0, dz_rear)))
+        elif nn in front_strut_names:
+            z0 = f_top_mx.z
+            for v in ob.data.vertices:
+                v.co.z = z0 + (v.co.z - z0) * f_strut_scale
+            ob.data.update()
+        elif nn in rear_strut_names:
+            z0 = r_top_mx.z
+            for v in ob.data.vertices:
+                v.co.z = z0 + (v.co.z - z0) * r_strut_scale
+            ob.data.update()
         ob.matrix_world = Matrix.Identity(4)
         vg = ob.vertex_groups.new(name="BN_Body")
         vg.add(list(range(len(ob.data.vertices))), 1.0, "REPLACE")
@@ -199,7 +229,7 @@ def build_gear_on_fbx() -> None:
         axis_forward="X",
         axis_up="Z",
         global_scale=1.0,
-        apply_unit_scale=False,
+        apply_unit_scale=True,
     )
     print(f"[FBX] Exported -> {OUT_GEAR_FBX} ({OUT_GEAR_FBX.stat().st_size} B)")
 

@@ -508,7 +508,7 @@ def main() -> int:
         axis_forward="X",
         axis_up="Z",
         global_scale=1.0,
-        apply_unit_scale=False,
+        apply_unit_scale=True,
     )
     print(f"[FBX] Exported deployed dorsal twin cannon -> {OUT_SWP2_FBX} ({OUT_SWP2_FBX.stat().st_size} B, verts={len(swp2_obj.data.vertices)})")
 
@@ -574,7 +574,7 @@ def main() -> int:
         axis_forward="X",
         axis_up="Z",
         global_scale=1.0,
-        apply_unit_scale=False,
+        apply_unit_scale=True,
     )
     print(f"[FBX] Exported -> {OUT_FBX} ({OUT_FBX.stat().st_size} B)")
 

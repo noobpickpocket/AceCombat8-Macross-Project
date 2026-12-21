@@ -342,6 +342,23 @@ def main() -> int:
             raise RuntimeError(f"Failed to save {gear_asset}")
         unreal.log(f"[M30-UE5] SUCCESS imported gf_290 native landing gear {gear_asset}")
 
+    # 7. Strict 1:1 centimeter bounds sanity check (guard against 100x unit-scale export bugs!)
+    for check_path, max_radius in [
+        (f"{UE_MODEL_DIR}/SK_PP0026_su47", 2500.0),
+        (f"{UE_MODEL_DIR}/SK_PP0026_su47_GearOn", 1500.0),
+        (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2", 1200.0),
+    ]:
+        asset = eal.load_asset(check_path)
+        b = asset.get_bounds()
+        e = b.box_extent
+        unreal.log(
+            f"[M30-BOUNDS] {check_path}: size=({e.x*2:.1f}, {e.y*2:.1f}, {e.z*2:.1f}) cm, radius={b.sphere_radius:.1f} cm"
+        )
+        if b.sphere_radius > max_radius:
+            raise RuntimeError(
+                f"CRITICAL SCALE ERROR on {check_path}: radius={b.sphere_radius:.1f} cm > {max_radius} cm!"
+            )
+
     return 0
 
 

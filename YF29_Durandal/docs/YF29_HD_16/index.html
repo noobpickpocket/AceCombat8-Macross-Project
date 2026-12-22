@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YF-29 · 机翼涂装校正</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1610px;padding:22px 3%;background:#0e141d;color:#f1f3f5;font:15px/1.5 "Microsoft YaHei",sans-serif}header,.controls,footer,nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #334052;padding:0 0 16px}h1{font-weight:500;font-size:clamp(22px,2.6vw,32px);line-height:1.25;margin:0}small,.num,em{font:14px Consolas,monospace;color:#aabccc;letter-spacing:.07em}i{font-style:normal;color:#ff8576}nav{justify-content:flex-start;margin:16px 0;gap:6px}button{background:none;border:1px solid #364252;color:#b7c6d9;cursor:pointer;padding:6px 14px;border-radius:4px;font:inherit}button:hover,button[aria-pressed=true]{background:#263548;color:white;border-color:#839cb5}article{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}figure{margin:0}figcaption{margin:4px 0 9px}figure img{width:100%;display:block;aspect-ratio:var(--ratio);object-fit:contain}figure a{display:block;background:#112032}footer{color:#a0b4c6;margin:15px 0;font-size:14px}a{color:#ddebf5;text-decoration:none}.num{margin-right:9px}.controls{border-top:1px solid #324252;margin:18px 0 12px;padding:13px 0 0}#drag{display:flex;gap:10px;align-items:center}#drag input{accent-color:#ff897c}.viewer{position:relative;width:min(100%,var(--cap));aspect-ratio:var(--ratio);margin:auto;overflow:hidden}.viewer img,.viewer input{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.viewer input{opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0}#fixed{clip-path:inset(0 0 0 var(--pos))}.viewer span{position:absolute;left:var(--pos);height:100%;border-left:1px solid white}.viewer span:after{content:"‹　›";display:grid;place-items:center;background:white;color:#212e3e;border-radius:50%;width:35px;height:35px;position:absolute;top:calc(50% - 17px);left:-18px;font-weight:bold}.viewer:focus-within{outline:2px solid #fff} @media(max-width:690px){button{padding:5px 9px}article{grid-template-columns:1fr}body{font-size:14px}.viewer{width:100%}.controls{margin-top:10px}#panes{display:flex;flex-direction:column-reverse}}
+</style>
+<header><h1>YF-29　<i>/</i>　机翼涂装校正</h1><small>MODEL REVIEW　·　<i>16</i></small></header>
+<nav></nav>
+<div id="panes">
+<article></article>
+<section>
+<div class="controls"><label id="drag"><input type="checkbox"> 左侧改为 06 原版</label><em id="legend">15　←　→　16</em><a href="" target="_blank" id="open">查看第 16 版原图 ↗</a></div>
+<div class="viewer" style="--pos:44%"><img id="base" alt="对照版本"><img id="fixed" alt="第 16 版"><span></span><input type="range" min="0" max="100" value="44" aria-label="左右拖动显示不同版本"></div>
+</section></div>
+<footer>同机位与照明　·　拖动分界线查看细节，点击上方图片可以放大。<small>BLENDER　/　CYCLES</small></footer>
+<script>
+const $=s=>document.querySelector(s),tabs=[['Mark','机翼标记',1240,790],['Letters','编号',1490,1060],['Wing','队徽与翼面',1490,1060],['Nose','机身侧面',1440,650],['Fighter','整机',1920,1200],['Overhead','俯视',1480,1440]]
+let active=0
+function select(i){
+ active=i;const [key,title,w,h]=tabs[i];let v=$('#drag input').checked?'06':'15'
+ const url=k=>'Preview/'+key+'_'+k+'.png'
+ document.body.style.setProperty('--ratio',w+'/'+h);document.body.style.setProperty('--cap',(w/h*61)+'vh')
+ $('article').innerHTML=['06','15','16'].map((k,j)=>'<figure><figcaption><span class="num">'+k+'</span>'+['原始贴图','自动描摹','<i>几何重绘</i>'][j]+'</figcaption><a target="_blank" href="'+url(k)+'"><img src="'+url(k)+'" alt="'+title+k+'"></a></figure>').join('')
+ $('#base').src=url(v);$('#fixed').src=$('#open').href=url('16')
+ $('#legend').textContent=v+'　←　→　16';[...$('nav').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+}
+tabs.forEach((t,i)=>{const btn=document.createElement('button');btn.textContent=t[1];btn.onclick=()=>select(i);$('nav').appendChild(btn)})
+$('#drag input').onchange=()=>select(active);$('.viewer input').oninput=e=>$('.viewer').style.setProperty('--pos',e.target.value+'%');select(0)
+</script></html>

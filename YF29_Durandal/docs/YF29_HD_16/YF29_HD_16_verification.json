@@ -1,0 +1,15 @@
+{
+  "model": "YF29_HD_16.blend",
+  "geometry_and_uv_equal": true,
+  "frames": 300,
+  "max_matrix_delta": 0.0,
+  "matched_images": 12,
+  "replaced": [
+    "mb290_00.png",
+    "mb290_03.png",
+    "mb290_04.png",
+    "mb290_05.png",
+    "mb290_06.png",
+    "mb290_07.png"
+  ]
+}

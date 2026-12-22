@@ -1,0 +1,33 @@
+{
+  "source_triangles": 51821,
+  "final_triangles": 207266,
+  "zero_area_source": 0,
+  "zero_area_final": 0,
+  "frames": 1,
+  "nodes": 57,
+  "max_matrix_delta": 0.0,
+  "meshes": 1,
+  "maps": {
+    "T_YF29_Alto_C.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_YF29_Alto_MRO.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_YF29_Alto_N.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ]
+  }
+}

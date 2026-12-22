@@ -1,0 +1,26 @@
+{
+  "source_triangles": 81745,
+  "final_triangles": 326781,
+  "zero_area_source": 2,
+  "zero_area_final": 0,
+  "frames": 1,
+  "nodes": 57,
+  "max_matrix_delta": 0.0,
+  "meshes": 1,
+  "maps": {
+    "T_YF29_Decal_NUNS_C.png": [
+      [
+        2428,
+        4000
+      ],
+      true
+    ],
+    "T_YF29_Decal_SMS_C.png": [
+      [
+        2000,
+        2000
+      ],
+      true
+    ]
+  }
+}

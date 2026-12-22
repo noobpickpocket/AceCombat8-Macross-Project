@@ -1,0 +1,11 @@
+{
+  "source_triangles": 51199,
+  "final_triangles": 204796,
+  "zero_area_source": 0,
+  "zero_area_final": 0,
+  "frames": 1,
+  "nodes": 48,
+  "max_matrix_delta": 0.0,
+  "meshes": 1,
+  "maps": {}
+}

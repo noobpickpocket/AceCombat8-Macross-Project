@@ -1,0 +1,96 @@
+{
+  "source_triangles": 66433,
+  "final_triangles": 301876,
+  "zero_area_source": 0,
+  "zero_area_final": 0,
+  "frames": 300,
+  "nodes": 717,
+  "max_matrix_delta": 0.0,
+  "meshes": 353,
+  "maps": {
+    "mb290_00.png": [
+      [
+        4096,
+        4096
+      ],
+      true
+    ],
+    "mb290_02.png": [
+      [
+        512,
+        512
+      ],
+      true
+    ],
+    "mb290_03.png": [
+      [
+        2048,
+        1024
+      ],
+      true
+    ],
+    "mb290_04.png": [
+      [
+        2048,
+        2048
+      ],
+      true
+    ],
+    "mb290_05.png": [
+      [
+        2048,
+        1024
+      ],
+      true
+    ],
+    "mb290_06.png": [
+      [
+        2048,
+        2048
+      ],
+      true
+    ],
+    "mb290_07.png": [
+      [
+        2048,
+        1024
+      ],
+      true
+    ],
+    "mb290_08.png": [
+      [
+        1024,
+        256
+      ],
+      true
+    ],
+    "mb290_09.png": [
+      [
+        1024,
+        1024
+      ],
+      true
+    ],
+    "mb290_inner.png": [
+      [
+        256,
+        256
+      ],
+      true
+    ],
+    "mb291_missile.png": [
+      [
+        256,
+        256
+      ],
+      true
+    ],
+    "we_290.png": [
+      [
+        4096,
+        2048
+      ],
+      true
+    ]
+  }
+}

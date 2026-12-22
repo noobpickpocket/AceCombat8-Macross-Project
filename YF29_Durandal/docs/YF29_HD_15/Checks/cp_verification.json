@@ -1,0 +1,89 @@
+{
+  "source_triangles": 89059,
+  "final_triangles": 89059,
+  "zero_area_source": 20,
+  "zero_area_final": 20,
+  "frames": 1,
+  "nodes": 663,
+  "max_matrix_delta": 0.0,
+  "meshes": 610,
+  "maps": {
+    "MFD.png": [
+      [
+        4800,
+        2048
+      ],
+      true
+    ],
+    "sky6144.jpg": [
+      [
+        6144,
+        3072
+      ],
+      true
+    ],
+    "T_CP11_BaseColor.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_CP11_Normal.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_CP11_ORM.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_CP14_RH_Black.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_PP0026_su47_CP_MRO.png": [
+      [
+        1140,
+        1140
+      ],
+      true
+    ],
+    "T_PP0026_su47_CP_N.png": [
+      [
+        1140,
+        1140
+      ],
+      true
+    ],
+    "T_PP0038_adfx02_CP_C.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_PP0038_adfx02_CP_MRO.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "T_PP0038_adfx02_CP_N.png": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ]
+  }
+}

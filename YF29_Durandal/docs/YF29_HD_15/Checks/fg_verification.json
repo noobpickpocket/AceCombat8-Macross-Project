@@ -1,0 +1,54 @@
+{
+  "source_triangles": 125527,
+  "final_triangles": 501976,
+  "zero_area_source": 0,
+  "zero_area_final": 0,
+  "frames": 192,
+  "nodes": 259,
+  "max_matrix_delta": 0.0,
+  "meshes": 123,
+  "maps": {
+    "Image_0": [
+      [
+        2048,
+        2048
+      ],
+      true
+    ],
+    "Image_1": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "Image_2": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "Image_3": [
+      [
+        8192,
+        8192
+      ],
+      true
+    ],
+    "YF-29 | Gunpod 4096 | armor and markings": [
+      [
+        8192,
+        3072
+      ],
+      true
+    ],
+    "YF-29 | panel joints and access plates 2048": [
+      [
+        4096,
+        4096
+      ],
+      true
+    ]
+  }
+}

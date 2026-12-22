@@ -1,0 +1,22 @@
+[
+  {
+    "name": "mb290_00",
+    "size": [
+      4096,
+      4096
+    ],
+    "max_norm_error": 0.005597591400146484,
+    "min_tangent_z": 0.8741735816001892,
+    "green_complement": true
+  },
+  {
+    "name": "we_290",
+    "size": [
+      4096,
+      2048
+    ],
+    "max_norm_error": 0.005721867084503174,
+    "min_tangent_z": 0.8007175922393799,
+    "green_complement": true
+  }
+]

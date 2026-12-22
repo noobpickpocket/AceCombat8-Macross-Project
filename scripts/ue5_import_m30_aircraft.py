@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TEX_SRC_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "textures"
 FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47.fbx"
 GEAR_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SK_PP0026_su47_GearOn.fbx"
+GEAR_OFF_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_GearOff.fbx"
 SWP2_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2.fbx"
 SWP2_BOOM_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2_Boom.fbx"
 SWP2_STOWED_FBX_PATH = REPO_ROOT / "art_source" / "stageB_m30_model" / "SM_PP0026_su47_SWP2_Stowed.fbx"
@@ -236,7 +237,7 @@ def main() -> int:
     sm_data = opts.get_editor_property("skeletal_mesh_import_data")
     if sm_data is not None:
         sm_data.set_editor_property("import_morph_targets", True)
-        sm_data.set_editor_property("update_skeleton_reference_pose", False)
+        sm_data.set_editor_property("update_skeleton_reference_pose", True)
 
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", str(FBX_PATH).replace("\\", "/"))
@@ -278,6 +279,7 @@ def main() -> int:
         (SWP2_FBX_PATH, "SM_PP0026_su47_SWP2", "gimbal-centered dorsal twin cannon turret", True),
         (SWP2_BOOM_FBX_PATH, "SM_PP0026_su47_RefuelOn", "deployed vertical support boom (native RefuelOnMesh)", False),
         (SWP2_STOWED_FBX_PATH, "SM_PP0026_su47_RefuelOff", "stowed dorsal twin cannon (native RefuelOffMesh)", False),
+        (GEAR_OFF_FBX_PATH, "SM_PP0026_su47_GearOff", "closed nose landing gear bay doors (native LandingGearOffMesh)", False),
     ]:
         if not swp2_fbx.exists():
             continue
@@ -364,7 +366,7 @@ def main() -> int:
         g_opts.set_editor_property("import_animations", False)
         g_sm = g_opts.get_editor_property("skeletal_mesh_import_data")
         if g_sm is not None:
-            g_sm.set_editor_property("update_skeleton_reference_pose", False)
+            g_sm.set_editor_property("update_skeleton_reference_pose", True)
 
         g_task = unreal.AssetImportTask()
         g_task.set_editor_property("filename", str(GEAR_FBX_PATH).replace("\\", "/"))
@@ -396,6 +398,7 @@ def main() -> int:
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_SWP2", 1200.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_RefuelOn", 1200.0),
         (f"{UE_MODEL_DIR}/SM_PP0026_su47_RefuelOff", 1200.0),
+        (f"{UE_MODEL_DIR}/SM_PP0026_su47_GearOff", 1500.0),
     ]:
         asset = eal.load_asset(check_path)
         b = asset.get_bounds()

@@ -7,11 +7,13 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
 import shutil
 import struct
+import sys
 from pathlib import Path
 
 import bpy
@@ -29,6 +31,7 @@ OUT_SWP2_FBX = OUT_DIR / "SM_PP0026_su47_SWP2.fbx"
 OUT_SWP2_BOOM_FBX = OUT_DIR / "SM_PP0026_su47_SWP2_Boom.fbx"
 OUT_SWP2_STOWED_FBX = OUT_DIR / "SM_PP0026_su47_SWP2_Stowed.fbx"
 OUT_SWP2_SOCKETS = OUT_DIR / "swp2_muzzle_sockets.json"
+OUT_HINGES_JSON = OUT_DIR / "yf29_control_surface_hinges.json"
 PREVIEW_OUT = REPO_ROOT / "yf29_m30_preview.png"
 CANNON_PREVIEW_OUT = REPO_ROOT / "yf29_m30_twincannon_preview.png"
 
@@ -381,7 +384,138 @@ def render_four_view_preview(mesh_obj: bpy.types.Object, out_path: Path) -> None
     print(f"[PREVIEW] Saved 4-view render -> {out_path} ({w*2}x{h*2})")
 
 
+def compute_leading_edge_hinges(
+    flight_entries: list[tuple[bpy.types.Object, str]],
+) -> dict[str, dict[str, object]]:
+    """Compute exact leading-edge hinge pivots & UE5 rotation axes for YF-29 flaps & rudders."""
+
+    def unique_world_verts(node_name: str) -> list[Vector]:
+        pts: list[Vector] = []
+        seen: set[tuple[int, int, int]] = set()
+        for ob, nn in flight_entries:
+            if nn != node_name:
+                continue
+            mat_names = [m.name for m in ob.data.materials if m is not None]
+            if any("Decal_" in mn for mn in mat_names):
+                continue
+            mw = ob.matrix_world
+            for v in ob.data.vertices:
+                p = mw @ v.co
+                key = (round(p.x * 100), round(p.y * 100), round(p.z * 100))
+                if key not in seen:
+                    seen.add(key)
+                    pts.append(p)
+        if not pts:
+            raise RuntimeError(f"No vertices found for control surface node '{node_name}'")
+        return pts
+
+    def leading_midpoint(pts: list[Vector], tol_x: float = 2.5) -> Vector:
+        max_x = max(p.x for p in pts)
+        lead = [p for p in pts if p.x >= max_x - tol_x]
+        return sum(lead, Vector((0.0, 0.0, 0.0))) / float(len(lead))
+
+    hinges: dict[str, dict[str, object]] = {}
+
+    # 1. Trailing-edge flaps (r_hane2 / l_hane2 -> BN_R_Flap_01 / BN_L_Flap_01)
+    # Leading edge connects inboard wing seam to outboard wing seam along forward-swept wing.
+    for node_name, bone_name, is_right in (
+        ("r_hane2", "BN_R_Flap_01", True),
+        ("l_hane2", "BN_L_Flap_01", False),
+    ):
+        pts = unique_world_verts(node_name)
+        abs_ys = [abs(p.y) for p in pts]
+        mid_abs_y = 0.5 * (min(abs_ys) + max(abs_ys))
+        inboard_pts = [p for p in pts if abs(p.y) < mid_abs_y]
+        outboard_pts = [p for p in pts if abs(p.y) >= mid_abs_y]
+        p_in = leading_midpoint(inboard_pts)
+        p_out = leading_midpoint(outboard_pts)
+        pivot_bl = 0.5 * (p_in + p_out)
+        # Direction along hinge so UE5 Hamilton +angle at frame 0 deflects trailing edge DOWN (-Z):
+        # axis_ue x (-1, 0, 0) = (0, -az, +ay) -> requires ay_ue < 0!
+        d_bl = (p_in - p_out) if is_right else (p_out - p_in)
+        axis_ue = Vector((d_bl.x, -d_bl.y, d_bl.z)).normalized()
+        assert axis_ue.y < -0.5, f"Unexpected flap hinge axis {axis_ue} for {bone_name}"
+        pivot_ue = Vector((pivot_bl.x, -pivot_bl.y, pivot_bl.z))
+        # BN_Body has -90 deg X world rotation -> local_in_body = (X_ue, -Z_ue, Y_ue)
+        local_t_body = [round(float(pivot_ue.x), 4), round(float(-pivot_ue.z), 4), round(float(pivot_ue.y), 4)]
+        hinges[bone_name] = {
+            "source_node": node_name,
+            "pivot_bl_cm": [round(float(pivot_bl.x), 4), round(float(pivot_bl.y), 4), round(float(pivot_bl.z), 4)],
+            "pivot_ue_cm": [round(float(pivot_ue.x), 4), round(float(pivot_ue.y), 4), round(float(pivot_ue.z), 4)],
+            "local_t_in_body_cm": local_t_body,
+            "f0_axis_ue": [round(float(axis_ue.x), 6), round(float(axis_ue.y), 6), round(float(axis_ue.z), 6)],
+            "edge_endpoints_bl_cm": [
+                [round(float(p_in.x), 3), round(float(p_in.y), 3), round(float(p_in.z), 3)],
+                [round(float(p_out.x), 3), round(float(p_out.y), 3), round(float(p_out.z), 3)],
+            ],
+        }
+
+    # 2. Canted V-tail rudders (r_biyoku2 / l_biyoku2 -> BN_R_Rudder_01 / BN_L_Rudder_01)
+    # Leading edge seam runs along the vertical stabilizer frame from bottom-front to top-front.
+    for node_name, bone_name in (
+        ("r_biyoku2", "BN_R_Rudder_01"),
+        ("l_biyoku2", "BN_L_Rudder_01"),
+    ):
+        pts = unique_world_verts(node_name)
+        min_z = min(p.z for p in pts)
+        max_z = max(p.z for p in pts)
+        top_pts = [p for p in pts if p.z >= max_z - 15.0]
+        bot_pts = [p for p in pts if p.z <= min_z + 15.0]
+        p_top = leading_midpoint(top_pts)
+        p_bot = leading_midpoint(bot_pts)
+        pivot_bl = 0.5 * (p_top + p_bot)
+        # Direction top->bottom along seam so UE5 Hamilton +angle at frame 0 deflects trailing edge RIGHT (+Y_ue):
+        # axis_ue x (-1, 0, 0) = (0, -az, +ay) -> requires az_ue < 0!
+        d_bl = p_bot - p_top
+        axis_ue = Vector((d_bl.x, -d_bl.y, d_bl.z)).normalized()
+        assert axis_ue.z < -0.5, f"Unexpected rudder hinge axis {axis_ue} for {bone_name}"
+        pivot_ue = Vector((pivot_bl.x, -pivot_bl.y, pivot_bl.z))
+        local_t_body = [round(float(pivot_ue.x), 4), round(float(-pivot_ue.z), 4), round(float(pivot_ue.y), 4)]
+        hinges[bone_name] = {
+            "source_node": node_name,
+            "pivot_bl_cm": [round(float(pivot_bl.x), 4), round(float(pivot_bl.y), 4), round(float(pivot_bl.z), 4)],
+            "pivot_ue_cm": [round(float(pivot_ue.x), 4), round(float(pivot_ue.y), 4), round(float(pivot_ue.z), 4)],
+            "local_t_in_body_cm": local_t_body,
+            "f0_axis_ue": [round(float(axis_ue.x), 6), round(float(axis_ue.y), 6), round(float(axis_ue.z), 6)],
+            "edge_endpoints_bl_cm": [
+                [round(float(p_bot.x), 3), round(float(p_bot.y), 3), round(float(p_bot.z), 3)],
+                [round(float(p_top.x), 3), round(float(p_top.y), 3), round(float(p_top.z), 3)],
+            ],
+        }
+
+    return hinges
+
+
+def relocate_armature_hinge_bones(arm: bpy.types.Object, hinges: dict[str, dict[str, object]]) -> None:
+    """Move flap & rudder edit-bone pivots onto YF-29 leading-edge hinge seams (preserving bone orientations)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    try:
+        for bname, info in hinges.items():
+            eb = arm.data.edit_bones.get(bname)
+            if eb is None:
+                raise KeyError(f"Bone '{bname}' not found in Armature")
+            old_head = eb.head.copy()
+            new_head = Vector(info["pivot_bl_cm"])
+            m = eb.matrix.copy()
+            m.translation = new_head
+            eb.matrix = m
+            print(
+                f"[HINGE] Relocated {bname:16s}: {tuple(round(v, 2) for v in old_head)} -> "
+                f"{tuple(round(v, 2) for v in new_head)} cm | f0_axis_ue={info['f0_axis_ue']}"
+            )
+    finally:
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def main() -> int:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--skip-preview", action="store_true", help="Skip 4-view Cycles preview render")
+    args = parser.parse_args(argv)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     TEX_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -595,7 +729,13 @@ def main() -> int:
     bpy.context.view_layer.update()
     print(f"[FBX] Exported gimbal-centered dorsal twin cannon turret -> {OUT_SWP2_FBX} ({OUT_SWP2_FBX.stat().st_size} B, verts={len(swp2_obj.data.vertices)})")
 
-    # 4. Bake world transforms and assign rigid AC8 bone vertex groups per part
+    # 4. Compute exact YF-29 leading-edge flap & rudder hinges and relocate those 4 bones in Armature
+    hinges = compute_leading_edge_hinges(flight_entries)
+    relocate_armature_hinge_bones(arm, hinges)
+    OUT_HINGES_JSON.write_text(json.dumps(hinges, indent=2), encoding="utf-8")
+    print(f"[HINGE] Saved control surface hinge spec -> {OUT_HINGES_JSON}")
+
+    # 4B. Bake world transforms and assign rigid AC8 bone vertex groups per part
     joined_objs: list[bpy.types.Object] = []
     bone_vert_counts: dict[str, int] = {}
     for ob, nname in flight_entries:
@@ -675,7 +815,8 @@ def main() -> int:
     print(f"[BLEND] Saved -> {OUT_BLEND} ({OUT_BLEND.stat().st_size} B)")
 
     # 6. Render 4-view studio preview (both SK_PP0026_su47 + deployed SM_PP0026_su47_SWP2 visible!)
-    render_four_view_preview(sk_obj, CANNON_PREVIEW_OUT)
+    if not args.skip_preview:
+        render_four_view_preview(sk_obj, CANNON_PREVIEW_OUT)
     return 0
 
 

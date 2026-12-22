@@ -87,6 +87,15 @@ class TuningPreset:
     speed_graph7: float | None = None
     speed_graph8: float | None = None
     speed_graph9: float | None = None
+    # Explicit Lv00 SpeedRot1..9 (Pitch X, Yaw Y, Roll Z) override curve (preserves vanilla Lv01..Lv30 ratios)
+    speed_rot_curve: tuple[tuple[float, float, float], ...] | None = None
+    # Responsiveness, velocity-vector tracking & nose-weight feel overrides
+    input_rot_add: tuple[float, float, float] | None = None
+    input_rot_dec: tuple[float, float, float] | None = None
+    diff_nose_vel_low_mid: float | None = None
+    diff_nose_vel_high: float | None = None
+    rot_grav_mult: float | None = None
+    pitch_up_down_r: float | None = None
     # Optional SPW replacement (requires YF29WeaponSystem UE4SS Lua mod for save unlock & BP activator rebind)
     sp_weapon_ids: tuple[str, str, str] | None = None
     # Per-SPW (slot1_lv0, slot2_lv0, slot1_lv30, slot2_lv30) load counts; None = use spw_mult on vanilla counts
@@ -96,31 +105,31 @@ class TuningPreset:
 PRESETS: dict[str, TuningPreset] = {
     "yf29_durandal": TuningPreset(
         name="yf29_durandal",
-        description="YF-29 实机试飞四版：5500 km/h 极速（3800 缓升 / 4400 阻力膝点 / 5500 上限）、高速高 G 强俯仰、2600 km/h 全包线 Kulbit PSM + 6AAM/TLS/8AGM",
-        speed_max_lv0=5500.0,
-        speed_max_lv30=5650.0,
+        description="YF-29 F形态顺滑平衡终版：6800 km/h 极速（4000 缓升 / 5930 阻力膝点）、轻盈跟手不发贼的巡航转弯、可控强力高G抬头 + 3000 km/h Kulbit PSM",
+        speed_max_lv0=6800.0,
+        speed_max_lv30=6950.0,
         speed_break_margin=400.0,
         speed_min=115.0,
         speed_stall=135.0,
         speed_buffet=195.0,
         alt_stall_start=15000.0,
         alt_stall=16500.0,
-        accele_mult=1.74,
-        decele_mult=1.42,
-        power_ab=1.52,
-        afterburner_wait=0.80,
-        thrust_min_wait=1.8,
-        rot_low_mid_mult=1.42,
-        rot_high_mult=1.85,
-        add_rot_mult=1.55,
-        dec_rot_mult=1.40,
-        roll_speed_loss_mult=0.58,
-        psm_speed_end=2600.0,
-        psm_start_input_time=0.20,
-        psm_pitch_rate=7.2,
-        psm_yaw_rate=3.0,
-        psm_roll_rate=7.0,
-        psm_speed_dec_r=115.0,
+        accele_mult=1.92,
+        decele_mult=1.65,
+        power_ab=1.58,
+        afterburner_wait=0.70,
+        thrust_min_wait=1.50,
+        rot_low_mid_mult=1.55,
+        rot_high_mult=2.05,
+        add_rot_mult=1.85,
+        dec_rot_mult=1.85,
+        roll_speed_loss_mult=0.52,
+        psm_speed_end=3000.0,
+        psm_start_input_time=0.22,
+        psm_pitch_rate=5.8,
+        psm_yaw_rate=1.9,
+        psm_roll_rate=5.2,
+        psm_speed_dec_r=135.0,
         health_mult=1.15,
         gun_mult=2.50,
         msl_mult=1.50,
@@ -132,19 +141,38 @@ PRESETS: dict[str, TuningPreset] = {
         graph_defense_add=10,
         graph_a2a_add=26,
         graph_a2g_add=24,
-        high_g_pitch_rate=2.25,
-        high_g_yaw_rate=1.65,
-        high_g_roll_rate=6.80,
-        high_g_add_pitch_r=0.032,
-        max_speed_ab_r=1.25,     # 5500 / 1.25 = 4400 km/h aerodynamic/military resistance knee
-        thrust_max_wait=7.5,     # Progressive taper past 3800 -> slow push from 4400 to 5500
-        drift_speed_dec_max=5500.0,
-        speed_graph4=1200.0,
-        speed_graph5=2000.0,
-        speed_graph6=2800.0,
-        speed_graph7=3800.0,
-        speed_graph8=4400.0,
-        speed_graph9=5500.0,
+        # Note: in AC7/AC8 FlightEngine, LOWER DriftPitchRate/DriftYawRate/DriftRollRate = faster High-G rotation
+        # (vanilla: A-10C=1.3/1.5, F-22A/X-40A=1.1/1.3, Su-35/Su-47=0.8/1.0, Roll=5.0).
+        high_g_pitch_rate=0.65,
+        high_g_yaw_rate=0.85,
+        high_g_roll_rate=4.50,
+        high_g_add_pitch_r=0.024,
+        max_speed_ab_r=1.1467,   # 6800 / 1.1467 = 5930.06 km/h aerodynamic/military resistance knee
+        thrust_max_wait=8.2,     # Progressive accel taper past 4000 -> aerodynamic drag knee at 5930 -> 6800 max
+        drift_speed_dec_max=6800.0,
+        speed_graph4=1400.0,
+        speed_graph5=2600.0,
+        speed_graph6=4000.0,     # Gentle acceleration taper transition
+        speed_graph7=5000.0,
+        speed_graph8=5930.0,     # Exact aerodynamic resistance knee
+        speed_graph9=6800.0,     # Exact max speed
+        speed_rot_curve=(
+            (245.0,  82.0, 185.0),  # SpeedRot1 @ 135 km/h (stall)
+            (340.0, 155.0, 225.0),  # SpeedRot2 @ 195 km/h (buffet)
+            (415.0, 195.0, 255.0),  # SpeedRot3 @ 600 km/h (low-speed cruise)
+            (430.0, 205.0, 265.0),  # SpeedRot4 @ 1400 km/h (smooth cruise peak, no dip, fully controllable)
+            (420.0, 200.0, 260.0),  # SpeedRot5 @ 2600 km/h (fast cruise)
+            (365.0, 185.0, 240.0),  # SpeedRot6 @ 4000 km/h (no cliff, stable high-speed carve)
+            (315.0, 165.0, 215.0),  # SpeedRot7 @ 5000 km/h
+            (265.0, 145.0, 190.0),  # SpeedRot8 @ 5930 km/h (resistance knee)
+            (210.0, 120.0, 165.0),  # SpeedRot9 @ 6800 km/h (top speed)
+        ),
+        input_rot_add=None,      # Preserve vanilla Su-47 linear stick ramp (2.2, 2.7, 2.0) for smooth precision
+        input_rot_dec=None,      # Preserve vanilla Su-47 stick release (1.5, 1.1, 1.25)
+        diff_nose_vel_low_mid=9.5,
+        diff_nose_vel_high=7.5,
+        rot_grav_mult=0.80,
+        pitch_up_down_r=0.72,
         sp_weapon_ids=("WID_6aam", "WID_emlb", "WID_iews"),
         sp_weapon_loads=(
             (240, 240, 240, 240),  # SPW1: 12-lock Air+Ground micro-missile swarm (20 full 12-missile salvos = 240)
@@ -315,11 +343,16 @@ def apply_preset(
         raise RuntimeError(f"Expected 31 LevelParameter entries, got {len(lp)}")
 
     # Capture vanilla Lv00 and Lv30 SpeedMax for exact proportional mapping
-    v_smax_0 = float(find_prop(find_prop(lp[0]["Value"], "FlightEnginePlayerParameter")["Value"], "SpeedMax")["Value"])
+    v_fep0 = find_prop(lp[0]["Value"], "FlightEnginePlayerParameter")["Value"]
+    v_smax_0 = float(find_prop(v_fep0, "SpeedMax")["Value"])
     v_smax_30 = float(find_prop(find_prop(lp[30]["Value"], "FlightEnginePlayerParameter")["Value"], "SpeedMax")["Value"])
     v_span = max(1.0, v_smax_30 - v_smax_0)
+    v_rot0: dict[int, tuple[float, float, float]] = {}
+    for idx in range(1, 10):
+        inner0 = find_prop(v_fep0, f"SpeedRot{idx}")["Value"][0]["Value"]
+        v_rot0[idx] = (float(inner0["X"]), float(inner0["Y"]), float(inner0["Z"]))
 
-    for lv in lp:
+    for lv_idx, lv in enumerate(lp):
         lv_fields = lv["Value"]
         fep = find_prop(lv_fields, "FlightEnginePlayerParameter")["Value"]
 
@@ -366,12 +399,46 @@ def apply_preset(
             find_prop(fep, "ThrustMaxWait")["Value"] = preset.thrust_max_wait
 
         # 3. Rotation speed curves, stick acceleration/damping & energy retention
-        for idx in range(1, 7):
-            scale_fvector_prop(fep, f"SpeedRot{idx}", preset.rot_low_mid_mult)
-        for idx in range(7, 10):
-            scale_fvector_prop(fep, f"SpeedRot{idx}", preset.rot_high_mult)
+        if preset.speed_rot_curve is not None:
+            if len(preset.speed_rot_curve) != 9:
+                raise ValueError("speed_rot_curve must contain 9 (X, Y, Z) tuples for SpeedRot1..9")
+            for idx in range(1, 10):
+                base_x, base_y, base_z = preset.speed_rot_curve[idx - 1]
+                inner = find_prop(fep, f"SpeedRot{idx}")["Value"][0]["Value"]
+                if lv_idx == 0:
+                    inner["X"], inner["Y"], inner["Z"] = round(base_x, 3), round(base_y, 3), round(base_z, 3)
+                else:
+                    v0x, v0y, v0z = v_rot0[idx]
+                    rx = max(0.90, float(inner["X"]) / max(1.0, v0x))
+                    ry = max(0.90, float(inner["Y"]) / max(1.0, v0y))
+                    rz = max(0.85, float(inner["Z"]) / max(1.0, v0z))
+                    inner["X"] = round(base_x * rx, 3)
+                    inner["Y"] = round(base_y * ry, 3)
+                    inner["Z"] = round(base_z * rz, 3)
+        else:
+            for idx in range(1, 7):
+                scale_fvector_prop(fep, f"SpeedRot{idx}", preset.rot_low_mid_mult)
+            for idx in range(7, 10):
+                scale_fvector_prop(fep, f"SpeedRot{idx}", preset.rot_high_mult)
         scale_fvector_prop(fep, "AddRotR", preset.add_rot_mult)
         scale_fvector_prop(fep, "DecRotR", preset.dec_rot_mult)
+        if preset.input_rot_add is not None:
+            inner = find_prop(fep, "InputRotAdd")["Value"][0]["Value"]
+            inner["X"], inner["Y"], inner["Z"] = preset.input_rot_add
+        if preset.input_rot_dec is not None:
+            inner = find_prop(fep, "InputRotDec")["Value"][0]["Value"]
+            inner["X"], inner["Y"], inner["Z"] = preset.input_rot_dec
+        if preset.diff_nose_vel_low_mid is not None:
+            for idx in range(0, 7):
+                find_prop(fep, f"DiffNoseVelocityR{idx}")["Value"] = preset.diff_nose_vel_low_mid
+        if preset.diff_nose_vel_high is not None:
+            for idx in range(7, 10):
+                find_prop(fep, f"DiffNoseVelocityR{idx}")["Value"] = preset.diff_nose_vel_high
+        if preset.rot_grav_mult is not None:
+            for idx in range(1, 10):
+                scale_fvector_prop(fep, f"RotGravR{idx}", preset.rot_grav_mult)
+        if preset.pitch_up_down_r is not None:
+            find_prop(fep, "PitchUpDownR")["Value"] = preset.pitch_up_down_r
         find_prop(fep, "SpeedRollDownerR")["Value"] = round(
             float(find_prop(fep, "SpeedRollDownerR")["Value"]) * preset.roll_speed_loss_mult, 3
         )

@@ -2630,6 +2630,12 @@ pcall(RegisterLoadMapPostHook, function()
     nextPlaneSearchClock = os.clock() + 2.5
     nextHudSearchClock = os.clock() + 2.5
     mapTransitionPaused = false
+    -- Re-bind Su-47 archetype's 3 SPW classes right after map load (before mission spawns player plane!)
+    ExecuteInGameThread(function()
+        if not YF29Audio.inHangarMenu then
+            bind_su47_archetype(true)
+        end
+    end)
 end)
 
 local function sync_6aam_air_ground_collision_cdo(allowLoad)
@@ -3378,11 +3384,11 @@ NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
     if fname:find("PP0026_su47", 1, true) then
         local isInstance = (fname:find("Default__", 1, true) == nil)
         if not isInstance then
-            -- In Hangar aircraft selection, AC8 streams/GCs Default__BP_PlayerPlane_PP0026_su47_C repeatedly:
-            -- never run blocking LoadAsset() while browsing Hangar (eliminates 500ms selection freezes!).
-            if not bind_weapon_activator(act, fname, false) and (not YF29Audio.inHangarMenu) then
+            -- Always bind ONLY the 3 SPW classes (6AAM/EMLB/IEWS) on Default__ so mission BeginPlay NEVER starts with
+            -- vanilla SAAM/UGB/HPAA ("----- ---"), WITHOUT calling heavy preload_all_classes() (VFX/Audio/7 extra BPs)!
+            if not bind_weapon_activator(act, fname, false) then
                 ExecuteInGameThread(function()
-                    if (not YF29Audio.inHangarMenu) and is_valid(act) then
+                    if is_valid(act) then
                         bind_weapon_activator(act, fname, true)
                     end
                 end)
@@ -3397,11 +3403,11 @@ NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
         -- Never call LoadAsset synchronously inside StaticConstructObject
         if not bind_weapon_activator(act, fname, false) then
             ExecuteInGameThread(function()
-                preload_all_classes()
                 if is_valid(act) then
                     bind_weapon_activator(act, fname, true)
                 end
                 bind_su47_archetype(true)
+                preload_all_classes()
                 if yf29Active then
                     enable_yf29_weapon_profiles(true, true)
                 end
@@ -3419,10 +3425,11 @@ NotifyOnNewObject("/Script/Live.LiveWeaponBase", function(weaponObj)
     patch_new_weapon_sync(weaponObj)
 end)
 
--- Initial deferred sync once game instance & save data finish loading (zero Hangar combat asset preload)
+-- Initial deferred sync once game instance & save data finish loading (binds only 3 SPWs on CDO, zero combat VFX/Audio preload)
 ExecuteWithDelay(2500, function()
     ExecuteInGameThread(function()
         sync_all_saves(true)
+        bind_su47_archetype(true)
         local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
         if ok and type(planes) == "table" then
             for _, p in ipairs(planes) do
@@ -3432,4 +3439,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.13 (YF-29 Durandal: Zero-Stutter Hangar Menu + 100% Predictive Lead Missiles + Zero-GC Loop).")
+log("Loaded v3.14 (YF-29 Durandal: Lightweight 3-SPW Pre-Bind + Zero-Stutter Hangar + 100% Predictive Lead Missiles).")

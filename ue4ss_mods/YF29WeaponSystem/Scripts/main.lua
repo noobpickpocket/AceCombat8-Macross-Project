@@ -114,6 +114,7 @@ local YF29Audio = {
     hiddenMountNames = { "SWP1", "SWP3", "SWP4", "SWP5", "SWP6" },
     lastGearOnVis = nil,
     gearLogCount = 0,
+    inHangarMenu = false,
 }
 local MISSILE_SWAP_KEYS = { "msl", "sp1" }
 local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true }
@@ -1208,13 +1209,12 @@ function YF29Audio.reset_for_map()
     YF29Audio.tickErrLogged = false
     YF29Audio.lastGearOnVis = nil
     YF29Audio.gearLogCount = 0
+    YF29Audio.inHangarMenu = false
     YF29Audio.clear_transient_pools()
 end
 
 local function preload_all_classes()
     local allReady = is_valid(retainedMicroMissile)
-        and is_valid(retainedSwp2DeployedMesh)
-        and is_valid(retainedSwp2StowedMesh)
         and is_valid(retainedGunMuzzleNiagara)
         and is_valid(retainedGunHitNiagara)
     for key, _ in pairs(CLASS_PATHS) do
@@ -1238,8 +1238,6 @@ local function preload_all_classes()
         find_class_cached(key, true)
     end
     get_micro_missile_mesh(true)
-    get_swp2_deployed_mesh(true)
-    get_swp2_stowed_mesh(true)
     get_gun_muzzle_niagara(true)
     get_gun_hit_niagara(true)
     for sKey, _ in pairs(YF29Audio.paths) do
@@ -1455,7 +1453,7 @@ end
 
 local function sync_all_saves(force)
     local now = os.clock()
-    if not force and (now - lastSaveSyncClock) < 1.0 then
+    if not force and (now - lastSaveSyncClock) < 5.0 then
         return
     end
     lastSaveSyncClock = now
@@ -3352,14 +3350,21 @@ end)
 
 NotifyOnNewObject("/Script/Live.LiveMenuBase", function(menuObj)
     local menuName = get_full_name(menuObj)
+    local isHangar = (menuName:find("Hangar", 1, true) ~= nil)
+    local isTopMenu = isHangar
+        or (menuName:find("MainMenu", 1, true) ~= nil)
+        or (menuName:find("Title", 1, true) ~= nil)
+    if isHangar then
+        YF29Audio.inHangarMenu = true
+    end
+    if not isTopMenu then
+        return
+    end
     ExecuteInGameThread(function()
         sync_all_saves(false)
-        preload_all_classes()
-        if not archetypeBound then
-            bind_su47_archetype(true)
-        end
-        -- Only restore vanilla CDOs when actually back in Hangar/MainMenu with no live YF-29 plane
-        if yf29Active and (menuName:find("Hangar", 1, true) or menuName:find("MainMenu", 1, true) or menuName:find("Title", 1, true)) then
+        -- Never synchronously LoadAsset() combat blueprints/VFX/audio while browsing Hangar menus!
+        -- Only restore vanilla CDOs when returning to Hangar/MainMenu with no live YF-29 plane.
+        if yf29Active then
             if find_live_yf29_plane() == nil then
                 yf29Active = false
                 restore_vanilla_weapon_profiles()
@@ -3372,16 +3377,30 @@ NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
     local fname = get_full_name(act)
     if fname:find("PP0026_su47", 1, true) then
         local isInstance = (fname:find("Default__", 1, true) == nil)
-        if isInstance then
-            local wasActive = yf29Active
-            yf29Active = true
-            -- Inject 20-target / 20-slot CDO values synchronously before Activator::BeginPlay initializes EquippedWeapons
-            enable_yf29_weapon_profiles(false, not wasActive)
+        if not isInstance then
+            -- In Hangar aircraft selection, AC8 streams/GCs Default__BP_PlayerPlane_PP0026_su47_C repeatedly:
+            -- never run blocking LoadAsset() while browsing Hangar (eliminates 500ms selection freezes!).
+            if not bind_weapon_activator(act, fname, false) and (not YF29Audio.inHangarMenu) then
+                ExecuteInGameThread(function()
+                    if (not YF29Audio.inHangarMenu) and is_valid(act) then
+                        bind_weapon_activator(act, fname, true)
+                    end
+                end)
+            end
+            return
         end
+        YF29Audio.inHangarMenu = false
+        local wasActive = yf29Active
+        yf29Active = true
+        -- Inject 12-target / 12-slot CDO values synchronously before Activator::BeginPlay initializes EquippedWeapons
+        enable_yf29_weapon_profiles(false, not wasActive)
         -- Never call LoadAsset synchronously inside StaticConstructObject
         if not bind_weapon_activator(act, fname, false) then
             ExecuteInGameThread(function()
                 preload_all_classes()
+                if is_valid(act) then
+                    bind_weapon_activator(act, fname, true)
+                end
                 bind_su47_archetype(true)
                 if yf29Active then
                     enable_yf29_weapon_profiles(true, true)
@@ -3400,12 +3419,10 @@ NotifyOnNewObject("/Script/Live.LiveWeaponBase", function(weaponObj)
     patch_new_weapon_sync(weaponObj)
 end)
 
--- Initial deferred sync once game instance & save data finish loading
+-- Initial deferred sync once game instance & save data finish loading (zero Hangar combat asset preload)
 ExecuteWithDelay(2500, function()
     ExecuteInGameThread(function()
         sync_all_saves(true)
-        preload_all_classes()
-        bind_su47_archetype(true)
         local ok, planes = pcall(FindAllOf, "LivePlayerPlane")
         if ok and type(planes) == "table" then
             for _, p in ipairs(planes) do
@@ -3415,4 +3432,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.12 (YF-29 Durandal: 100% Predictive Lead Missile Guidance + Zero-GC Missile Loop + Full VFX).")
+log("Loaded v3.13 (YF-29 Durandal: Zero-Stutter Hangar Menu + 100% Predictive Lead Missiles + Zero-GC Loop).")

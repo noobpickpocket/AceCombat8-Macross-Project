@@ -1,0 +1,26 @@
+[
+  {
+    "file": "YF29_HD_17_B.glb",
+    "packed_images_match": 14,
+    "normal_materials": 4,
+    "primitives_with_normals_and_tangents": 109,
+    "checked_frames": 150,
+    "max_matrix_delta": 1.4781952e-05
+  },
+  {
+    "file": "YF29_HD_17_F.glb",
+    "packed_images_match": 11,
+    "normal_materials": 4,
+    "primitives_with_normals_and_tangents": 78,
+    "checked_frames": 150,
+    "max_matrix_delta": 6.198883e-06
+  },
+  {
+    "file": "YF29_HD_17_G.glb",
+    "packed_images_match": 14,
+    "normal_materials": 4,
+    "primitives_with_normals_and_tangents": 118,
+    "checked_frames": 150,
+    "max_matrix_delta": 9.536743e-06
+  }
+]

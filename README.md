@@ -15,6 +15,7 @@
 * **[docs/skeleton_and_socket_spec.md](./docs/skeleton_and_socket_spec.md)**：原版基底机骨骼层级与 Socket 归属契约表。
 * **[docs/material_spec.md](./docs/material_spec.md)**：占位母材质排除清单、贴图混合通道（`MREC`/`ORM`）实测定义表与翼尖内焰参数表。
 * **[docs/test_checklist_template.md](./docs/test_checklist_template.md)**：M0 ~ M4 各里程碑实机联调验收检查单。
+* **[docs/AC8_伤害计算与武器系统逆向手册.md](./docs/AC8_伤害计算与武器系统逆向手册.md)**：AC8 伤害公式（含 `AntiShipDamageRate` 百分比制实证、机种隐藏倍率、敌方真实 HP 表）、`DT_WeaponSettings` 防覆写、小写 `pitch` 炮台与 EML 载机速度抵消、UE4SS 零卡顿与 3-SPW 预绑定等可复用逆向规范。
 * **[scripts/README.md](./scripts/README.md)**：待阶段 0 解包拿到真实数据后按需编写的自动化防呆脚本清单（一键纯净打包拦截脚本、Blender 刚体绑定质检脚本）。
 * **[ue5_dummy_project/README.md](./ue5_dummy_project/README.md)**：成员 B 本地 **Unreal Engine 5.4.4** 空白壳工程与占位资产配置说明。
 

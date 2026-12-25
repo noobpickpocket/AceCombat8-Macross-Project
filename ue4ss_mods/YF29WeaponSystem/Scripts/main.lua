@@ -1164,6 +1164,12 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                 "YF-29 GUN Trigger #%d: via=%s pool=%d active=%d minDist=%.1fm",
                 YF29Audio.gunPoolLogCount, gunReason, poolCount, activeGunCount, minM
             ))
+            if YF29Audio.gunPoolLogCount == 1 and is_valid(retainedGunMuzzleNiagara) then
+                local liveSwapped = YF29Audio.patch_live_gun_muzzle_niagara_comps(retainedGunMuzzleNiagara)
+                if liveSwapped > 0 then
+                    log(string.format("Swapped %d lazily-created live GUN muzzle NiagaraComponent(s) on first trigger.", liveSwapped))
+                end
+            end
         end
         YF29Audio.play_gun(plane, now)
     end
@@ -1245,6 +1251,108 @@ function YF29Audio._get_comp_mat0(comp)
     return comp:GetMaterial(0)
 end
 
+-- In-flight Emissive Keep-Alive for YF-29 M30 Navigation Lights, Fold Quartz & Nose Crystals.
+-- AC8's combat flight controller zeroes Ctrl_All_Emissive / Ctrl_NavigationEmissive on aircraft MIDs
+-- when transitioning from Hangar to combat mission; this 4Hz keep-alive restores them on YF-29 only.
+local FN_CTRL_ALL_EMISSIVE = nil
+local FN_CTRL_NAV_EMISSIVE = nil
+local FN_NAV_EMISSIVE_INT  = nil
+local emissiveDiagLogged   = false
+local cachedMpcEmissive    = nil
+local cachedKismetMatLib   = nil
+
+function YF29Audio.sync_emissive_lights(plane)
+    if not is_valid(plane) then
+        return
+    end
+    local body = safe_get(plane, "PlaneBodyMesh")
+    if not is_valid(body) then
+        return
+    end
+    if FN_CTRL_ALL_EMISSIVE == nil then
+        FN_CTRL_ALL_EMISSIVE = FName("Ctrl_All_Emissive")
+        FN_CTRL_NAV_EMISSIVE = FName("Ctrl_NavigationEmissive")
+        FN_NAV_EMISSIVE_INT  = FName("Navigation_Emissive_Intensity")
+    end
+
+    local okNum, numMats = pcall(function() return body:GetNumMaterials() end)
+    if not okNum or type(numMats) ~= "number" or numMats <= 0 then
+        return
+    end
+
+    local logDiag = not emissiveDiagLogged
+    local diagParts = logDiag and {} or nil
+    local touched = 0
+
+    -- First read/clamp MPC_MEC_EmissiveControl.Navigation_Emissive_Intensity:
+    -- On stealth night missions AC8 sets MPC_NavInt=0.0; lifting it gently to 0.05 (instead of 1.0)
+    -- keeps AI jets from turning into blinding suns while letting YF-29 hit exact calibrated nit targets!
+    local effMpc = 1.0
+    pcall(function()
+        if not is_valid(cachedMpcEmissive) then
+            cachedMpcEmissive = StaticFindObject("/Game/Base/Material/MPC/MPC_MEC_EmissiveControl.MPC_MEC_EmissiveControl")
+        end
+        if not is_valid(cachedKismetMatLib) then
+            cachedKismetMatLib = StaticFindObject("/Script/Engine.Default__KismetMaterialLibrary")
+        end
+        if is_valid(cachedMpcEmissive) and is_valid(cachedKismetMatLib) then
+            local mpcVal = cachedKismetMatLib:GetScalarParameterValue(plane, cachedMpcEmissive, FN_NAV_EMISSIVE_INT)
+            if logDiag then
+                diagParts[#diagParts + 1] = string.format("MPC_NavInt=%s", tostring(mpcVal))
+            end
+            if type(mpcVal) == "number" then
+                if mpcVal < 0.05 then
+                    cachedKismetMatLib:SetScalarParameterValue(plane, cachedMpcEmissive, FN_NAV_EMISSIVE_INT, 0.05)
+                    effMpc = 0.05
+                else
+                    effMpc = mpcVal
+                end
+            end
+        end
+    end)
+
+    for idx = 0, math.min(numMats - 1, 15) do
+        local okM, mat = pcall(function() return body:GetMaterial(idx) end)
+        if okM and is_valid(mat) then
+            local mname = get_full_name(mat)
+            local targetNits = nil
+            if mname:find("MI_YF29_M30_BodyLight", 1, true) ~= nil then
+                targetNits = 45.0   -- Crisp tailtip nav beacons (~45 nits) + subtle dorsal/canopy sensors (~10-16 nits)
+            elseif mname:find("MI_YF29_M30_Body", 1, true) ~= nil and mname:find("BodyStatic", 1, true) == nil then
+                targetNits = 32.0   -- Rich purple/magenta Fold Quartz crystal glow (~28-32 nits)
+            elseif mname:find("MI_YF29_M30_CanopyInner", 1, true) ~= nil then
+                targetNits = 22.0   -- v7 3D normal-mapped smoked sapphire crystal (8 nits Hangar -> 22 nits Night Flight)
+            elseif mname:find("MI_YF29_M30_NoseLight", 1, true) ~= nil then
+                targetNits = 26.0   -- Soft emerald honeycomb crystal glow (~10 nits after linear albedo)
+            end
+
+            if targetNits ~= nil then
+                local scaledInt = targetNits / effMpc
+                if mname:find("MaterialInstanceDynamic", 1, true) == nil then
+                    local okD, dyn = pcall(function() return body:CreateDynamicMaterialInstance(idx, mat) end)
+                    if okD and is_valid(dyn) then
+                        mat = dyn
+                    end
+                end
+                if logDiag then
+                    diagParts[#diagParts + 1] = string.format("slot%d(%.0f nits -> int=%.0f)", idx, targetNits, scaledInt)
+                end
+                pcall(function()
+                    mat:SetScalarParameterValue(FN_CTRL_ALL_EMISSIVE, 1.0)
+                    mat:SetScalarParameterValue(FN_CTRL_NAV_EMISSIVE, 1.0)
+                    mat:SetScalarParameterValue(FN_NAV_EMISSIVE_INT, scaledInt)
+                end)
+                touched = touched + 1
+            end
+        end
+    end
+
+    if logDiag and touched > 0 then
+        emissiveDiagLogged = true
+        log("YF-29 In-Flight Emissive Keep-Alive armed (effMpc=" .. string.format("%.3f", effMpc) .. "): " .. table.concat(diagParts, " "))
+    end
+end
+
 function YF29Audio.sync_landing_gear_cover(plane, force)
     if not is_valid(plane) then
         return
@@ -1254,6 +1362,9 @@ function YF29Audio.sync_landing_gear_cover(plane, force)
         return
     end
     YF29Aim.nextGearSyncClock = now + 0.25
+
+    -- Keep YF-29 tail nav lights, Fold Quartz, and nose crystals lit throughout combat flight
+    YF29Audio.sync_emissive_lights(plane)
 
     local gearOn = safe_get(plane, "LandingGearOnMesh")
     local gearOff = safe_get(plane, "LandingGearOffMesh")
@@ -1341,7 +1452,93 @@ function YF29Audio.reset_for_map()
     YF29Audio.lastGearOnVis = nil
     YF29Audio.gearLogCount = 0
     YF29Audio.inHangarMenu = false
+    YF29Audio.visualPlanes = {}
+    YF29Audio.nextNonCombatEmissiveClock = 0.0
+    YF29Audio.nextReplayVfxClock = 0.0
+    YF29Audio.nextReplayPlaneScanClock = 0.0
+    YF29Audio.replayEmlbHoldUntil = 0.0
+    YF29Audio.replayEmlbTargetPitch = 0.0
+    YF29Audio.replayEmlbTargetYaw = 0.0
+    YF29Audio.replayTurretAlpha = 0.0
+    YF29Audio.replayTurretYaw = 0.0
+    YF29Audio.replayTurretPitch = 0.0
+    YF29Audio.replayLastTickClock = 0.0
+    YF29Audio.replayLogDone = false
+    YF29Audio.replayStowedAddr = 0
     YF29Audio.clear_transient_pools()
+end
+
+YF29Audio.visualPlanes = YF29Audio.visualPlanes or {}
+YF29Audio.nextNonCombatEmissiveClock = 0.0
+YF29Audio.nextReplayVfxClock = 0.0
+YF29Audio.nextReplayPlaneScanClock = 0.0
+YF29Audio.replayEmlbHoldUntil = 0.0
+YF29Audio.replayEmlbTargetPitch = 0.0
+YF29Audio.replayEmlbTargetYaw = 0.0
+YF29Audio.replayTurretAlpha = 0.0
+YF29Audio.replayTurretYaw = 0.0
+YF29Audio.replayTurretPitch = 0.0
+YF29Audio.replayLastTickClock = 0.0
+YF29Audio.replayLogDone = false
+YF29Audio.replayStowedAddr = 0
+
+function YF29Audio.register_visual_plane(plane)
+    if not is_valid(plane) then
+        return
+    end
+    local addr = YF29Audio.get_safe_addr(plane)
+    if addr ~= 0 then
+        YF29Audio.visualPlanes[addr] = plane
+    end
+end
+
+function YF29Audio.find_active_replay_plane()
+    for addr, p in pairs(YF29Audio.visualPlanes) do
+        if not is_valid(p) then
+            YF29Audio.visualPlanes[addr] = nil
+        else
+            local okD, dest = pcall(function() return p:IsActorBeingDestroyed() end)
+            if (not okD) or dest then
+                YF29Audio.visualPlanes[addr] = nil
+            else
+                local isRep = false
+                pcall(function() isRep = (p.bIsReplayMode == true) end)
+                if isRep then
+                    return p
+                end
+            end
+        end
+    end
+    return nil
+end
+
+function YF29Audio.notify_replay_emlb_shot(shotObj, now)
+    local rp = YF29Audio.find_active_replay_plane()
+    if not is_valid(rp) then
+        return
+    end
+    now = now or os.clock()
+    YF29Audio.replayEmlbHoldUntil = now + 4.5
+    -- Compute replayed beam direction in replay plane local space so SWP2 tracks the actual replayed beam!
+    if is_valid(shotObj) then
+        pcall(function()
+            local bFwd = shotObj:GetActorForwardVector()
+            local pFwd = rp:GetActorForwardVector()
+            local pRgt = rp:GetActorRightVector()
+            local pUp  = rp:GetActorUpVector()
+            if bFwd and pFwd and pRgt and pUp then
+                local lf = bFwd.X * pFwd.X + bFwd.Y * pFwd.Y + bFwd.Z * pFwd.Z
+                local lr = bFwd.X * pRgt.X + bFwd.Y * pRgt.Y + bFwd.Z * pRgt.Z
+                local lu = bFwd.X * pUp.X  + bFwd.Y * pUp.Y  + bFwd.Z * pUp.Z
+                local horiz = math.sqrt(lf * lf + lr * lr)
+                local fnAtan2 = math.atan2 or math.atan
+                local pitchDeg = math.deg(fnAtan2(lu, math.max(horiz, 1e-4)))
+                local yawDeg = math.deg(fnAtan2(lr, lf))
+                YF29Audio.replayEmlbTargetPitch = math.max(-22.0, math.min(85.0, pitchDeg))
+                YF29Audio.replayEmlbTargetYaw = yawDeg
+            end
+        end)
+    end
 end
 
 local function preload_all_classes()
@@ -1716,6 +1913,16 @@ local function bind_su47_archetype(allowLoad)
     end
     if is_valid(act) and bind_weapon_activator(act, "Su-47 CDO Archetype", allowLoad) then
         archetypeBound = true
+        -- Preload lightweight GUN energy Niagara VFX (NS_PLSL_Muzzleflash / NS_UAV_GunHit001) once during archetype
+        -- bind so gun CDOs are 100% patched BEFORE PlayerPlane::BeginPlay() ever spawns its muzzle NiagaraComponent!
+        if allowLoad then
+            if not is_valid(retainedGunMuzzleNiagara) then
+                get_gun_muzzle_niagara(true)
+            end
+            if not is_valid(retainedGunHitNiagara) then
+                get_gun_hit_niagara(true)
+            end
+        end
         return true
     end
     return false
@@ -2229,11 +2436,14 @@ function YF29Aim.schedule_staggered_preload()
         return
     end
     YF29Aim.preloadScheduled = true
-    -- Stage 1 (immediate): core 5 combat classes only (eliminates 1.3s single-frame GameThread stall)
+    -- Stage 1 (immediate on /Ingame/ mission map): core 5 combat classes + lightweight GUN energy Niagara VFX
+    -- Loading NS_PLSL_Muzzleflash & NS_UAV_GunHit001 in Stage 1 ensures GUN CDOs are patched BEFORE PlayerPlane::BeginPlay!
     for _, key in ipairs({ "sp1", "sp2", "sp3", "gun", "msl" }) do
         find_class_cached(key, true)
     end
-    -- Stage 2 (+140ms): base weapon classes, micro-missile mesh & GUN energy Niagara VFX
+    get_gun_muzzle_niagara(true)
+    get_gun_hit_niagara(true)
+    -- Stage 2 (+140ms): base weapon classes & micro-missile mesh
     ExecuteWithDelay(140, function()
         ExecuteInGameThread(function()
             if mapTransitionPaused or (not YF29Aim.inMissionWorld) then
@@ -2445,7 +2655,7 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
                         local okWid, wid = pcall(function() return cdo:GetWeaponID() end)
                         local spec = (okWid and wid ~= nil) and YF29_WEAPON_PROFILES[wid] or nil
                         if spec and is_valid(params) then
-                            if wid ~= WID_IEWS then
+                            if wid ~= WID_IEWS and wid ~= WID_MG then
                                 YF29Aim.clear_weapon_settings_ids(params, nil)
                             end
                             apply_props(params, spec.props)
@@ -3365,6 +3575,8 @@ local function tick_swp2_deploy_animation()
         emlbAimValid = false
         emlbAimTarget = nil
         emlbFallbackCachedTarget = nil
+        -- Keep Emissive Lights glowing in Cutscenes & Post-Mission Replays, and drive Replay Turret + GUN VFX!
+        pcall(YF29Audio.tick_non_combat_visuals, now)
         return
     end
     -- Immediately re-hide donor pylons & pre-launch missiles after landing/takeoff resupply or cutscene return,
@@ -3838,7 +4050,7 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
     return muzzleCnt, modCnt, baseCnt, mapCnt
 end
 
-function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
+function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs, extraPlane)
     if not is_valid(muzzleNs) then
         return 0
     end
@@ -3847,6 +4059,8 @@ function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
     if not (okCls and is_valid(ncCls)) then
         return 0
     end
+    local origGunMuz = vanillaGunVfxSnapshots["gun"] and vanillaGunVfxSnapshots["gun"].muzzleNiagara or nil
+    local origGunBaseMuz = vanillaGunVfxSnapshots["gunBase"] and vanillaGunVfxSnapshots["gunBase"].muzzleNiagara or nil
     local function scan_actor(actObj)
         if not is_valid(actObj) then
             return
@@ -3861,8 +4075,22 @@ function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
                 if is_valid(nc) then
                     local curAsset = safe_get(nc, "Asset")
                     if is_valid(curAsset) and (not YF29Audio.same_uobj(curAsset, muzzleNs)) then
-                        local an = get_full_name(curAsset)
-                        if an:find("Muzzle", 1, true) and (an:find("Gun", 1, true) or an:find("Vulcan", 1, true) or an:find("MG", 1, true)) then
+                        -- Primary: exact UObject pointer match against captured vanilla GUN CDO muzzle asset (zero name guesswork!)
+                        local matched = YF29Audio.same_uobj(curAsset, origGunMuz)
+                            or YF29Audio.same_uobj(curAsset, origGunBaseMuz)
+                        if not matched then
+                            local anLow = get_full_name(curAsset):lower()
+                            if (anLow:find("muzzle", 1, true) or anLow:find("flash", 1, true)) and (
+                                anLow:find("gun", 1, true)
+                                or anLow:find("machine", 1, true)
+                                or anLow:find("vulcan", 1, true)
+                                or anLow:find("mg", 1, true)
+                                or anLow:find("bullet", 1, true)
+                            ) then
+                                matched = true
+                            end
+                        end
+                        if matched then
                             local okSet = pcall(function() nc:SetAsset(muzzleNs, false) end)
                             if okSet then
                                 swapped = swapped + 1
@@ -3873,13 +4101,249 @@ function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
             end)
         end)
     end
+    local function scan_plane_and_weapons(pl)
+        if not is_valid(pl) then
+            return
+        end
+        scan_actor(pl)
+        local act = safe_get(pl, "PlayerWeaponActivator")
+        if is_valid(act) then
+            for _, arrName in ipairs({ "SpawnedWeapons", "ActiveWeapons" }) do
+                local arr = safe_get(act, arrName)
+                if arr ~= nil then
+                    local okN, cnt = pcall(YF29Audio._read_arr_num, arr)
+                    if okN and type(cnt) == "number" and cnt > 0 then
+                        for i = 1, cnt do
+                            local okE, w = pcall(YF29Audio._read_arr_elem, arr, i)
+                            if okE and is_valid(w) then
+                                local fn = get_full_name(w):lower()
+                                if fn:find("bp_plwp_gun_", 1, true) then
+                                    scan_actor(w)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
     if is_valid(cachedYf29Plane) then
-        scan_actor(cachedYf29Plane)
+        scan_plane_and_weapons(cachedYf29Plane)
+    end
+    if is_valid(extraPlane) and extraPlane ~= cachedYf29Plane then
+        scan_plane_and_weapons(extraPlane)
     end
     for _, bObj in pairs(YF29Audio.gunPool) do
         scan_actor(bObj)
     end
     return swapped
+end
+
+-- Lightweight, crash-safe visual keep-alive during Cutscenes, Intro/Outro IGC, and Post-Mission Replays:
+--   1. Keeps all YF-29 Emissive Lights & Fold Quartz crystals (including big cockpit crystals) lit at 4Hz;
+--   2. In Post-Mission Replay (bIsReplayMode == true), syncs GUN energy Niagara VFX onto the replay plane;
+--   3. In Post-Mission Replay, detects replayed EMLB shots and smoothly deploys & slews SWP2 dorsal turret!
+function YF29Audio.tick_non_combat_visuals(now)
+    -- Skip if world is paused or in Hangar/Menu
+    if YF29Audio.inHangarMenu or not YF29Aim.inMissionWorld then
+        return
+    end
+    local isPaused = false
+    if is_valid(cachedYf29Plane) then
+        pcall(function()
+            local gs = YF29Audio.get_gameplay_statics()
+            if is_valid(gs) then
+                isPaused = (gs:IsGamePaused(cachedYf29Plane) == true)
+            end
+        end)
+    end
+    if isPaused then
+        return
+    end
+
+    -- Ensure cachedYf29Plane is in visualPlanes
+    if is_valid(cachedYf29Plane) then
+        YF29Audio.register_visual_plane(cachedYf29Plane)
+    end
+
+    -- Collect valid non-destroying YF-29 planes (Cutscene clones + main plane + Replay plane)
+    local replayPlane = nil
+    local validCount = 0
+    for addr, p in pairs(YF29Audio.visualPlanes) do
+        local keep = false
+        if is_valid(p) then
+            local okD, dest = pcall(function() return p:IsActorBeingDestroyed() end)
+            if okD and not dest then
+                keep = true
+                validCount = validCount + 1
+                local isRep = false
+                pcall(function() isRep = (p.bIsReplayMode == true) end)
+                if isRep then
+                    replayPlane = p
+                end
+            end
+        end
+        if not keep then
+            YF29Audio.visualPlanes[addr] = nil
+        end
+    end
+
+    -- Low-rate fallback discovery ONLY while non-combat & no replay plane seen yet (catches replay planes spawned silently)
+    if (not is_valid(replayPlane)) and now >= YF29Audio.nextReplayPlaneScanClock then
+        YF29Audio.nextReplayPlaneScanClock = now + 2.0
+        local okAll, list = pcall(FindAllOf, "LivePlayerPlane")
+        if okAll and type(list) == "table" then
+            for _, p in ipairs(list) do
+                if is_valid(p) then
+                    local fn = get_full_name(p)
+                    if (not fn:find("Default__", 1, true)) and (fn:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil) then
+                        YF29Audio.register_visual_plane(p)
+                        local isRep = false
+                        pcall(function() isRep = (p.bIsReplayMode == true) end)
+                        if isRep then
+                            replayPlane = p
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- 1. 4Hz Emissive Lights & Gear Cover Keep-Alive on ALL active YF-29 Cutscene/Replay planes
+    if now >= YF29Audio.nextNonCombatEmissiveClock then
+        YF29Audio.nextNonCombatEmissiveClock = now + 0.25
+        for _, p in pairs(YF29Audio.visualPlanes) do
+            if is_valid(p) then
+                YF29Audio.sync_emissive_lights(p)
+                YF29Audio.sync_landing_gear_cover(p, true)
+            end
+        end
+    end
+
+    -- 2. Post-Mission Replay Support (GUN Energy VFX + Dorsal Turret SWP2 Deploy & Beam Tracking)
+    if not is_valid(replayPlane) then
+        return
+    end
+
+    local rpAddr = YF29Audio.get_safe_addr(replayPlane)
+    if not YF29Audio.replayLogDone then
+        YF29Audio.replayLogDone = true
+        log(string.format("YF-29 Replay Visual Sync active on %s (Emissive + GUN VFX + SWP2 Turret).", get_full_name(replayPlane)))
+    end
+
+    -- Hide unused donor pylons on freshly spawned replay plane (never touches missile actors!)
+    if rpAddr ~= 0 and YF29Audio.replayStowedAddr ~= rpAddr then
+        YF29Audio.replayStowedAddr = rpAddr
+        YF29Audio.replayTurretAlpha = 0.0
+        YF29Audio.replayTurretYaw = 0.0
+        YF29Audio.replayTurretPitch = 0.0
+        YF29Audio.replayEmlbHoldUntil = 0.0
+        for _, cname in ipairs({ "SWP1", "SWP3", "SWP4", "SWP5", "SWP6" }) do
+            local comp = safe_get(replayPlane, cname)
+            if is_valid(comp) then
+                pcall(YF29Audio._hide_comp_tree, comp)
+            end
+        end
+        swp2StowedApplied = false
+        local swp2Init = safe_get(replayPlane, "SWP2")
+        if is_valid(swp2Init) then
+            apply_swp2_visual_state(replayPlane, swp2Init, false, 0.0, 0.0, 0.0, 0.0, 0.0)
+        end
+        if is_valid(retainedGunMuzzleNiagara) then
+            YF29Audio.patch_live_gun_muzzle_niagara_comps(retainedGunMuzzleNiagara, replayPlane)
+        end
+    end
+
+    -- 1Hz Replay GUN Niagara VFX sync + ActiveWeapons EMLB/GUN check
+    if now >= YF29Audio.nextReplayVfxClock then
+        YF29Audio.nextReplayVfxClock = now + 1.0
+        if is_valid(retainedGunMuzzleNiagara) then
+            YF29Audio.patch_live_gun_muzzle_niagara_comps(retainedGunMuzzleNiagara, replayPlane)
+        end
+        local rpAct = safe_get(replayPlane, "PlayerWeaponActivator")
+        if is_valid(rpAct) then
+            local arr = safe_get(rpAct, "ActiveWeapons")
+            if arr ~= nil then
+                local okN, cnt = pcall(YF29Audio._read_arr_num, arr)
+                if okN and type(cnt) == "number" and cnt > 0 then
+                    for i = 1, math.min(64, cnt) do
+                        local okE, w = pcall(YF29Audio._read_arr_elem, arr, i)
+                        if okE and is_valid(w) then
+                            local fn = get_full_name(w):lower()
+                            if fn:find("bp_plwp_gun_", 1, true) then
+                                patch_gun_vfx_on_object(w, nil, retainedGunMuzzleNiagara, retainedGunHitNiagara)
+                            elseif fn:find("bp_plwp_eml_", 1, true) then
+                                local okA, alive = pcall(YF29Audio._read_bullet_state, w)
+                                if okA and alive then
+                                    YF29Audio.notify_replay_emlb_shot(w, now)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- Also check active EMLB pool at 60Hz for instant Replay turret trigger on pooled beams
+    local rpActFast = safe_get(replayPlane, "PlayerWeaponActivator")
+    if is_valid(rpActFast) then
+        local arr = safe_get(rpActFast, "ActiveWeapons")
+        if arr ~= nil then
+            local okN, cnt = pcall(YF29Audio._read_arr_num, arr)
+            if okN and type(cnt) == "number" and cnt > 0 then
+                for i = 1, math.min(32, cnt) do
+                    local okE, w = pcall(YF29Audio._read_arr_elem, arr, i)
+                    if okE and is_valid(w) then
+                        local wid = safe_get(w, "WeaponID")
+                        if wid == WID_EMLB then
+                            local okA, alive = pcall(YF29Audio._read_bullet_state, w)
+                            if okA and alive then
+                                YF29Audio.notify_replay_emlb_shot(w, now)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- Smooth 60Hz Replay Dorsal Turret Deploy / Track / Stow animation
+    local swp2 = safe_get(replayPlane, "SWP2")
+    if not is_valid(swp2) then
+        return
+    end
+    local dt = now - YF29Audio.replayLastTickClock
+    if dt <= 0.0 or dt > 0.25 then
+        dt = 0.05
+    end
+    YF29Audio.replayLastTickClock = now
+
+    local wantDeploy = (now < YF29Audio.replayEmlbHoldUntil)
+    local targetAlpha = wantDeploy and 1.0 or 0.0
+    local step = dt / SWP2_DEPLOY_DURATION
+    if YF29Audio.replayTurretAlpha < targetAlpha then
+        YF29Audio.replayTurretAlpha = math.min(targetAlpha, YF29Audio.replayTurretAlpha + step)
+    elseif YF29Audio.replayTurretAlpha > targetAlpha then
+        YF29Audio.replayTurretAlpha = math.max(targetAlpha, YF29Audio.replayTurretAlpha - step)
+    end
+
+    local maxSlew = SWP2_SLEW_SPEED_DEG * dt
+    local wantP = wantDeploy and YF29Audio.replayEmlbTargetPitch or 0.0
+    local wantY = wantDeploy and YF29Audio.replayEmlbTargetYaw or 0.0
+    YF29Audio.replayTurretYaw = approach_angle_deg(YF29Audio.replayTurretYaw, wantY, maxSlew)
+    YF29Audio.replayTurretPitch = approach_angle_deg(YF29Audio.replayTurretPitch, wantP, maxSlew)
+
+    if YF29Audio.replayTurretAlpha > 0.01 then
+        local t = YF29Audio.replayTurretAlpha
+        local ease = t * t * (3.0 - 2.0 * t)
+        local relZ = SWP2_STOW_Z + (SWP2_GIMBAL_PIVOT.deployZOffset - SWP2_STOW_Z) * ease
+        apply_swp2_visual_state(replayPlane, swp2, true, relZ, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw)
+    else
+        YF29Audio.replayTurretYaw = 0.0
+        YF29Audio.replayTurretPitch = 0.0
+        apply_swp2_visual_state(replayPlane, swp2, false, 0.0, 0.0, 0.0, 0.0, 0.0)
+    end
 end
 
 local function sync_gun_energy_vfx_cdo(allowLoad)
@@ -4061,7 +4525,7 @@ enable_yf29_weapon_profiles = function(allowLoad, force)
         local cdo = get_cdo_for_key(spec.classKey, allowLoad)
         if is_valid(cdo) then
             snapshot_cdo(spec.classKey, cdo, spec.props)
-            if wid ~= WID_IEWS then
+            if wid ~= WID_IEWS and wid ~= WID_MG then
                 YF29Aim.clear_weapon_settings_ids(cdo, spec.classKey)
             end
             if apply_props(cdo, spec.props) > 0 then
@@ -4073,7 +4537,7 @@ enable_yf29_weapon_profiles = function(allowLoad, force)
                 local extraCdo = get_cdo_for_key(extraKey, allowLoad)
                 if is_valid(extraCdo) then
                     snapshot_cdo(extraKey, extraCdo, spec.props)
-                    if wid ~= WID_IEWS then
+                    if wid ~= WID_IEWS and wid ~= WID_MG then
                         YF29Aim.clear_weapon_settings_ids(extraCdo, extraKey)
                     end
                     apply_props(extraCdo, spec.props)
@@ -4182,6 +4646,7 @@ local function patch_new_weapon_sync(weaponObj)
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
     if isEmlb then
         YF29Audio.register_emlb_bullet(weaponObj)
+        YF29Audio.notify_replay_emlb_shot(weaponObj, os.clock())
         YF29Audio.clear_uobject_prop(weaponObj, "RayCastRadiusMetersCurve")
         YF29Audio.clear_uobject_prop(weaponObj, "RayCastRadiusMPMetersCurve")
         emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
@@ -4272,19 +4737,31 @@ local function handle_player_plane(plane, allowLoad)
     local isSu47 = (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
 
     if isSu47 then
-        -- Guard against Mission014 cutscene/IGC dummy BP_PlayerPlane_PP0026_su47_C clones hijacking cachedYf29Plane!
+        -- Register EVERY YF-29 plane instance (main combat plane, Cutscene/IGC clones, and Post-Mission Replay clones)
+        -- so Emissive Lights stay lit across Cutscenes & Replays!
+        YF29Audio.register_visual_plane(plane)
+        local isReplayPlane = false
+        pcall(function() isReplayPlane = (plane.bIsReplayMode == true) end)
+
+        -- Guard against Mission014 cutscene/IGC dummy BP_PlayerPlane_PP0026_su47_C or Replay clones hijacking cachedYf29Plane!
         local newIsCtrl = false
         pcall(function() newIsCtrl = (plane:IsPlayerControlled() == true) end)
         local curIsLiveCtrl = false
         if is_valid(cachedYf29Plane) and cachedYf29Plane ~= plane then
             pcall(function() curIsLiveCtrl = (cachedYf29Plane:IsPlayerControlled() == true) end)
         end
-        if curIsLiveCtrl and (not newIsCtrl) then
-            -- Cutscene/IGC dummy clone: hide donor pylons cleanly without disturbing the player's live aircraft state
+        if isReplayPlane or (curIsLiveCtrl and (not newIsCtrl)) then
+            -- Cutscene/IGC/Replay clone: keep emissive lights & hidden donor pylons active without disturbing live combat state
             ExecuteWithDelay(250, function()
                 ExecuteInGameThread(function()
                     if is_valid(plane) then
+                        YF29Audio.register_visual_plane(plane)
                         YF29Audio.enforce_hidden_mounts(plane)
+                        YF29Audio.sync_emissive_lights(plane)
+                        if isReplayPlane and is_valid(retainedGunMuzzleNiagara) then
+                            YF29Audio.patch_live_gun_muzzle_niagara_comps(retainedGunMuzzleNiagara, plane)
+                        end
+                        ensure_swp2_anim_loop()
                     end
                 end)
             end)
@@ -4519,6 +4996,7 @@ function YF29Aim.register_on_initialized_hook()
             end
         elseif isEmlb then
             YF29Audio.register_emlb_bullet(shot)
+            YF29Audio.notify_replay_emlb_shot(shot, os.clock())
             YF29Audio.clear_uobject_prop(shot, "RayCastRadiusMetersCurve")
             YF29Audio.clear_uobject_prop(shot, "RayCastRadiusMPMetersCurve")
             local plane = is_valid(cachedYf29Plane) and cachedYf29Plane or nil
@@ -4838,4 +5316,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.25 (YF-29 Durandal: Fixed Percentage AntiShipDamageRate=150.0 [1.5x] + V_plane Cancel + Native +0x408 HitCenter + Per-Weapon HitDiag).")
+log("Loaded v3.28 (YF-29 Durandal: v7 3D Normal-Mapped Smoked Crystal + Race-Free GUN Energy VFX + Cutscene/Replay Sync).")

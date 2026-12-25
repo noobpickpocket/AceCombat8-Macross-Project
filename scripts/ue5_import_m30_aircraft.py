@@ -39,7 +39,7 @@ DECAL_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/
 BODY_REF_MI_PATH = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Materials/YF29_Alto/MI_YF29_Alto_Body"
 
 
-def import_texture(png_path: Path, tex_kind: str = "color") -> unreal.Texture2D:
+def import_texture(png_path: Path, tex_kind: str = "color", clamp_uv: bool = False) -> unreal.Texture2D:
     dest_name = png_path.stem
     asset_path = f"{UE_TEX_DIR}/{dest_name}"
     eal.make_directory(UE_TEX_DIR)
@@ -59,6 +59,12 @@ def import_texture(png_path: Path, tex_kind: str = "color") -> unreal.Texture2D:
         raise RuntimeError(f"Failed to import texture: {asset_path}")
 
     tex.set_editor_property("never_stream", True)
+    # CRITICAL for 4096x4096 textures: UE5 AutoVirtualTexturingSize=4096 turns on VT streaming by default,
+    # which produces .ubulk files and renders PITCH BLACK on AC8's non-virtual MP_Gear sampler!
+    tex.set_editor_property("virtual_texture_streaming", False)
+    if clamp_uv:
+        tex.set_editor_property("address_x", unreal.TextureAddress.TA_CLAMP)
+        tex.set_editor_property("address_y", unreal.TextureAddress.TA_CLAMP)
     if tex_kind == "normal":
         tex.set_editor_property("srgb", False)
         tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
@@ -69,7 +75,8 @@ def import_texture(png_path: Path, tex_kind: str = "color") -> unreal.Texture2D:
         tex.set_editor_property("srgb", True)
         tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)
     eal.save_loaded_asset(tex, False)
-    unreal.log(f"[M30-UE5] Imported texture {asset_path} (kind={tex_kind})")
+    vt_flag = tex.get_editor_property("virtual_texture_streaming")
+    unreal.log(f"[M30-UE5] Imported texture {asset_path} (kind={tex_kind}, vt={vt_flag}, clamp={clamp_uv})")
     return tex
 
 
@@ -164,8 +171,9 @@ def main() -> int:
     tex_map: dict[str, unreal.Texture2D] = {}
     for png in sorted(TEX_SRC_DIR.glob("*.png")):
         sl = png.stem.lower()
-        kind = "normal" if sl.endswith("_n") else ("mask" if sl.endswith("_mro") else "color")
-        tex_map[png.stem] = import_texture(png, tex_kind=kind)
+        kind = "normal" if sl.endswith("_n") else ("mask" if (sl.endswith("_mro") or sl.endswith("_e")) else "color")
+        clamp_uv = "mb290_08" in sl
+        tex_map[png.stem] = import_texture(png, tex_kind=kind, clamp_uv=clamp_uv)
 
     def find_tex(substr: str, suffix: str = "") -> unreal.Texture2D | None:
         for k, v in tex_map.items():
@@ -174,35 +182,103 @@ def main() -> int:
                 if suffix:
                     if kl.endswith(suffix.lower()):
                         return v
-                elif not kl.endswith("_n") and not kl.endswith("_mro"):
+                elif not kl.endswith("_n") and not kl.endswith("_mro") and not kl.endswith("_e"):
                     return v
         return None
 
     t_body = find_tex("gb290_00")
     t_body_n = find_tex("gb290_n", "_n")
-    t_body_mro = find_tex("gb290_mro", "_mro") or eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Alto_White_MRO")
+    t_body_e = find_tex("gb290_e", "_e")
+    t_white_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Alto_White_MRO")
+    t_body_mro = find_tex("gb290_mro", "_mro") or t_white_mro
     t_tire = find_tex("mb250_tire")
     t_tire_n = find_tex("mb250_tire_n", "_n")
     t_canopy_in = find_tex("mb290_09")
+    t_canopy_in_n = find_tex("mb290_09_n", "_n")
+    t_canopy_in_e = find_tex("mb290_09_e", "_e")
+    t_canopy_in_mro = find_tex("mb290_09_mro", "_mro") or t_white_mro
     t_decal_wr = find_tex("mb290_06")
     t_decal_wl = find_tex("mb290_04")
     t_decal_leg = find_tex("mb290_05")
     t_decal_tail = find_tex("mb290_03")
     t_nose_light = find_tex("mb290_08")
+    t_nose_light_e = find_tex("mb290_08_e", "_e")
     t_gun = find_tex("we_290") or t_body
     t_gun_n = find_tex("we_290", "_n")
     t_gear_tire_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Gear_Tire_MRO") or t_body_mro
     t_gear_metal_mro = eal.load_asset("/Game/Vehicles/Aircraft/PP/PP0026_su47/Textures/YF29_Alto/T_YF29_Gear_Metal_MRO") or t_body_mro
 
-    # 3. Create AC8-safe Material Instances (Body + Decals + Gunpod + Landing Gear)
+    # 3. Create AC8-safe Material Instances (Body + Emissive Lights/Fold Quartz + Decals + Gunpod + Landing Gear)
+    # EmissiveZone.G (binary >0.85 mask sampled on UV1!) drives AC8 MP_Gear Navigation_Emissive_Intensity * Basecolor.
+    # Calibrated for MPC_NavInt=1.0 (Hangar) & dynamically scaled in flight by YF29WeaponSystem:
+    #   BodyLight   = 45.0 (tail nav beacons ~45 nits; darker green/blue sensors ~10-16 nits),
+    #   Body        = 32.0 (purple/magenta Fold Quartz pockets ~28-32 nits),
+    #   CanopyInner = 28.0 (translucent cockpit Fold Quartz crystal with submerged emitter ring),
+    #   NoseLight   = 26.0 (emerald honeycomb crystals linear 0.38 * 26 = ~10 nits subtle night glow),
+    #   BodyStatic  =  0.0 (dedicated non-emissive body material for StaticMeshes SWP2/Refuel/GearOff
+    #                       so UE5 Lightmap UV1 can NEVER trigger false glow on turret/gear armor!).
+    mi_body_static = create_or_update_mi(
+        "MI_YF29_M30_BodyStatic",
+        body_parent,
+        {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro},
+        {
+            "Ctrl_All_Emissive": 0.0,
+            "Navigation_Emissive_Intensity": 0.0,
+            "FresnelRoughnessValueAdjust": 0.14,
+        },
+    )
     slot_to_mi: dict[str, unreal.MaterialInterface] = {
-        "MI_YF29_M30_Body": create_or_update_mi("MI_YF29_M30_Body", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
-        "MI_YF29_M30_BodyLight": create_or_update_mi("MI_YF29_M30_BodyLight", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
-        "MI_YF29_M30_CanopyInner": create_or_update_mi("MI_YF29_M30_CanopyInner", body_parent, {"Basecolor": t_canopy_in, "Livemap": t_body_mro}),
+        "MI_YF29_M30_Body": create_or_update_mi(
+            "MI_YF29_M30_Body",
+            body_parent,
+            {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro, "EmissiveZone": t_body_e},
+            {
+                "Ctrl_All_Emissive": 1.0 if t_body_e else 0.0,
+                "Navigation_Emissive_Intensity": 32.0 if t_body_e else 0.0,
+                "FresnelRoughnessValueAdjust": 0.14,
+            },
+        ),
+        "MI_YF29_M30_BodyStatic": mi_body_static,
+        "MI_YF29_M30_BodyLight": create_or_update_mi(
+            "MI_YF29_M30_BodyLight",
+            body_parent,
+            {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro, "EmissiveZone": t_body_e},
+            {
+                "Ctrl_All_Emissive": 1.0 if t_body_e else 0.0,
+                "Navigation_Emissive_Intensity": 45.0 if t_body_e else 0.0,
+                "FresnelRoughnessValueAdjust": 0.14,
+            },
+        ),
+        "MI_YF29_M30_CanopyInner": create_or_update_mi(
+            "MI_YF29_M30_CanopyInner",
+            body_parent,
+            {
+                "Basecolor": t_canopy_in,
+                "Normalmap": t_canopy_in_n,
+                "Livemap": t_canopy_in_mro,
+                "EmissiveZone": t_canopy_in_e,
+            },
+            {
+                "Ctrl_All_Emissive": 1.0 if t_canopy_in_e else 0.0,
+                # Low 8.0 nits in Hangar preserves deep smoked-sapphire 3D normal-mapped crystal reflections;
+                # main.lua dynamically lifts to 22.0 nits during Night/Combat Flight!
+                "Navigation_Emissive_Intensity": 8.0 if t_canopy_in_e else 0.0,
+                "FresnelRoughnessValueAdjust": 0.04,
+            },
+        ),
         "MI_YF29_M30_Canopy": canopy_mi,
         "MI_YF29_M30_Decal_WingR": create_or_update_mi("MI_YF29_M30_Decal_WingR", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_Decal_WingL": create_or_update_mi("MI_YF29_M30_Decal_WingL", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
-        "MI_YF29_M30_NoseLight": create_or_update_mi("MI_YF29_M30_NoseLight", body_parent, {"Basecolor": t_nose_light, "Livemap": t_body_mro}),
+        "MI_YF29_M30_NoseLight": create_or_update_mi(
+            "MI_YF29_M30_NoseLight",
+            body_parent,
+            {"Basecolor": t_nose_light, "Livemap": t_white_mro or t_body_mro, "EmissiveZone": t_nose_light_e},
+            {
+                "Ctrl_All_Emissive": 1.0 if t_nose_light_e else 0.0,
+                "Navigation_Emissive_Intensity": 26.0 if t_nose_light_e else 0.0,
+                "FresnelRoughnessValueAdjust": 0.14,
+            },
+        ),
         "MI_YF29_M30_Decal_Leg": create_or_update_mi("MI_YF29_M30_Decal_Leg", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_Decal_Tail": create_or_update_mi("MI_YF29_M30_Decal_Tail", body_parent, {"Basecolor": t_body, "Normalmap": t_body_n, "Livemap": t_body_mro}),
         "MI_YF29_M30_we290_cgfxShader1": create_or_update_mi("MI_YF29_M30_we290_cgfxShader1", body_parent, {"Basecolor": t_gun, "Normalmap": t_gun_n, "Livemap": t_body_mro}),
@@ -299,6 +375,7 @@ def main() -> int:
         if sm_imp is not None:
             sm_imp.set_editor_property("combine_meshes", True)
             sm_imp.set_editor_property("auto_generate_collision", False)
+            sm_imp.set_editor_property("generate_lightmap_u_vs", False)
 
         sm_task = unreal.AssetImportTask()
         sm_task.set_editor_property("filename", str(swp2_fbx).replace("\\", "/"))
@@ -315,11 +392,15 @@ def main() -> int:
         if not isinstance(swp2_mesh, unreal.StaticMesh):
             raise RuntimeError(f"Failed to import StaticMesh: {swp2_asset}")
 
-        # Assign MI_YF29_M30_Body to all material slots on dorsal twin cannon
+        # Assign non-emissive MI_YF29_M30_BodyStatic to all dorsal turret & gear-door StaticMesh slots
+        # (prevents any Lightmap UV1 / EmissiveZone mismatch from ever causing glowing red/yellow patches!)
         sm_mats = list(swp2_mesh.get_editor_property("static_materials") or [])
         for sm_mat in sm_mats:
             sname = str(sm_mat.get_editor_property("material_slot_name"))
-            sm_mat.set_editor_property("material_interface", slot_to_mi.get(sname, slot_to_mi["MI_YF29_M30_Body"]))
+            if sname == "MI_YF29_M30_Body" or sname not in slot_to_mi:
+                sm_mat.set_editor_property("material_interface", mi_body_static)
+            else:
+                sm_mat.set_editor_property("material_interface", slot_to_mi[sname])
         swp2_mesh.set_editor_property("static_materials", sm_mats)
 
         # Add twin muzzle sockets SOC_Swp_2001 (Left) & SOC_Swp_2002 (Right) at deployed barrel tips

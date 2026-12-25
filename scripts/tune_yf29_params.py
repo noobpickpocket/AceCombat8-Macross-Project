@@ -105,26 +105,26 @@ class TuningPreset:
 PRESETS: dict[str, TuningPreset] = {
     "yf29_durandal": TuningPreset(
         name="yf29_durandal",
-        description="YF-29 F形态顺滑平衡终版：6800 km/h 极速（4000 缓升 / 5930 阻力膝点）、轻盈跟手不发贼的巡航转弯、可控强力高G抬头 + 3000 km/h Kulbit PSM",
-        speed_max_lv0=6800.0,
-        speed_max_lv30=6950.0,
-        speed_break_margin=400.0,
+        description="YF-29 F形态平衡精调版：5930~6500 km/h 分段阻力极速（4800 轻阻 / 5500 明显阻力 / 5930 缓爬至 6500）、高速平直强操控、2500 km/h Kulbit PSM",
+        speed_max_lv0=6500.0,
+        speed_max_lv30=6500.0,
+        speed_break_margin=300.0,
         speed_min=115.0,
         speed_stall=135.0,
         speed_buffet=195.0,
         alt_stall_start=15000.0,
         alt_stall=16500.0,
-        accele_mult=1.92,
-        decele_mult=1.65,
-        power_ab=1.58,
-        afterburner_wait=0.70,
-        thrust_min_wait=1.50,
+        accele_mult=1.56,
+        decele_mult=1.85,
+        power_ab=1.38,
+        afterburner_wait=0.95,
+        thrust_min_wait=1.40,
         rot_low_mid_mult=1.55,
-        rot_high_mult=2.05,
-        add_rot_mult=1.85,
-        dec_rot_mult=1.85,
-        roll_speed_loss_mult=0.52,
-        psm_speed_end=3000.0,
+        rot_high_mult=2.25,
+        add_rot_mult=1.95,
+        dec_rot_mult=2.00,
+        roll_speed_loss_mult=0.45,
+        psm_speed_end=2500.0,
         psm_start_input_time=0.22,
         psm_pitch_rate=5.8,
         psm_yaw_rate=1.9,
@@ -137,42 +137,42 @@ PRESETS: dict[str, TuningPreset] = {
         flare_add=2,
         graph_speed_add=26,
         graph_mobility_add=28,
-        graph_stability_add=20,
+        graph_stability_add=22,
         graph_defense_add=10,
         graph_a2a_add=26,
-        graph_a2g_add=24,
+        graph_a2g_add=26,
         # Note: in AC7/AC8 FlightEngine, LOWER DriftPitchRate/DriftYawRate/DriftRollRate = faster High-G rotation
         # (vanilla: A-10C=1.3/1.5, F-22A/X-40A=1.1/1.3, Su-35/Su-47=0.8/1.0, Roll=5.0).
-        high_g_pitch_rate=0.65,
-        high_g_yaw_rate=0.85,
-        high_g_roll_rate=4.50,
-        high_g_add_pitch_r=0.024,
-        max_speed_ab_r=1.1467,   # 6800 / 1.1467 = 5930.06 km/h aerodynamic/military resistance knee
-        thrust_max_wait=8.2,     # Progressive accel taper past 4000 -> aerodynamic drag knee at 5930 -> 6800 max
-        drift_speed_dec_max=6800.0,
-        speed_graph4=1400.0,
-        speed_graph5=2600.0,
-        speed_graph6=4000.0,     # Gentle acceleration taper transition
-        speed_graph7=5000.0,
-        speed_graph8=5930.0,     # Exact aerodynamic resistance knee
-        speed_graph9=6800.0,     # Exact max speed
+        high_g_pitch_rate=0.58,
+        high_g_yaw_rate=0.78,
+        high_g_roll_rate=4.20,
+        high_g_add_pitch_r=0.028,
+        max_speed_ab_r=1.1818,   # 6500 / 1.1818 = 5500.08 km/h noticeable drag knee (4800 onset -> 5500 knee -> slow to 5930 -> ultra-slow creep to 6500)
+        thrust_max_wait=15.5,    # High asymptotic drag damping: smooth taper past 4800, strong drag at 5500, very slow climb 5930 -> 6500
+        drift_speed_dec_max=6500.0,
+        speed_graph4=1600.0,
+        speed_graph5=3000.0,
+        speed_graph6=4800.0,     # Onset of light aerodynamic drag
+        speed_graph7=5500.0,     # Noticeable acceleration resistance knee
+        speed_graph8=5930.0,     # Normal sustained top band; ultra-slow creep beyond 5930
+        speed_graph9=6500.0,     # Hard top speed ceiling
         speed_rot_curve=(
-            (245.0,  82.0, 185.0),  # SpeedRot1 @ 135 km/h (stall)
+            (245.0,  85.0, 185.0),  # SpeedRot1 @ 135 km/h (stall)
             (340.0, 155.0, 225.0),  # SpeedRot2 @ 195 km/h (buffet)
             (415.0, 195.0, 255.0),  # SpeedRot3 @ 600 km/h (low-speed cruise)
-            (430.0, 205.0, 265.0),  # SpeedRot4 @ 1400 km/h (smooth cruise peak, no dip, fully controllable)
-            (420.0, 200.0, 260.0),  # SpeedRot5 @ 2600 km/h (fast cruise)
-            (365.0, 185.0, 240.0),  # SpeedRot6 @ 4000 km/h (no cliff, stable high-speed carve)
-            (315.0, 165.0, 215.0),  # SpeedRot7 @ 5000 km/h
-            (265.0, 145.0, 190.0),  # SpeedRot8 @ 5930 km/h (resistance knee)
-            (210.0, 120.0, 165.0),  # SpeedRot9 @ 6800 km/h (top speed)
+            (435.0, 210.0, 270.0),  # SpeedRot4 @ 1600 km/h (combat sweet spot)
+            (430.0, 208.0, 270.0),  # SpeedRot5 @ 3000 km/h (fast combat, virtually zero loss)
+            (405.0, 198.0, 260.0),  # SpeedRot6 @ 4800 km/h (light drag onset — crisp high-speed carve)
+            (375.0, 185.0, 248.0),  # SpeedRot7 @ 5500 km/h (strong high-speed control retained)
+            (345.0, 172.0, 235.0),  # SpeedRot8 @ 5930 km/h (+30% pitch / +24% roll vs prior build)
+            (310.0, 155.0, 215.0),  # SpeedRot9 @ 6500 km/h (+48% pitch / +30% roll vs prior 6800)
         ),
         input_rot_add=None,      # Preserve vanilla Su-47 linear stick ramp (2.2, 2.7, 2.0) for smooth precision
         input_rot_dec=None,      # Preserve vanilla Su-47 stick release (1.5, 1.1, 1.25)
-        diff_nose_vel_low_mid=9.5,
-        diff_nose_vel_high=7.5,
-        rot_grav_mult=0.80,
-        pitch_up_down_r=0.72,
+        diff_nose_vel_low_mid=10.0,
+        diff_nose_vel_high=9.5,  # High-speed velocity vector tracks nose tightly (eliminates float/skid)
+        rot_grav_mult=0.78,
+        pitch_up_down_r=0.75,
         sp_weapon_ids=("WID_6aam", "WID_emlb", "WID_iews"),
         sp_weapon_loads=(
             (240, 240, 240, 240),  # SPW1: 12-lock Air+Ground micro-missile swarm (20 full 12-missile salvos = 240)

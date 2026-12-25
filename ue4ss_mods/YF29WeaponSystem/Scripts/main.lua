@@ -74,7 +74,7 @@ local YF29Audio = {
         "LoopStopSoundEvent",
         "OneShotSoundEvent",
     },
-    gunInterval = 0.100,
+    gunInterval = 0.095,
     emlbInterval = 0.060,
     sounds = {},
     gameplayStatics = nil,
@@ -87,6 +87,7 @@ local YF29Audio = {
     gunPending = false,
     nextGunClock = 0.0,
     nextEmlbClock = 0.0,
+    nextGunFallbackScanClock = 0.0,
     bankOwnerAddr = nil,
     bank = nil,
     identityTf = {
@@ -115,6 +116,9 @@ local YF29Audio = {
     lastGearOnVis = nil,
     gearLogCount = 0,
     inHangarMenu = false,
+    debugBindLog = false,
+    lastBoundCdoAddr = nil,
+    lastBoundCdoClock = 0.0,
 }
 local MISSILE_SWAP_KEYS = { "msl", "sp1" }
 local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true }
@@ -145,27 +149,27 @@ local YF29_WEAPON_PROFILES = {
         extraClassKeys = { "mslBase" },
         checkProp = "MaxRotationAngle",
         props = {
-            damage = 80.0,
-            ImpactRadius = 350.0,          -- 3.5 m crisp proximity/impact envelope to prevent 1-2 m near-miss re-loops
+            damage = 85.0,
+            ImpactRadius = 400.0,          -- 4.0 m crisp proximity/impact envelope to prevent near-miss re-loops
             LoadTime = 2.2,
             LockonRange = 450000.0,        -- 4500 m
             LockonAngle = 55.0,
             LockonInitialSpeed = 120.0,
             LockonMaximumSpeed = 480.0,
-            MaxHomingAngle = 125.0,        -- high off-boresight tracking without endless 360-deg zombie orbiting
-            MaxRotationAngle = 225.0,      -- ultra-tight turning radius (~509 m at 7200 km/h) for first-pass kills
+            MaxHomingAngle = 135.0,        -- high off-boresight tracking without endless 360-deg zombie orbiting
+            MaxRotationAngle = 250.0,      -- ultra-tight turning radius (~424 m at 6660 km/h) for first-pass kills
             ReducedHomingDuration = 0.0,
-            ReducedHomingRotationAngle = 225.0,
+            ReducedHomingRotationAngle = 250.0,
             bShouldDetonateOnMiss = false,
             bIsForceHitCorrection = true,  -- native AC8 terminal hit correction
             bIsReactiveToPSM = false,      -- resists enemy PSM lock-break
             HomingForesightAmount = 1.0,   -- 100% native predictive lead-intercept toward target flight path
             HomingReductionInCloud = 0.0,
-            SpeedMaximum = 200000.0,       -- 7200 km/h (outruns 6800 km/h YF-29 with 33% tighter turn radius)
-            Acceleration = 65000.0,        -- 2340 km/h/s explosive rail separation
+            SpeedMaximum = 185000.0,       -- 6660 km/h (cleanly outruns 5930~6500 km/h YF-29 with tight turn radius)
+            Acceleration = 60000.0,        -- 2160 km/h/s explosive rail separation
             AccelerationDelayFromStart = 0.0,
             HomingDelayFromStart = 0.0,
-            LifeTime = 10.0,               -- 20 km reach at 7200 km/h; prevents zombie missile buildup
+            LifeTime = 10.0,               -- 18.5 km reach; prevents zombie missile buildup
         },
     },
     [WID_6AAM] = {
@@ -173,11 +177,21 @@ local YF29_WEAPON_PROFILES = {
         extraClassKeys = { "sp1Base" },
         checkProp = "PotentialTargets",
         props = {
-            -- 12-Target Air+Ground Omni-Purpose Micro-Missile Swarm (YF-29 Itano Circus; capped at AC8 native 12-slot HUD ceiling)
-            damage = 85.0,
-            AntiShipDamageRate = 1.6,
-            ImpactRadius = 450.0,          -- 4.5 m micro-warhead proximity/ground splash
-            ExplosionRadius = 1200.0,      -- 12.0 m blast envelope
+            -- 12-Target Air+Ground+Anti-Ship Omni-Purpose Micro-Missile Swarm (YF-29 Itano Circus; capped at AC8 native 12-slot HUD ceiling)
+            -- Enforced on CDO, EquippedWeapons.WeaponParameters, AND post-LiveWeaponBase:OnInitialized so Campaign DT_WeaponSettings
+            -- can never nerf damage, AntiShipDamageRate, AreaOfEffectDamage, or ExplosionRadius back to vanilla 6AAM!
+            damage = 220.0,                -- heavy anti-ship / anti-armor direct hit
+            AreaOfEffectDamage = 185.0,    -- strong 50m explosive splash for ship decks/turrets & clustered ground targets
+            AntiShipDamageRate = 6.0,      -- decisive anti-ship punch against destroyers, cruisers, Aegis & carriers
+            ImpactRadius = 850.0,          -- 8.5 m direct/proximity hit envelope
+            ExplosionRadius = 5000.0,      -- 50.0 m blast splash radius (user requested ~50m AOE)
+            ProximityFuseRadiusSquared = 722500.0, -- (850 cm)^2 = 8.5 m proximity detonation
+            ProximityFuseDuration = 0.05,
+            HitType = 1,                   -- ELiveMissileHitType::Everything (full ground/ship/subpart collision)
+            bShouldConformToTerrain = true,        -- native AC8 terrain-following avoidance for low-altitude ground/sea strikes
+            IgnoreTerrainDistanceMeters = 150.0,   -- prevents premature hill/deck clipping in terminal dive onto target
+            HomingLowerLimitAltitude = 8.0,        -- prevents cruising missiles from scraping sea/ground before terminal dive
+            MaxRotationAngleDuringTopAttack = 340.0,
             LoadTime = 4.5,                -- 4.5 s salvo reload (vanilla 24.0 s)
             MaxLoadedCount = 12,           -- 12 micro-missiles per ready salvo (AC8 HUD hard cap = 12; 240 ammo = 20 full salvos)
             bFireAllInOneShot = true,      -- Option 1: single press launches entire locked salvo
@@ -192,29 +206,29 @@ local YF29_WEAPON_PROFILES = {
             LockonInitialSpeed = 360.0,
             LockonMaximumSpeed = 980.0,
             LockonAccelerationTime = 0.35,
-            LockonDelayBetweenSeekers = 0.035, -- 0.70 s rapid sweep across all 20 seekers (vanilla 0.15 s)
+            LockonDelayBetweenSeekers = 0.035, -- rapid multi-lock sweep
             LockonReductionInCloud = 0.0,
             LockonRangeReductionInCloud = 0.0,
-            InitialSpeed = 24000.0,        -- 864 km/h radial ejection out of 20 fanned leg-bay tubes
-            IgnitionInitialSpeed = 28000.0,
+            InitialSpeed = 16000.0,        -- 576 km/h controlled radial ejection (prevents lower tubes slamming into terrain)
+            IgnitionInitialSpeed = 22000.0,
             MaxAngleForDelayedAcc = 180.0,
-            AccelerationDelayFromStart = 0.06,
-            HomingDelayFromStart = 0.16,   -- radial umbrella bloom before snapping onto target
-            MaxHomingAngle = 130.0,        -- wide omni-aspect intercept without endless 28s zombie circling
-            MaxRotationAngle = 220.0,      -- razor-sharp micro-missile snap turn (~550 m radius at 7600 km/h)
-            MaxHomingAngleNotCaptured = 130.0,
-            MaxRotationAngleNotCaptured = 220.0,
+            AccelerationDelayFromStart = 0.04,
+            HomingDelayFromStart = 0.08,   -- crisp umbrella bloom then immediate snap onto ground/ship/air targets
+            MaxHomingAngle = 160.0,        -- wide omni-aspect retention during low-altitude sweeps
+            MaxRotationAngle = 320.0,      -- razor-sharp micro-missile agility (~295 m min radius at 5940 km/h, ~130 m mid-boost)
+            MaxHomingAngleNotCaptured = 160.0,
+            MaxRotationAngleNotCaptured = 320.0,
             ReducedHomingDuration = 0.0,
-            ReducedHomingRotationAngle = 220.0,
+            ReducedHomingRotationAngle = 320.0,
             bShouldDetonateOnMiss = false,
             bIsForceHitCorrection = true,  -- native AC8 terminal hit correction
             bIsReactiveToFlare = false,
             bIsReactiveToPSM = false,      -- resists enemy PSM lock-break
             HomingForesightAmount = 1.0,   -- 100% native predictive lead-intercept toward target flight path
             HomingReductionInCloud = 0.0,
-            SpeedMaximum = 211111.0,       -- 7600 km/h (outruns 6800 km/h YF-29 with 31% tighter turn radius)
-            Acceleration = 68000.0,        -- 2448 km/h/s
-            LifeTime = 12.0,               -- 25 km reach at 7600 km/h; prevents multi-salvo zombie missile lag
+            SpeedMaximum = 165000.0,       -- 5940 km/h (nearly halves turning radius vs 7600 km/h while outpacing cruise)
+            Acceleration = 54000.0,        -- 1944 km/h/s (gives brief high-G turn window before supersonic sprint)
+            LifeTime = 14.0,               -- ~23 km reach; prevents multi-salvo zombie missile lag
         },
     },
     [WID_EMLB] = {
@@ -224,8 +238,9 @@ local YF29_WEAPON_PROFILES = {
         props = {
             -- YF-29 Dorsal Twin Heavy Quantum Beam Cannon:
             -- Single-press single-barrel alternating fire, 6-slot rapid tap magazine with independent slot recharge,
-            -- zero gravity drop, widened quantum beam hit envelope, and enhanced FCS/SelectionAssist auto-aim.
-            damage = 150.0,
+            -- zero gravity drop, zero random spawn offset, widened 15m quantum beam hit envelope (RayCastRadiusMetersCurve cleared),
+            -- dedicated WeaponSockets SceneComponent muzzle adapters pointed via KismetMathLibrary:FindLookAtRotation + OnInitialized snap!
+            damage = 175.0,
             LoadTime = 2.5,                -- 2.5 s per-slot independent recharge (vanilla 10.5 s)
             MaxLoadedCount = 6,            -- 6 ready slots for rapid continuous tapping (alternating left/right barrels)
             bBurstShot = false,            -- single barrel fires per trigger press
@@ -239,24 +254,30 @@ local YF29_WEAPON_PROFILES = {
             SpeedInitial = 1111111.125,    -- 40,000 km/h instant quantum beam
             SpeedInitialRandRate = 0.0,    -- pinpoint quantum beam velocity (zero random scatter)
             MaxSpawnAngle = 0.0,           -- zero random dispersion
+            RandomInitialPosRangeFrontMin = 0, -- zero random bullet spawn offset (matches Xi EML pinpoint start)
+            RandomInitialPosRangeFront = 0,
+            RandomInitialPosRangeBlur = 0.0,
             GravitationalAcceleration = 0.0, -- true straight-line quantum beam (zero ballistic drop)
-            RayCastRadius = 1100.0,        -- 11.0 m generous quantum beam hit envelope (vanilla 4.0 m)
-            RayRadius = 1100.0,            -- LiveEMLBullet-specific ray radius sync
-            RayCastRadiusToNotGameObject_UU = 80.0, -- narrow terrain/building graze radius to prevent premature clipping
+            RayCastRadius = 1500.0,        -- 15.0 m generous quantum beam hit envelope (vanilla 4.0 m)
+            RayRadius = 1500.0,            -- LiveEMLBullet-specific ray radius sync
+            RayCastRadiusToNotGameObject_UU = 50.0, -- minimal terrain/building graze radius to prevent premature clipping
+            HitType = 2,                   -- ELiveBulletHitType::Everything
             EffectiveTime = 1.25,          -- ~13.9 km effective range
             LifeTime = 2.8,
             TrailTime = 2.2,               -- lingering luminous heavy quantum beam trail
-            AntiShipDamageRate = 2.2,
-            -- Native AC8 EML Selection Assist & FCS auto-aim enhancement (paired with 360-deg turret tracking!)
+            AntiShipDamageRate = 2.8,
+            -- Native AC8 EML Selection Assist & FCS auto-aim enhancement (paired with World-space FindLookAtRotation muzzle adapters!)
             SelectionAssistType = 1,       -- ELiveSelectionAssistType::UNGUIDED_MGP
             SelectionAssistRange = 1200000.0, -- 12 km tracking & auto-aim range
-            SelectionAssistAngle = 75.0,   -- widened from 45 deg -> 75 deg forward assist cone
-            SelectionAssistRadius = 2500.0,
-            SelectionAssistLockOnTime = 0.05, -- near-instant assist lock snap
+            SelectionAssistAngle = 85.0,   -- widened forward assist cone
+            SelectionAssistRadius = 4000.0,
+            SelectionAssistLockOnTime = 0.02, -- instant assist lock snap
             bFCSUseBaseLockOn = true,
             bFCSUseObjectLockOn = true,
-            FCSAngleLimit = 90.0,
+            FCSAngleLimit = 100.0,
             FCSForesightAmount = 1.0,
+            FCSActivationDist = 1200000.0,
+            FCSActivationMinDist = 5000.0,
         },
     },
     [WID_IEWS] = {
@@ -312,15 +333,18 @@ local nextPlaneSearchClock = 0.0
 local nextHudSearchClock = 0.0
 local archetypeBound = false
 local find_live_yf29_plane
+local enable_yf29_weapon_profiles
 local pendingMicroSwaps = {}
 local pendingMicroSwapQueued = false
 
 -- Persistent reusable structs for hot-path UE calls (minimizes Lua GC churn inside UE4SS!)
+-- CRITICAL AC8 UE5.4 FRotator FIX: AC8 reflection exposes lowercase `pitch` (not `Pitch`), while `Yaw` and `Roll` are capitalized!
+-- Always supply BOTH `pitch` and `Pitch` in every FRotator table so vertical turret pitch & beam aim NEVER silently zero to 0.0 deg!
 local REUSE_LOC_ZERO  = { X = 0.0, Y = 0.0, Z = 0.0 }
-local REUSE_ROT_ZERO  = { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
+local REUSE_ROT_ZERO  = { pitch = 0.0, Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
 local REUSE_LOC_BOOM  = { X = 0.0, Y = 0.0, Z = 0.0 }
 local REUSE_LOC_SWP2  = { X = 0.0, Y = 0.0, Z = 0.0 }
-local REUSE_ROT_SWP2  = { Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
+local REUSE_ROT_SWP2  = { pitch = 0.0, Pitch = 0.0, Yaw = 0.0, Roll = 0.0 }
 local REUSE_HIT       = {}
 
 local SWP2_STOW_Z = -225.0          -- Retracted boom Z offset (stays above -154.8 cm ventral belly; 85 cm vertical rise stroke)
@@ -330,18 +354,47 @@ local SWP2_GIMBAL_PIVOT = {
     deployZOffset = -140.0,            -- Lower deployed boom & gimbal by 140 cm for sleeker dorsal profile (boom bottom stays 93 cm above belly)
     deployedZ = 235.750,               -- Actual deployed gimbal Z (375.750 - 140.0)
 }
-local SWP2_SLEW_SPEED_DEG = 650.0   -- Rapid Macross turret tracking slew rate (deg/s)
-local SWP2_PITCH_MIN_FRONT_DEG = -15.0 -- Lowered turret forward depression limit to clear nose/canopy cleanly
-local SWP2_PITCH_MIN_SIDE_DEG  = -22.0 -- Wider side/rear depression where nose is out of line of sight
-local SWP2_PITCH_MAX_DEG = 88.0     -- Near-zenith dorsal upper-hemisphere elevation
-local SWP2_BELLY_REJECT_DEG = -32.0 -- Ventral fuselage occlusion cutoff
+local SWP2_SLEW_SPEED_DEG = 950.0   -- Rapid Macross turret tracking slew rate (deg/s) for visual turret SWP2
+local SWP2_PITCH_MIN_FRONT_DEG = -32.0 -- Canon DX Chogokin / anime large forward depression over canopy!
+local SWP2_PITCH_MIN_SIDE_DEG  = -42.0 -- Wide side/rear depression where nose is out of line of sight
+local SWP2_PITCH_MAX_DEG = 85.0     -- Canon high-elevation dorsal upper-hemisphere pitch-up!
+local SWP2_BELLY_REJECT_DEG = -50.0 -- Ventral fuselage occlusion cutoff (covers steep dive & ship/ground sweeps)
 local SWP2_TRACK_MIN_RANGE = 1000.0 -- 10 m close dogfight minimum range
 local SWP2_TRACK_MAX_RANGE = 1200000.0 -- 12 km auto-aim tracking range
 local EMLB_BEAM_SPEED = 1111111.125 -- cm/s (40,000 km/h)
-local EMLB_SNAP_ERR_DEG = 0.05      -- Pinpoint angular tolerance (0.05 deg = ~2.6 m at 3 km; fixes 1.5 deg long-range miss!)
-local EMLB_SPAWN_LATENCY_SEC = 0.018 -- ~1-frame lead compensation for GameThread spawn correction
+local EMLB_SNAP_ERR_DEG = 0.08      -- Pinpoint angular tolerance (~4 m at 3 km; well inside 15 m beam radius)
+local EMLB_SPAWN_LATENCY_SEC = 0.008 -- Half-frame lead compensation at 60Hz tracking
 local EMLB_AMMO_REGEN_INTERVAL = 4.0 -- Regenerate +1 reserve EMLB round every 4.0 s when below mission max
 local EMLB_AMMO_REGEN_AMOUNT = 1
+
+-- Grouped auto-aim & stability state (1 table = +1 local, keeping well below Lua 5.4's 200-local limit)
+local YF29Aim = {
+    rawPitch = 0.0,
+    rawYaw = 0.0,
+    rigRot = { pitch = 0.0, Pitch = 0.0, Yaw = 0.0, Roll = 0.0 },
+    velCache = {},          -- [addr] = { x, y, z, t, vx, vy, vz } (numbers only, zero UObject refs)
+    velCacheCount = 0,
+    emlbCurveSnapshots = {}, -- [snapKey] = { RayCastRadiusMetersCurve = ..., RayCastRadiusMPMetersCurve = ... }
+    lastPoolReaimClock = {}, -- [addr] = clock
+    emlbReaimLogCount = 0,
+    sixAamObjTypesLogged = false,
+    syncedSaveAddr = nil,   -- skips redundant FindAllOf(LiveCampaignSaveGame) across Hangar/Wingman menus
+    nextGearSyncClock = 0.0,
+    preloadStage = 0,
+    preloadScheduled = false,
+    inMissionWorld = false,
+    -- Xi-style WeaponSockets SceneComponent muzzle adapters for zero-lag Frame-0 EMLB auto-aim!
+    mathLib = nil,
+    sceneCompClass = nil,
+    emlbAdapterOwnerAddr = nil,
+    emlbAdapterActAddr = nil,
+    emlbAdapters = nil,     -- { [1] = leftAdapter, [2] = rightAdapter }
+    emlbSocketLogDone = false,
+    equippedPatchedActAddr = nil,
+    onInitHookRegistered = false,
+    onInitLogCount = 0,
+    turretPitchLogCount = 0,
+}
 
 local swp2CurYaw = 0.0
 local swp2CurPitch = 0.0
@@ -436,9 +489,10 @@ end
 
 local function find_class_cached(key, allowLoad)
     local cached = retainedClasses[key]
-    if is_valid(cached) then
+    if is_valid(cached) and YF29Audio.get_safe_addr(cached) > 0 then
         return cached
     end
+    retainedClasses[key] = nil
     local path = CLASS_PATHS[key]
     if not path then
         return nil
@@ -452,7 +506,7 @@ local function find_class_cached(key, allowLoad)
             ok, obj = pcall(StaticFindObject, path)
         end
     end
-    if is_valid(obj) then
+    if is_valid(obj) and YF29Audio.get_safe_addr(obj) > 0 then
         retainedClasses[key] = obj
         return obj
     end
@@ -715,8 +769,8 @@ function YF29Audio.ensure_plane_bank(plane)
     local specs = {
         { key = "transformDeploy", count = 1, vol = 0.64 },
         { key = "transformStow",   count = 1, vol = 0.60 },
-        { key = "emlbFire",        count = 2, vol = 0.62 },
-        { key = "gunBeam",         count = 3, vol = 0.52 },
+        { key = "emlbFire",        count = 3, vol = 0.62 },
+        { key = "gunBeam",         count = 6, vol = 0.54 },
     }
     local total = 0
     for i = 1, #specs do
@@ -772,9 +826,8 @@ function YF29Audio.play(soundKey, plane, attachComp, sockName, volume, pitch, is
     end
     local vol = volume or 0.60
     local pit = pitch or 1.0
-    if isTransform then
-        pcall(YF29Audio._stop_audio_comp, comp)
-    end
+    -- Always Stop() before Play(0.0) on persistent streamed BinkAudio voices so rapid re-triggers never silently no-op
+    pcall(YF29Audio._stop_audio_comp, comp)
     pcall(YF29Audio._play_audio_comp, comp, vol, pit)
     if not YF29Audio.playLogDone[soundKey] then
         YF29Audio.playLogDone[soundKey] = true
@@ -803,6 +856,25 @@ end
 
 function YF29Audio._get_addr(obj)
     return obj:GetAddress()
+end
+
+function YF29Audio.get_safe_addr(obj)
+    if obj == nil then
+        return 0
+    end
+    local ok, addr = pcall(YF29Audio._get_addr, obj)
+    if ok and type(addr) == "number" and addr > 0x10000 then
+        return addr
+    end
+    return 0
+end
+
+function YF29Audio.clear_retained_classes()
+    for k in pairs(retainedClasses) do
+        retainedClasses[k] = nil
+    end
+    YF29Audio.lastBoundCdoAddr = nil
+    YF29Audio.lastBoundCdoClock = 0.0
 end
 
 function YF29Audio._get_actor_loc(actor)
@@ -864,6 +936,7 @@ function YF29Audio.clear_transient_pools()
     YF29Audio.poolOwnerAddr = nil
     YF29Audio.poolActAddr = nil
     YF29Audio.activeScanInit = false
+    YF29Audio.nextGunFallbackScanClock = 0.0
     for k in pairs(YF29Audio.gunPool) do YF29Audio.gunPool[k] = nil end
     for k in pairs(YF29Audio.gunPoolLastSeen) do YF29Audio.gunPoolLastSeen[k] = nil end
     for k in pairs(YF29Audio.emlbPool) do YF29Audio.emlbPool[k] = nil end
@@ -976,14 +1049,15 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
         end
     end
 
-    -- 3. Continuous GUN detection across live pooled BP_plwp_gun_* actors with strict 4.0s idle TTL eviction
-    --    (evicts idle bullets long before UE5's ~60s GC sweep can ever free/invalidate them!)
+    -- 3. Continuous GUN detection across live pooled BP_plwp_gun_* actors.
+    --    NEVER evict idle pooled bullets via a short TTL: AC8 object-pools BP_plwp_gun_x1 actors across the
+    --    entire mission, so NotifyOnNewObject only fires on the very first burst! Only remove if invalid or destroying.
+    --    (Map transitions / death / non-combat states still wipe gunPool cleanly via clear_transient_pools().)
     local poolCount = 0
     local activeGunCount = 0
     local minActiveD2 = 1e20
     for addr, b in pairs(YF29Audio.gunPool) do
-        local lastSeen = YF29Audio.gunPoolLastSeen[addr] or 0.0
-        if (not is_valid(b)) or ((now - lastSeen) > 4.0) then
+        if not is_valid(b) then
             YF29Audio.gunPool[addr] = nil
             YF29Audio.gunPoolLastSeen[addr] = nil
             YF29Audio.prevGunD2[addr] = nil
@@ -1008,11 +1082,16 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                     end
                     local prevD2 = YF29Audio.prevGunD2[addr]
                     YF29Audio.prevGunD2[addr] = d2
-                    local moved = (prevD2 == nil) or (math.abs(d2 - prevD2) > 50000.0)
+                    -- Detect pooled bullet recycled back to gunpod muzzle even without an intervening bHidden frame
+                    local snappedBack = (prevD2 ~= nil) and (d2 < (prevD2 - 100000.0)) and (d2 <= 640000000.0)
+                    local moved = (prevD2 == nil) or (math.abs(d2 - prevD2) > 40000.0)
                     if (not triggeredGun) and YF29Audio.activeScanInit and (not YF29Audio.prevGunAddrs[addr]) then
                         triggeredGun = true
                         gunReason = "newActive"
-                    elseif (not triggeredGun) and moved and d2 >= 10000.0 and d2 <= 361000000.0 then
+                    elseif (not triggeredGun) and snappedBack then
+                        triggeredGun = true
+                        gunReason = "recycled"
+                    elseif (not triggeredGun) and moved and d2 >= 2500.0 and d2 <= 640000000.0 then
                         triggeredGun = true
                         gunReason = "proximity"
                     end
@@ -1023,22 +1102,31 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
         end
     end
 
-    -- 4. Recycled EMLB shot detection with the same strict 4.0s idle TTL & destruction eviction
+    -- NOTE: Never run periodic FindAllOf("LiveBullet") here! In UE4SS v4 without FUObjectHashTables,
+    -- FindAllOf linearly scans the entire GUObjectArray (hundreds of thousands of UObjects) on GameThread,
+    -- causing severe periodic hitches. Gun/EMLB actors already register via NotifyOnNewObject & ActiveWeapons!
+
+    -- 4. Recycled EMLB shot detection (same lifetime retention without premature 4s TTL eviction)
+    --    CRITICAL: AC8 object-pools BP_plwp_eml_x3_C actors across the mission, so shots after initial pool allocation
+    --    NEVER trigger NotifyOnNewObject! Immediately re-aim any newly activated pooled EMLB projectile here as well.
+    local newlyActiveEmlb = nil
     for addr, eb in pairs(YF29Audio.emlbPool) do
-        local lastSeen = YF29Audio.emlbPoolLastSeen[addr] or 0.0
-        if (not is_valid(eb)) or ((now - lastSeen) > 4.0) then
+        if not is_valid(eb) then
             YF29Audio.emlbPool[addr] = nil
             YF29Audio.emlbPoolLastSeen[addr] = nil
+            YF29Aim.lastPoolReaimClock[addr] = nil
         else
             local okState, alive, _, beingDestroyed = pcall(YF29Audio._read_bullet_state, eb)
             if (not okState) or beingDestroyed then
                 YF29Audio.emlbPool[addr] = nil
                 YF29Audio.emlbPoolLastSeen[addr] = nil
+                YF29Aim.lastPoolReaimClock[addr] = nil
             elseif alive then
                 YF29Audio.emlbPoolLastSeen[addr] = now
                 YF29Audio.curEmlbAddrs[addr] = true
                 if YF29Audio.activeScanInit and (not YF29Audio.prevEmlbAddrs[addr]) then
                     triggeredEmlb = true
+                    newlyActiveEmlb = eb
                 end
             end
         end
@@ -1056,8 +1144,12 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
         YF29Audio.play_gun(plane, now)
     end
     if triggeredEmlb then
-        local sock = EMLB_MUZZLE_LOCAL[(emlbBarrelIndex % 2) + 1].sock
-        YF29Audio.play_emlb(plane, swp2, sock, now)
+        emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
+        local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+        if is_valid(newlyActiveEmlb) and type(YF29Aim.reaim_emlb_shot) == "function" then
+            YF29Aim.reaim_emlb_shot(newlyActiveEmlb, plane, swp2, barrel, "pool")
+        end
+        YF29Audio.play_emlb(plane, swp2, barrel.sock, now)
     end
 
     YF29Audio.prevGunAddrs, YF29Audio.curGunAddrs = YF29Audio.curGunAddrs, YF29Audio.prevGunAddrs
@@ -1121,10 +1213,24 @@ function YF29Audio._show_comp_tree(comp)
     comp:SetVisibility(true, true)
 end
 
-function YF29Audio.sync_landing_gear_cover(plane)
+function YF29Audio._is_comp_visible(comp)
+    return comp:IsVisible() == true
+end
+
+function YF29Audio._get_comp_mat0(comp)
+    return comp:GetMaterial(0)
+end
+
+function YF29Audio.sync_landing_gear_cover(plane, force)
     if not is_valid(plane) then
         return
     end
+    local now = os.clock()
+    if (not force) and now < YF29Aim.nextGearSyncClock then
+        return
+    end
+    YF29Aim.nextGearSyncClock = now + 0.25
+
     local gearOn = safe_get(plane, "LandingGearOnMesh")
     local gearOff = safe_get(plane, "LandingGearOffMesh")
     if not is_valid(gearOff) then
@@ -1134,7 +1240,7 @@ function YF29Audio.sync_landing_gear_cover(plane)
     local onVis = false
     local onHidden = true
     if is_valid(gearOn) then
-        local okV, v = pcall(function() return gearOn:IsVisible() end)
+        local okV, v = pcall(YF29Audio._is_comp_visible, gearOn)
         onVis = (okV and v == true)
         onHidden = (safe_get(gearOn, "bHiddenInGame") == true)
     end
@@ -1145,11 +1251,12 @@ function YF29Audio.sync_landing_gear_cover(plane)
         if YF29Audio.gearLogCount < 8 then
             YF29Audio.gearLogCount = YF29Audio.gearLogCount + 1
             local offVis = false
-            pcall(function() offVis = (gearOff:IsVisible() == true) end)
+            local okOV, ov = pcall(YF29Audio._is_comp_visible, gearOff)
+            if okOV then offVis = ov end
             local offHidden = (safe_get(gearOff, "bHiddenInGame") == true)
             local offMesh = get_full_name(safe_get(gearOff, "StaticMesh"))
-            local offMat = ""
-            pcall(function() offMat = get_full_name(gearOff:GetMaterial(0)) end)
+            local okOM, om = pcall(YF29Audio._get_comp_mat0, gearOff)
+            local offMat = (okOM and is_valid(om)) and get_full_name(om) or ""
             local animName = ""
             if is_valid(gearOn) then
                 pcall(function() animName = get_full_name(gearOn:GetAnimInstance()) end)
@@ -1160,24 +1267,24 @@ function YF29Audio.sync_landing_gear_cover(plane)
                 tostring(offVis), tostring(offHidden), offMesh, offMat, animName
             ))
         end
+        if gearDown then
+            pcall(YF29Audio._hide_comp_tree, gearOff)
+        else
+            pcall(YF29Audio._show_comp_tree, gearOff)
+        end
     end
 
-    if gearDown then
-        pcall(YF29Audio._hide_comp_tree, gearOff)
-    else
-        pcall(YF29Audio._show_comp_tree, gearOff)
+    if not gearDown then
         -- Guard against AC8 skin system overwriting LandingGearOffMesh slot 0 with jet-black vanilla Su-47 skin
-        local curMat = ""
-        pcall(function() curMat = get_full_name(gearOff:GetMaterial(0)) end)
+        local okM, m0 = pcall(YF29Audio._get_comp_mat0, gearOff)
+        local curMat = (okM and is_valid(m0)) and get_full_name(m0) or ""
         if curMat ~= "" and curMat:find("MI_YF29_M30_Body", 1, true) == nil then
             local refOff = safe_get(plane, "RefuelOffMesh")
             if is_valid(refOff) then
-                pcall(function()
-                    local bodyMat = refOff:GetMaterial(0)
-                    if is_valid(bodyMat) then
-                        gearOff:SetMaterial(0, bodyMat)
-                    end
-                end)
+                local okRM, bodyMat = pcall(YF29Audio._get_comp_mat0, refOff)
+                if okRM and is_valid(bodyMat) then
+                    pcall(function() gearOff:SetMaterial(0, bodyMat) end)
+                end
             end
         end
     end
@@ -1453,7 +1560,12 @@ end
 
 local function sync_all_saves(force)
     local now = os.clock()
-    if not force and (now - lastSaveSyncClock) < 5.0 then
+    if (not force) and YF29Aim.syncedSaveAddr ~= nil then
+        -- Already synchronized current campaign save in this session: skip expensive FindAllOf full GUObjectArray scans
+        -- during Hangar / Wingman / Standby menu transitions!
+        return
+    end
+    if not force and (now - lastSaveSyncClock) < 8.0 then
         return
     end
     lastSaveSyncClock = now
@@ -1463,12 +1575,16 @@ local function sync_all_saves(force)
         if not is_valid(obj) then
             return
         end
-        local key = get_full_name(obj)
+        local addr = YF29Audio.get_safe_addr(obj)
+        local key = (addr ~= 0) and tostring(addr) or get_full_name(obj)
         if key == "" or seen[key] then
             return
         end
         seen[key] = true
         sync_campaign_save_game(obj)
+        if addr ~= 0 then
+            YF29Aim.syncedSaveAddr = addr
+        end
     end
 
     local ok1, saves = pcall(FindAllOf, "LiveCampaignSaveGame")
@@ -1478,10 +1594,12 @@ local function sync_all_saves(force)
         end
     end
 
-    local ok2, mgrs = pcall(FindAllOf, "LiveSaveDataManager")
-    if ok2 and type(mgrs) == "table" then
-        for _, m in ipairs(mgrs) do
-            try_save(safe_get(m, "CampaignSaveGame"))
+    if YF29Aim.syncedSaveAddr == nil then
+        local ok2, mgrs = pcall(FindAllOf, "LiveSaveDataManager")
+        if ok2 and type(mgrs) == "table" then
+            for _, m in ipairs(mgrs) do
+                try_save(safe_get(m, "CampaignSaveGame"))
+            end
         end
     end
 end
@@ -1494,41 +1612,65 @@ local function bind_weapon_activator(activator, sourceLabel, allowLoad)
     if not is_valid(activator) then
         return false
     end
+    local actAddr = YF29Audio.get_safe_addr(activator)
+    if actAddr == 0 then
+        return false
+    end
 
     local clsMap = {}
+    local addrMap = {}
     for _, spec in ipairs(SPW_SLOT_SPEC) do
         local cls = find_class_cached(spec.key, allowLoad)
-        if not is_valid(cls) then
+        local cAddr = YF29Audio.get_safe_addr(cls)
+        if (not is_valid(cls)) or cAddr == 0 then
             return false
         end
         clsMap[spec.index] = cls
+        addrMap[spec.index] = cAddr
     end
 
-    local ok, changed = pcall(function()
+    local ok, changed, writeCount = pcall(function()
         local configs = activator.SpecialWeaponConfigs
         if configs == nil then
-            return false
+            return false, 0
+        end
+        -- Guard against uninitialized/empty TArray during early object construction
+        local okNum, arrNum = pcall(YF29Audio._read_arr_num, configs)
+        if (not okNum) or type(arrNum) ~= "number" or arrNum < 3 then
+            return false, 0
         end
         local modified = false
+        local writes = 0
         for _, spec in ipairs(SPW_SLOT_SPEC) do
             local entry = configs[spec.index]
             if entry ~= nil then
-                local curCls = entry.WeaponClass
-                if (not is_valid(curCls)) or get_full_name(curCls) ~= get_full_name(clsMap[spec.index]) then
+                -- NEVER call GetFullName() or dereference curCls: compare strictly by raw UClass address!
+                -- NEVER write SpWeaponID: BP_su47 SpecialWeaponConfigs only serializes WeaponClass + SocketPrefix,
+                -- and writing SpWeaponID alongside WeaponClass correlated directly with UE4SS v4 GUObjectArray corruption.
+                local curAddr = YF29Audio.get_safe_addr(entry.WeaponClass)
+                local expAddr = addrMap[spec.index]
+                if curAddr ~= expAddr then
                     entry.WeaponClass = clsMap[spec.index]
                     modified = true
-                end
-                if entry.SpWeaponID ~= spec.wid then
-                    entry.SpWeaponID = spec.wid
-                    modified = true
+                    writes = writes + 1
+                    if YF29Audio.debugBindLog then
+                        local afterAddr = YF29Audio.get_safe_addr(entry.WeaponClass)
+                        log(string.format(
+                            "BindDiag [%s] slot=%d: cur=0x%X -> exp=0x%X (after=0x%X)",
+                            tostring(sourceLabel), spec.index, curAddr, expAddr, afterAddr
+                        ))
+                    end
                 end
             end
         end
-        return modified
+        return modified, writes
     end)
 
     if ok and changed then
-        log(string.format("Bound SpecialWeaponConfigs[1..3] -> 6AAM / EMLB / IEWS on %s", sourceLabel))
+        log(string.format(
+            "Bound SpecialWeaponConfigs[1..3] (WeaponClass-only, writes=%d) on %s (0x%X)",
+            tonumber(writeCount) or 0, tostring(sourceLabel), actAddr
+        ))
     end
     return ok
 end
@@ -1665,7 +1807,7 @@ local function swap_all_existing_yf29_missiles()
     end
 end
 
-local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg, yawDeg)
+local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg, yawDeg, rigPitchDeg, rigYawDeg)
     if not is_valid(swp2) then
         return
     end
@@ -1677,15 +1819,22 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
     local boomComp = safe_get(plane, "RefuelOnMesh")
     local pDeg = pitchDeg or 0.0
     local yDeg = yawDeg or 0.0
+    local rpDeg = (rigPitchDeg ~= nil) and rigPitchDeg or pDeg
+    local ryDeg = (rigYawDeg ~= nil) and rigYawDeg or yDeg
     if wantDeployed then
         swp2StowedApplied = false
         REUSE_LOC_BOOM.Z = relZ
         REUSE_LOC_SWP2.X = SWP2_GIMBAL_PIVOT.x
         REUSE_LOC_SWP2.Y = SWP2_GIMBAL_PIVOT.y
         REUSE_LOC_SWP2.Z = SWP2_GIMBAL_PIVOT.z + relZ
+        REUSE_ROT_SWP2.pitch = pDeg
         REUSE_ROT_SWP2.Pitch = pDeg
         REUSE_ROT_SWP2.Yaw = yDeg
         REUSE_ROT_SWP2.Roll = 0.0
+        YF29Aim.rigRot.pitch = rpDeg
+        YF29Aim.rigRot.Pitch = rpDeg
+        YF29Aim.rigRot.Yaw = ryDeg
+        YF29Aim.rigRot.Roll = 0.0
 
         if is_valid(stowedComp) then
             pcall(function()
@@ -1706,8 +1855,9 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
             swp2:K2_SetRelativeLocation(REUSE_LOC_SWP2, false, {}, true)
             swp2:K2_SetRelativeRotation(REUSE_ROT_SWP2, false, {}, true)
         end)
-        -- Mirror gimbal pivot & (Pitch, Yaw) onto hidden SWP4 & SWP6 ONLY during active EMLB flight!
-        -- Always re-enforce hidden+propagate on SWP4 & SWP6 so resupply/rearm missiles never appear beneath the turret.
+        -- Decouple hidden firing rigs SWP4 & SWP6 from visual turret slew lag and -22 deg visual clamp:
+        -- point SWP4/SWP6 INSTANTLY at exact unclamped lead angles (rpDeg, ryDeg) so native Frame-0 shots
+        -- (both new AND object-pooled!) leave the muzzle sockets already aligned dead-on!
         swp2RigsMoved = true
         for _, rigName in ipairs({ "SWP4", "SWP6" }) do
             local rig = safe_get(plane, rigName)
@@ -1716,7 +1866,7 @@ local function apply_swp2_visual_state(plane, swp2, wantDeployed, relZ, pitchDeg
                     rig:SetHiddenInGame(true, true)
                     rig:SetVisibility(false, true)
                     rig:K2_SetRelativeLocation(REUSE_LOC_SWP2, false, {}, true)
-                    rig:K2_SetRelativeRotation(REUSE_ROT_SWP2, false, {}, true)
+                    rig:K2_SetRelativeRotation(YF29Aim.rigRot, false, {}, true)
                 end)
             end
         end
@@ -1893,7 +2043,7 @@ local function ensure_hud_cursor_widgets()
     if now < nextHudSearchClock then
         return false
     end
-    nextHudSearchClock = now + 1.5
+    nextHudSearchClock = now + 4.0
 
     -- Direct one-time TextBlock lookup (UWidgetTree::FindWidget is not a UFunction in UE5.4 AC8;
     -- scanning FindAllOf("TextBlock") once per map for live WBP_PlayerStateWidget cursors is 100% reliable!).
@@ -2023,9 +2173,369 @@ local function is_live_enemy_target(tgt, plane)
     return true
 end
 
+function YF29Aim.is_hangar_or_menu_name(fname)
+    if type(fname) ~= "string" or fname == "" then
+        return false
+    end
+    return (fname:find("Hangar", 1, true) ~= nil)
+        or (fname:find("MainMenu", 1, true) ~= nil)
+        or (fname:find("Title", 1, true) ~= nil)
+        or (fname:find("Briefing", 1, true) ~= nil)
+        or (fname:find("Standby", 1, true) ~= nil)
+        or (fname:find("Squad", 1, true) ~= nil)
+        or (fname:find("Wingman", 1, true) ~= nil)
+        or (fname:find("Lobby", 1, true) ~= nil)
+        or (fname:find("Entry", 1, true) ~= nil)
+end
+
+function YF29Aim.is_ingame_mission_name(wName)
+    if type(wName) ~= "string" or wName == "" then
+        return false
+    end
+    if YF29Aim.is_hangar_or_menu_name(wName) then
+        return false
+    end
+    return (wName:find("/Ingame/", 1, true) ~= nil)
+        or (wName:find("Mission", 1, true) ~= nil)
+        or (wName:find("FreeFlight", 1, true) ~= nil)
+end
+
+function YF29Aim.schedule_staggered_preload()
+    if YF29Aim.preloadScheduled or mapTransitionPaused then
+        return
+    end
+    YF29Aim.preloadScheduled = true
+    -- Stage 1 (immediate): core 5 combat classes only (eliminates 1.3s single-frame GameThread stall)
+    for _, key in ipairs({ "sp1", "sp2", "sp3", "gun", "msl" }) do
+        find_class_cached(key, true)
+    end
+    -- Stage 2 (+140ms): base weapon classes, micro-missile mesh & GUN energy Niagara VFX
+    ExecuteWithDelay(140, function()
+        ExecuteInGameThread(function()
+            if mapTransitionPaused or (not YF29Aim.inMissionWorld) then
+                YF29Aim.preloadScheduled = false
+                return
+            end
+            for _, key in ipairs({ "sp1Base", "sp2Base", "mslBase", "gunBase", "agmRef" }) do
+                find_class_cached(key, true)
+            end
+            get_micro_missile_mesh(true)
+            get_gun_muzzle_niagara(true)
+            get_gun_hit_niagara(true)
+            if yf29Active then
+                enable_yf29_weapon_profiles(false, true)
+            end
+        end)
+    end)
+    -- Stage 3 (+320ms): 4 Macross 30 SoundWaves
+    ExecuteWithDelay(320, function()
+        ExecuteInGameThread(function()
+            YF29Aim.preloadScheduled = false
+            if mapTransitionPaused or (not YF29Aim.inMissionWorld) then
+                return
+            end
+            for sKey, _ in pairs(YF29Audio.paths) do
+                YF29Audio.get_sound(sKey, true)
+            end
+        end)
+    end)
+end
+
+function YF29Aim.reset_caches()
+    YF29Aim.rawPitch = 0.0
+    YF29Aim.rawYaw = 0.0
+    YF29Aim.nextGearSyncClock = 0.0
+    YF29Aim.preloadScheduled = false
+    YF29Aim.emlbAdapters = nil
+    YF29Aim.emlbAdapterOwnerAddr = nil
+    YF29Aim.emlbAdapterActAddr = nil
+    YF29Aim.emlbSocketLogDone = false
+    YF29Aim.equippedPatchedActAddr = nil
+    for k in pairs(YF29Aim.velCache) do YF29Aim.velCache[k] = nil end
+    YF29Aim.velCacheCount = 0
+    for k in pairs(YF29Aim.lastPoolReaimClock) do YF29Aim.lastPoolReaimClock[k] = nil end
+end
+
+function YF29Aim.get_math_lib()
+    if is_valid(YF29Aim.mathLib) then
+        return YF29Aim.mathLib
+    end
+    local ok, lib = pcall(StaticFindObject, "/Script/Engine.Default__KismetMathLibrary")
+    if ok and is_valid(lib) then
+        YF29Aim.mathLib = lib
+        return lib
+    end
+    return nil
+end
+
+function YF29Aim.get_scene_comp_class()
+    if is_valid(YF29Aim.sceneCompClass) then
+        return YF29Aim.sceneCompClass
+    end
+    local ok, cls = pcall(StaticFindObject, "/Script/Engine.SceneComponent")
+    if ok and is_valid(cls) then
+        YF29Aim.sceneCompClass = cls
+        return cls
+    end
+    return nil
+end
+
+-- Patch EquippedWeapons.Configs[ci].WeaponParameters (cloned snapshot) AND bind Xi-style USceneComponent
+-- muzzle adapters to EMLB WeaponSockets[si].ParentComponent so Frame-0 native firing uses our exact World-space
+-- FindLookAtRotation(barrelMuzzle, leadTargetHitCenter) with 0.0 deg error on BOTH new AND object-pooled shots!
+function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
+    if not is_valid(plane) then
+        return nil
+    end
+    local act = safe_get(plane, "PlayerWeaponActivator")
+    if not is_valid(act) then
+        return nil
+    end
+    local eq = safe_get(act, "EquippedWeapons")
+    if not is_valid(eq) then
+        return nil
+    end
+    local pAddr = YF29Audio.get_safe_addr(plane)
+    local aAddr = YF29Audio.get_safe_addr(act)
+    if pAddr == 0 or aAddr == 0 then
+        return nil
+    end
+
+    -- 1. Patch cloned WeaponParameters snapshots once per live activator
+    if YF29Aim.equippedPatchedActAddr ~= aAddr then
+        pcall(function()
+            local configs = eq.Configs
+            if configs == nil then
+                return
+            end
+            local cnt = configs:GetArrayNum()
+            for ci = 1, cnt do
+                local cfg = configs[ci]
+                if cfg ~= nil then
+                    local cdo = cfg.WeaponClassDefaultObject
+                    local params = cfg.WeaponParameters
+                    if is_valid(cdo) then
+                        local okWid, wid = pcall(function() return cdo:GetWeaponID() end)
+                        local spec = (okWid and wid ~= nil) and YF29_WEAPON_PROFILES[wid] or nil
+                        if spec and is_valid(params) then
+                            apply_props(params, spec.props)
+                            if wid == WID_EMLB then
+                                YF29Audio.clear_uobject_prop(params, "RayCastRadiusMetersCurve")
+                                YF29Audio.clear_uobject_prop(params, "RayCastRadiusMPMetersCurve")
+                            end
+                        end
+                    end
+                end
+            end
+            if cnt > 0 then
+                YF29Aim.equippedPatchedActAddr = aAddr
+            end
+        end)
+    end
+
+    -- 2. Return cached adapters if still valid for this plane & activator
+    if YF29Aim.emlbAdapters ~= nil and YF29Aim.emlbAdapterOwnerAddr == pAddr and YF29Aim.emlbAdapterActAddr == aAddr then
+        if is_valid(YF29Aim.emlbAdapters[1]) and is_valid(YF29Aim.emlbAdapters[2]) then
+            return YF29Aim.emlbAdapters
+        end
+    end
+
+    local sceneCls = YF29Aim.get_scene_comp_class()
+    local root = safe_get(plane, "RootComponent")
+    if not (is_valid(sceneCls) and is_valid(root)) then
+        return nil
+    end
+
+    local adapters = nil
+    local redirected = 0
+    pcall(function()
+        local configs = eq.Configs
+        if configs == nil then
+            return
+        end
+        local cnt = configs:GetArrayNum()
+        for ci = 1, cnt do
+            local cfg = configs[ci]
+            if cfg ~= nil then
+                local cdo = cfg.WeaponClassDefaultObject
+                if is_valid(cdo) then
+                    local okWid, wid = pcall(function() return cdo:GetWeaponID() end)
+                    if okWid and wid == WID_EMLB then
+                        local sockets = cfg.WeaponSockets
+                        local nSock = (sockets ~= nil) and sockets:GetArrayNum() or 0
+                        if nSock >= 1 then
+                            local a1 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
+                            local a2 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
+                            if is_valid(a1) and is_valid(a2) then
+                                a1:SetMobility(2)
+                                a2:SetMobility(2)
+                                a1:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
+                                a2:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
+                                adapters = { a1, a2 }
+                                for si = 1, nSock do
+                                    local sock = sockets[si]
+                                    if sock ~= nil and is_valid(sock.ParentComponent) then
+                                        sock.ParentComponent = adapters[((si - 1) % 2) + 1]
+                                        redirected = redirected + 1
+                                    end
+                                end
+                            end
+                        end
+                        break
+                    end
+                end
+            end
+        end
+    end)
+
+    if adapters ~= nil and redirected > 0 then
+        YF29Aim.emlbAdapters = adapters
+        YF29Aim.emlbAdapterOwnerAddr = pAddr
+        YF29Aim.emlbAdapterActAddr = aAddr
+        if not YF29Aim.emlbSocketLogDone then
+            YF29Aim.emlbSocketLogDone = true
+            log(string.format("Bound %d EMLB WeaponSocket(s) -> dedicated World-Space Auto-Aim Muzzle Adapters (Xi-style Frame-0).", redirected))
+        end
+        return adapters
+    end
+    return nil
+end
+
+function YF29Aim.update_emlb_muzzle_adapters(plane, swp2, selected, leadPos)
+    local adapters = YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
+    if adapters == nil then
+        return
+    end
+    local mathLib = YF29Aim.get_math_lib()
+    if not is_valid(mathLib) then
+        return
+    end
+    local okRot, planeRot = pcall(function() return plane:K2_GetActorRotation() end)
+    for idx = 1, 2 do
+        local adp = adapters[idx]
+        if is_valid(adp) then
+            local barrel = EMLB_MUZZLE_LOCAL[idx]
+            local muzzle = nil
+            if is_valid(swp2) then
+                local okSock, sLoc = pcall(function()
+                    return swp2:GetSocketLocation(FName(barrel.sock))
+                end)
+                if okSock and sLoc then
+                    muzzle = { X = sLoc.X, Y = sLoc.Y, Z = sLoc.Z }
+                end
+            end
+            if muzzle == nil then
+                muzzle = compute_emlb_muzzle_world(plane, {
+                    x = SWP2_GIMBAL_PIVOT.x + barrel.x,
+                    y = SWP2_GIMBAL_PIVOT.y + barrel.y,
+                    z = SWP2_GIMBAL_PIVOT.deployedZ + barrel.z,
+                })
+            end
+            if muzzle ~= nil then
+                pcall(function()
+                    adp:K2_SetWorldLocation(muzzle, false, {}, true)
+                end)
+                if selected and leadPos ~= nil then
+                    local okLook, lookRot = pcall(function()
+                        return mathLib:FindLookAtRotation(muzzle, leadPos)
+                    end)
+                    if okLook and lookRot ~= nil then
+                        pcall(function()
+                            adp:K2_SetWorldRotation(lookRot, false, {}, true)
+                        end)
+                    end
+                elseif okRot and planeRot ~= nil then
+                    pcall(function()
+                        adp:K2_SetWorldRotation(planeRot, false, {}, true)
+                    end)
+                end
+            end
+        end
+    end
+end
+
+function YF29Aim.get_target_center_and_vel(tgt, baseLoc)
+    local cx, cy, cz = baseLoc.X, baseLoc.Y, baseLoc.Z
+    -- Apply AC8 LiveGameObject::HitCenterOffset so ground vehicles, warships, and structures are aimed dead-center
+    local hco = safe_get(tgt, "HitCenterOffset")
+    if hco ~= nil then
+        local ox, oy, oz = hco.X or 0.0, hco.Y or 0.0, hco.Z or 0.0
+        if (ox * ox + oy * oy + oz * oz) > 1.0 then
+            local scale = 1.0
+            if safe_get(tgt, "bHitCenterOffsetScaled") == true then
+                local osVal = safe_get(tgt, "ObjectScale")
+                if type(osVal) == "number" and osVal > 0.05 and osVal < 100.0 then
+                    scale = osVal
+                end
+            end
+            ox, oy, oz = ox * scale, oy * scale, oz * scale
+            local okAxes, tf, tr, tu = pcall(function()
+                return tgt:GetActorForwardVector(), tgt:GetActorRightVector(), tgt:GetActorUpVector()
+            end)
+            if okAxes and tf and tr and tu then
+                cx = cx + tf.X * ox + tr.X * oy + tu.X * oz
+                cy = cy + tf.Y * ox + tr.Y * oy + tu.Y * oz
+                cz = cz + tf.Z * ox + tr.Z * oy + tu.Z * oz
+            else
+                cx, cy, cz = cx + ox, cy + oy, cz + oz
+            end
+        end
+    end
+
+    -- Read native UE velocity; if near-zero (common on AC8 custom-flight AI planes!), fall back to finite-difference velocity
+    local vx, vy, vz = 0.0, 0.0, 0.0
+    local velSrc = "native"
+    local okVel, tVel = pcall(function()
+        return tgt:GetVelocity()
+    end)
+    if okVel and tVel then
+        vx, vy, vz = tVel.X or 0.0, tVel.Y or 0.0, tVel.Z or 0.0
+    end
+    local speedSq = (vx * vx) + (vy * vy) + (vz * vz)
+
+    local addr = YF29Audio.get_safe_addr(tgt)
+    local now = os.clock()
+    if addr ~= 0 then
+        local rec = YF29Aim.velCache[addr]
+        if rec == nil then
+            if YF29Aim.velCacheCount > 128 then
+                for k in pairs(YF29Aim.velCache) do YF29Aim.velCache[k] = nil end
+                YF29Aim.velCacheCount = 0
+            end
+            YF29Aim.velCache[addr] = { x = cx, y = cy, z = cz, t = now, vx = vx, vy = vy, vz = vz }
+            YF29Aim.velCacheCount = YF29Aim.velCacheCount + 1
+        else
+            local dt = now - rec.t
+            if dt >= 0.008 and dt <= 0.30 then
+                local dvx = (cx - rec.x) / dt
+                local dvy = (cy - rec.y) / dt
+                local dvz = (cz - rec.z) / dt
+                local dSpeedSq = (dvx * dvx) + (dvy * dvy) + (dvz * dvz)
+                if dSpeedSq <= 9.0e10 then -- <= 3000 m/s sanity bound
+                    rec.vx = (rec.vx * 0.35) + (dvx * 0.65)
+                    rec.vy = (rec.vy * 0.35) + (dvy * 0.65)
+                    rec.vz = (rec.vz * 0.35) + (dvz * 0.65)
+                end
+                rec.x, rec.y, rec.z, rec.t = cx, cy, cz, now
+            elseif dt > 0.30 then
+                rec.x, rec.y, rec.z, rec.t = cx, cy, cz, now
+                rec.vx, rec.vy, rec.vz = vx, vy, vz
+            end
+            if speedSq < 2500.0 then -- < 50 cm/s native velocity: use finite-difference fallback if moving
+                local fSq = (rec.vx * rec.vx) + (rec.vy * rec.vy) + (rec.vz * rec.vz)
+                if fSq >= 2500.0 then
+                    vx, vy, vz = rec.vx, rec.vy, rec.vz
+                    velSrc = "diff"
+                end
+            end
+        end
+    end
+    return cx, cy, cz, vx, vy, vz, velSrc
+end
+
 local function compute_turret_aim_solution(plane, tgt, latencyCompSec)
     if not (is_valid(plane) and is_live_enemy_target(tgt, plane)) then
-        return false, 0.0, 0.0, nil, nil, nil, 0.0
+        return false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
     end
     local okTf, pLoc, fwd, rgt, up, tLoc = pcall(function()
         return plane:K2_GetActorLocation(),
@@ -2035,7 +2545,7 @@ local function compute_turret_aim_solution(plane, tgt, latencyCompSec)
                tgt:K2_GetActorLocation()
     end)
     if not (okTf and pLoc and fwd and rgt and up and tLoc) then
-        return false, 0.0, 0.0, nil, nil, nil, 0.0
+        return false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
     end
 
     -- Turret swivel gimbal world position (matches deployed Z offset)
@@ -2043,37 +2553,32 @@ local function compute_turret_aim_solution(plane, tgt, latencyCompSec)
     local gy = pLoc.Y + fwd.Y * SWP2_GIMBAL_PIVOT.x + up.Y * SWP2_GIMBAL_PIVOT.deployedZ
     local gz = pLoc.Z + fwd.Z * SWP2_GIMBAL_PIVOT.x + up.Z * SWP2_GIMBAL_PIVOT.deployedZ
 
-    local dx0, dy0, dz0 = tLoc.X - gx, tLoc.Y - gy, tLoc.Z - gz
+    local tx, ty, tz, vx, vy, vz = YF29Aim.get_target_center_and_vel(tgt, tLoc)
+
+    local dx0, dy0, dz0 = tx - gx, ty - gy, tz - gz
     local dist0 = math.sqrt(dx0 * dx0 + dy0 * dy0 + dz0 * dz0)
     if dist0 < SWP2_TRACK_MIN_RANGE or dist0 > SWP2_TRACK_MAX_RANGE then
-        return false, 0.0, 0.0, nil, nil, nil, 0.0
+        return false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
     end
 
     -- 2-pass iterative lead-intercept prediction for high-speed maneuvering targets at 40,000 km/h EMLB speed
-    local vx, vy, vz = 0.0, 0.0, 0.0
-    local okVel, tVel = pcall(function()
-        return tgt:GetVelocity()
-    end)
-    if okVel and tVel then
-        vx, vy, vz = tVel.X or 0.0, tVel.Y or 0.0, tVel.Z or 0.0
-    end
     local lat = latencyCompSec or 0.0
     local tof = math.min(dist0 / EMLB_BEAM_SPEED, 1.25) + lat
-    local lx1, ly1, lz1 = tLoc.X + vx * tof, tLoc.Y + vy * tof, tLoc.Z + vz * tof
+    local lx1, ly1, lz1 = tx + vx * tof, ty + vy * tof, tz + vz * tof
     local dx1, dy1, dz1 = lx1 - gx, ly1 - gy, lz1 - gz
     local dist1 = math.sqrt(dx1 * dx1 + dy1 * dy1 + dz1 * dz1)
     tof = math.min(dist1 / EMLB_BEAM_SPEED, 1.25) + lat
 
     local leadPos = {
-        X = tLoc.X + vx * tof,
-        Y = tLoc.Y + vy * tof,
-        Z = tLoc.Z + vz * tof,
+        X = tx + vx * tof,
+        Y = ty + vy * tof,
+        Z = tz + vz * tof,
     }
 
     local ax, ay, az = leadPos.X - gx, leadPos.Y - gy, leadPos.Z - gz
     local dist = math.sqrt(ax * ax + ay * ay + az * az)
     if dist < 100.0 then
-        return false, 0.0, 0.0, nil, nil, nil, 0.0
+        return false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
     end
     local invD = 1.0 / dist
     local dirW = { X = ax * invD, Y = ay * invD, Z = az * invD }
@@ -2086,20 +2591,23 @@ local function compute_turret_aim_solution(plane, tgt, latencyCompSec)
     local localYaw = math.deg(atan2(ly, lx))
     local localPitch = math.deg(atan2(lz, horizLocal))
 
-    -- Reject targets far below the ventral fuselage (cannot shoot through our own belly)
+    -- Reject targets far below the ventral fuselage (cannot shoot straight down through our own belly)
     if localPitch < SWP2_BELLY_REJECT_DEG then
-        return false, 0.0, 0.0, nil, nil, nil, 0.0
+        return false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
     end
     local pitchMin = (math.abs(localYaw) > 35.0) and SWP2_PITCH_MIN_SIDE_DEG or SWP2_PITCH_MIN_FRONT_DEG
     local clampedPitch = math.max(pitchMin, math.min(SWP2_PITCH_MAX_DEG, localPitch))
+    local rawPitch = math.max(SWP2_BELLY_REJECT_DEG, math.min(SWP2_PITCH_MAX_DEG, localPitch))
 
     local horizW = math.sqrt(dirW.X * dirW.X + dirW.Y * dirW.Y)
+    local wPitch = math.deg(atan2(dirW.Z, horizW))
     local worldRot = {
-        Pitch = math.deg(atan2(dirW.Z, horizW)),
+        pitch = wPitch,
+        Pitch = wPitch,
         Yaw   = math.deg(atan2(dirW.Y, dirW.X)),
         Roll  = 0.0,
     }
-    return true, clampedPitch, localYaw, dirW, worldRot, leadPos, dist
+    return true, clampedPitch, localYaw, dirW, worldRot, leadPos, dist, rawPitch
 end
 
 local function fb_scan_candidate_elem(_, elem)
@@ -2109,16 +2617,17 @@ local function fb_scan_candidate_elem(_, elem)
     fbScanChecked = fbScanChecked + 1
     local cand = elem:get()
     if is_live_enemy_target(cand, fbScanPlane) then
-        local okAim, pDeg, yDeg, dirW, rotW, leadPos, dist = compute_turret_aim_solution(fbScanPlane, cand, fbScanLat)
+        local okAim, pDeg, yDeg, dirW, rotW, leadPos, dist, rawP = compute_turret_aim_solution(fbScanPlane, cand, fbScanLat)
         if okAim then
             -- Favor targets close to nose/boresight and within closer engagement range
-            local angErr = math.sqrt((yDeg * yDeg) + (pDeg * pDeg))
+            local angErr = math.sqrt((yDeg * yDeg) + (rawP * rawP))
             local score = (angErr * 150.0) + (dist * 0.01)
             if score < fbScanBestScore then
                 fbScanBestScore = score
                 fbScanBestTgt = cand
                 fbScanBestP, fbScanBestY = pDeg, yDeg
                 fbScanBestDir, fbScanBestRot, fbScanBestLead = dirW, rotW, leadPos
+                YF29Aim.fbBestRawP = rawP
             end
         end
     end
@@ -2136,41 +2645,64 @@ end
 
 local function get_best_emlb_target_and_solution(plane, latencyCompSec, forceFallbackScan)
     local tsc = safe_get(plane, "TargetSelectionComponent")
-    if not is_valid(tsc) then
-        return nil, false, 0.0, 0.0, nil, nil, nil
+
+    -- Priority 1: Authoritative native HUD target (plane:GetSelectedTarget() matches XiAimTarget; fallback to tsc.SelectedTarget)
+    local selTgt = nil
+    local okNativeSel, nativeSel = pcall(function() return plane:GetSelectedTarget() end)
+    if okNativeSel and is_valid(nativeSel) then
+        selTgt = nativeSel
+    elseif is_valid(tsc) then
+        selTgt = safe_get(tsc, "SelectedTarget")
+    end
+    local selOk, selP, selY, selDir, selRot, selLead, selDist, selRawP = false, 0.0, 0.0, nil, nil, nil, 0.0, 0.0
+    if is_live_enemy_target(selTgt, plane) then
+        selOk, selP, selY, selDir, selRot, selLead, selDist, selRawP = compute_turret_aim_solution(plane, selTgt, latencyCompSec)
+        if selOk and math.sqrt((selY * selY) + (selRawP * selRawP)) <= 45.0 then
+            emlbFallbackCachedTarget = nil
+            return selTgt, true, selP, selY, selDir, selRot, selLead, selRawP
+        end
     end
 
-    -- Priority 1: Player's explicitly selected / assist-locked target
-    local primaries = {
-        safe_get(tsc, "SelectedTarget"),
-        safe_get(tsc, "SelectedEmlTarget"),
-        safe_get(tsc, "CurrentSelectionAssistLockTarget"),
-    }
-    for _, tgt in ipairs(primaries) do
-        if is_live_enemy_target(tgt, plane) then
-            local okAim, pDeg, yDeg, dirW, rotW, leadPos = compute_turret_aim_solution(plane, tgt, latencyCompSec)
+    if not is_valid(tsc) then
+        if selOk then
+            return selTgt, true, selP, selY, selDir, selRot, selLead, selRawP
+        end
+        return nil, false, 0.0, 0.0, nil, nil, nil, 0.0
+    end
+
+    -- Priority 2: Native EML / Selection-Assist reticle target (aim-where-you-point snap)
+    for _, assistProp in ipairs({ "SelectedEmlTarget", "CurrentSelectionAssistLockTarget" }) do
+        local aTgt = safe_get(tsc, assistProp)
+        if is_live_enemy_target(aTgt, plane) then
+            local okAim, pDeg, yDeg, dirW, rotW, leadPos, _, rawP = compute_turret_aim_solution(plane, aTgt, latencyCompSec)
             if okAim then
                 emlbFallbackCachedTarget = nil
-                return tgt, true, pDeg, yDeg, dirW, rotW, leadPos
+                return aTgt, true, pDeg, yDeg, dirW, rotW, leadPos, rawP
             end
         end
     end
 
-    -- Priority 2: Reuse recently acquired fallback target if still valid and in turret firing hemisphere
+    -- Priority 3: Player's off-boresight SelectedTarget (true 360-deg dorsal turret sniping!)
+    if selOk then
+        emlbFallbackCachedTarget = nil
+        return selTgt, true, selP, selY, selDir, selRot, selLead, selRawP
+    end
+
+    -- Priority 4: Reuse recently acquired fallback target if still valid and in turret firing hemisphere
     if is_live_enemy_target(emlbFallbackCachedTarget, plane) then
-        local okAim, pDeg, yDeg, dirW, rotW, leadPos = compute_turret_aim_solution(plane, emlbFallbackCachedTarget, latencyCompSec)
+        local okAim, pDeg, yDeg, dirW, rotW, leadPos, _, rawP = compute_turret_aim_solution(plane, emlbFallbackCachedTarget, latencyCompSec)
         if okAim then
-            return emlbFallbackCachedTarget, true, pDeg, yDeg, dirW, rotW, leadPos
+            return emlbFallbackCachedTarget, true, pDeg, yDeg, dirW, rotW, leadPos, rawP
         end
         emlbFallbackCachedTarget = nil
     end
 
-    -- Priority 3: Throttled zero-closure auto-fallback scan inside dorsal turret hemisphere
+    -- Priority 5: Throttled zero-closure auto-fallback scan inside dorsal turret hemisphere
     local now = os.clock()
     if (not forceFallbackScan) and now < emlbFallbackNextScanClock then
-        return nil, false, 0.0, 0.0, nil, nil, nil
+        return nil, false, 0.0, 0.0, nil, nil, nil, 0.0
     end
-    emlbFallbackNextScanClock = now + 0.15
+    emlbFallbackNextScanClock = now + 0.12
 
     fbScanPlane = plane
     fbScanLat = latencyCompSec or 0.0
@@ -2179,6 +2711,7 @@ local function get_best_emlb_target_and_solution(plane, latencyCompSec, forceFal
     fbScanBestTgt = nil
     fbScanBestP, fbScanBestY = 0.0, 0.0
     fbScanBestDir, fbScanBestRot, fbScanBestLead = nil, nil, nil
+    YF29Aim.fbBestRawP = 0.0
 
     scan_tsc_array_for_fallback(tsc, "TargetForwardCandidates")
     if fbScanBestTgt == nil then
@@ -2188,14 +2721,135 @@ local function get_best_emlb_target_and_solution(plane, latencyCompSec, forceFal
     local resTgt = fbScanBestTgt
     local resP, resY = fbScanBestP, fbScanBestY
     local resDir, resRot, resLead = fbScanBestDir, fbScanBestRot, fbScanBestLead
+    local resRawP = YF29Aim.fbBestRawP or resP
     fbScanPlane = nil
     fbScanBestTgt = nil
 
     if resTgt ~= nil then
         emlbFallbackCachedTarget = resTgt
-        return resTgt, true, resP, resY, resDir, resRot, resLead
+        return resTgt, true, resP, resY, resDir, resRot, resLead, resRawP
     end
-    return nil, false, 0.0, 0.0, nil, nil, nil
+    return nil, false, 0.0, 0.0, nil, nil, nil, 0.0
+end
+
+function YF29Aim.reaim_emlb_shot(weaponObj, plane, swp2, barrel, viaTag)
+    if not (yf29Active and is_valid(weaponObj) and is_valid(plane)) then
+        return false
+    end
+    local wAddr = YF29Audio.get_safe_addr(weaponObj)
+    local now = os.clock()
+    if wAddr ~= 0 then
+        local prevT = YF29Aim.lastPoolReaimClock[wAddr]
+        if prevT ~= nil and (now - prevT) < 0.05 then
+            return true
+        end
+        YF29Aim.lastPoolReaimClock[wAddr] = now
+    end
+
+    local tgt, okAim, pDeg, yDeg, dirW, rotW, leadPos, rawP = get_best_emlb_target_and_solution(plane, EMLB_SPAWN_LATENCY_SEC, true)
+    if okAim and is_valid(tgt) then
+        safe_set(weaponObj, "TargetToHome", tgt)
+        safe_set(weaponObj, "cachedTarget", tgt)
+    end
+
+    local muzzle = nil
+    if is_valid(swp2) then
+        local okSock, sLoc = pcall(function()
+            return swp2:GetSocketLocation(FName(barrel.sock))
+        end)
+        if okSock and sLoc then
+            muzzle = { X = sLoc.X, Y = sLoc.Y, Z = sLoc.Z }
+        end
+    end
+    if muzzle == nil then
+        muzzle = compute_emlb_muzzle_world(plane, {
+            x = SWP2_GIMBAL_PIVOT.x + barrel.x,
+            y = SWP2_GIMBAL_PIVOT.y + barrel.y,
+            z = SWP2_GIMBAL_PIVOT.deployedZ + barrel.z,
+        })
+    end
+    if muzzle == nil then
+        return false
+    end
+
+    if not (okAim and dirW and rotW and leadPos) then
+        local okCur, curRot = pcall(function()
+            return weaponObj:K2_GetActorRotation()
+        end)
+        if okCur and curRot then
+            pcall(function()
+                weaponObj:K2_SetActorLocationAndRotation(muzzle, curRot, false, {}, true)
+            end)
+        end
+        return false
+    end
+
+    -- Recompute exact vector from actual barrel muzzle to leadPos so parallax is 0.0 cm!
+    local mdx, mdy, mdz = leadPos.X - muzzle.X, leadPos.Y - muzzle.Y, leadPos.Z - muzzle.Z
+    local mdist = math.sqrt(mdx * mdx + mdy * mdy + mdz * mdz)
+    if mdist < 100.0 then
+        return false
+    end
+    local invM = 1.0 / mdist
+    local fx, fy, fz = mdx * invM, mdy * invM, mdz * invM
+    local mHoriz = math.sqrt(fx * fx + fy * fy)
+    local mPitch = math.deg(atan2(fz, mHoriz))
+    local mRot = {
+        pitch = mPitch,
+        Pitch = mPitch,
+        Yaw   = math.deg(atan2(fy, fx)),
+        Roll  = 0.0,
+    }
+    -- Prefer native KismetMathLibrary:FindLookAtRotation for exact engine FRotator layout
+    local mathLib = YF29Aim.get_math_lib()
+    if is_valid(mathLib) then
+        local okLook, nativeLook = pcall(function() return mathLib:FindLookAtRotation(muzzle, leadPos) end)
+        if okLook and nativeLook ~= nil then
+            mRot = nativeLook
+        end
+    end
+
+    local alreadyAligned = false
+    local angleErrDeg = -1.0
+    local muzzleErrCm = 9999.0
+    local okPose, wFwd, wLoc = pcall(function()
+        return weaponObj:GetActorForwardVector(), weaponObj:K2_GetActorLocation()
+    end)
+    if okPose and wFwd and wLoc then
+        local dot = math.max(-1.0, math.min(1.0, (wFwd.X * fx) + (wFwd.Y * fy) + (wFwd.Z * fz)))
+        angleErrDeg = math.deg(math.acos(dot))
+        local ex, ey, ez = wLoc.X - muzzle.X, wLoc.Y - muzzle.Y, wLoc.Z - muzzle.Z
+        muzzleErrCm = math.sqrt(ex * ex + ey * ey + ez * ez)
+        if angleErrDeg <= EMLB_SNAP_ERR_DEG and muzzleErrCm <= 200.0 then
+            alreadyAligned = true
+        end
+    end
+
+    if not alreadyAligned then
+        pcall(function()
+            weaponObj:K2_SetActorLocationAndRotation(muzzle, mRot, false, {}, true)
+        end)
+        local mov = safe_get(weaponObj, "WeaponMovement")
+        if is_valid(mov) then
+            pcall(function()
+                mov:SetVelocityInLocalSpace({ X = EMLB_BEAM_SPEED, Y = 0.0, Z = 0.0 })
+            end)
+            safe_set(mov, "Velocity", {
+                X = fx * EMLB_BEAM_SPEED,
+                Y = fy * EMLB_BEAM_SPEED,
+                Z = fz * EMLB_BEAM_SPEED,
+            })
+        end
+    end
+
+    if emlbAimLogCount < 12 then
+        emlbAimLogCount = emlbAimLogCount + 1
+        log(string.format(
+            "EMLB Auto-Aim [%s/%s]: rig=(P=%.1f,Y=%.1f) errDeg=%.2f muzErr=%.0fcm dist=%.0fm nativeAligned=%s -> %s",
+            barrel.sock, tostring(viaTag), rawP or pDeg, yDeg, angleErrDeg, muzzleErrCm, mdist / 100.0, tostring(alreadyAligned), get_full_name(tgt)
+        ))
+    end
+    return true
 end
 
 local function find_emlb_activator_slot(act)
@@ -2490,17 +3144,22 @@ local function tick_swp2_deploy_animation()
 
     -- Compute real-time 360-deg turret tracking solution onto currently selected/fallback target
     local wantPitch, wantYaw = 0.0, 0.0
+    local rigPitch, rigYaw = 0.0, 0.0
     emlbAimValid = false
     emlbAimTarget = nil
     emlbAimWorldDir = nil
     emlbAimWorldRot = nil
     emlbAimLeadPos = nil
 
-    if selected and swp2DeployAlpha > 0.45 then
-        local tgt, okAim, pDeg, yDeg, dirW, rotW, leadPos = get_best_emlb_target_and_solution(plane, 0.0)
+    if selected and swp2DeployAlpha > 0.35 then
+        local tgt, okAim, pDeg, yDeg, dirW, rotW, leadPos, rawP = get_best_emlb_target_and_solution(plane, EMLB_SPAWN_LATENCY_SEC)
         if okAim and is_valid(tgt) then
             wantPitch = pDeg
             wantYaw = yDeg
+            rigPitch = rawP or pDeg
+            rigYaw = yDeg
+            YF29Aim.rawPitch = rigPitch
+            YF29Aim.rawYaw = rigYaw
             emlbAimValid = true
             emlbAimTarget = tgt
             emlbAimWorldDir = dirW
@@ -2513,20 +3172,41 @@ local function tick_swp2_deploy_animation()
     swp2CurYaw = approach_angle_deg(swp2CurYaw, wantYaw, maxSlew)
     swp2CurPitch = approach_angle_deg(swp2CurPitch, wantPitch, maxSlew)
 
-    -- Enforce 3-piece native mesh visibility, lift & gimbal rotation every tick
+    -- Enforce 3-piece native mesh visibility, lift & gimbal rotation every tick:
+    -- visual SWP2 uses smooth slewed (swp2CurPitch, swp2CurYaw) with fixed lowercase `pitch` (full -32..-42 to +85 deg arc!),
+    -- while dedicated WeaponSockets muzzle adapters snap in World Space via KismetMathLibrary:FindLookAtRotation!
     if swp2DeployAlpha > 0.01 then
         local t = swp2DeployAlpha
         local ease = t * t * (3.0 - 2.0 * t)
         local relZ = SWP2_STOW_Z + (SWP2_GIMBAL_PIVOT.deployZOffset - SWP2_STOW_Z) * ease
-        apply_swp2_visual_state(plane, swp2, true, relZ, swp2CurPitch, swp2CurYaw)
+        local useRigP = emlbAimValid and rigPitch or swp2CurPitch
+        local useRigY = emlbAimValid and rigYaw or swp2CurYaw
+        apply_swp2_visual_state(plane, swp2, true, relZ, swp2CurPitch, swp2CurYaw, useRigP, useRigY)
     else
         swp2CurYaw = 0.0
         swp2CurPitch = 0.0
-        apply_swp2_visual_state(plane, swp2, false, 0.0, 0.0, 0.0)
+        YF29Aim.rawPitch = 0.0
+        YF29Aim.rawYaw = 0.0
+        apply_swp2_visual_state(plane, swp2, false, 0.0, 0.0, 0.0, 0.0, 0.0)
     end
 
-    -- Update closed nose gear bay door cover whenever LandingGearOnMesh visibility changes
-    pcall(YF29Audio.sync_landing_gear_cover, plane)
+    -- Keep Xi-style WeaponSockets muzzle adapters synced to live barrel tips & FindLookAtRotation(muzzle, leadPos)
+    YF29Aim.update_emlb_muzzle_adapters(plane, swp2, selected, emlbAimValid and emlbAimLeadPos or nil)
+
+    -- One-time readback verification that SWP2 actually applied non-zero vertical pitch in UE5
+    if selected and emlbAimValid and swp2DeployAlpha > 0.9 and math.abs(swp2CurPitch) >= 4.0 and YF29Aim.turretPitchLogCount < 3 then
+        YF29Aim.turretPitchLogCount = YF29Aim.turretPitchLogCount + 1
+        local okR, curR = pcall(function() return swp2:K2_GetRelativeRotation() end)
+        local rbP = (okR and curR) and (curR.pitch or curR.Pitch) or -999
+        local rbY = (okR and curR) and curR.Yaw or -999
+        log(string.format(
+            "SWP2 Pitch Readback #%d: cmd=(P=%.1f,Y=%.1f) actual=(P=%.1f,Y=%.1f)",
+            YF29Aim.turretPitchLogCount, swp2CurPitch, swp2CurYaw, tonumber(rbP) or -999, tonumber(rbY) or -999
+        ))
+    end
+
+    -- Update closed nose gear bay door cover (throttled internally to 4Hz with zero closure churn)
+    YF29Audio.sync_landing_gear_cover(plane, false)
 
     -- Isolated audio detector runs AFTER turret animation so audio can never block turret deployment
     local okAud, audErr = pcall(YF29Audio.tick_weapon_audio, plane, swp2, now)
@@ -2556,10 +3236,10 @@ local function ensure_swp2_anim_loop()
     end
     swp2LoopStarted = true
     swp2LastTickClock = os.clock()
-    -- Primary: UE4SS native single-threaded GameThread loop (matches AC8EnhancedHUD; zero ExecuteInGameThread churn!)
-    local okDelay, resDelay = pcall(LoopInGameThreadWithDelay, 33, safe_swp2_tick)
+    -- Primary: UE4SS native single-threaded 60Hz GameThread loop (16ms for tight EMLB socket tracking; zero LoopAsync!)
+    local okDelay, resDelay = pcall(LoopInGameThreadWithDelay, 16, safe_swp2_tick)
     if okDelay and resDelay ~= false then
-        log("Turret & Audio loop started via LoopInGameThreadWithDelay (33ms GameThread).")
+        log("Turret & Audio loop started via LoopInGameThreadWithDelay (16ms GameThread).")
         return
     end
     local okFrames, resFrames = pcall(LoopInGameThreadAfterFrames, 2, safe_swp2_tick)
@@ -2605,6 +3285,9 @@ pcall(RegisterLoadMapPreHook, function()
     emlbAmmoRegenLogCount = 0
     for i = 1, #pendingMicroSwaps do pendingMicroSwaps[i] = nil end
     pendingMicroSwapQueued = false
+    YF29Aim.inMissionWorld = false
+    YF29Aim.reset_caches()
+    YF29Audio.clear_retained_classes()
     YF29Audio.reset_for_map()
 end)
 pcall(RegisterLoadMapPostHook, function()
@@ -2626,14 +3309,26 @@ pcall(RegisterLoadMapPostHook, function()
     emlbAmmoMaxKnown = 0
     emlbAmmoNextRegenClock = 0.0
     emlbAmmoRegenLogCount = 0
+    YF29Aim.inMissionWorld = false
+    YF29Aim.reset_caches()
+    YF29Audio.clear_retained_classes()
     YF29Audio.reset_for_map()
-    nextPlaneSearchClock = os.clock() + 2.5
-    nextHudSearchClock = os.clock() + 2.5
+    nextPlaneSearchClock = os.clock() + 3.0
+    nextHudSearchClock = os.clock() + 3.0
     mapTransitionPaused = false
-    -- Re-bind Su-47 archetype's 3 SPW classes right after map load (before mission spawns player plane!)
+    -- ALWAYS pre-bind ONLY the 3 lightweight SPW classes (6AAM/EMLB/IEWS, ~35ms once, zero VFX/Audio/Mesh preload)
+    -- onto Default__BP_PlayerPlane_PP0026_su47_C after every map load so mission BeginPlay NEVER sees vanilla SAAM/UGB/HPAA ("-----")!
+    -- Keep heavy combat asset preload (VFX/Audio/Mesh/Base classes) strictly gated to real /Ingame/ mission maps (zero Hangar/Wingman stutter!).
     ExecuteInGameThread(function()
-        if not YF29Audio.inHangarMenu then
-            bind_su47_archetype(true)
+        local worldObj = nil
+        pcall(function() worldObj = FindFirstOf("World") end)
+        local wName = get_full_name(worldObj)
+        local isMission = YF29Aim.is_ingame_mission_name(wName)
+        YF29Aim.inMissionWorld = isMission
+        YF29Audio.inHangarMenu = not isMission
+        bind_su47_archetype(true)
+        if isMission then
+            YF29Aim.schedule_staggered_preload()
         end
     end)
 end)
@@ -2665,9 +3360,53 @@ local function sync_6aam_air_ground_collision_cdo(allowLoad)
                 end
             end
             if #merged > #curTypes then
-                pcall(function()
+                local okSet = pcall(function()
                     cdo.ObjectTypes = merged
                 end)
+                if okSet and not YF29Aim.sixAamObjTypesLogged then
+                    YF29Aim.sixAamObjTypesLogged = true
+                    local afterTypes = read_tarray_ints(safe_get(cdo, "ObjectTypes"))
+                    log(string.format(
+                        "Synced 6AAM Air+Ground ObjectTypes on %s: {%s} -> {%s}",
+                        key, table.concat(curTypes, ","), table.concat(afterTypes, ",")
+                    ))
+                end
+            end
+        end
+    end
+end
+
+function YF29Aim.sync_emlb_radius_curves_cdo(allowLoad)
+    -- Clear vanilla EML RayCastRadiusMetersCurve / RayCastRadiusMPMetersCurve so flat 1400 cm RayCastRadius takes effect!
+    for _, key in ipairs({ "sp2", "sp2Base" }) do
+        local cdo = get_cdo_for_key(key, allowLoad)
+        if is_valid(cdo) then
+            local snap = YF29Aim.emlbCurveSnapshots[key]
+            if snap == nil then
+                snap = {}
+                YF29Aim.emlbCurveSnapshots[key] = snap
+            end
+            for _, propName in ipairs({ "RayCastRadiusMetersCurve", "RayCastRadiusMPMetersCurve" }) do
+                local cur = safe_get(cdo, propName)
+                if is_valid(cur) then
+                    if snap[propName] == nil then
+                        snap[propName] = cur
+                    end
+                    YF29Audio.clear_uobject_prop(cdo, propName)
+                end
+            end
+        end
+    end
+end
+
+function YF29Aim.restore_emlb_radius_curves_cdo()
+    for key, snap in pairs(YF29Aim.emlbCurveSnapshots) do
+        local cdo = get_cdo_for_key(key, false)
+        if is_valid(cdo) and type(snap) == "table" then
+            for propName, origCurve in pairs(snap) do
+                if is_valid(origCurve) then
+                    safe_set(cdo, propName, origCurve)
+                end
             end
         end
     end
@@ -2710,6 +3449,15 @@ local function should_replace_gun_hit_vfx(physMatKey, curVfx)
     return false
 end
 
+function YF29Audio.same_uobj(a, b)
+    if (not is_valid(a)) or (not is_valid(b)) then
+        return false
+    end
+    local ok1, addr1 = pcall(YF29Audio._get_addr, a)
+    local ok2, addr2 = pcall(YF29Audio._get_addr, b)
+    return ok1 and ok2 and addr1 ~= nil and addr1 == addr2
+end
+
 local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
     if not is_valid(gunObj) then
         return 0, 0, 0, 0
@@ -2732,7 +3480,7 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
             snap.muzzleCaptured = true
             snap.muzzleNiagara = curMuz
         end
-        if curMuz ~= muzzleNs and safe_set(gunObj, "MuzzleFlashParticle_Niagara", muzzleNs) then
+        if (not YF29Audio.same_uobj(curMuz, muzzleNs)) and safe_set(gunObj, "MuzzleFlashParticle_Niagara", muzzleNs) then
             muzzleCnt = muzzleCnt + 1
         end
     end
@@ -2747,7 +3495,7 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
                     snap[fieldName .. "_captured"] = true
                     snap[fieldName] = curModVfx
                 end
-                if curModVfx ~= hitNs and safe_set(mod, fieldName, hitNs) then
+                if (not YF29Audio.same_uobj(curModVfx, hitNs)) and safe_set(mod, fieldName, hitNs) then
                     modCnt = modCnt + 1
                 end
             end
@@ -2765,7 +3513,7 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
                             if snap ~= nil and snap.baseParams[idx] == nil then
                                 snap.baseParams[idx] = curVfx
                             end
-                            if curVfx ~= hitNs then
+                            if not YF29Audio.same_uobj(curVfx, hitNs) then
                                 entry.VFX_Niagara = hitNs
                                 baseCnt = baseCnt + 1
                             end
@@ -2798,7 +3546,7 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
                                     if snap ~= nil and snap.mapParams[mapKey] == nil then
                                         snap.mapParams[mapKey] = curVfx
                                     end
-                                    if curVfx ~= hitNs then
+                                    if not YF29Audio.same_uobj(curVfx, hitNs) then
                                         entry.VFX_Niagara = hitNs
                                         mapCnt = mapCnt + 1
                                     end
@@ -2812,6 +3560,50 @@ local function patch_gun_vfx_on_object(gunObj, snapKey, muzzleNs, hitNs)
     end
 
     return muzzleCnt, modCnt, baseCnt, mapCnt
+end
+
+function YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
+    if not is_valid(muzzleNs) then
+        return 0
+    end
+    local swapped = 0
+    local okCls, ncCls = pcall(StaticFindObject, "/Script/Niagara.NiagaraComponent")
+    if not (okCls and is_valid(ncCls)) then
+        return 0
+    end
+    local function scan_actor(actObj)
+        if not is_valid(actObj) then
+            return
+        end
+        pcall(function()
+            local comps = actObj:K2_GetComponentsByClass(ncCls)
+            if comps == nil then
+                return
+            end
+            comps:ForEach(function(_, elem)
+                local nc = elem:get()
+                if is_valid(nc) then
+                    local curAsset = safe_get(nc, "Asset")
+                    if is_valid(curAsset) and (not YF29Audio.same_uobj(curAsset, muzzleNs)) then
+                        local an = get_full_name(curAsset)
+                        if an:find("Muzzle", 1, true) and (an:find("Gun", 1, true) or an:find("Vulcan", 1, true) or an:find("MG", 1, true)) then
+                            local okSet = pcall(function() nc:SetAsset(muzzleNs, false) end)
+                            if okSet then
+                                swapped = swapped + 1
+                            end
+                        end
+                    end
+                end
+            end)
+        end)
+    end
+    if is_valid(cachedYf29Plane) then
+        scan_actor(cachedYf29Plane)
+    end
+    for _, bObj in pairs(YF29Audio.gunPool) do
+        scan_actor(bObj)
+    end
+    return swapped
 end
 
 local function sync_gun_energy_vfx_cdo(allowLoad)
@@ -2833,29 +3625,25 @@ local function sync_gun_energy_vfx_cdo(allowLoad)
         end
     end
 
-    -- Also patch any already-pooled player gun actors in the current level
-    local okList, bullets = pcall(FindAllOf, "LiveBullet")
-    if okList and type(bullets) == "table" then
-        for _, bObj in ipairs(bullets) do
-            if is_valid(bObj) then
-                local fn = get_full_name(bObj)
-                if fn:find("BP_plwp_gun_", 1, true) and not fn:find("Default__", 1, true) then
-                    local m, md, b, mp = patch_gun_vfx_on_object(bObj, nil, muzzleNs, hitNs)
-                    if (m + md + b + mp) > 0 then
-                        totPool = totPool + 1
-                    end
-                end
+    -- Patch already-pooled player gun actors in O(poolSize) instead of a full GUObjectArray FindAllOf("LiveBullet") scan!
+    for _, bObj in pairs(YF29Audio.gunPool) do
+        if is_valid(bObj) then
+            local m, md, b, mp = patch_gun_vfx_on_object(bObj, nil, muzzleNs, hitNs)
+            if (m + md + b + mp) > 0 then
+                totPool = totPool + 1
             end
         end
     end
 
-    if (not gunVfxLogDone) or (totMuz + totMod + totBase + totMap + totPool) > 0 then
+    local liveCompSwapped = YF29Audio.patch_live_gun_muzzle_niagara_comps(muzzleNs)
+
+    if (not gunVfxLogDone) or (totMuz + totMod + totBase + totMap + totPool + liveCompSwapped) > 0 then
         gunVfxLogDone = true
         log(string.format(
-            "Applied YF-29 GUN Energy VFX (Muzzle=%s, Hit=%s): muzzle=%d mod=%d base=%d map=%d pooled=%d",
+            "Applied YF-29 GUN Energy VFX (Muzzle=%s, Hit=%s): muzzle=%d mod=%d base=%d map=%d pooled=%d liveComp=%d",
             is_valid(muzzleNs) and get_full_name(muzzleNs):match("([^%.]+)$") or "NONE",
             is_valid(hitNs) and get_full_name(hitNs):match("([^%.]+)$") or "NONE",
-            totMuz, totMod, totBase, totMap, totPool
+            totMuz, totMod, totBase, totMap, totPool, liveCompSwapped
         ))
     end
 end
@@ -2950,22 +3738,15 @@ function YF29Audio.sync_weapon_audio_cdo(allowLoad)
         end
     end
 
-    local okList, bullets = pcall(FindAllOf, "LiveBullet")
-    if okList and type(bullets) == "table" then
-        for _, bObj in ipairs(bullets) do
-            if is_valid(bObj) then
-                local fn = get_full_name(bObj)
-                if (fn:find("BP_plwp_gun_", 1, true) or fn:find("BP_plwp_eml_", 1, true)) and not fn:find("Default__", 1, true) then
-                    if fn:find("BP_plwp_gun_", 1, true) then
-                        YF29Audio.register_gun_bullet(bObj)
-                    elseif fn:find("BP_plwp_eml_", 1, true) then
-                        YF29Audio.register_emlb_bullet(bObj)
-                    end
-                    if YF29Audio.mute_on_obj(bObj, nil) > 0 then
-                        poolMuted = poolMuted + 1
-                    end
-                end
-            end
+    -- Mute already-registered pooled GUN/EMLB actors in O(poolSize) (zero FindAllOf full GUObjectArray stall!)
+    for _, bObj in pairs(YF29Audio.gunPool) do
+        if is_valid(bObj) and YF29Audio.mute_on_obj(bObj, nil) > 0 then
+            poolMuted = poolMuted + 1
+        end
+    end
+    for _, bObj in pairs(YF29Audio.emlbPool) do
+        if is_valid(bObj) and YF29Audio.mute_on_obj(bObj, nil) > 0 then
+            poolMuted = poolMuted + 1
         end
     end
 
@@ -2992,7 +3773,7 @@ function YF29Audio.restore_weapon_audio_cdo()
     YF29Audio.muteLogDone = false
 end
 
-local function enable_yf29_weapon_profiles(allowLoad, force)
+enable_yf29_weapon_profiles = function(allowLoad, force)
     local now = os.clock()
     if not force and (now - lastProfileApplyClock) < 0.8 then
         return
@@ -3020,6 +3801,7 @@ local function enable_yf29_weapon_profiles(allowLoad, force)
     end
 
     sync_6aam_air_ground_collision_cdo(allowLoad)
+    YF29Aim.sync_emlb_radius_curves_cdo(allowLoad)
     sync_gun_energy_vfx_cdo(allowLoad)
     YF29Audio.sync_weapon_audio_cdo(allowLoad)
 
@@ -3045,6 +3827,7 @@ local function restore_vanilla_weapon_profiles()
         end
     end
     restore_6aam_collision_cdo()
+    YF29Aim.restore_emlb_radius_curves_cdo()
     restore_gun_energy_vfx_cdo()
     YF29Audio.restore_weapon_audio_cdo()
     lastProfileApplyClock = 0.0
@@ -3080,10 +3863,16 @@ local function patch_new_weapon_sync(weaponObj)
     if (not fname:find("BP_plwp_", 1, true)) or fname:find("Default__", 1, true) then
         return
     end
-    -- High-frequency Gunpod beam pulse audio: zero ExecuteInGameThread (sets flag consumed by 33ms GameThread loop!)
+    -- High-frequency Gunpod beam pulse: register in pool + synchronously patch VFX/props/mute using already-loaded assets
     if fname:find("gun", 1, true) then
         YF29Audio.register_gun_bullet(weaponObj)
         YF29Audio.gunPending = true
+        local mgSpec = YF29_WEAPON_PROFILES[WID_MG]
+        if mgSpec then
+            apply_props(weaponObj, mgSpec.props)
+        end
+        patch_gun_vfx_on_object(weaponObj, nil, retainedGunMuzzleNiagara, retainedGunHitNiagara)
+        YF29Audio.mute_on_obj(weaponObj, nil)
         return
     end
     local wid = safe_get(weaponObj, "WeaponID")
@@ -3092,7 +3881,8 @@ local function patch_new_weapon_sync(weaponObj)
     if spec then
         apply_props(weaponObj, spec.props)
     end
-    -- Cascading Itano Circus ripple wave: stagger radial bloom & booster ignition across 12 missiles in a salvo
+    -- Cascading Itano Circus ripple wave: tight radial bloom & rapid booster ignition across 12 missiles
+    -- (capped at 0.15s max delay so low-altitude ground strikes snap onto targets without slamming into terrain)
     if isSixAam then
         local now = os.clock()
         if (now - lastSixAamSpawnClock) > 0.22 then
@@ -3101,20 +3891,23 @@ local function patch_new_weapon_sync(weaponObj)
         lastSixAamSpawnClock = now
         sixAamSalvoIndex = (sixAamSalvoIndex % 12) + 1
         local waveStep = sixAamSalvoIndex - 1
-        safe_set(weaponObj, "HomingDelayFromStart", 0.14 + (waveStep * 0.018))
-        safe_set(weaponObj, "AccelerationDelayFromStart", 0.04 + (waveStep * 0.012))
+        safe_set(weaponObj, "HomingDelayFromStart", 0.06 + (waveStep * 0.008))
+        safe_set(weaponObj, "AccelerationDelayFromStart", 0.02 + (waveStep * 0.006))
     end
     -- Auto-aim EMLB shot directly from the rotated dorsal twin cannon barrel tips toward the locked target's
-    -- lead-predicted intercept point (pairs with native AC8 SelectionAssist/FCS for true 360-deg dorsal off-boresight sniping!).
+    -- lead-predicted intercept point (pairs with zero-lag SWP4/SWP6 sockets + pooled-shot re-aim!).
     local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
     if isEmlb then
         YF29Audio.register_emlb_bullet(weaponObj)
+        YF29Audio.clear_uobject_prop(weaponObj, "RayCastRadiusMetersCurve")
+        YF29Audio.clear_uobject_prop(weaponObj, "RayCastRadiusMPMetersCurve")
         emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
         local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
         if emlbAimValid and is_valid(emlbAimTarget) then
             safe_set(weaponObj, "TargetToHome", emlbAimTarget)
             safe_set(weaponObj, "cachedTarget", emlbAimTarget)
         end
+        -- Defer 1 GameThread verification/re-aim pass (primary alignment is already Frame-0 via zero-lag SWP4/SWP6 sockets!)
         ExecuteInGameThread(function()
             if not (yf29Active and is_valid(weaponObj)) then
                 return
@@ -3123,106 +3916,13 @@ local function patch_new_weapon_sync(weaponObj)
             if not is_valid(plane) then
                 return
             end
-            local tgt, okAim, pDeg, yDeg, dirW, rotW, leadPos = get_best_emlb_target_and_solution(plane, EMLB_SPAWN_LATENCY_SEC, true)
-            -- Compute exact rotated barrel tip world position from SWP2 socket (falls back to gimbal + barrel offset)
             local swp2 = safe_get(plane, "SWP2")
-            local okAddr, wAddr = pcall(function()
-                return weaponObj:GetAddress()
-            end)
-            if okAddr and wAddr ~= nil then
+            local wAddr = YF29Audio.get_safe_addr(weaponObj)
+            if wAddr ~= 0 then
                 YF29Audio.prevEmlbAddrs[wAddr] = true
             end
+            YF29Aim.reaim_emlb_shot(weaponObj, plane, swp2, barrel, "new")
             YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
-            local muzzle = nil
-            if is_valid(swp2) then
-                local okSock, sLoc = pcall(function()
-                    return swp2:GetSocketLocation(FName(barrel.sock))
-                end)
-                if okSock and sLoc then
-                    muzzle = { X = sLoc.X, Y = sLoc.Y, Z = sLoc.Z }
-                end
-            end
-            if muzzle == nil then
-                muzzle = compute_emlb_muzzle_world(plane, {
-                    x = SWP2_GIMBAL_PIVOT.x + barrel.x,
-                    y = SWP2_GIMBAL_PIVOT.y + barrel.y,
-                    z = SWP2_GIMBAL_PIVOT.deployedZ + barrel.z,
-                })
-            end
-            if muzzle == nil then
-                return
-            end
-
-            -- Even when no target is in arc, keep alternating left/right barrel origin cleanly
-            if not (okAim and dirW and rotW and leadPos) then
-                local okCur, curRot = pcall(function()
-                    return weaponObj:K2_GetActorRotation()
-                end)
-                if okCur and curRot then
-                    pcall(function()
-                        weaponObj:K2_SetActorLocationAndRotation(muzzle, curRot, false, {}, true)
-                    end)
-                end
-                return
-            end
-
-            -- Recompute exact vector from actual barrel muzzle to leadPos so parallax is 0.0 cm!
-            local mdx, mdy, mdz = leadPos.X - muzzle.X, leadPos.Y - muzzle.Y, leadPos.Z - muzzle.Z
-            local mdist = math.sqrt(mdx * mdx + mdy * mdy + mdz * mdz)
-            if mdist < 100.0 then
-                return
-            end
-            local invM = 1.0 / mdist
-            local fx, fy, fz = mdx * invM, mdy * invM, mdz * invM
-            local mHoriz = math.sqrt(fx * fx + fy * fy)
-            local mRot = {
-                Pitch = math.deg(atan2(fz, mHoriz)),
-                Yaw   = math.deg(atan2(fy, fx)),
-                Roll  = 0.0,
-            }
-
-            -- Pinpoint check: native Frame-0 shot must be within 0.05 deg AND spawned from the active alternating barrel!
-            local alreadyAligned = false
-            local angleErrDeg = -1.0
-            local muzzleErrCm = 9999.0
-            local okPose, wFwd, wLoc = pcall(function()
-                return weaponObj:GetActorForwardVector(), weaponObj:K2_GetActorLocation()
-            end)
-            if okPose and wFwd and wLoc then
-                local dot = math.max(-1.0, math.min(1.0, (wFwd.X * fx) + (wFwd.Y * fy) + (wFwd.Z * fz)))
-                angleErrDeg = math.deg(math.acos(dot))
-                local ex, ey, ez = wLoc.X - muzzle.X, wLoc.Y - muzzle.Y, wLoc.Z - muzzle.Z
-                muzzleErrCm = math.sqrt(ex * ex + ey * ey + ez * ez)
-                if angleErrDeg <= EMLB_SNAP_ERR_DEG and muzzleErrCm <= 150.0 then
-                    alreadyAligned = true
-                end
-            end
-
-            if not alreadyAligned then
-                pcall(function()
-                    weaponObj:K2_SetActorLocationAndRotation(muzzle, mRot, false, {}, true)
-                end)
-                local mov = safe_get(weaponObj, "WeaponMovement")
-                if is_valid(mov) then
-                    -- Use both BlueprintCallable SetVelocityInLocalSpace AND direct Velocity write for max compatibility
-                    pcall(function()
-                        mov:SetVelocityInLocalSpace({ X = EMLB_BEAM_SPEED, Y = 0.0, Z = 0.0 })
-                    end)
-                    safe_set(mov, "Velocity", {
-                        X = fx * EMLB_BEAM_SPEED,
-                        Y = fy * EMLB_BEAM_SPEED,
-                        Z = fz * EMLB_BEAM_SPEED,
-                    })
-                end
-            end
-
-            if emlbAimLogCount < 10 then
-                emlbAimLogCount = emlbAimLogCount + 1
-                log(string.format(
-                    "EMLB Auto-Aim [%s]: turret=(P=%.1f,Y=%.1f) errDeg=%.2f muzErr=%.0fcm dist=%.0fm nativeAligned=%s -> %s",
-                    barrel.sock, pDeg, yDeg, angleErrDeg, muzzleErrCm, mdist / 100.0, tostring(alreadyAligned), get_full_name(tgt)
-                ))
-            end
         end)
     end
     -- Defer 1 coalesced GameThread batch so 12-missile salvos schedule only 1 callback (zero closure storm)!
@@ -3244,7 +3944,7 @@ local function is_su47_player_plane(plane)
         return false
     end
     local fullName = get_full_name(plane)
-    if fullName:find("Default__", 1, true) then
+    if fullName:find("Default__", 1, true) or YF29Aim.is_hangar_or_menu_name(fullName) then
         return false
     end
     local planeId = safe_get(plane, "PlaneTypeID")
@@ -3280,12 +3980,37 @@ local function handle_player_plane(plane, allowLoad)
     if fullName:find("Default__", 1, true) then
         return
     end
+    -- Never treat Hangar / Menu showcase BP_PlayerPlane actors as live combat aircraft!
+    if YF29Aim.is_hangar_or_menu_name(fullName) then
+        return
+    end
 
     local planeId = safe_get(plane, "PlaneTypeID")
     local isSu47 = (planeId == TARGET_PLANE_ID) or (fullName:find("BP_PlayerPlane_PP0026_su47", 1, true) ~= nil)
 
     if isSu47 then
+        -- Guard against Mission014 cutscene/IGC dummy BP_PlayerPlane_PP0026_su47_C clones hijacking cachedYf29Plane!
+        local newIsCtrl = false
+        pcall(function() newIsCtrl = (plane:IsPlayerControlled() == true) end)
+        local curIsLiveCtrl = false
+        if is_valid(cachedYf29Plane) and cachedYf29Plane ~= plane then
+            pcall(function() curIsLiveCtrl = (cachedYf29Plane:IsPlayerControlled() == true) end)
+        end
+        if curIsLiveCtrl and (not newIsCtrl) then
+            -- Cutscene/IGC dummy clone: hide donor pylons cleanly without disturbing the player's live aircraft state
+            ExecuteWithDelay(250, function()
+                ExecuteInGameThread(function()
+                    if is_valid(plane) then
+                        YF29Audio.enforce_hidden_mounts(plane)
+                    end
+                end)
+            end)
+            return
+        end
+
         local wasActive = yf29Active
+        YF29Aim.inMissionWorld = true
+        YF29Audio.inHangarMenu = false
         yf29Active = true
         cachedYf29Plane = plane
         swp2LastSelected = nil
@@ -3293,7 +4018,7 @@ local function handle_player_plane(plane, allowLoad)
         swp2StowedApplied = false
         swp2RigsMoved = false
 
-        -- Apply 20-lock / 20-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
+        -- Apply 12-lock / 12-loaded CDOs BEFORE BeginPlay constructs EquippedWeapons & LockonSeekers!
         enable_yf29_weapon_profiles(allowLoad, not wasActive)
 
         -- Synchronously bind activator using already-loaded classes before BeginPlay constructs EquippedWeapons
@@ -3302,13 +4027,13 @@ local function handle_player_plane(plane, allowLoad)
             bind_weapon_activator(act, "Spawned YF-29 PlayerPlane", allowLoad)
         end
 
-        -- Single debounced GameThread follow-up after BeginPlay (only touches permanent CDOs, mount visibility & initial missiles)
+        -- Single debounced GameThread follow-up after BeginPlay using staggered non-blocking preload
         ExecuteWithDelay(500, function()
             ExecuteInGameThread(function()
-                if yf29Active then
-                    preload_all_classes()
+                if yf29Active and is_valid(plane) and YF29Aim.inMissionWorld then
+                    YF29Aim.schedule_staggered_preload()
                     bind_su47_archetype(true)
-                    enable_yf29_weapon_profiles(true, true)
+                    enable_yf29_weapon_profiles(false, true)
                     hide_yf29_prelaunch_mounts(plane)
                     ensure_swp2_anim_loop()
                     swap_all_existing_yf29_missiles()
@@ -3321,20 +4046,25 @@ local function handle_player_plane(plane, allowLoad)
                         end)
                     end
                     log(string.format(
-                        "YF-29 Swarm Ready: PotentialTargets=%s MaxLoadedCount=%s StackMax=%s TargetType=%s SWP1_Tube20=%s",
+                        "YF-29 Swarm Ready: PotentialTargets=%s MaxLoadedCount=%s StackMax=%s TargetType=%s AOE=%s Terrain=%s SWP1_Tube20=%s",
                         tostring(safe_get(sp1Cdo, "PotentialTargets")),
                         tostring(safe_get(sp1Cdo, "MaxLoadedCount")),
                         tostring(safe_get(sp1Cdo, "MultipleLockOnMaxNum")),
                         tostring(safe_get(sp1Cdo, "LockOnTargetType")),
+                        tostring(safe_get(sp1Cdo, "AreaOfEffectDamage")),
+                        tostring(safe_get(sp1Cdo, "bShouldConformToTerrain")),
                         tostring(hasTube20)
                     ))
                 end
             end)
         end)
     else
-        -- Only restore vanilla CDOs when an actual non-YF29 player aircraft is active and no YF-29 exists
+        -- Only restore vanilla CDOs when an actual player-controlled non-YF29 aircraft is active and no YF-29 exists
+        -- (ignores allied/cutscene LivePlayerPlane actors like Mission014 F-4E / F/A-18C!)
         if yf29Active and planeId ~= nil and planeId ~= 0 and planeId ~= TARGET_PLANE_ID then
-            if find_live_yf29_plane() == nil then
+            local otherIsCtrl = false
+            pcall(function() otherIsCtrl = (plane:IsPlayerControlled() == true) end)
+            if otherIsCtrl and find_live_yf29_plane() == nil then
                 yf29Active = false
                 restore_vanilla_weapon_profiles()
             end
@@ -3347,6 +4077,7 @@ end
 --------------------------------------------------------------------------------
 
 NotifyOnNewObject("/Script/Live.LiveCampaignSaveGame", function(_)
+    YF29Aim.syncedSaveAddr = nil
     ExecuteWithDelay(150, function()
         ExecuteInGameThread(function()
             sync_all_saves(true)
@@ -3356,19 +4087,20 @@ end)
 
 NotifyOnNewObject("/Script/Live.LiveMenuBase", function(menuObj)
     local menuName = get_full_name(menuObj)
-    local isHangar = (menuName:find("Hangar", 1, true) ~= nil)
-    local isTopMenu = isHangar
-        or (menuName:find("MainMenu", 1, true) ~= nil)
-        or (menuName:find("Title", 1, true) ~= nil)
+    local isHangar = YF29Aim.is_hangar_or_menu_name(menuName)
     if isHangar then
         YF29Audio.inHangarMenu = true
     end
-    if not isTopMenu then
+    if not isHangar then
+        return
+    end
+    -- Skip scheduling any GameThread work when already synced and not in combat (eliminates Hangar/Wingman UI hitches!)
+    if (YF29Aim.syncedSaveAddr ~= nil) and (not yf29Active) then
         return
     end
     ExecuteInGameThread(function()
         sync_all_saves(false)
-        -- Never synchronously LoadAsset() combat blueprints/VFX/audio while browsing Hangar menus!
+        -- Never synchronously LoadAsset() combat blueprints/VFX/audio while browsing Hangar/Wingman menus!
         -- Only restore vanilla CDOs when returning to Hangar/MainMenu with no live YF-29 plane.
         if yf29Active then
             if find_live_yf29_plane() == nil then
@@ -3384,32 +4116,52 @@ NotifyOnNewObject("/Script/Live.LivePlayerWeaponActivator", function(act)
     if fname:find("PP0026_su47", 1, true) then
         local isInstance = (fname:find("Default__", 1, true) == nil)
         if not isInstance then
-            -- Always bind ONLY the 3 SPW classes (6AAM/EMLB/IEWS) on Default__ so mission BeginPlay NEVER starts with
-            -- vanilla SAAM/UGB/HPAA ("----- ---"), WITHOUT calling heavy preload_all_classes() (VFX/Audio/7 extra BPs)!
-            if not bind_weapon_activator(act, fname, false) then
-                ExecuteInGameThread(function()
-                    if is_valid(act) then
-                        bind_weapon_activator(act, fname, true)
-                    end
-                end)
-            end
+            -- NEVER write to a Default__ CDO synchronously inside NotifyOnNewObject (StaticConstructObject / AsyncLoadingThread),
+            -- and NEVER trigger blocking LoadAsset() while browsing Hangar / Wingman selection menus!
+            ExecuteInGameThread(function()
+                if not is_valid(act) then
+                    return
+                end
+                local cdoAddr = YF29Audio.get_safe_addr(act)
+                local now = os.clock()
+                if cdoAddr ~= 0 and cdoAddr == YF29Audio.lastBoundCdoAddr and (now - YF29Audio.lastBoundCdoClock) < 0.5 then
+                    return
+                end
+                -- Always bind ONLY the 3 lightweight SPW classes (6AAM/EMLB/IEWS) on Default__ CDO with allowLoad=true
+                -- so live mission instances inherit 6AAM/EMLB/IEWS BEFORE Activator::BeginPlay (never "----- ---"),
+                -- without ever triggering heavy VFX/Audio/Mesh preload in Hangar/Wingman menus!
+                if bind_weapon_activator(act, "Su-47 CDO Archetype", true) then
+                    YF29Audio.lastBoundCdoAddr = cdoAddr
+                    YF29Audio.lastBoundCdoClock = now
+                end
+            end)
             return
         end
+        if YF29Aim.is_hangar_or_menu_name(fname) then
+            -- Hangar / Wingman-standby showcase BP_PlayerPlane instance: NEVER block GameThread with LoadAsset or start combat loop!
+            ExecuteInGameThread(function()
+                if is_valid(act) then
+                    bind_weapon_activator(act, "Hangar YF-29 Activator", false)
+                end
+            end)
+            return
+        end
+        YF29Aim.inMissionWorld = true
         YF29Audio.inHangarMenu = false
         local wasActive = yf29Active
         yf29Active = true
         -- Inject 12-target / 12-slot CDO values synchronously before Activator::BeginPlay initializes EquippedWeapons
         enable_yf29_weapon_profiles(false, not wasActive)
-        -- Never call LoadAsset synchronously inside StaticConstructObject
-        if not bind_weapon_activator(act, fname, false) then
+        -- Never call LoadAsset synchronously inside StaticConstructObject; WeaponClass-only address-safe bind
+        if not bind_weapon_activator(act, "Live YF-29 Activator", false) then
             ExecuteInGameThread(function()
                 if is_valid(act) then
-                    bind_weapon_activator(act, fname, true)
+                    bind_weapon_activator(act, "Live YF-29 Activator", true)
                 end
                 bind_su47_archetype(true)
-                preload_all_classes()
+                YF29Aim.schedule_staggered_preload()
                 if yf29Active then
-                    enable_yf29_weapon_profiles(true, true)
+                    enable_yf29_weapon_profiles(false, true)
                 end
             end)
         end
@@ -3425,6 +4177,90 @@ NotifyOnNewObject("/Script/Live.LiveWeaponBase", function(weaponObj)
     patch_new_weapon_sync(weaponObj)
 end)
 
+-- Post-hook /Script/Live.LiveWeaponBase:OnInitialized (matches XiAdmm):
+-- AC8 Campaign DT_WeaponSettings overwrites shot damage, AntiShipDamageRate, AreaOfEffectDamage, ExplosionRadius,
+-- and EML raycast fields during OnInitialized (on BOTH new AND object-pooled launches!).
+-- Re-enforcing YF-29 profiles + Frame-0 EMLB FindLookAtRotation snap right here guarantees 100% persistence!
+function YF29Aim.register_on_initialized_hook()
+    if YF29Aim.onInitHookRegistered then
+        return
+    end
+    local ok, err = pcall(RegisterHook, "/Script/Live.LiveWeaponBase:OnInitialized", function() end, function(ctx)
+        if mapTransitionPaused or (not yf29Active) then
+            return
+        end
+        local okShot, shot = pcall(function() return ctx:get() end)
+        if (not okShot) or (not is_valid(shot)) then
+            return
+        end
+        local fname = get_full_name(shot)
+        if (not fname:find("BP_plwp_", 1, true)) or fname:find("Default__", 1, true) then
+            return
+        end
+        local wid = safe_get(shot, "WeaponID")
+        local isSixAam = (wid == WID_6AAM) or (fname:find("6aam", 1, true) ~= nil)
+        local isEmlb = (wid == WID_EMLB) or (fname:find("eml", 1, true) ~= nil) or (fname:find("EML", 1, true) ~= nil)
+        local isMsl = (wid == WID_MSL) or (fname:find("msl", 1, true) ~= nil)
+        local isGun = (wid == WID_MG) or (fname:find("gun", 1, true) ~= nil)
+
+        local spec = (isSixAam and YF29_WEAPON_PROFILES[WID_6AAM])
+            or (isEmlb and YF29_WEAPON_PROFILES[WID_EMLB])
+            or (isMsl and YF29_WEAPON_PROFILES[WID_MSL])
+            or (isGun and YF29_WEAPON_PROFILES[WID_MG])
+            or nil
+        if spec then
+            apply_props(shot, spec.props)
+        end
+
+        if isSixAam then
+            local now = os.clock()
+            if (now - lastSixAamSpawnClock) > 0.22 then
+                sixAamSalvoIndex = 0
+            end
+            lastSixAamSpawnClock = now
+            sixAamSalvoIndex = (sixAamSalvoIndex % 12) + 1
+            local waveStep = sixAamSalvoIndex - 1
+            safe_set(shot, "HomingDelayFromStart", 0.06 + (waveStep * 0.008))
+            safe_set(shot, "AccelerationDelayFromStart", 0.02 + (waveStep * 0.006))
+            if YF29Aim.onInitLogCount < 4 then
+                YF29Aim.onInitLogCount = YF29Aim.onInitLogCount + 1
+                log(string.format(
+                    "6AAM OnInitialized #%d enforced: dmg=%s aoe=%s blast=%s antiShip=%s rot=%s",
+                    YF29Aim.onInitLogCount,
+                    tostring(safe_get(shot, "damage")),
+                    tostring(safe_get(shot, "AreaOfEffectDamage")),
+                    tostring(safe_get(shot, "ExplosionRadius")),
+                    tostring(safe_get(shot, "AntiShipDamageRate")),
+                    tostring(safe_get(shot, "MaxRotationAngle"))
+                ))
+            end
+        elseif isEmlb then
+            YF29Audio.register_emlb_bullet(shot)
+            YF29Audio.clear_uobject_prop(shot, "RayCastRadiusMetersCurve")
+            YF29Audio.clear_uobject_prop(shot, "RayCastRadiusMPMetersCurve")
+            local plane = is_valid(cachedYf29Plane) and cachedYf29Plane or nil
+            if is_valid(plane) then
+                local swp2 = safe_get(plane, "SWP2")
+                emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
+                local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+                local wAddr = YF29Audio.get_safe_addr(shot)
+                if wAddr ~= 0 then
+                    YF29Audio.prevEmlbAddrs[wAddr] = true
+                end
+                YF29Aim.reaim_emlb_shot(shot, plane, swp2, barrel, "onInit")
+                YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
+            end
+        end
+    end)
+    if ok then
+        YF29Aim.onInitHookRegistered = true
+        log("Registered post-hook on /Script/Live.LiveWeaponBase:OnInitialized (6AAM Anti-Ship/Blast & EMLB Frame-0 Snap).")
+    else
+        log("WARN: Failed registering LiveWeaponBase:OnInitialized hook: " .. tostring(err))
+    end
+end
+YF29Aim.register_on_initialized_hook()
+
 -- Initial deferred sync once game instance & save data finish loading (binds only 3 SPWs on CDO, zero combat VFX/Audio preload)
 ExecuteWithDelay(2500, function()
     ExecuteInGameThread(function()
@@ -3439,4 +4275,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.14 (YF-29 Durandal: Lightweight 3-SPW Pre-Bind + Zero-Stutter Hangar + 100% Predictive Lead Missiles).")
+log("Loaded v3.21 (YF-29 Durandal: Restored Pre-Mission 3-SPW CDO Bind + 50m 6AAM Anti-Ship + Lowercase pitch Turret + Xi-Style EMLB Adapters).")

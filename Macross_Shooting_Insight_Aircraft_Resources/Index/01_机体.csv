@@ -1,0 +1,13 @@
+﻿机型,预制体分类,顶点数,三角面数,原始网格引用的不同关节数,GLB 骨架节点数（含父节点）,机型贴图文件,预载动作,名称含 _Trans_ 的动作,主要预制体,另一预制体
+Fz-109F,敌方,57798,59399,87,93,14,31,6,Assets/Data/Prefab/Enemy/04_7/Enemy0403.prefab,
+SV-51G,敌方王牌,73172,62873,156,157,16,20,6,Assets/Data/Prefab/Enemy/Ace/EnemyAce02.prefab,
+Sv-262Hs,敌方王牌,70186,55822,175,176,14,23,6,Assets/Data/Prefab/Enemy/Ace/EnemyAce06.prefab,
+VF-0A,玩家,68937,62778,139,140,13,36,9,Assets/Data/Prefab/Player/VF_0A.prefab,
+VF-17S,玩家,64749,57712,154,155,11,36,9,Assets/Data/Prefab/Player/VF_17S.prefab,
+VF-19Kai,玩家,51348,47264,152,153,15,23,6,Assets/Data/Prefab/Player/VF_19Kai.prefab,
+VF-25F,玩家,67080,53776,130,131,9,36,9,Assets/Data/Prefab/Player/VF_25F.prefab,
+VF-27G,敌方王牌,71885,60258,151,152,14,24,6,Assets/Data/Prefab/Enemy/Ace/EnemyAce05.prefab,
+VF-31F,玩家 / 王牌,86859,65953,164,165,12,25,6,Assets/Data/Prefab/Player/VF_31F.prefab,Assets/Data/Prefab/Enemy/Ace/EnemyAce07.prefab
+VF-31J,玩家,86429,63835,117,122,12,36,9,Assets/Data/Prefab/Player/VF_31J.prefab,
+YF-19,玩家,64769,59787,137,138,11,36,9,Assets/Data/Prefab/Player/YF_19.prefab,
+YF-21,敌方王牌,58964,58505,130,131,13,24,6,Assets/Data/Prefab/Enemy/Ace/EnemyAce03.prefab,

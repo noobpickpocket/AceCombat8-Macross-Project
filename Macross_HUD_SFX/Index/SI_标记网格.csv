@@ -1,0 +1,10 @@
+﻿网格名,对象编号,顶点,三角面,子网格,OBJ路径,预制体预载引用
+MDL_Ef_Ene_LockOn_Marker00,ID -9153051785997483919,4,2,1,Reference/SI/01_MDL_Ef_Ene_LockOn_Marker00.obj,Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_LockOn_Marker00.prefab
+MDL_Ef_Radar_A35,ID -8768360147156165386,492,332,2,Reference/SI/02_MDL_Ef_Radar_A35.obj,Assets/Data/Prefab/Player/VF_0A.prefab
+MDL_Ef_Radar_A25,ID -8295082241092638685,478,332,2,Reference/SI/03_MDL_Ef_Radar_A25.obj,Assets/Data/Prefab/Player/VF_17S.prefab
+MDL_Ef_Radar_A25,ID -6376379606480187299,478,332,2,Reference/SI/04_MDL_Ef_Radar_A25.obj,Assets/Data/Prefab/Player/YF_19.prefab
+MDL_Ef_Radar_Pl00,ID -5249321156843217526,266,332,2,Reference/SI/05_MDL_Ef_Radar_Pl00.obj,Assets/Data/Prefab/Player/VF_31J.prefab
+MDL_Ef_Plane_Att_Marker_Hrz00,ID -5090119571654190261,4,2,1,Reference/SI/06_MDL_Ef_Plane_Att_Marker_Hrz00.obj,Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_Att_Caution00_A.prefab | Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_Att_Target_A.prefab | Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_Mine00_Notice00.prefab | Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_X9_Att_notice00.prefab | Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_ndg_Att_Target_B.prefab | Assets/Data/Prefab/Player/VF_0A.prefab | Assets/Data/Prefab/Player/VF_17S.prefab | Assets/Data/Prefab/Player/VF_25F.prefab | Assets/Data/Prefab/Player/VF_31J.prefab | Assets/Data/Prefab/Player/YF_19.prefab
+MDL_Ef_Radar_Pl00,ID -1420731002508346353,266,332,2,Reference/SI/07_MDL_Ef_Radar_Pl00.obj,Assets/Data/Prefab/Player/VF_31F.prefab
+MDL_Ef_Radar_A15,ID 680363732753500262,464,332,2,Reference/SI/08_MDL_Ef_Radar_A15.obj,Assets/Data/Prefab/Player/VF_25F.prefab
+MDL_Ef_Plane_Att_Marker_Hrz01,ID 1651636635101626804,4,2,1,Reference/SI/09_MDL_Ef_Plane_Att_Marker_Hrz01.obj,Assets/Data/Design/Enemies/Effects/Prefabs/Prefab_Ef_Ene_LockOn_Target00.prefab | Assets/Data/Prefab/Player/VF_0A_ReplayGhost.prefab | Assets/Data/Prefab/Player/VF_17S_ReplayGhost.prefab | Assets/Data/Prefab/Player/VF_25F_ReplayGhost.prefab | Assets/Data/Prefab/Player/VF_31J_ReplayGhost.prefab | Assets/Data/Prefab/Player/YF_19_ReplayGhost.prefab

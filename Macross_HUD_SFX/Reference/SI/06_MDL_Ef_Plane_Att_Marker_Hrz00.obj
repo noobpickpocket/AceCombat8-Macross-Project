@@ -1,0 +1,13 @@
+# Mesh with original Unity UVs, mirrored X for OBJ
+o MDL_Ef_Plane_Att_Marker_Hrz00
+v -10 0 10
+v -10 0 -10
+v 10 0 10
+v 10 0 -10
+vt 0 0
+vt 0 1
+vt 1 0
+vt 1 1
+g part00
+f 3/3 2/2 1/1
+f 3/3 4/4 2/2

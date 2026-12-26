@@ -1,0 +1,250 @@
+﻿编号,来源,用途,名称,原名,宽,高,最大Alpha,图源,原坐标XYWH,原布局或对象ID,PNG文件,说明,SHA256
+M138,M30,瞄准,准星中心,reticle_center,7,7,255,hud_cockpit_01.dds,"408,94,7,7",hud.ark,PNG/M30/M138_reticle_center.png,由 hud.ark 原坐标拆出,7f9c5f55aa83c6b5fc576fb777852e658dabebb01d84f84b430050b9833d44f8
+M232,M30,锁定,三段式锁定框,lockon_marker_01,128,128,128,hud_marker_01.dds,"0,0,128,128",hud.ark,PNG/M30/M232_lockon_marker_01.png,由 hud.ark 原坐标拆出,fe15bc75820fa663c460369ff6bc5ca96a41a474ac971fa403498ed0112a7b2d
+M270,M30,来袭与防御,来袭导弹三角,missile_alert_tri,35,50,255,ope_antimissile.dds,"1,0,35,50",hud.ark,PNG/M30/M270_missile_alert_tri.png,由 hud.ark 原坐标拆出,cc7638bc05ed93a076ba81cd677ad90e2dc6b77257e704e7ed96ef7c2e4c49b3
+S01,SI,瞄准,玩家正面射击准星,T_Ef_Pl_FrontView_ShotMarker00,512,512,255,Texture2D,,3086147210400878075,PNG/SI/S01_T_Ef_Pl_FrontView_ShotMarker00.png,Unity 原图解码,e5cc729b80f0fb0c874a2e276b207ac61f9516361c3aa8114547d7aa413a60ca
+S02,SI,锁定,绿色锁定标记 A,T_Ef_Ene_LockOn_Marker00_A,256,256,255,Texture2D,,-1137771887698625357,PNG/SI/S02_T_Ef_Ene_LockOn_Marker00_A.png,颜色与图形来自原贴图。下方示范的状态顺序为搭配建议。,b1e0f965e9d97a55689a08dde691c7da931fe2d610445c33dd898a20b4381cee
+S03,SI,锁定,黄色锁定标记 B,T_Ef_Ene_LockOn_Marker00_B,256,256,255,Texture2D,,-9176014188081437900,PNG/SI/S03_T_Ef_Ene_LockOn_Marker00_B.png,颜色与图形来自原贴图。下方示范的状态顺序为搭配建议。,2f6b48e00b8747cc34ede74e8e44f31d1dadc5b0701ef31beb4002713137cb1d
+S04,SI,锁定,红色锁定标记 C,T_Ef_Ene_LockOn_Marker00_C,256,256,255,Texture2D,,-1927680429740416718,PNG/SI/S04_T_Ef_Ene_LockOn_Marker00_C.png,颜色与图形来自原贴图。下方示范的状态顺序为搭配建议。,ad691f7a6cf051a3253170c26d72e597550d41e6b9fabd9da17ecff2ca13487f
+S05,SI,锁定,锁定目标指示,T_Ef_Ene_LockOn_Target00,512,256,255,Texture2D,,-1182470445161595669,PNG/SI/S05_T_Ef_Ene_LockOn_Target00.png,Unity 原图解码,8e34ebc51fa5304b4fbdd2d5cf4a38d2eb76049ce9e4f4cc18cf4e9f884f247b
+D00,M30,瞄准,瞄准框边条,m30ag_target_sight,32,64,153,m30ag_target_sight.dds,,data/cockpit/hud,PNG/M30/D00_m30ag_target_sight.png,完整 DDS 解码，未缩放,963f5cba9999f8319039308600a4b88147775f8bb193d9bb1e97eed3ca4555a8
+D02,M30,来袭与防御,前方注意,front_attention,288,112,255,front_attention.dds,,data/cockpit/hud,PNG/M30/D02_front_attention.png,完整 DDS 解码，未缩放,53e1551e229629cb85be089b8259365b1b97d03bacfb6522902536b7b78eea6b
+D05,M30,武器与弹量,导弹图标,icon_250_msl,128,64,255,icon_250_msl.dds,,data/cockpit/hud,PNG/M30/D05_icon_250_msl.png,完整 DDS 解码，未缩放,2ca45fe82016afd0d20b1cfce1a4116dedbdd81bb259472dad8aaa94cc6b93ba
+D06,M30,武器与弹量,机炮图标,icon_250_gpd,128,64,255,icon_250_gpd.dds,,data/cockpit/hud,PNG/M30/D06_icon_250_gpd.png,完整 DDS 解码，未缩放,a4fa6b4995ba53cd68631777727bb6ef3457744b6868dc4ac9d825d995c53569
+D07,M30,武器与弹量,步枪图标,icon_250_rfl,128,64,255,icon_250_rfl.dds,,data/cockpit/hud,PNG/M30/D07_icon_250_rfl.png,完整 DDS 解码，未缩放,bba5d298a3de358adf100b3d7a819ad58fdf3693282ca36c067e2c22b0e21533
+D13,M30,原始图集,锁定标记五连图,hud_marker_01,640,128,128,hud_marker_01.dds,,data/cockpit/hud,PNG/M30/D13_hud_marker_01.png,完整 DDS 解码，未缩放,30e46bd35975b9ce38c55f1dc8e7004b76c90ff7a67a5073b5e072a8beef7085
+M045,M30,锁定,多目标倒三角,lockon_multi,129,129,128,hud_cockpit_01.dds,"707,301,129,129",hud.ark,PNG/M30/M045_lockon_multi.png,由 hud.ark 原坐标拆出,e48adf20c13f2e9cec492c0cb49504ce6ac04f5d41e531919cfa6a6ce9a86f98
+M050,M30,命中与敌情,命中提示 HIT,lockon_hit,36,18,128,hud_cockpit_01.dds,"444,368,36,18",hud.ark,PNG/M30/M050_lockon_hit.png,由 hud.ark 原坐标拆出,c62c75605f8e8564c409c07273f3123439121f1a2a07a5f4a920973a54e68301
+M065,M30,雷达,雷达表盘,rader_window,289,271,190,hud_cockpit_01.dds,"991,1,289,271",hud.ark,PNG/M30/M065_rader_window.png,由 hud.ark 原坐标拆出,9000de7ac108154870f0c5d64ab7185a3ff4727fb78c72f094a623ee6cea02af
+M066,M30,雷达,雷达扇区遮罩,rader_circle,194,194,64,hud_cockpit_01.dds,"1081,274,194,194",hud.ark,PNG/M30/M066_rader_circle.png,由 hud.ark 原坐标拆出,5e05140f4ce8c4622eaa24ca510da06320099c2e6c4af6044ddd5ac5ea6e1a7a
+M090,M30,锁定,锁定框上段,lockon_waku00,12,16,153,hud_cockpit_01.dds,"0,192,12,16",hud.ark,PNG/M30/M090_lockon_waku00.png,由 hud.ark 原坐标拆出,5d09eadb649954d1868b27ac6da30b8c239183c2ed51a4319a7a5f65707c0328
+M091,M30,锁定,锁定框中段,lockon_waku01,12,16,153,hud_cockpit_01.dds,"0,208,12,16",hud.ark,PNG/M30/M091_lockon_waku01.png,由 hud.ark 原坐标拆出,07705188d2c29b0c3ad74f747c34e717bb2eed31698ef147c585996443e57148
+M092,M30,锁定,锁定框下段,lockon_waku02,12,32,153,hud_cockpit_01.dds,"0,224,12,32",hud.ark,PNG/M30/M092_lockon_waku02.png,由 hud.ark 原坐标拆出,763a80fec58269c1adfe77768a73ff965858f8717a00323673183b9b281e63d4
+M124,M30,武器与弹量,导弹框0,msl_frame_00,68,68,255,hud_cockpit_01.dds,"341,1,68,68",hud.ark,PNG/M30/M124_msl_frame_00.png,由 hud.ark 原坐标拆出,e04dec6475f79b541b6ac856d6c7b54f1ee2c1c628495ee434559e53c06fc6fa
+M125,M30,武器与弹量,导弹框1,msl_frame_01,115,18,255,hud_cockpit_01.dds,"214,5,115,18",hud.ark,PNG/M30/M125_msl_frame_01.png,由 hud.ark 原坐标拆出,ad9d0a19824ebc22f48d37a03d581126a1cd711a9ccfa5624965aa25deb96a75
+M133,M30,锁定,锁定引线 LOCK,lock,73,28,255,hud_cockpit_01.dds,"337,405,73,28",hud.ark,PNG/M30/M133_lock.png,由 hud.ark 原坐标拆出,bfd08d7de4120ec1957ee2718a210301af15c26f7bbd42491ed09dbc6d2c5365
+M134,M30,命中与敌情,命中引线 HIT,hit,58,26,255,hud_cockpit_01.dds,"418,405,58,26",hud.ark,PNG/M30/M134_hit.png,由 hud.ark 原坐标拆出,3cd18bfa273066209843164ac9897eb4370056a6fa10b7e31d49fac0de3cedd6
+M139,M30,瞄准,准星上沿,reticle_top,17,9,255,hud_cockpit_01.dds,"403,79,17,9",hud.ark,PNG/M30/M139_reticle_top.png,由 hud.ark 原坐标拆出,6c31b21396da0aea2a3632697eee526fdb53df983c68f550de3218b2c5ea2767
+M140,M30,瞄准,准星下沿,reticle_bottom,17,9,255,hud_cockpit_01.dds,"403,107,17,9",hud.ark,PNG/M30/M140_reticle_bottom.png,由 hud.ark 原坐标拆出,4c57a81232b1064ca39c62f0cae51db7d255daea27e889cd84f0692f34bac088
+M141,M30,瞄准,准星左沿,reticle_left,9,17,250,hud_cockpit_01.dds,"393,89,9,17",hud.ark,PNG/M30/M141_reticle_left.png,由 hud.ark 原坐标拆出,59866d59e4ba5902c4a154f8cad86fef485b1dded6dc7ccff5d829a1d5756e28
+M142,M30,瞄准,准星右沿,reticle_right,9,17,250,hud_cockpit_01.dds,"421,89,9,17",hud.ark,PNG/M30/M142_reticle_right.png,由 hud.ark 原坐标拆出,e3992182aede8709f070ced4ba805aa7cdce88256e23ebee3351e7f1057a1942
+M143,M30,锁定,机炮锁定外沿,gunpod_rock_00,12,66,255,hud_cockpit_01.dds,"339,77,12,66",hud.ark,PNG/M30/M143_gunpod_rock_00.png,由 hud.ark 原坐标拆出,34a10374c04ec0d3f8ce8a687f2966a49bf0e9553081a47ee21b8f3e30714bca
+M144,M30,锁定,机炮锁定内沿,gunpod_rock_01,16,66,255,hud_cockpit_01.dds,"351,77,16,66",hud.ark,PNG/M30/M144_gunpod_rock_01.png,由 hud.ark 原坐标拆出,da4a9a045be2cecaa67101f79c14147bcd3dbc62089c74e8e4146b5983282bbc
+M145,M30,锁定,机炮锁定上角,gunpod_rock_02,16,25,255,hud_cockpit_01.dds,"367,77,16,25",hud.ark,PNG/M30/M145_gunpod_rock_02.png,由 hud.ark 原坐标拆出,92a72d6dc1358abeeabd9ddb67856bd6c9fc687ba179977bbd23ab1b57b49dd7
+M146,M30,锁定,机炮锁定下角,gunpod_rock_03,16,25,255,hud_cockpit_01.dds,"367,118,16,25",hud.ark,PNG/M30/M146_gunpod_rock_03.png,由 hud.ark 原坐标拆出,c90bc89b3de0b4afb5d19d587addd855ecf47042916ae6455145129c8dd5fd47
+M148,M30,锁定,机炮锁定提示,gpd_lock,37,13,255,hud_cockpit_01.dds,"697,221,37,13",hud.ark,PNG/M30/M148_gpd_lock.png,由 hud.ark 原坐标拆出,053e29b79e81d31913dfa4dc0a4e91bcb008c175376a824a2e75b466e51802fd
+M157,M30,雷达,已锁定目标,radar_target_lock,28,28,255,hud_cockpit_01.dds,"1038,358,28,28",hud.ark,PNG/M30/M157_radar_target_lock.png,由 hud.ark 原坐标拆出,5720639eb47b8ad2bc5f0122d922d7ef326144e58ea171d6bb1d01504dc0717e
+M233,M30,锁定,三段锁定 · 上,lockon_marker_02_up,128,128,128,hud_marker_01.dds,"128,0,128,128",hud.ark,PNG/M30/M233_lockon_marker_02_up.png,由 hud.ark 原坐标拆出,fee190844c1b7996a0f07a5a48d93e6d7f3abc6bd95696bc9647373a85593285
+M234,M30,锁定,三段锁定 · 左,lockon_marker_02_l,128,128,128,hud_marker_01.dds,"256,0,128,128",hud.ark,PNG/M30/M234_lockon_marker_02_l.png,由 hud.ark 原坐标拆出,4c8bb62889c39b9f3d5fba653c051132d5609bfa06aa467376d011f6d0714ed1
+M235,M30,锁定,三段锁定 · 右,lockon_marker_02_r,128,128,128,hud_marker_01.dds,"384,0,128,128",hud.ark,PNG/M30/M235_lockon_marker_02_r.png,由 hud.ark 原坐标拆出,a6d805ecc57dfac9b9063baba6e80a6cea6f0e7fb31b9f578f2046ebd02b2333
+M271,M30,来袭与防御,跟踪三角,tracking_tri,35,50,255,ope_antimissile.dds,"1,57,35,50",hud.ark,PNG/M30/M271_tracking_tri.png,由 hud.ark 原坐标拆出,fc78a4a2905fc7ef238b9247fe91c6126e5a5d67ce5cbb928999b00419ca20ee
+P34,SI,瞄准,红色目标指示,hud_order_target00_00,302,117,255,Sprite,,-2215846556949763233,PNG/SI/P34_hud_order_target00_00.png,InGame2DAtlas 精灵,f4c4e4b6e7b181e98f03f91c797908eac453316dc1733dcf29cc30a9fbe4bd35
+P61,SI,武器与弹量,导弹余量 · 可用,hud_playerinfo_missile_bullet00_00,24,24,255,Sprite,,-6637670860891670468,PNG/SI/P61_hud_playerinfo_missile_bullet00_00.png,用途依据图像和原名判断，可搭配 P63 储量框。,011412f5656b80ab96ca05d0b483cc8d32386bc3be4495bedd54663f2b4c3eb9
+P62,SI,武器与弹量,导弹余量 · 空槽,hud_playerinfo_missile_bullet00_01,16,16,152,Sprite,,-3108780928418475772,PNG/SI/P62_hud_playerinfo_missile_bullet00_01.png,用途依据图像和原名判断，可搭配 P63 储量框。,a822f7637a1af697116adc283905c36578ee91560ada0e37356e01b2ee8a167f
+P63,SI,武器与弹量,导弹储量框,hud_playerinfo_missile_frame00_00_0,86,43,255,Sprite,,7841626677637850981,PNG/SI/P63_hud_playerinfo_missile_frame00_00_0.png,InGame2DAtlas 精灵,ffc6fdbf2035cbd9ab5adbc6566ebee31f6673505b937a8f6582bcf453f40290
+P64,SI,雷达,雷达底盘,hud_radar_frame00_00,220,220,255,Sprite,,9191114563293718946,PNG/SI/P64_hud_radar_frame00_00.png,InGame2DAtlas 精灵,3beb0233bd8ea874e73f738e35563110417226c60278fc357205857c85dcffcb
+P65,SI,雷达,雷达外圈,hud_radar_frame00_01,226,226,255,Sprite,,1768604864728295789,PNG/SI/P65_hud_radar_frame00_01.png,InGame2DAtlas 精灵,f33ec29b975af6a2143972c1d035ccc16467441bb93baa59e9b0b280ad4b4464
+P66,SI,雷达,红色雷达点,hud_radar_icon00_00,24,24,255,Sprite,,1687070771333918169,PNG/SI/P66_hud_radar_icon00_00.png,InGame2DAtlas 精灵,d895501dfeb609ee8027b02f96e6fecf7990745ab5374ae2ae4478fb657d0e09
+P67,SI,雷达,红色雷达菱形,hud_radar_icon00_01,35,36,255,Sprite,,-591779699520453471,PNG/SI/P67_hud_radar_icon00_01.png,InGame2DAtlas 精灵,8022d39d14f48db662146fb33350715474e44b89364b70ff377d247dbbe6975d
+P68,SI,雷达,绿色雷达点,hud_radar_icon00_02,22,22,255,Sprite,,-1109359518905569946,PNG/SI/P68_hud_radar_icon00_02.png,InGame2DAtlas 精灵,a790820879f986142150d52a3db87285f18effef4d6d969159268644ae422c1c
+P69,SI,雷达,黄色方向标记,hud_radar_icon00_03,32,40,255,Sprite,,6168103217811312175,PNG/SI/P69_hud_radar_icon00_03.png,InGame2DAtlas 精灵,e17b0dc472a8aa1645555d120b7ef8903f9f6f2279460a9908f1f43b3b3b4208
+P70,SI,雷达,雷达遮罩,hud_radar_mask00_00,201,201,255,Sprite,,-2332287733081410448,PNG/SI/P70_hud_radar_mask00_00.png,InGame2DAtlas 精灵,0bc363159ca7152e0944bb04ad46935c1be32201edb980481f7a812dcf35d296
+P71,SI,雷达,本机方位,hud_radar_playericon00_00,29,30,255,Sprite,,6959867570802215761,PNG/SI/P71_hud_radar_playericon00_00.png,InGame2DAtlas 精灵,09bb3dcf1b7464ac84bd972c5e69c9107659453a9ac97d836a690cc1a6ed3691
+P72,SI,雷达,探测扇区,hud_radar_playericon01_00,111,82,255,Sprite,,3125716108631283463,PNG/SI/P72_hud_radar_playericon01_00.png,InGame2DAtlas 精灵,d44502c8c30ad40544818b80c8188128a7974b51ed81400d3d5f1bce3f2c2ae9
+S07,SI,锁定,标记引线 00,T_Ef_Ene_Line_Marker00_BC,256,256,255,Texture2D,,-3748329532139588499,PNG/SI/S07_T_Ef_Ene_Line_Marker00_BC.png,Unity 原图解码,060971c94f9eaf2f8b8c1bc4df326703131cd2963f80405dbc6b9ff6d60cf211
+S08,SI,锁定,标记引线 01,T_Ef_Ene_Line_Marker01_BC,256,256,255,Texture2D,,-7291324057415253861,PNG/SI/S08_T_Ef_Ene_Line_Marker01_BC.png,Unity 原图解码,c209438e05ef1e170b2c461e18e5e5daf27af2708ad59c8c0d6c42d78d525b09
+S09,SI,瞄准,回放标记,T_Ef_Pl_Ghost_Marker00,512,256,255,Texture2D,,-7855153516461259273,PNG/SI/S09_T_Ef_Pl_Ghost_Marker00.png,Unity 原图解码,dd9e83b31d7c109ca129fd5b720f2bb2fe92926c9c471e28ff0279ba2690ea2e
+S10,SI,来袭与防御,敌方攻击落点 A,T_Ef_Ene_Att_Target_A_BC,512,512,255,Texture2D,,-1944060388593193505,PNG/SI/S10_T_Ef_Ene_Att_Target_A_BC.png,Unity 原图解码,3e2e41656d5d7940ffa2802e766e33a4bd7937109b6df0fae198e6d355c72fcf
+S11,SI,来袭与防御,攻击落点波纹 A,T_Ef_Ene_Att_Target_Wave_A_BC,512,512,215,Texture2D,,-297444331262166550,PNG/SI/S11_T_Ef_Ene_Att_Target_Wave_A_BC.png,Unity 原图解码,5bf91a00d0418936f50fe9fa171b42fc85947fdd9c6030635274043a9211ee9e
+S12,SI,来袭与防御,敌方攻击落点 B,T_Ef_Ene_Nou_Att_Target_B_BC,512,512,255,Texture2D,,-6390600293892510521,PNG/SI/S12_T_Ef_Ene_Nou_Att_Target_B_BC.png,Unity 原图解码,e766a86bef100966e0b2a0798b0f9ce3c2dd724560cae3e2e80b7b3a78d6afb7
+S13,SI,来袭与防御,攻击落点波纹 B,T_Ef_Ene_Nou_Att_Target_Wave_B_BC,512,512,215,Texture2D,,784117113741611729,PNG/SI/S13_T_Ef_Ene_Nou_Att_Target_Wave_B_BC.png,Unity 原图解码,0f02cfb5eb9effef65564c911863d666249f1161e058480d67addd075921c0bd
+S14,SI,来袭与防御,攻击警示 A,T_Ef_Ene_Att_Caution00_A_BC,512,512,255,Texture2D,,-1674120980677424769,PNG/SI/S14_T_Ef_Ene_Att_Caution00_A_BC.png,Unity 原图解码,b8dcee05f97dc4caa3ceb7f0e53d05e3add91cb1e0d30718dab2f7bfb8fd1833
+S15,SI,来袭与防御,攻击警示透明层,T_Ef_Ene_Att_Caution00_A_Tr_BC,512,512,255,Texture2D,,-8527118855498497300,PNG/SI/S15_T_Ef_Ene_Att_Caution00_A_Tr_BC.png,Unity 原图解码,eb2c5b6892ad5ea9a4a9bc0d1a595c1075d3aa9b6b7145d151e821e72b4b62b0
+S16,SI,来袭与防御,X9 攻击预告,T_Ef_Ene_X9_Att_notice00_A_BC,512,512,255,Texture2D,,5251404261791886275,PNG/SI/S16_T_Ef_Ene_X9_Att_notice00_A_BC.png,Unity 原图解码,b07fae0ae1431f3eaf6e4913a8dee55d156355ecb0631111491f8550a76473d6
+S17,SI,来袭与防御,X9 攻击预告符号,T_Ef_Ene_X9_Att_notice00_Mark_A_BC,512,512,153,Texture2D,,6765361456632592814,PNG/SI/S17_T_Ef_Ene_X9_Att_notice00_Mark_A_BC.png,Unity 原图解码,b78716fd2b07570b021a349d0eeea3caeabb4016a5deb487156504390bebb6f2
+S18,SI,效果辅助,环形采样条纹,T_Ef_Ene_360_ring00,64,64,255,Texture2D,,4284000947622416900,PNG/SI/S18_T_Ef_Ene_360_ring00.png,Unity 原图解码,de039148010353d141d32d4a29a6f7551426791cc876f2d02be0c96c4a83c1c1
+S19,SI,来袭与防御,干扰效果 A,T_Ef_Ene_360_Jam00_A,256,256,250,Texture2D,,637387948589540298,PNG/SI/S19_T_Ef_Ene_360_Jam00_A.png,Unity 原图解码,17e39af3f3c2c63da82a80252e0f80a7d98bde2ff7709c4c1cea6c57a78bb861
+S20,SI,来袭与防御,干扰效果 B,T_Ef_Ene_360_Jam00_B,256,256,239,Texture2D,,7326397399469550088,PNG/SI/S20_T_Ef_Ene_360_Jam00_B.png,Unity 原图解码,bf922df159d679953dcd225d35ab5972092e80b55702f9fb7018233fdf40f7c0
+S21,SI,来袭与防御,水雷警示,T_Ef_Ene_Mine00_Notice00_A_BC,256,256,187,Texture2D,,7526192637335182960,PNG/SI/S21_T_Ef_Ene_Mine00_Notice00_A_BC.png,Unity 原图解码,4ab4d302ecdcf8cd2af7efde064747812a1864dd2a96df204647fe942155af32
+M001,M30,瞄准,中心外环A,center_02,218,218,255,hud_cockpit_01.dds,"436,0,218,218",hud.ark,PNG/M30/M001_center_02.png,由 hud.ark 原坐标拆出,4410b5731db98cd244faa8e4734bce4a616b2f88e3dae96e0b974a172fe83059
+M002,M30,瞄准,中心外环B,center_03,218,218,255,hud_cockpit_01.dds,"655,0,218,218",hud.ark,PNG/M30/M002_center_03.png,由 hud.ark 原坐标拆出,bf179983156d0ca307d16cbb4007da27603787edfcc3dcb210df3a37a8caa0b6
+M003,M30,瞄准,飞行姿态标,wisky,139,59,255,hud_cockpit_01.dds,"436,222,139,59",hud.ark,PNG/M30/M003_wisky.png,由 hud.ark 原坐标拆出,b61a38bb499121148843fab8874e627c1ddfa5b0b9bd62725dd938c9a95c915a
+M004,M30,飞行仪表,速度尺1,speedgauge_01,68,151,128,hud_cockpit_01.dds,"584,220,68,151",hud.ark,PNG/M30/M004_speedgauge_01.png,由 hud.ark 原坐标拆出,4ae2c402adf6e67b62965365b4ceefcc0d00a9295c3ea194f7c810ece9982ec8
+M005,M30,锁定,三向瞄准刻线,lockon_01,51,51,153,hud_cockpit_01.dds,"437,283,51,51",hud.ark,PNG/M30/M005_lockon_01.png,由 hud.ark 原坐标拆出,0ac1a453c86ee95eca46cce2523663b04982271e84623f5c422e7a82d9d54927
+M006,M30,锁定,单圈标记,lockon_02,51,51,153,hud_cockpit_01.dds,"487,283,51,51",hud.ark,PNG/M30/M006_lockon_02.png,由 hud.ark 原坐标拆出,7ab9375d7d6fe8f6308274f0bcde4f7f07dc8412ad0067c4c457ee8e72770988
+M007,M30,锁定,倒三角标记,lockon_03,51,51,153,hud_cockpit_01.dds,"537,283,51,51",hud.ark,PNG/M30/M007_lockon_03.png,由 hud.ark 原坐标拆出,1bbec25a7b2d8f67573b16d31091283641054ffe346298f5107a569daec18141
+M008,M30,雷达,雷达区域,lader_area,98,99,255,hud_cockpit_01.dds,"443,431,98,99",hud.ark,PNG/M30/M008_lader_area.png,由 hud.ark 原坐标拆出,613d8d279306da0f567443d8b9ff0f95322358d85ce02ad775846041b8606f5e
+M009,M30,锁定,粗锁定环,lockon_04,67,67,153,hud_cockpit_01.dds,"585,371,67,67",hud.ark,PNG/M30/M009_lockon_04.png,由 hud.ark 原坐标拆出,34a6f7e51182d002ff2aa68f91b5d4ec285ef4fa56e0d19a8cab729d361eac8b
+M010,M30,飞行仪表,速度尺2,speedgauge_02,32,160,128,hud_cockpit_01.dds,"877,1,32,160",hud.ark,PNG/M30/M010_speedgauge_02.png,由 hud.ark 原坐标拆出,e835b25f6362f688b277fccf099e355a910a333e48b93f344f73230e79ddabe9
+M011,M30,飞行仪表,速度尺3,speedgauge_03,32,160,128,hud_cockpit_01.dds,"917,1,32,160",hud.ark,PNG/M30/M011_speedgauge_03.png,由 hud.ark 原坐标拆出,40c385914d1c0f215b2d16a73ee13339450f630f499b27ce41dc43efa40be906
+M020,M30,飞行仪表,推力槽,boost_gragh,96,96,255,hud_cockpit_01.dds,"340,435,96,96",hud.ark,PNG/M30/M020_boost_gragh.png,由 hud.ark 原坐标拆出,e688f70ddbbfe3ce005141f0cfa7f460e6ec9085efbc4050d4ad7e0a9e6bd5bf
+M023,M30,雷达,北向标记,lader_north,16,107,255,hud_cockpit_01.dds,"362,166,16,107",hud.ark,PNG/M30/M023_lader_north.png,由 hud.ark 原坐标拆出,de417f90e23f988fcc7079a6a897efd68a486278c4c6e0041124769bb48ea398
+M024,M30,雷达,高度箭头,map_hi_arrow,16,14,255,hud_cockpit_01.dds,"327,389,16,14",hud.ark,PNG/M30/M024_map_hi_arrow.png,由 hud.ark 原坐标拆出,beb44e3a2dfb9862b3d6bc07a2e1aa018fc50fe49493ca44790998f7a38672bc
+M039,M30,锁定,分段锁定框,lockon_marker1,49,38,253,hud_cockpit_01.dds,"346,367,49,38",hud.ark,PNG/M30/M039_lockon_marker1.png,由 hud.ark 原坐标拆出,c170f37d8fe53986fb0c480b5a9d34befb8e0284f9c05320b6920494a9f79fda
+M040,M30,锁定,锁定框辉光,lockon_marker,49,38,127,hud_cockpit_01.dds,"395,367,49,38",hud.ark,PNG/M30/M040_lockon_marker.png,由 hud.ark 原坐标拆出,3b74872bc8f8ce8d2f298179120157b744c4d1c2ea776de5d522cb2d2caab15f
+M051,M30,锁定,手柄提示 R1 LOCK,r1_lock,70,18,128,hud_cockpit_01.dds,"444,385,70,18",hud.ark,PNG/M30/M051_r1_lock.png,由 hud.ark 原坐标拆出,1d4d42942b3dbdac45f498fe188a5ad22cdfe6839594d9e8f9fb54d3c423d1b8
+M052,M30,命中与敌情,敌机血条上框,enemy_hp_flame_up,97,8,51,hud_cockpit_01.dds,"877,206,97,8",hud.ark,PNG/M30/M052_enemy_hp_flame_up.png,由 hud.ark 原坐标拆出,c209c185b613c0189ef7b5a4a9d93e50830d6a6eb4110819fc5e54d1d595a5cb
+M053,M30,命中与敌情,敌机血量上条,enemy_hp_bar_up,93,4,64,hud_cockpit_01.dds,"879,221,93,4",hud.ark,PNG/M30/M053_enemy_hp_bar_up.png,由 hud.ark 原坐标拆出,208174f5502fe8d0ddae86b50fb242397cb81dfdd4d4c36b0e5eef0b30cf6941
+M054,M30,命中与敌情,敌机血条长框,enemy_hp_flame_long,49,3,51,hud_cockpit_01.dds,"877,233,49,3",hud.ark,PNG/M30/M054_enemy_hp_flame_long.png,由 hud.ark 原坐标拆出,4bcbd7ecc7ecae8660cd767765f2c1f07a945df7f65d9ba67e7b6a1aa4584d53
+M055,M30,命中与敌情,敌机血量长条,enemy_hp_bar_long,47,1,64,hud_cockpit_01.dds,"878,240,47,1",hud.ark,PNG/M30/M055_enemy_hp_bar_long.png,由 hud.ark 原坐标拆出,6b62d5cd29dc1c2977437c5c9302164c41a83a936ab432ebcd64bf110cb2e2a2
+M056,M30,雷达,锁定雷达标,lader_lockmarker,9,7,255,hud_cockpit_01.dds,"296,374,9,7",hud.ark,PNG/M30/M056_lader_lockmarker.png,由 hud.ark 原坐标拆出,b3c2cf06554a3df256e51c0397d28aebcf4ace57f25b42d052cbf67324a7f4cb
+M057,M30,瞄准,中心三角,center_tri,37,35,211,hud_cockpit_01.dds,"877,167,37,35",hud.ark,PNG/M30/M057_center_tri.png,由 hud.ark 原坐标拆出,19f3bc1d76122ac9e955a620309d4ab6ee2125c9426488a2a360d602ce130c4f
+M058,M30,雷达,目标点,lader_target_dot,5,5,255,hud_cockpit_01.dds,"298,393,5,5",hud.ark,PNG/M30/M058_lader_target_dot.png,由 hud.ark 原坐标拆出,f11527d8724674193fce74430be6cba03c85b29fbd3ce438a3295b0882029167
+M059,M30,雷达,敌方高度,enemy_high,16,14,255,hud_cockpit_01.dds,"310,388,16,14",hud.ark,PNG/M30/M059_enemy_high.png,由 hud.ark 原坐标拆出,8c875cb32cf30f574b91d519c884bfee57d4cd7a3b33e80bd86a9a434ae5cadc
+M063,M30,锁定,大型目标,big_target,13,13,255,hud_cockpit_01.dds,"310,370,13,13",hud.ark,PNG/M30/M063_big_target.png,由 hud.ark 原坐标拆出,5e5a07a66ac41be56a930360cbb42c4f542de8970a53ed2182b23b9154b3ea4f
+M067,M30,瞄准,目标框边,target_waku,12,64,153,hud_cockpit_01.dds,"0,192,12,64",hud.ark,PNG/M30/M067_target_waku.png,由 hud.ark 原坐标拆出,30b0ec88bd438207d0f75eb2c6ccb23e357d9951451ba25379503ae2342deb5f
+M068,M30,瞄准,目标瞄点,target_sight,5,11,153,hud_cockpit_01.dds,"12,192,5,11",hud.ark,PNG/M30/M068_target_sight.png,由 hud.ark 原坐标拆出,62ba1abadcd6aa31f965ebb8ee577f6782a41c98b1b54f7510a414df20595f80
+M069,M30,武器与弹量,武器选择0,weapon_select_00,168,50,164,hud_cockpit_01.dds,"22,218,168,50",hud.ark,PNG/M30/M069_weapon_select_00.png,由 hud.ark 原坐标拆出,0af9df9bcaf2cd581ef71d02dce6bf19d6bc492de68c7e822e736b1bbcdce3de
+M070,M30,武器与弹量,武器选择1,weapon_select_01,168,50,164,hud_cockpit_01.dds,"194,218,168,50",hud.ark,PNG/M30/M070_weapon_select_01.png,由 hud.ark 原坐标拆出,6d5c3b4915162ddaaa9447ff080dbe68ea1ca9607190c394fdddacf1b112da2f
+M076,M30,武器与弹量,武器窗口,weapon_window,210,89,236,hud_cockpit_01.dds,"0,283,210,89",hud.ark,PNG/M30/M076_weapon_window.png,由 hud.ark 原坐标拆出,8886d86cd56fcb8385cb94c36803efa2ed40e09e254d185d6aac4844bd7df807
+M077,M30,武器与弹量,主武器文字,text_main,35,13,255,hud_cockpit_01.dds,"0,268,35,13",hud.ark,PNG/M30/M077_text_main.png,由 hud.ark 原坐标拆出,7ec137d0aee95eb1c5dff1da06d7e87083eef0d5be27c243f4d22b3f95cda59c
+M078,M30,武器与弹量,副武器文字,text_spl,31,13,255,hud_cockpit_01.dds,"36,268,31,13",hud.ark,PNG/M30/M078_text_spl.png,由 hud.ark 原坐标拆出,713b574b6c6060eb8c0a48921c6d63cf247e42bfa3364c4fb440611f661cf4fb
+M079,M30,武器与弹量,弹药量表,ammo_gauge,73,73,255,hud_cockpit_01.dds,"214,291,73,73",hud.ark,PNG/M30/M079_ammo_gauge.png,由 hud.ark 原坐标拆出,e93d02d27515124e6c48469181c3deebd41cb578dd837f2dba0226c11810c288
+M083,M30,飞行仪表,本机窗口,own_window,202,232,255,hud_cockpit_01.dds,"0,444,202,232",hud.ark,PNG/M30/M083_own_window.png,由 hud.ark 原坐标拆出,0d39833fc658105d6ff0c7112f5f6a602ac9e979292ff000205b151e9d0face2
+M084,M30,飞行仪表,副血条,own_option_hp,141,141,255,hud_cockpit_01.dds,"217,567,141,141",hud.ark,PNG/M30/M084_own_option_hp.png,由 hud.ark 原坐标拆出,37af3a0f351d2ad46e3fbef462bad79fdd1592ccc3b4edd8c1a2eff6eb738774
+M085,M30,飞行仪表,本机血量,own_hp,123,123,255,hud_cockpit_01.dds,"217,444,123,123",hud.ark,PNG/M30/M085_own_hp.png,由 hud.ark 原坐标拆出,6c6ebc9a57fa22a15728328b3ed495c8d02072258dd304647799cdb0b0dbdfca
+M086,M30,飞行仪表,SP槽0,sp_gauge00,74,74,255,hud_cockpit_01.dds,"358,530,74,74",hud.ark,PNG/M30/M086_sp_gauge00.png,由 hud.ark 原坐标拆出,cddb0d914c8dd38fb770d2ce585a9e631fc332b6a427abe62357b3caf71649c5
+M087,M30,飞行仪表,SP槽1,sp_gauge01,64,64,255,hud_cockpit_01.dds,"358,604,64,64",hud.ark,PNG/M30/M087_sp_gauge01.png,由 hud.ark 原坐标拆出,891385795312ed5483869a0718e6c7e91cf0c641424d8c076f9e8b267da8386f
+M088,M30,飞行仪表,SP槽2,sp_gauge02,52,52,255,hud_cockpit_01.dds,"358,668,52,52",hud.ark,PNG/M30/M088_sp_gauge02.png,由 hud.ark 原坐标拆出,a488f5c9e7f40dc892b443d60df179d4599ace6b13499e8b7b7fbbbea4109c86
+M089,M30,飞行仪表,SP满值,sp_max,64,64,255,hud_cockpit_01.dds,"358,604,64,64",hud.ark,PNG/M30/M089_sp_max.png,由 hud.ark 原坐标拆出,891385795312ed5483869a0718e6c7e91cf0c641424d8c076f9e8b267da8386f
+M117,M30,飞行仪表,战机模式 F,f_mode,30,30,255,hud_cockpit_01.dds,"0,676,30,30",hud.ark,PNG/M30/M117_f_mode.png,由 hud.ark 原坐标拆出,cb2ba031be7d522641b9d64e03c9abec64a3441a2bbcebfc40b83b2c93b40ed3
+M118,M30,飞行仪表,半人形模式 G,g_mode,30,30,255,hud_cockpit_01.dds,"30,676,30,30",hud.ark,PNG/M30/M118_g_mode.png,G 模式图标，与音效 M30_118 是不同资源。,a12b2d409811ee9de4224f7702364e4596940b0e6cc72817f779c9a811587101
+M119,M30,飞行仪表,人形模式 B,b_mode,30,30,255,hud_cockpit_01.dds,"60,676,30,30",hud.ark,PNG/M30/M119_b_mode.png,由 hud.ark 原坐标拆出,5922f3289bc1568b35f497783574d74dc454e15aea9d2cdeb00f381b9c20d30c
+M123,M30,雷达,探测范围,lader_active_circle,156,156,255,hud_cockpit_01.dds,"594,536,156,156",hud.ark,PNG/M30/M123_lader_active_circle.png,由 hud.ark 原坐标拆出,e7a7206f5176f3125c3e4ddcdd4f08005cadb2dbf4b5cf2e9a7afb3ce341b29b
+M129,M30,来袭与防御,护盾,shield,99,99,255,hud_cockpit_01.dds,"686,435,99,99",hud.ark,PNG/M30/M129_shield.png,由 hud.ark 原坐标拆出,0bd6d0382d67690dbcc599486fb7fc3a600aac4ad239cc37f042faaa54a032fe
+M130,M30,飞行仪表,位置条,position_w,43,221,255,hud_cockpit_01.dds,"385,142,43,221",hud.ark,PNG/M30/M130_position_w.png,由 hud.ark 原坐标拆出,7384e3e6210fdceaeaeadb3709506f7518417ef4dc776dc3f97390079731fd6a
+M131,M30,飞行仪表,位置槽,position__g,22,156,255,hud_cockpit_01.dds,"652,220,22,156",hud.ark,PNG/M30/M131_position__g.png,由 hud.ark 原坐标拆出,7301fb3a58b5371032283153b70e8e11c4f1f0e3272f7e0795bb78f1e4aef6da
+M132,M30,飞行仪表,位置遮罩,position__m,22,161,255,hud_cockpit_01.dds,"674,220,22,161",hud.ark,PNG/M30/M132_position__m.png,由 hud.ark 原坐标拆出,21296176c766290243e06f24256bc6d41ee6abf7f76e79b91bc639697aac7209
+M137,M30,瞄准,准星敌情信息,reti_enemy_info,32,28,255,hud_cockpit_01.dds,"529,372,32,28",hud.ark,PNG/M30/M137_reti_enemy_info.png,由 hud.ark 原坐标拆出,43ebd65307e04180b42c2374dc34b82959b804e0677bbd76a12e1efe175ef01d
+M147,M30,命中与敌情,敌机框,enemy_frame,64,55,255,hud_cockpit_01.dds,"697,235,64,55",hud.ark,PNG/M30/M147_enemy_frame.png,由 hud.ark 原坐标拆出,257d38a33206125a702510873c7c0314c3660f50860bf23436ccbcee5e8e0f8c
+M149,M30,命中与敌情,王牌星标,ace_star,16,16,255,hud_cockpit_01.dds,"734,219,16,16",hud.ark,PNG/M30/M149_ace_star.png,由 hud.ark 原坐标拆出,a7ba1fb614f64a440cd9b2a18a0498727c55a0fefbd810c5f829dbd43179b2d2
+M152,M30,雷达,雷达物标,radar_object,32,32,255,hud_cockpit_01.dds,"1004,275,32,32",hud.ark,PNG/M30/M152_radar_object.png,由 hud.ark 原坐标拆出,6ec3cbc5ec10ce7f94df0f370edb4eff6802615e137d397ca92a8e72b3dc26f5
+M153,M30,雷达,小型物标,radar_object_small,20,20,255,hud_cockpit_01.dds,"1041,282,20,20",hud.ark,PNG/M30/M153_radar_object_small.png,由 hud.ark 原坐标拆出,4d37ad0b158f88e45feb2e259decd2925496bd544b28d0f5998f6599a112cf98
+M154,M30,雷达,方形物标,radar_object_sq,32,32,141,hud_cockpit_01.dds,"1004,311,32,32",hud.ark,PNG/M30/M154_radar_object_sq.png,由 hud.ark 原坐标拆出,fc91c2f05fc6e432769a9a3d87a2680069f9ffca84e26ec0dac2b918e49edfe6
+M155,M30,雷达,点状物标,radar_object_point,11,11,141,hud_cockpit_01.dds,"1046,321,11,11",hud.ark,PNG/M30/M155_radar_object_point.png,由 hud.ark 原坐标拆出,0facd18c74ab893f83df2bbab0618f0980326395d15d915b36929e67dfac0b9a
+M156,M30,雷达,方向箭头,radar_object_arrow,32,32,255,hud_cockpit_01.dds,"1005,355,32,32",hud.ark,PNG/M30/M156_radar_object_arrow.png,由 hud.ark 原坐标拆出,0eff4fb16b161db39d02a033e188d94267e5bb078ee2cbdf534e45b69d5a2e94
+M170,M30,武器与弹量,武器选择线,weapon_select_line,128,9,128,hud_cockpit_01.dds,"235,275,128,9",hud.ark,PNG/M30/M170_weapon_select_line.png,由 hud.ark 原坐标拆出,6c069ae68ced366c3d26aca92820f09b884a6ced544f0ec28544d39a11c09480
+M171,M30,武器与弹量,副武器弹量,s_weapon_ammo,80,59,239,hud_cockpit_01.dds,"855,354,80,59",hud.ark,PNG/M30/M171_s_weapon_ammo.png,由 hud.ark 原坐标拆出,56c3899c9b4c99db94c81c4e492d364c67a8d12dd23b43b94ff8f58d18390d0a
+M172,M30,雷达,地点,radar_object_place,32,32,141,hud_cockpit_01.dds,"1003,394,32,32",hud.ark,PNG/M30/M172_radar_object_place.png,由 hud.ark 原坐标拆出,dafdaec19f99729e891ed19736b9633d6b9712abaa295bba776e8db8f4401741
+M176,M30,命中与敌情,目标距离,target_distance,37,10,255,hud_cockpit_01.dds,"790,223,37,10",hud.ark,PNG/M30/M176_target_distance.png,由 hud.ark 原坐标拆出,0e14f49c2758cbc2c0a17851ba698eb18fee812fcd49ab08c433e465dbd4ef91
+M177,M30,雷达,起点,radar_start,27,27,141,hud_cockpit_01.dds,"1039,464,27,27",hud.ark,PNG/M30/M177_radar_start.png,由 hud.ark 原坐标拆出,14b93903d2278485255090095724a87080991bd92d83b04a2e9b5574d420558d
+M180,M30,来袭与防御,屏障,barrier,141,141,255,hud_cockpit_01.dds,"3,3,141,141",hud.ark,PNG/M30/M180_barrier.png,由 hud.ark 原坐标拆出,917942c7cc05eb79429d7639d421060ba4b14c2a9ed1e04c55b9082cb9c5f4b8
+M181,M30,飞行仪表,SP计时,sp_time,82,82,255,hud_cockpit_01.dds,"146,61,82,82",hud.ark,PNG/M30/M181_sp_time.png,由 hud.ark 原坐标拆出,1c4964180023127fc66c6909fbf7be88b0d8ffe03487ed76413a45b160143789
+M236,M30,锁定,锁定短刻线,lockon_site_01,128,128,128,hud_marker_01.dds,"512,0,128,128",hud.ark,PNG/M30/M236_lockon_site_01.png,由 hud.ark 原坐标拆出,f132b5f57bb86746f09ad0b0ee34dcb2cc175d0239cc9cd84d206e8d463d88a6
+M242,M30,命中与敌情,王牌图标,ace_mark,29,43,153,hud_enemy_monitor.dds,"220,1,29,43",hud.ark,PNG/M30/M242_ace_mark.png,由 hud.ark 原坐标拆出,04d150bfdc906ad127ff51d6b5c9b6284713c5931fe8c65fbd20af7d7ec46c29
+M243,M30,命中与敌情,王牌标识,ace_name,40,22,153,hud_enemy_monitor.dds,"176,6,40,22",hud.ark,PNG/M30/M243_ace_name.png,由 hud.ark 原坐标拆出,dbe95509a824eee1f0b51cfc37ea0a39b473c78884945d82aa3ce62d65a418cc
+M244,M30,命中与敌情,目标仪表,meter,16,32,255,hud_enemy_monitor.dds,"118,28,16,32",hud.ark,PNG/M30/M244_meter.png,由 hud.ark 原坐标拆出,58c398994e3221fa95a0afc53c22cad53d5a6222d764171777c8d2228d7657b3
+M247,M30,命中与敌情,敌方血量条,enemy_hp_2,101,2,255,hud_enemy_monitor.dds,"118,4,101,2",hud.ark,PNG/M30/M247_enemy_hp_2.png,由 hud.ark 原坐标拆出,e3757d35d6cef203eb525b9055be3dce41047500ab702115ad44fd907f2263f4
+M248,M30,命中与敌情,敌方血量框,enemy_hp_window,101,2,255,hud_enemy_monitor.dds,"118,4,101,2",hud.ark,PNG/M30/M248_enemy_hp_window.png,由 hud.ark 原坐标拆出,e3757d35d6cef203eb525b9055be3dce41047500ab702115ad44fd907f2263f4
+M250,M30,命中与敌情,敌方导弹发射,enemy_missile_shoot,7,8,255,hud_enemy_monitor.dds,"249,1,7,8",hud.ark,PNG/M30/M250_enemy_missile_shoot.png,由 hud.ark 原坐标拆出,a16b77c0ff6b7b0219de69f9fe25969d45561e0a154c1bf5e31c7062f3a55741
+M252,M30,命中与敌情,敌方血量框2,enemy_hp_window2,101,2,255,hud_enemy_monitor.dds,"118,4,101,2",hud.ark,PNG/M30/M252_enemy_hp_window2.png,由 hud.ark 原坐标拆出,e3757d35d6cef203eb525b9055be3dce41047500ab702115ad44fd907f2263f4
+M256,M30,命中与敌情,敌情引线,enemy_line,109,47,255,hud_enemy_monitor.dds,"2,4,109,47",hud.ark,PNG/M30/M256_enemy_line.png,由 hud.ark 原坐标拆出,0b387c691bcf05405e80813ebe0e61b1a50788b718bba25b7e08db839a41f577
+M257,M30,命中与敌情,敌情引线2,enemy_line2,7,5,255,hud_enemy_monitor.dds,"111,4,7,5",hud.ark,PNG/M30/M257_enemy_line2.png,由 hud.ark 原坐标拆出,0b0a1e7b5cd684996fb5e7f559a9ab78e4a4bf9c5f34b4d2484cbb8796ae10be
+M272,M30,来袭与防御,警报板 ALERT,inter_26,125,63,255,ope_antimissile.dds,"40,3,125,63",hud.ark,PNG/M30/M272_inter_26.png,由 hud.ark 原坐标拆出,9e1e55e658ca2d5680d232f6697c771b5e24f3be529bc618f2f8506932db7f11
+M273,M30,来袭与防御,反导发光,anti_missile_glow,74,70,255,ope_antimissile.dds,"64,68,74,70",hud.ark,PNG/M30/M273_anti_missile_glow.png,由 hud.ark 原坐标拆出,56837b09d9358ead153d9aab95af295b61cb2d89c66c67d28c30ff89372efb34
+M274,M30,来袭与防御,反导文字,anti_missile_text,335,21,255,ope_antimissile.dds,"172,11,335,21",hud.ark,PNG/M30/M274_anti_missile_text.png,由 hud.ark 原坐标拆出,43a3fbcf93c61b97a8f1fc01ae556c6131f26bc0beb7244325a8d7d2f7905f64
+M275,M30,来袭与防御,抛离三角,purge_tri,19,26,255,ope_antimissile.dds,"172,45,19,26",hud.ark,PNG/M30/M275_purge_tri.png,由 hud.ark 原坐标拆出,162c28248f5b38a7e4f217d69bdd64b07bee78750840b10081c1452555dfbd49
+M276,M30,来袭与防御,抛离文字,purge_text,157,26,255,ope_antimissile.dds,"203,45,157,26",hud.ark,PNG/M30/M276_purge_text.png,由 hud.ark 原坐标拆出,81c3cd27dba0e0b0e4d222e70c0fe978dd3c437035d8975f1239f018f4a8e008
+M277,M30,来袭与防御,抛离符号,purge_quote,34,30,255,ope_antimissile.dds,"362,36,34,30",hud.ark,PNG/M30/M277_purge_quote.png,由 hud.ark 原坐标拆出,67afea219d3094d7673744d0c43a019d8b6fc5aeab8d757c950e35d72d2a9471
+M278,M30,来袭与防御,连击,combo,155,23,255,ope_antimissile.dds,"172,87,155,23",hud.ark,PNG/M30/M278_combo.png,由 hud.ark 原坐标拆出,adb623d2c51d45d78ff286f0abbdc66daacb5a2b2d4af65964e53040ca7f1bcb
+M279,M30,来袭与防御,中断,break,155,23,255,ope_antimissile.dds,"172,121,155,23",hud.ark,PNG/M30/M279_break.png,由 hud.ark 原坐标拆出,fbca56b61fbb1c493ce0cad6834a3067f0153a1bbe319a81d1720ee7dcfa86d4
+M280,M30,来袭与防御,防御外环,a2a_c_anti_m,512,512,255,a2a_c_anti_m.dds,"0,0,512,512",hud.ark,PNG/M30/M280_a2a_c_anti_m.png,由 hud.ark 原坐标拆出,6d5f5ea322fb4603d620ae259acaa2f123c00deb063d6e4c966ab5fcd2184db9
+M294,M30,飞行仪表,速度标签,hud_speed,80,13,255,hud_cockpit_02.dds,"2,7,80,13",hud.ark,PNG/M30/M294_hud_speed.png,由 hud.ark 原坐标拆出,10a370e50b208ea12f2439d172355ea620df1368bd9e907506a89eec3b8a228f
+M295,M30,飞行仪表,高度标签,hud_alt,80,13,255,hud_cockpit_02.dds,"2,23,80,13",hud.ark,PNG/M30/M295_hud_alt.png,由 hud.ark 原坐标拆出,34a413efbd473e3ef0513c425f53f8bf75bda26e6ca849ebd7c68afacf7720e6
+M296,M30,飞行仪表,油门标签,hud_throttle,128,13,255,hud_cockpit_02.dds,"96,7,128,13",hud.ark,PNG/M30/M296_hud_throttle.png,由 hud.ark 原坐标拆出,ac67df043fe26c4c49b294b3022119f19d0e126a6c244cb4e0a3219d4c48943a
+M297,M30,飞行仪表,距离标签,hud_distance,128,13,255,hud_cockpit_02.dds,"96,23,128,13",hud.ark,PNG/M30/M297_hud_distance.png,由 hud.ark 原坐标拆出,e1299baa1f0422e059ea1ff47b89bd647b6a4b002c0612808e1a3f7ca620d970
+M298,M30,飞行仪表,仪表条,meter_bar_90,245,245,255,hud_meter_bar.dds,"28,23,245,245",hud.ark,PNG/M30/M298_meter_bar_90.png,由 hud.ark 原坐标拆出,2b8b6c407fa3a088b0ef65fe3eaa00f59d5c9f83c44fce3dac77180143f111f5
+P19,SI,武器与弹量,炸弹计量框,hud_bommeter_frame00_00_0,546,114,255,Sprite,,3092397242683942592,PNG/SI/P19_hud_bommeter_frame00_00_0.png,InGame2DAtlas 精灵,a1a1d8a8d75f32bb6ad9c9eae0921354091f85d8f97a99ba003f2122e9366d12
+P20,SI,武器与弹量,炸弹计量标记,hud_bommeter_mark00_00,25,42,255,Sprite,,-6346763353845017079,PNG/SI/P20_hud_bommeter_mark00_00.png,InGame2DAtlas 精灵,211c94a5d2dcecfea34ae4974b8c79d18407b7a848659b8557ffb7a55f5cab71
+P21,SI,武器与弹量,炸弹计量条 A,hud_bommeter_meter00_00,604,17,255,Sprite,,-4509918911945345576,PNG/SI/P21_hud_bommeter_meter00_00.png,InGame2DAtlas 精灵,5b474d59e815a0415790ae87e8ec1a32cdbe6ac21876f626ef50090768de4c3b
+P22,SI,武器与弹量,炸弹计量条 B,hud_bommeter_meter01_00_0,632,45,255,Sprite,,-6477904939217028623,PNG/SI/P22_hud_bommeter_meter01_00_0.png,InGame2DAtlas 精灵,9656981ede78174e46be28436901ed221cd062e71cd91ea7e20834ec1f8018d0
+P23,SI,武器与弹量,计量表文字底框,hud_bommeter_textframe00_00,213,38,255,Sprite,,6520180792088011373,PNG/SI/P23_hud_bommeter_textframe00_00.png,InGame2DAtlas 精灵,ebfdabb2c93efcb44749829d516c1f35dc34ec6a2b3cf91da03f2e700ca93b0b
+P24,SI,命中与敌情,首领血量外框,hud_bossmeter_frame00_00,818,100,184,Sprite,,-5112781640812417300,PNG/SI/P24_hud_bossmeter_frame00_00.png,InGame2DAtlas 精灵,fae0370d1fceb6d089e551c17770c569290c8b610d2d26789c85be15e06a0ae3
+P25,SI,命中与敌情,首领血量内框,hud_bossmeter_frame01_00,791,64,194,Sprite,,-9085498911926905635,PNG/SI/P25_hud_bossmeter_frame01_00.png,InGame2DAtlas 精灵,07f579443f08a2d0a02bdd09bdb45a4fbb0e2f048d731b6c19768eb0eb3e5ef0
+P26,SI,命中与敌情,首领血量侧框,hud_bossmeter_frame02_00,791,59,188,Sprite,,4930880436501871497,PNG/SI/P26_hud_bossmeter_frame02_00.png,InGame2DAtlas 精灵,06d387f1ff10e8bb7503917d78c8c10b0fc832643b2a9ccbd6b33e8ecac202be
+P27,SI,命中与敌情,首领血量条,hud_bossmeter_meter00_00,774,50,189,Sprite,,8702541939934648962,PNG/SI/P27_hud_bossmeter_meter00_00.png,InGame2DAtlas 精灵,35a4fda11272e3b7c6e117c9c03730298f77b32d0fb199b3eb567847f394c6ea
+P28,SI,飞行仪表,座舱暗角框,hud_cockpit_frame00_00,1920,1080,255,Sprite,,5548222062017689900,PNG/SI/P28_hud_cockpit_frame00_00.png,InGame2DAtlas 精灵,d1ae83823db8e4fd6af102f42831b0a7962804cd64ef6255ded4b8e30fe79cf7
+P29,SI,命中与敌情,击破提示 BREAK,hud_order_destroy_text00_00,386,123,255,Sprite,,7786605529036806598,PNG/SI/P29_hud_order_destroy_text00_00.png,InGame2DAtlas 精灵,5d741bdc04363f3b7899995be3ee10787fa34caaf80faf1fe8a595df56e88130
+P30,SI,飞行仪表,任务信息框,hud_order_frame00_00,1124,520,255,Sprite,,-7811622207972663008,PNG/SI/P30_hud_order_frame00_00.png,InGame2DAtlas 精灵,b06c4f0e94f0d9dbc7bfdcd31972d7f739045a7cf42d1b9dcfafda74aff40fe3
+P31,SI,飞行仪表,目标提示框,hud_order_frame02_00,764,243,255,Sprite,,-6625281864603568606,PNG/SI/P31_hud_order_frame02_00.png,InGame2DAtlas 精灵,e54179e8d9aa08f334aa369535fe31cff8e95a76fa82f55e9b3c2d99a7c8da8e
+P32,SI,飞行仪表,红色警报框,hud_order_frame03_00,1136,582,255,Sprite,,7303584747461348574,PNG/SI/P32_hud_order_frame03_00.png,InGame2DAtlas 精灵,8d996fb7f0e514e08aee4b70e1980de6938a934bca7771d3a6fdc3d0bdb00952
+P33,SI,飞行仪表,计时提示框,hud_order_frame04_00,1144,250,255,Sprite,,-5730602045297775237,PNG/SI/P33_hud_order_frame04_00.png,InGame2DAtlas 精灵,1a8874a8e8b39f3230f1128f0ed13896a2320af310cab7cea7becfc84f91c8be
+P35,SI,飞行仪表,蓝色计时底板,hud_order_timer_frame00_00,599,128,255,Sprite,,-1236242137455406769,PNG/SI/P35_hud_order_timer_frame00_00.png,InGame2DAtlas 精灵,a8d0275c39c8361039785edc983f542ab02629a02e518b395e12af0eda0141c5
+P36,SI,飞行仪表,红色计时底板,hud_order_timer_frame00_01,599,128,255,Sprite,,-6813769371938068116,PNG/SI/P36_hud_order_timer_frame00_01.png,InGame2DAtlas 精灵,34e483aaf86fc4f0f097167cfcc7e845e6a36a94d53643207322fdc8a580529c
+P37,SI,飞行仪表,本机面板 A,hud_player_frame00_00,146,209,239,Sprite,,8794363195845439208,PNG/SI/P37_hud_player_frame00_00.png,InGame2DAtlas 精灵,b13547eacdc17f41ebaa6ac3694b55f07517509b869f243518e47eb5ddf9552e
+P38,SI,飞行仪表,本机面板 B,hud_player_frame00_01,212,274,207,Sprite,,2352324036844860845,PNG/SI/P38_hud_player_frame00_01.png,InGame2DAtlas 精灵,742bca4cc03c5f5595e32e62b07beb7bd2f716d48f277524943b1b22e14b0ef2
+P39,SI,飞行仪表,本机遮罩,hud_player_mask00_00,138,196,255,Sprite,,2362878099894720819,PNG/SI/P39_hud_player_mask00_00.png,InGame2DAtlas 精灵,2c564ded5b350b547acf88367cb240d115fa7f2f136790ad18d07d0dc229f270
+P40,SI,飞行仪表,蓝色耐久框,hud_playerinfo_hpmeter_frame00_00_0,512,70,255,Sprite,,8818971748621915056,PNG/SI/P40_hud_playerinfo_hpmeter_frame00_00_0.png,InGame2DAtlas 精灵,a990b4ac6db7f114b2922349ec59f5766a604ba17b8821d2036d062d7bef9a76
+P41,SI,飞行仪表,红色耐久框,hud_playerinfo_hpmeter_frame00_02,493,70,255,Sprite,,-2594523589063702746,PNG/SI/P41_hud_playerinfo_hpmeter_frame00_02.png,InGame2DAtlas 精灵,6dccc267544ed5f69e4e2a9b2c01adf82f9a6b8ed7d2f176332409a1cd5f7b84
+P42,SI,飞行仪表,黄色耐久条,hud_playerinfo_hpmeter_meter00_00,1004,28,255,Sprite,,-7273216575673056619,PNG/SI/P42_hud_playerinfo_hpmeter_meter00_00.png,InGame2DAtlas 精灵,4d5edde6a46d7db75cc8d308718547a3ccb9300d2eb1717d676d0e036b28c36b
+P43,SI,飞行仪表,黄色分隔线,hud_playerinfo_hpmeter_meter01_00,72,84,255,Sprite,,-1858607691538335704,PNG/SI/P43_hud_playerinfo_hpmeter_meter01_00.png,InGame2DAtlas 精灵,cb9825e87edd54ab3fb459f6412587ea8c9aa9dd25f37466e892f34135c0aaad
+P44,SI,飞行仪表,白色分隔线,hud_playerinfo_hpmeter_meter01_01,5,28,255,Sprite,,-2059213915160428158,PNG/SI/P44_hud_playerinfo_hpmeter_meter01_01.png,InGame2DAtlas 精灵,8c037b5d6a80461db09ec920c81a7bac290e4d6fb063e0d8b8935614e51f3923
+P45,SI,飞行仪表,人形图标 · VF-0A,hud_playerinfo_icon_bt_02_00,106,136,255,Sprite,,7465694814294133374,PNG/SI/P45_hud_playerinfo_icon_bt_02_00.png,InGame2DAtlas 精灵,b955ba3752239b76a6b4cf0e4e36c1234724f5ceeceaef104f7f73b6b579b597
+P46,SI,飞行仪表,人形图标 · YF-19,hud_playerinfo_icon_bt_03_00,111,132,255,Sprite,,-7578301942718759995,PNG/SI/P46_hud_playerinfo_icon_bt_03_00.png,InGame2DAtlas 精灵,5f2d59ec851b8da2896e258ad91eaee9bbf11d6693d0b7c8ab9c25672f2cfdca
+P47,SI,飞行仪表,人形图标 · VF-17S,hud_playerinfo_icon_bt_04_00,114,130,255,Sprite,,2948324164309879645,PNG/SI/P47_hud_playerinfo_icon_bt_04_00.png,InGame2DAtlas 精灵,f414537d1427267386955fb4a6522a34720ba2bf2dc980a310bfd79af6a1bfaa
+P48,SI,飞行仪表,人形图标 · VF-25F,hud_playerinfo_icon_bt_05_00,103,136,255,Sprite,,-4062777659309950078,PNG/SI/P48_hud_playerinfo_icon_bt_05_00.png,InGame2DAtlas 精灵,649d8120e40da9b1399034e95ca788a2c57288edc65d4742c27660208eeea8bc
+P49,SI,飞行仪表,人形图标 · VF-31J,hud_playerinfo_icon_bt_06_00,105,133,255,Sprite,,-948957050152175835,PNG/SI/P49_hud_playerinfo_icon_bt_06_00.png,InGame2DAtlas 精灵,ec0f230cb8c7531af2add9fd0204540ae38b25aa3a81cbf598293b81f0569323
+P50,SI,飞行仪表,形态图标外框,hud_playerinfo_icon_frame00_00,134,148,255,Sprite,,-3033824460388827460,PNG/SI/P50_hud_playerinfo_icon_frame00_00.png,InGame2DAtlas 精灵,b0d2354a5ec8535746c01542182436fd73905657aeb3f167e526c70bbf346d3a
+P51,SI,飞行仪表,战机图标 · VF-0A,hud_playerinfo_icon_ft_02_00,134,115,255,Sprite,,-4706341663280103585,PNG/SI/P51_hud_playerinfo_icon_ft_02_00.png,InGame2DAtlas 精灵,2f1c3589ff425d84a9f7f00789dc1154a51db1482331793e389db3b4d35ce2e5
+P52,SI,飞行仪表,战机图标 · YF-19,hud_playerinfo_icon_ft_03_00,132,107,255,Sprite,,-248441979177270056,PNG/SI/P52_hud_playerinfo_icon_ft_03_00.png,InGame2DAtlas 精灵,11d4aabd938b84cd22ab06b457eff4fb487b332fdf2593dc9bec808cbfa09585
+P53,SI,飞行仪表,战机图标 · VF-17S,hud_playerinfo_icon_ft_04_00,130,115,255,Sprite,,3700029032882850070,PNG/SI/P53_hud_playerinfo_icon_ft_04_00.png,InGame2DAtlas 精灵,08230e2be9a80d2009de02335184fa3d05ff8b82d31a2f73ae51d8b020ab3a15
+P54,SI,飞行仪表,战机图标 · VF-25F,hud_playerinfo_icon_ft_05_00,134,116,255,Sprite,,1216915884006588968,PNG/SI/P54_hud_playerinfo_icon_ft_05_00.png,InGame2DAtlas 精灵,0bfd8607fcc967eb12a942203d3239b2525b32c27a137effa7592d365cc83608
+P55,SI,飞行仪表,战机图标 · VF-31J,hud_playerinfo_icon_ft_06_00,131,108,255,Sprite,,5424530034146985958,PNG/SI/P55_hud_playerinfo_icon_ft_06_00.png,InGame2DAtlas 精灵,db77ba211d1595de1e1c6fcabf4d633380194ba6f5fbc5c85eea3ebd7318030d
+P56,SI,飞行仪表,半人形图标 · VF-0A,hud_playerinfo_icon_gw_02_00,136,111,255,Sprite,,-276326186423430598,PNG/SI/P56_hud_playerinfo_icon_gw_02_00.png,InGame2DAtlas 精灵,d23f136c46b8b96fb7fee810830ec409ab82bbe0068cc035a494f4c6cedf7106
+P57,SI,飞行仪表,半人形图标 · YF-19,hud_playerinfo_icon_gw_03_00,124,116,255,Sprite,,-5232139559199310291,PNG/SI/P57_hud_playerinfo_icon_gw_03_00.png,InGame2DAtlas 精灵,3c1822939c41fd4530af3d6055fdc074d901daffb0e953b2d16b278f8235d6ed
+P58,SI,飞行仪表,半人形图标 · VF-17S,hud_playerinfo_icon_gw_04_00,140,117,255,Sprite,,-3941672801957968447,PNG/SI/P58_hud_playerinfo_icon_gw_04_00.png,InGame2DAtlas 精灵,cbbafd224e5e89d69a38d46c76077320fdf75452839d6c1ef7cb1cc34f70e1a7
+P59,SI,飞行仪表,半人形图标 · VF-25F,hud_playerinfo_icon_gw_05_00,135,117,255,Sprite,,5173325516508285707,PNG/SI/P59_hud_playerinfo_icon_gw_05_00.png,InGame2DAtlas 精灵,cb14c0e4114baee4f05bed3167eb57ada7da4545d6c914084e5c43078857db0f
+P60,SI,飞行仪表,半人形图标 · VF-31J,hud_playerinfo_icon_gw_06_00,124,119,255,Sprite,,-3471822480739791456,PNG/SI/P60_hud_playerinfo_icon_gw_06_00.png,InGame2DAtlas 精灵,f471852d05340ff925f5372aff0c8b2336ee20b43352e17811c243a4937c8e47
+P73,SI,来袭与防御,干扰源击破提示,hud_rader_jam_text00_00,181,82,255,Sprite,,5179033953360994576,PNG/SI/P73_hud_rader_jam_text00_00.png,InGame2DAtlas 精灵,2696b3d5e1ac0a53b7fc7c98f5eb188dcee9cde5f5836c50deb995616d350abe
+D01,M30,雷达,原版雷达,hud_rader00,256,256,255,hud_rader00.dds,,data/cockpit/hud,PNG/M30/D01_hud_rader00.png,完整 DDS 解码，未缩放,d7eb071b5a95d57ace4a48d391198d3b14985b06d307fa795d7fc6ec8fa3c3a9
+D03,M30,雷达,地图搜索提示,hud_map_search,256,64,232,hud_map_search.dds,,data/cockpit/hud,PNG/M30/D03_hud_map_search.png,完整 DDS 解码，未缩放,5564ed8b196535e2d209ce83f58760cd7da6410823ac96e2c71611c92fcf126f
+D04,M30,雷达,地图搜索环,hud_map_search_02,128,128,128,hud_map_search_02.dds,,data/cockpit/hud,PNG/M30/D04_hud_map_search_02.png,完整 DDS 解码，未缩放,7e194105e6dae75c869e42f3080c93a44d285ab2b0cda5b90e134659e646dee8
+D08,M30,瞄准,圆形基底,circle00,256,256,255,circle00.dds,,data/cockpit/hud,PNG/M30/D08_circle00.png,完整 DDS 解码，未缩放,7611f97ae50388c6c0e7958727134eaa7eb29a1010e734d9c5de0aebfb41b5e1
+D09,M30,雷达,雷达圆环,circle_02,256,256,255,circle_02.dds,,data/cockpit/hud,PNG/M30/D09_circle_02.png,完整 DDS 解码，未缩放,afb9422a39b31c2eb044c1ef634e645981d73b8f328528b4d827fdb590804eb9
+D10,M30,雷达,圆形遮罩,mask_circle,256,256,255,mask_circle.dds,,data/cockpit/hud,PNG/M30/D10_mask_circle.png,完整 DDS 解码，未缩放,4fa0265e758f4e90a1fa7eb025a9641432588889cd65771c753d30d03556fe8a
+D11,M30,飞行仪表,俯仰与航向纹理,hud_000,256,16,51,hud_000.dds,,data/cockpit/hud,PNG/M30/D11_hud_000.png,完整 DDS 解码，未缩放,3889e432aa888039abf7b70f90ad952d89c1979be57cec7952cf30a9329f7712
+D12,M30,飞行仪表,俯仰纹理,hud_001,64,16,48,hud_001.dds,,data/cockpit/hud,PNG/M30/D12_hud_001.png,完整 DDS 解码，未缩放,5f0711c3be71376ad9e8fda3c2afc12e99163d7208e127e2602fe775503a1bf2
+D14,M30,原始图集,主 HUD 图集,hud_cockpit_01,1280,720,255,hud_cockpit_01.dds,,data/cockpit/hud,PNG/M30/D14_hud_cockpit_01.png,完整 DDS 解码，未缩放,b56e8fc8ef3aff2d7b2557ce685c267bfdaaca2aa808895e2e884b71d1a94746
+D15,M30,原始图集,仪表标签图集,hud_cockpit_02,256,48,255,hud_cockpit_02.dds,,data/cockpit/hud,PNG/M30/D15_hud_cockpit_02.png,完整 DDS 解码，未缩放,584d01f7c654f6eedbc8f6fba45a33cdb4137b4edaad3b914a96000071f5114e
+D16,M30,原始图集,座舱 HUD 图集,m30_cockpit00,512,256,179,m30_cockpit00.dds,,data/cockpit/hud,PNG/M30/D16_m30_cockpit00.png,完整 DDS 解码，未缩放,4abf088ef6c6bd3e87a7d27c9b2a12ce4121cc053f535d4078df53ba85adf5cb
+D17,M30,原始图集,反导图集,ope_antimissile,512,160,255,ope_antimissile.dds,,data/cockpit/hud,PNG/M30/D17_ope_antimissile.png,完整 DDS 解码，未缩放,dcb42d83d027a70cf63dcf1105d4911dc9fc91c3635ebbea1ada4a78e54c74ae
+D18,M30,原始图集,敌情监视图集,hud_enemy_monitor,256,64,255,hud_enemy_monitor.dds,,data/cockpit/hud,PNG/M30/D18_hud_enemy_monitor.png,完整 DDS 解码，未缩放,5ff2bd9a6c2515ae73c5f89bcf27984809700aca61cf82faa481b70407a74b1e
+D19,M30,原始图集,仪表条图集,hud_meter_bar,288,288,255,hud_meter_bar.dds,,data/cockpit/hud,PNG/M30/D19_hud_meter_bar.png,完整 DDS 解码，未缩放,152ae7261952cd9a3e5a8156cd6aaa98eb4970450e84e51cdb12dfb4cf278aee
+D20,M30,原始图集,大号数字,hud_nom_l,256,16,255,hud_nom_l.dds,,data/cockpit/hud,PNG/M30/D20_hud_nom_l.png,完整 DDS 解码，未缩放,c6d4aec683a2acb557173b3d2c9062726bf6b36a2949a0da444299d4b2bb15f6
+D21,M30,原始图集,中号数字,hud_nom_m,128,24,255,hud_nom_m.dds,,data/cockpit/hud,PNG/M30/D21_hud_nom_m.png,完整 DDS 解码，未缩放,adafd989908547706f7979a267eed65c3f6ea95f42358e33abc7ce18983d390b
+D22,M30,原始图集,小号数字,hud_nom_s,128,16,255,hud_nom_s.dds,,data/cockpit/hud,PNG/M30/D22_hud_nom_s.png,完整 DDS 解码，未缩放,d45716bbf34988ad480a1c451ba8c653a29e1d4c4fbb0af5846f9beba0810174
+D23,M30,原始图集,宽体数字,hud_nom_w,256,16,255,hud_nom_w.dds,,data/cockpit/hud,PNG/M30/D23_hud_nom_w.png,完整 DDS 解码，未缩放,2f56d1396820bec0c9ec62b9ffff6d0bf6654686c8dede740f0956f7e38838f4
+D24,M30,原始图集,时间数字,hud_time_num,256,32,255,hud_time_num.dds,,data/cockpit/hud,PNG/M30/D24_hud_time_num.png,完整 DDS 解码，未缩放,8df29b199ac529b51637fe1d1b0089349465f8d7c021b3d4fa3b6787998ec016
+D25,M30,原始图集,连击数字,hud_combo_font,256,16,255,hud_combo_font.dds,,data/cockpit/hud,PNG/M30/D25_hud_combo_font.png,完整 DDS 解码，未缩放,57735ce8334b9bbbd334647af9e3d2ddcbe01d54db5492eb1274ddf65f740db9
+D26,M30,原始图集,加大数字,hud_nom_2l,192,16,255,hud_nom_2l.dds,,data/cockpit/hud,PNG/M30/D26_hud_nom_2l.png,完整 DDS 解码，未缩放,55caff4f4f198b4a6c7c2e8a034e40494d76a31984da81e9532361f0bbaaafce
+D27,M30,原始图集,超大数字,hud_nom_3l,384,32,255,hud_nom_3l.dds,,data/cockpit/hud,PNG/M30/D27_hud_nom_3l.png,完整 DDS 解码，未缩放,ac00b02d7fe9df24173c7cc7963b677b920cc8d250ef1e69d25f07c23a6cccbc
+P01,SI,效果辅助,环线辅助 A,T_Ef_Circle00_A_BC,1024,1024,255,Texture2D,,-6119373495340723120,PNG/SI/P01_T_Ef_Circle00_A_BC.png,Unity 原图解码,37793371af43224e38fc99a010d7574b24f5ae7106d537dbd35f9987fbcfb77b
+P02,SI,效果辅助,柔边圆形,T_Ef_Com_blurcircle00_A_BC,128,128,255,Texture2D,,-7934768953091256941,PNG/SI/P02_T_Ef_Com_blurcircle00_A_BC.png,Unity 原图解码,4037703e4d80098cbb8f0a2dfe269dca3887696a82d3778e907b091d5a5f861c
+P03,SI,效果辅助,纵向警示圈,T_Ef_Ene_collapsering00_A,256,256,255,Texture2D,,-6930300407750743746,PNG/SI/P03_T_Ef_Ene_collapsering00_A.png,Unity 原图解码,40a0aa5d62791697ea9a8ec8530669bd99cb96c88e9018f3e5afd74a2155464c
+P04,SI,效果辅助,横向警示圈 A,T_Ef_Ene_collapsering00_B,256,256,255,Texture2D,,-6319660991031600815,PNG/SI/P04_T_Ef_Ene_collapsering00_B.png,Unity 原图解码,76c70d667e3bf0d114b8bb9af966d761431b7173be95c3e703403db066c082e7
+P05,SI,效果辅助,横向警示圈 B,T_Ef_Ene_collapsering00_C,256,256,255,Texture2D,,-4861617691340765442,PNG/SI/P05_T_Ef_Ene_collapsering00_C.png,Unity 原图解码,bde073a20eb894c21e8071669293fbc7f4d3cf8975d268ae1918456e68783d0e
+P06,SI,效果辅助,发射光迹,T_Ef_Ene_ring00_A,256,256,251,Texture2D,,-4145734665212536575,PNG/SI/P06_T_Ef_Ene_ring00_A.png,Unity 原图解码,75a2936bc409d438f1c73f1e0fdadccda4ed62aeef7d1ed5db73e806b24adcb3
+P07,SI,效果辅助,橙色引线,T_Ef_Ene_ring_line00_A,256,256,255,Texture2D,,3815580292776770907,PNG/SI/P07_T_Ef_Ene_ring_line00_A.png,Unity 原图解码,bd9d45cddee6c083b88ef2eea805bb378e7e92648606bac039b839aa4189285a
+P08,SI,效果辅助,白色光线,T_Ef_Line00_A_BC,256,256,255,Texture2D,,8887168153444863327,PNG/SI/P08_T_Ef_Line00_A_BC.png,Unity 原图解码,a24737856e828a53fe0774018640a3a5c5914dc14f0dc42a66bb800cf4f9d2aa
+P09,SI,效果辅助,柔光线,T_Ef_Line01_A_BC,256,256,255,Texture2D,,1618522556512985344,PNG/SI/P09_T_Ef_Line01_A_BC.png,Unity 原图解码,f1394a5e8f401d06bec0eec71794488c0a7990130bd72fe483e3818f57b4b0e4
+P10,SI,效果辅助,柔边光环,T_Ef_Ring00_A_BC,512,512,207,Texture2D,,-2357781011920134590,PNG/SI/P10_T_Ef_Ring00_A_BC.png,Unity 原图解码,3d7b635fd37a15722950a09685825f2fba2ab9c5d019557f178daca0ccf17149
+P11,SI,效果辅助,黑底光环,T_Ef_Ring00_BC,128,128,255,Texture2D,,-4939352438677253766,PNG/SI/P11_T_Ef_Ring00_BC.png,Unity 原图解码,a2a85c5a3ffca5584294dc10ea2bc4c690b1476d94d3e2b4371477574c940ec3
+P12,SI,效果辅助,黑底细环,T_Ef_SharpRing_00_BC,512,512,255,Texture2D,,-4207027828615024183,PNG/SI/P12_T_Ef_SharpRing_00_BC.png,Unity 原图解码,ab47730df9e48c5d374332e22a7821eebb2fe912e88ae560097ef6bf68bb11e2
+P13,SI,效果辅助,充能光,T_Ef_Shot_Ene_LaserShort00_charge_A,256,256,86,Texture2D,,3114605921364062532,PNG/SI/P13_T_Ef_Shot_Ene_LaserShort00_charge_A.png,Unity 原图解码,f1c743bed12bb3c1576a16272f7677c65d9dabe04e54f5dd1952c92366446bc8
+P14,SI,效果辅助,发射闪光,T_Ef_Shot_Ene_LaserShort00_flash01_A,128,128,255,Texture2D,,6254066888655878046,PNG/SI/P14_T_Ef_Shot_Ene_LaserShort00_flash01_A.png,Unity 原图解码,5eede6071b113f5c49c6d7e2275b8c693c84b55ead48c745e56c735444343abe
+P15,SI,效果辅助,高光星点,T_Ef_Shot_shine00_BC,128,128,243,Texture2D,,4438730918272482769,PNG/SI/P15_T_Ef_Shot_shine00_BC.png,Unity 原图解码,d1a83b97f5e03189bd4c77cb6a9de2c5eb14bef47a154cf0e72ea8c1e8ae6866
+P16,SI,效果辅助,破碎环,T_Ef_burstring00_A_BC,512,512,255,Texture2D,,-2207885384476969752,PNG/SI/P16_T_Ef_burstring00_A_BC.png,Unity 原图解码,349212b014b9d0a350d38247b8c78299df76fd32f5763ea090616a66c67e4175
+P17,SI,效果辅助,柔光中心,T_Ef_circle02_A_BC,1024,1024,218,Texture2D,,-2320306657286792409,PNG/SI/P17_T_Ef_circle02_A_BC.png,Unity 原图解码,d8c8fc66709fdbb917e1bf2ad4f4fcb5494b7ce0f9e6546135affe85315ca632
+P18,SI,效果辅助,细圆环,T_Ef_ring02_A_BC,512,512,238,Texture2D,,7106178949895337646,PNG/SI/P18_T_Ef_ring02_A_BC.png,Unity 原图解码,578e97edc37dbcf559750844472aeeaa7ec7a14a7848f0b77784b8b8159eb8a6
+S06,SI,雷达,锁定雷达噪声纹理,T_VF_Com_LockOnRadar00_BC,1024,1024,205,Texture2D,,8177900019082481121,PNG/SI/S06_T_VF_Com_LockOnRadar00_BC.png,两种 VF 锁定雷达材质共用的噪声纹理，需要结合网格和着色器。,f1b779da9b8998a57c21cd1170a71b41d77974d66a76077af89af2fa795d31e7
+M015,M30,待核对,计时框,time_flame,143,33,255,hud_cockpit_01.dds,"0,405,143,33",hud.ark,PNG/M30/M015_time_flame.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,a559dd42958f9d12985acd20ae650eedf2f106a43960fa973c8da2d7c958a7ef
+M021,M30,待核对,雷达框,ladar_flame,64,64,133,hud_cockpit_01.dds,"1057,144,64,64",hud.ark,PNG/M30/M021_ladar_flame.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,1cb5acffbb94fd8806c1a5491608f00ec078f272d6968f50f21c18a07e8bfded
+M025,M30,待核对,受损窗口,damage_window,64,64,157,hud_cockpit_01.dds,"1038,80,64,64",hud.ark,PNG/M30/M025_damage_window.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,da46c656f7d12859fa0ae1a9318adc687c2774535f7653cd335a2265be6501c6
+M027,M30,待核对,受损标签,damage_label,64,64,160,hud_cockpit_01.dds,"1068,41,64,64",hud.ark,PNG/M30/M027_damage_label.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,d8914c900c88ed9cb6f3d8813504069fb95c6e601b3ae1f6c92f435169c94df2
+M035,M30,待核对,能量槽,own_sp_gragh,64,64,32,hud_cockpit_01.dds,"1118,53,64,64",hud.ark,PNG/M30/M035_own_sp_gragh.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,fb3c0c85f1c29c1148df996eed69322c4e2f1022142bcfa5a31bf2bf9908008a
+M036,M30,待核对,F形态禁用,mode_f_off,64,64,150,hud_cockpit_01.dds,"1138,54,64,64",hud.ark,PNG/M30/M036_mode_f_off.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,7a9d41cdf3d33f2cb9eed33de98457b45ae0865016bb10959e96386ee87ead35
+M037,M30,待核对,B形态禁用,mode_b_off,64,64,108,hud_cockpit_01.dds,"1133,60,64,64",hud.ark,PNG/M30/M037_mode_b_off.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,d91ccedd901fac68d06827bdbe8392ca5e6c4f31f14d47155f9c67318e7c4a4c
+M038,M30,待核对,G形态禁用,mode_g_off,64,64,144,hud_cockpit_01.dds,"1138,56,64,64",hud.ark,PNG/M30/M038_mode_g_off.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,00d20a4828158f484d51f2b27f50da0812d88e1129999b698e9df4634e0beb89
+M060,M30,待核对,不可变形,not_change,64,64,153,hud_cockpit_01.dds,"1150,150,64,64",hud.ark,PNG/M30/M060_not_change.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,92827e5289e9e95d9960119b55d27dd8900f050e88fa3841a8d6d6abf01eda09
+M062,M30,待核对,推力格,boost_chip,64,64,91,hud_cockpit_01.dds,"1140,139,64,64",hud.ark,PNG/M30/M062_boost_chip.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,935f18c81184f8b3edfa538a9ec45e2a1613c8a848590843ca58cc0ba7961277
+M080,M30,待核对,武器高亮,weapon_welect,168,50,255,hud_cockpit_01.dds,"194,166,168,50",hud.ark,PNG/M30/M080_weapon_welect.png,原坐标与图像疑似不符，可能是占位或残片，建议只作坐标参考。,6cdb8762c5c442d5ce2c7001152669bf99c362de1236a17a56185a0fd59cae93

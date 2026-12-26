@@ -1,5 +1,7 @@
 # AceCombat8-Macross-Project
 
+[Shooting Insight 机体模型](Macross_Shooting_Insight_Aircraft_Resources/) · [两作瞄准界面与武器音效](Macross_HUD_SFX/)
+
 拿来搓一些 AC8 的模组用的仓库，基本上是以超时空要塞为主。本仓库为开源项目分享，接受一切公开资料且最终成品不会用于商用。
 
 ## AC8 YF-29 Durandal Mod

@@ -1,0 +1,13 @@
+# Mesh with original Unity UVs, mirrored X for OBJ
+o MDL_Ef_Ene_LockOn_Marker00
+v -7.5 0 7.5
+v -7.5 0 -7.5
+v 7.5 0 7.5
+v 7.5 0 -7.5
+vt 0 0
+vt 0 1
+vt 1 0
+vt 1 1
+g part00
+f 3/3 2/2 1/1
+f 3/3 4/4 2/2

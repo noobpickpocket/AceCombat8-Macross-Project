@@ -1,5 +1,7 @@
 # Macross Shooting Insight 机体资源
 
+[配套 HUD、雷达网格与音效试听目录](../Macross_HUD_SFX/)
+
 《超时空要塞 Shooting Insight》Switch 1.0.0 机体参考资料，源引擎为 Unity 2021.3.25f1。包含 12 款机体、64 个网格部件、157 个 PNG 贴图文件和 11 份 CSV 索引。
 
 [全部机体总览](机体总览.png) · [YF-19 与 VF-31 正背面对照](YF19_VF31.png) · [离线交互目录](机体与资源目录.html) · [资源索引](Index/)

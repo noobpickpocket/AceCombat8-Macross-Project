@@ -119,7 +119,17 @@ local YF29Audio = {
     debugBindLog = false,
     lastBoundCdoAddr = nil,
     lastBoundCdoClock = 0.0,
+    transformMod = nil,
+    tfErrLogged = false,
 }
+do
+    local okTf, modTf = pcall(require, "YF29Transform")
+    if okTf and type(modTf) == "table" then
+        YF29Audio.transformMod = modTf
+    else
+        print(string.format("%s WARN: YF29Transform unavailable: %s\n", MOD_TAG, tostring(modTf)))
+    end
+end
 local MISSILE_SWAP_KEYS = { "msl", "sp1" }
 local MISSILE_SWAP_WIDS = { [WID_MSL] = true, [WID_6AAM] = true }
 
@@ -1107,8 +1117,12 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                     local prevD2 = YF29Audio.prevGunD2[addr]
                     YF29Audio.prevGunD2[addr] = d2
                     -- Detect pooled bullet recycled back to gunpod muzzle even without an intervening bHidden frame
-                    local snappedBack = (prevD2 ~= nil) and (d2 < (prevD2 - 100000.0)) and (d2 <= 640000000.0)
+                    local snappedBack = (prevD2 ~= nil) and (d2 < (prevD2 - 25000.0)) and (d2 <= 640000000.0)
                     local moved = (prevD2 == nil) or (math.abs(d2 - prevD2) > 40000.0)
+                    local isFreshGun = (YF29Audio.activeScanInit and (not YF29Audio.prevGunAddrs[addr])) or snappedBack or (prevD2 == nil and d2 <= 25000000.0)
+                    if isFreshGun and YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+                        pcall(YF29Audio.transformMod.reaim_gun_bullet, b, plane, now)
+                    end
                     if (not triggeredGun) and YF29Audio.activeScanInit and (not YF29Audio.prevGunAddrs[addr]) then
                         triggeredGun = true
                         gunReason = "newActive"
@@ -1170,6 +1184,9 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                     log(string.format("Swapped %d lazily-created live GUN muzzle NiagaraComponent(s) on first trigger.", liveSwapped))
                 end
             end
+        end
+        if YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+            pcall(YF29Audio.transformMod.notify_gun_fired, now, plane)
         end
         YF29Audio.play_gun(plane, now)
     end
@@ -2350,6 +2367,28 @@ local function is_emlb_selected_on_plane(plane)
     return false
 end
 
+function YF29Audio.is_6aam_selected(plane)
+    local pName = get_full_name(plane)
+    if pName:find("Hangar", 1, true) ~= nil then
+        return false
+    end
+    local act = safe_get(plane, "PlayerWeaponActivator")
+    if not is_valid(act) or (not ensure_hud_cursor_widgets()) then
+        return false
+    end
+    local vis1 = is_umg_cursor_visible(cachedSel1)
+    local vis2 = is_umg_cursor_visible(cachedSel2)
+    local sp1Name = get_weapon_name_slot(act, 2):upper()
+    local sp2Name = get_weapon_name_slot(act, 3):upper()
+    if vis1 and sp1Name:find("6AAM", 1, true) ~= nil then
+        return true
+    end
+    if vis2 and sp2Name:find("6AAM", 1, true) ~= nil then
+        return true
+    end
+    return false
+end
+
 local function compute_emlb_muzzle_world(plane, barrelSpec)
     -- Always compute the DEPLOYED dorsal twin barrel world position relative to the aircraft
     -- (never use SWP2:GetSocketLocation while SWP2 may still be mid-rise from SWP2_STOW_Z!).
@@ -3228,7 +3267,13 @@ function YF29Aim.reaim_emlb_shot(weaponObj, plane, swp2, barrel, viaTag)
     end
 
     local muzzle = nil
-    if is_valid(swp2) then
+    if YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+        local okTM, tfMuz = pcall(YF29Audio.transformMod.get_emlb_muzzle_world, plane, emlbBarrelIndex)
+        if okTM and tfMuz ~= nil then
+            muzzle = tfMuz
+        end
+    end
+    if muzzle == nil and is_valid(swp2) then
         local okSock, sLoc = pcall(function()
             return swp2:GetSocketLocation(FName(barrel.sock))
         end)
@@ -3702,6 +3747,16 @@ local function tick_swp2_deploy_animation()
         YF29Audio.tickErrLogged = true
         log("WARN: YF29Audio.tick_weapon_audio error: " .. tostring(audErr))
     end
+
+    -- Plan 2 F <-> G <-> B transformation + Stage T2 driver (isolated pcall; zero impact on F-mode when idle)
+    if YF29Audio.transformMod ~= nil then
+        local is6AamSel = YF29Audio.is_6aam_selected(plane)
+        local okTf, tfErr = pcall(YF29Audio.transformMod.tick, plane, now, YF29Aim.inMissionWorld, YF29Audio, is6AamSel, swp2DeployAlpha, swp2CurPitch, swp2CurYaw)
+        if (not okTf) and (not YF29Audio.tfErrLogged) then
+            YF29Audio.tfErrLogged = true
+            log("WARN: YF29Transform.tick error: " .. tostring(tfErr))
+        end
+    end
 end
 
 -- Native single-threaded GameThread tick (zero LoopAsync background thread -> zero Lua Registry ref race!)
@@ -3777,6 +3832,9 @@ pcall(RegisterLoadMapPreHook, function()
     YF29Aim.reset_caches()
     YF29Audio.clear_retained_classes()
     YF29Audio.reset_for_map()
+    if YF29Audio.transformMod ~= nil then
+        pcall(YF29Audio.transformMod.reset_for_map)
+    end
 end)
 pcall(RegisterLoadMapPostHook, function()
     cachedYf29Plane = nil
@@ -3801,6 +3859,9 @@ pcall(RegisterLoadMapPostHook, function()
     YF29Aim.reset_caches()
     YF29Audio.clear_retained_classes()
     YF29Audio.reset_for_map()
+    if YF29Audio.transformMod ~= nil then
+        pcall(YF29Audio.transformMod.reset_for_map)
+    end
     nextPlaneSearchClock = os.clock() + 3.0
     nextHudSearchClock = os.clock() + 3.0
     mapTransitionPaused = false
@@ -4618,8 +4679,26 @@ local function patch_new_weapon_sync(weaponObj)
         if mgSpec then
             apply_props(weaponObj, mgSpec.props)
         end
-        patch_gun_vfx_on_object(weaponObj, nil, retainedGunMuzzleNiagara, retainedGunHitNiagara)
+        local tfActive = (YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed())
+        patch_gun_vfx_on_object(weaponObj, nil, tfActive and nil or retainedGunMuzzleNiagara, retainedGunHitNiagara)
+        if tfActive then
+            safe_set(weaponObj, "MuzzleFlashParticle_Niagara", nil)
+            safe_set(weaponObj, "MuzzleFlashParticle", nil)
+        end
         YF29Audio.mute_on_obj(weaponObj, nil)
+        if tfActive then
+            local gNow = os.clock()
+            local pl = is_valid(cachedYf29Plane) and cachedYf29Plane or nil
+            pcall(YF29Audio.transformMod.notify_gun_fired, gNow, pl)
+            if is_valid(pl) then
+                pcall(YF29Audio.transformMod.reaim_gun_bullet, weaponObj, pl, gNow)
+                ExecuteInGameThread(function()
+                    if yf29Active and is_valid(weaponObj) and is_valid(pl) and YF29Audio.transformMod.is_transformed() then
+                        pcall(YF29Audio.transformMod.reaim_gun_bullet, weaponObj, pl, os.clock())
+                    end
+                end)
+            end
+        end
         return
     end
     local wid = safe_get(weaponObj, "WeaponID")
@@ -4640,6 +4719,24 @@ local function patch_new_weapon_sync(weaponObj)
         local waveStep = sixAamSalvoIndex - 1
         safe_set(weaponObj, "HomingDelayFromStart", 0.06 + (waveStep * 0.008))
         safe_set(weaponObj, "AccelerationDelayFromStart", 0.02 + (waveStep * 0.006))
+        if YF29Audio.transformMod ~= nil then
+            pcall(YF29Audio.transformMod.notify_6aam_fired, now)
+            if YF29Audio.transformMod.is_transformed() then
+                local capturedSalvo = sixAamSalvoIndex
+                local pl = is_valid(cachedYf29Plane) and cachedYf29Plane or nil
+                if is_valid(pl) then
+                    pcall(YF29Audio.transformMod.reposition_6aam_to_leg_pod, weaponObj, pl, capturedSalvo)
+                end
+                ExecuteInGameThread(function()
+                    if yf29Active and is_valid(weaponObj) and YF29Audio.transformMod.is_transformed() then
+                        local p2 = is_valid(cachedYf29Plane) and cachedYf29Plane or find_live_yf29_plane()
+                        if is_valid(p2) then
+                            pcall(YF29Audio.transformMod.reposition_6aam_to_leg_pod, weaponObj, p2, capturedSalvo)
+                        end
+                    end
+                end)
+            end
+        end
     end
     -- Auto-aim EMLB shot directly from the rotated dorsal twin cannon barrel tips toward the locked target's
     -- lead-predicted intercept point (pairs with zero-lag SWP4/SWP6 sockets + pooled-shot re-aim!).
@@ -5316,4 +5413,4 @@ ExecuteWithDelay(2500, function()
     end)
 end)
 
-log("Loaded v3.28 (YF-29 Durandal: v7 3D Normal-Mapped Smoked Crystal + Race-Free GUN Energy VFX + Cutscene/Replay Sync).")
+log("Loaded v3.30-T2 (YF-29 Durandal: F<->G<->B Transform + M30 Aerial Hover + DX Leg 6AAM Pods + GUN Auto-Aim).")

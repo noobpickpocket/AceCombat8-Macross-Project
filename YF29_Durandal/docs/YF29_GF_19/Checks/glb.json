@@ -1,0 +1,22 @@
+{
+  "triangles": 70799,
+  "objects": 213,
+  "frames": 300,
+  "maximum_matrix_error": 6.198883056640625e-06,
+  "images": [
+    "gb290_E.png",
+    "gb290_N_GL.png",
+    "gb290_ORM.png",
+    "gb290_00.png",
+    "mb290_09.png",
+    "mb290_09_N.png",
+    "mb290_09_ORM.png",
+    "mb250_tire_N.png",
+    "mb250_tire.png",
+    "mb290_08.png",
+    "we_290_N_GL.png",
+    "we_290.png"
+  ],
+  "tangents": true,
+  "animation_channels": 30
+}

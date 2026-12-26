@@ -1,0 +1,1381 @@
+{
+  "before": 23248,
+  "parts": [
+    {
+      "object": "gf290_muneShape",
+      "part": "mune",
+      "old_vertices": 864,
+      "new_vertices": 1292,
+      "old_faces": 834,
+      "new_faces": 1666,
+      "passes": [
+        {
+          "curved_edges": 428,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9703848354241683
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.001",
+      "part": "mune",
+      "old_vertices": 863,
+      "new_vertices": 1283,
+      "old_faces": 784,
+      "new_faces": 1618,
+      "passes": [
+        {
+          "curved_edges": 420,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9732605884203027
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.002",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1170,
+      "old_faces": 749,
+      "new_faces": 1337,
+      "passes": [
+        {
+          "curved_edges": 298,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9300193042010709
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.003",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1087,
+      "old_faces": 627,
+      "new_faces": 1051,
+      "passes": [
+        {
+          "curved_edges": 215,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9605222491220616
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.004",
+      "part": "mune",
+      "old_vertices": 862,
+      "new_vertices": 1444,
+      "old_faces": 909,
+      "new_faces": 2021,
+      "passes": [
+        {
+          "curved_edges": 582,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8479720481373374
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.005",
+      "part": "mune",
+      "old_vertices": 864,
+      "new_vertices": 1249,
+      "old_faces": 798,
+      "new_faces": 1560,
+      "passes": [
+        {
+          "curved_edges": 385,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.90401511346648
+        },
+        {
+          "curved_edges": 0,
+          "radial_edges": 0,
+          "max_offset": 0.0,
+          "min_parent_cos": 0.9999999999999996
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.006",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1124,
+      "old_faces": 687,
+      "new_faces": 1183,
+      "passes": [
+        {
+          "curved_edges": 252,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9040195171659343
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.007",
+      "part": "mune",
+      "old_vertices": 880,
+      "new_vertices": 1046,
+      "old_faces": 561,
+      "new_faces": 877,
+      "passes": [
+        {
+          "curved_edges": 166,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.939010048112199
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.008",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1064,
+      "old_faces": 637,
+      "new_faces": 1001,
+      "passes": [
+        {
+          "curved_edges": 192,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.858993865064371
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.009",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1034,
+      "old_faces": 740,
+      "new_faces": 1064,
+      "passes": [
+        {
+          "curved_edges": 162,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9479751555809821
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.010",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1058,
+      "old_faces": 601,
+      "new_faces": 963,
+      "passes": [
+        {
+          "curved_edges": 186,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9191480324149305
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.011",
+      "part": "mune",
+      "old_vertices": 872,
+      "new_vertices": 1068,
+      "old_faces": 607,
+      "new_faces": 987,
+      "passes": [
+        {
+          "curved_edges": 196,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9524687866824653
+        }
+      ]
+    },
+    {
+      "object": "gf290_muneShape.012",
+      "part": "mune",
+      "old_vertices": 317,
+      "new_vertices": 1149,
+      "old_faces": 284,
+      "new_faces": 1938,
+      "passes": [
+        {
+          "curved_edges": 217,
+          "radial_edges": 0,
+          "max_offset": 0.03530743923713447,
+          "min_parent_cos": 0.85884077914823
+        },
+        {
+          "curved_edges": 615,
+          "radial_edges": 0,
+          "max_offset": 0.01075,
+          "min_parent_cos": 0.963435681441611
+        }
+      ]
+    },
+    {
+      "object": "gf290_f_gear_parts0Shape0",
+      "part": "f_gear_parts00",
+      "old_vertices": 397,
+      "new_vertices": 531,
+      "old_faces": 362,
+      "new_faces": 630,
+      "passes": [
+        {
+          "curved_edges": 134,
+          "radial_edges": 0,
+          "max_offset": 0.0027176780166612157,
+          "min_parent_cos": 0.9966081186332646
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape83",
+      "part": "f_gear_parts03",
+      "old_vertices": 232,
+      "new_vertices": 264,
+      "old_faces": 196,
+      "new_faces": 260,
+      "passes": [
+        {
+          "curved_edges": 32,
+          "radial_edges": 0,
+          "max_offset": 0.009,
+          "min_parent_cos": 0.8479686373529941
+        }
+      ]
+    },
+    {
+      "object": "gf290_f_gear_parts0Shape1",
+      "part": "f_gear_parts01",
+      "old_vertices": 421,
+      "new_vertices": 533,
+      "old_faces": 360,
+      "new_faces": 584,
+      "passes": [
+        {
+          "curved_edges": 112,
+          "radial_edges": 0,
+          "max_offset": 0.0015617319946794651,
+          "min_parent_cos": 0.9984003074650084
+        }
+      ]
+    },
+    {
+      "object": "gf290_f_gear_parts0Shape2",
+      "part": "f_gear_parts02",
+      "old_vertices": 348,
+      "new_vertices": 422,
+      "old_faces": 276,
+      "new_faces": 424,
+      "passes": [
+        {
+          "curved_edges": 74,
+          "radial_edges": 0,
+          "max_offset": 0.0011734034114295232,
+          "min_parent_cos": 0.966605225359908
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape333",
+      "part": "f_gear_parts05",
+      "old_vertices": 78,
+      "new_vertices": 102,
+      "old_faces": 72,
+      "new_faces": 120,
+      "passes": [
+        {
+          "curved_edges": 24,
+          "radial_edges": 0,
+          "max_offset": 0.002011207338422332,
+          "min_parent_cos": 0.9990845966436297
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape338",
+      "part": "f_shaft04",
+      "old_vertices": 172,
+      "new_vertices": 1102,
+      "old_faces": 164,
+      "new_faces": 1520,
+      "passes": [
+        {
+          "curved_edges": 240,
+          "radial_edges": 240,
+          "max_offset": 0.006597335877798455,
+          "min_parent_cos": 0.9897186327137861
+        },
+        {
+          "curved_edges": 690,
+          "radial_edges": 690,
+          "max_offset": 0.0016564471575483408,
+          "min_parent_cos": 0.997038481182646
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape338.001",
+      "part": "f_shaft04",
+      "old_vertices": 26,
+      "new_vertices": 158,
+      "old_faces": 24,
+      "new_faces": 216,
+      "passes": [
+        {
+          "curved_edges": 36,
+          "radial_edges": 36,
+          "max_offset": 0.006597335877798455,
+          "min_parent_cos": 0.9914442170113636
+        },
+        {
+          "curved_edges": 96,
+          "radial_edges": 96,
+          "max_offset": 0.0016564471575483408,
+          "min_parent_cos": 0.997858750588223
+        }
+      ]
+    },
+    {
+      "object": "gf290_f_tireShape",
+      "part": "f_tire",
+      "old_vertices": 456,
+      "new_vertices": 3304,
+      "old_faces": 504,
+      "new_faces": 5048,
+      "passes": [
+        {
+          "curved_edges": 672,
+          "radial_edges": 672,
+          "max_offset": 0.006517056522894526,
+          "min_parent_cos": 0.9944701037455391
+        },
+        {
+          "curved_edges": 2176,
+          "radial_edges": 2176,
+          "max_offset": 0.002055515056291757,
+          "min_parent_cos": 0.9980228985626978
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_tunoShape",
+      "part": "r_tuno",
+      "old_vertices": 415,
+      "new_vertices": 551,
+      "old_faces": 412,
+      "new_faces": 682,
+      "passes": [
+        {
+          "curved_edges": 136,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8509646432719448
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_tunoShape",
+      "part": "l_tuno",
+      "old_vertices": 415,
+      "new_vertices": 551,
+      "old_faces": 412,
+      "new_faces": 682,
+      "passes": [
+        {
+          "curved_edges": 136,
+          "radial_edges": 0,
+          "max_offset": 0.009,
+          "min_parent_cos": 0.8509052350322253
+        }
+      ]
+    },
+    {
+      "object": "gf290_canopy0Shape1",
+      "part": "canopy01",
+      "old_vertices": 48,
+      "new_vertices": 110,
+      "old_faces": 38,
+      "new_faces": 162,
+      "passes": [
+        {
+          "curved_edges": 18,
+          "radial_edges": 0,
+          "max_offset": 0.017051501583147763,
+          "min_parent_cos": 0.8461750631650108
+        },
+        {
+          "curved_edges": 44,
+          "radial_edges": 0,
+          "max_offset": 0.005099997469090082,
+          "min_parent_cos": 0.8483766478451821
+        }
+      ]
+    },
+    {
+      "object": "gf290_canopy01_0Shape2",
+      "part": "canopy01_02",
+      "old_vertices": 12,
+      "new_vertices": 32,
+      "old_faces": 10,
+      "new_faces": 50,
+      "passes": [
+        {
+          "curved_edges": 4,
+          "radial_edges": 0,
+          "max_offset": 0.01829532113863607,
+          "min_parent_cos": 0.987223698315877
+        },
+        {
+          "curved_edges": 16,
+          "radial_edges": 0,
+          "max_offset": 0.006589170332891129,
+          "min_parent_cos": 0.9948566280018956
+        }
+      ]
+    },
+    {
+      "object": "gf290_canopy0Shape2",
+      "part": "canopy02",
+      "old_vertices": 252,
+      "new_vertices": 472,
+      "old_faces": 206,
+      "new_faces": 646,
+      "passes": [
+        {
+          "curved_edges": 65,
+          "radial_edges": 0,
+          "max_offset": 0.027486633621188764,
+          "min_parent_cos": 0.8403978861599807
+        },
+        {
+          "curved_edges": 155,
+          "radial_edges": 0,
+          "max_offset": 0.007391314485131343,
+          "min_parent_cos": 0.8411408030529004
+        }
+      ]
+    },
+    {
+      "object": "gf290_canopy02_0Shape2",
+      "part": "canopy02_02",
+      "old_vertices": 171,
+      "new_vertices": 1413,
+      "old_faces": 258,
+      "new_faces": 2734,
+      "passes": [
+        {
+          "curved_edges": 317,
+          "radial_edges": 0,
+          "max_offset": 0.010855470010756124,
+          "min_parent_cos": 0.9896215744104527
+        },
+        {
+          "curved_edges": 925,
+          "radial_edges": 0,
+          "max_offset": 0.0037012769779032487,
+          "min_parent_cos": 0.9847434585298321
+        }
+      ]
+    },
+    {
+      "object": "gf290_seShape2",
+      "part": "se2",
+      "old_vertices": 58,
+      "new_vertices": 72,
+      "old_faces": 50,
+      "new_faces": 78,
+      "passes": [
+        {
+          "curved_edges": 14,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9940840195339231
+        }
+      ]
+    },
+    {
+      "object": "gf290_seShape3",
+      "part": "se3",
+      "old_vertices": 169,
+      "new_vertices": 270,
+      "old_faces": 198,
+      "new_faces": 400,
+      "passes": [
+        {
+          "curved_edges": 101,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8494980413859369
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_can_hutaShape",
+      "part": "r_can_huta",
+      "old_vertices": 257,
+      "new_vertices": 396,
+      "old_faces": 230,
+      "new_faces": 500,
+      "passes": [
+        {
+          "curved_edges": 139,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.898936897025197
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_can_hutaShape",
+      "part": "l_can_huta",
+      "old_vertices": 257,
+      "new_vertices": 396,
+      "old_faces": 230,
+      "new_faces": 500,
+      "passes": [
+        {
+          "curved_edges": 139,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8817454959273425
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_can_nakaShape",
+      "part": "r_can_naka",
+      "old_vertices": 117,
+      "new_vertices": 193,
+      "old_faces": 72,
+      "new_faces": 180,
+      "passes": [
+        {
+          "curved_edges": 76,
+          "radial_edges": 0,
+          "max_offset": 0.007841720042594945,
+          "min_parent_cos": 0.9993173244961153
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_cannonShape",
+      "part": "r_cannon",
+      "old_vertices": 77,
+      "new_vertices": 143,
+      "old_faces": 74,
+      "new_faces": 182,
+      "passes": [
+        {
+          "curved_edges": 66,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9588312783861238
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_can_huta2Shape",
+      "part": "r_can_huta2",
+      "old_vertices": 279,
+      "new_vertices": 468,
+      "old_faces": 285,
+      "new_faces": 635,
+      "passes": [
+        {
+          "curved_edges": 189,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8406240732184271
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_can_nakaShape",
+      "part": "l_can_naka",
+      "old_vertices": 117,
+      "new_vertices": 193,
+      "old_faces": 72,
+      "new_faces": 180,
+      "passes": [
+        {
+          "curved_edges": 76,
+          "radial_edges": 0,
+          "max_offset": 0.00783591771692462,
+          "min_parent_cos": 0.9993113425628026
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_cannonShape",
+      "part": "l_cannon",
+      "old_vertices": 77,
+      "new_vertices": 143,
+      "old_faces": 74,
+      "new_faces": 182,
+      "passes": [
+        {
+          "curved_edges": 66,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.994143128683707
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_can_huta2Shape",
+      "part": "l_can_huta2",
+      "old_vertices": 279,
+      "new_vertices": 468,
+      "old_faces": 285,
+      "new_faces": 635,
+      "passes": [
+        {
+          "curved_edges": 189,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8407310110278333
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_momoShape",
+      "part": "r_momo",
+      "old_vertices": 646,
+      "new_vertices": 843,
+      "old_faces": 488,
+      "new_faces": 874,
+      "passes": [
+        {
+          "curved_edges": 197,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.8684988504514426
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_suneShape.001",
+      "part": "r_sune",
+      "old_vertices": 844,
+      "new_vertices": 1069,
+      "old_faces": 599,
+      "new_faces": 1039,
+      "passes": [
+        {
+          "curved_edges": 225,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9634889111337857
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_asiShape",
+      "part": "r_asi",
+      "old_vertices": 717,
+      "new_vertices": 968,
+      "old_faces": 616,
+      "new_faces": 1118,
+      "passes": [
+        {
+          "curved_edges": 251,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9439095741134138
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_kakatoShape",
+      "part": "r_kakato",
+      "old_vertices": 277,
+      "new_vertices": 389,
+      "old_faces": 238,
+      "new_faces": 458,
+      "passes": [
+        {
+          "curved_edges": 112,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9596974883900146
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_kakato_coverShape",
+      "part": "r_kakato_cover",
+      "old_vertices": 164,
+      "new_vertices": 212,
+      "old_faces": 132,
+      "new_faces": 228,
+      "passes": [
+        {
+          "curved_edges": 48,
+          "radial_edges": 0,
+          "max_offset": 0.0061924764001879545,
+          "min_parent_cos": 0.9980019390343019
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_tsumeShape",
+      "part": "r_tsume",
+      "old_vertices": 284,
+      "new_vertices": 432,
+      "old_faces": 286,
+      "new_faces": 582,
+      "passes": [
+        {
+          "curved_edges": 148,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9426079806501102
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_tsume_coverShape",
+      "part": "r_tsume_cover",
+      "old_vertices": 250,
+      "new_vertices": 301,
+      "old_faces": 192,
+      "new_faces": 294,
+      "passes": [
+        {
+          "curved_edges": 51,
+          "radial_edges": 0,
+          "max_offset": 0.0074161551247183405,
+          "min_parent_cos": 0.9741659702174144
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_air_breakShape",
+      "part": "r_air_break",
+      "old_vertices": 53,
+      "new_vertices": 80,
+      "old_faces": 48,
+      "new_faces": 102,
+      "passes": [
+        {
+          "curved_edges": 27,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9951538398488003
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_air_break2Shape",
+      "part": "r_air_break2",
+      "old_vertices": 51,
+      "new_vertices": 85,
+      "old_faces": 52,
+      "new_faces": 120,
+      "passes": [
+        {
+          "curved_edges": 34,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9982213079941468
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape215",
+      "part": "r_hiza",
+      "old_vertices": 62,
+      "new_vertices": 116,
+      "old_faces": 62,
+      "new_faces": 158,
+      "passes": [
+        {
+          "curved_edges": 54,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9945360857204665
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_r_gearShape",
+      "part": "r_r_gear",
+      "old_vertices": 872,
+      "new_vertices": 1046,
+      "old_faces": 676,
+      "new_faces": 1024,
+      "passes": [
+        {
+          "curved_edges": 174,
+          "radial_edges": 0,
+          "max_offset": 0.004052766488928711,
+          "min_parent_cos": 0.987821587804953
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_r_gearShape.001",
+      "part": "r_r_gear",
+      "old_vertices": 172,
+      "new_vertices": 227,
+      "old_faces": 178,
+      "new_faces": 288,
+      "passes": [
+        {
+          "curved_edges": 55,
+          "radial_edges": 0,
+          "max_offset": 0.0022784588489569127,
+          "min_parent_cos": 0.9987196167244314
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape337",
+      "part": "r_r_shaft",
+      "old_vertices": 26,
+      "new_vertices": 158,
+      "old_faces": 24,
+      "new_faces": 216,
+      "passes": [
+        {
+          "curved_edges": 36,
+          "radial_edges": 36,
+          "max_offset": 0.007805371972780084,
+          "min_parent_cos": 0.9914421172579769
+        },
+        {
+          "curved_edges": 96,
+          "radial_edges": 96,
+          "max_offset": 0.00195986175070495,
+          "min_parent_cos": 0.9978580751874763
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape337.001",
+      "part": "r_r_shaft",
+      "old_vertices": 36,
+      "new_vertices": 228,
+      "old_faces": 34,
+      "new_faces": 310,
+      "passes": [
+        {
+          "curved_edges": 48,
+          "radial_edges": 48,
+          "max_offset": 0.007805371972780084,
+          "min_parent_cos": 0.9898088327556699
+        },
+        {
+          "curved_edges": 144,
+          "radial_edges": 144,
+          "max_offset": 0.002058252839781865,
+          "min_parent_cos": 0.9967358065901258
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape340",
+      "part": "r_r_tire",
+      "old_vertices": 228,
+      "new_vertices": 1652,
+      "old_faces": 252,
+      "new_faces": 2524,
+      "passes": [
+        {
+          "curved_edges": 336,
+          "radial_edges": 336,
+          "max_offset": 0.013969060892442653,
+          "min_parent_cos": 0.9950810087087782
+        },
+        {
+          "curved_edges": 1088,
+          "radial_edges": 1088,
+          "max_offset": 0.004752631760193583,
+          "min_parent_cos": 0.998337409450846
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_intakeShape",
+      "part": "r_intake",
+      "old_vertices": 15,
+      "new_vertices": 20,
+      "old_faces": 16,
+      "new_faces": 26,
+      "passes": [
+        {
+          "curved_edges": 5,
+          "radial_edges": 0,
+          "max_offset": 0.004742949311383427,
+          "min_parent_cos": 0.9990279475453276
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_momoShape",
+      "part": "l_momo",
+      "old_vertices": 646,
+      "new_vertices": 844,
+      "old_faces": 488,
+      "new_faces": 876,
+      "passes": [
+        {
+          "curved_edges": 198,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9364605734774074
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_suneShape.001",
+      "part": "l_sune",
+      "old_vertices": 844,
+      "new_vertices": 1069,
+      "old_faces": 599,
+      "new_faces": 1039,
+      "passes": [
+        {
+          "curved_edges": 225,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9634786944406379
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_asiShape",
+      "part": "l_asi",
+      "old_vertices": 717,
+      "new_vertices": 969,
+      "old_faces": 616,
+      "new_faces": 1120,
+      "passes": [
+        {
+          "curved_edges": 252,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9439226862153486
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_kakatoShape",
+      "part": "l_kakato",
+      "old_vertices": 278,
+      "new_vertices": 390,
+      "old_faces": 238,
+      "new_faces": 458,
+      "passes": [
+        {
+          "curved_edges": 112,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9596950416075231
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_kakato_coverShape",
+      "part": "l_kakato_cover",
+      "old_vertices": 164,
+      "new_vertices": 212,
+      "old_faces": 132,
+      "new_faces": 228,
+      "passes": [
+        {
+          "curved_edges": 48,
+          "radial_edges": 0,
+          "max_offset": 0.006192504709959164,
+          "min_parent_cos": 0.9980036237616713
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_tsumeShape",
+      "part": "l_tsume",
+      "old_vertices": 283,
+      "new_vertices": 431,
+      "old_faces": 286,
+      "new_faces": 582,
+      "passes": [
+        {
+          "curved_edges": 148,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9426078998574283
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_tsume_coverShape",
+      "part": "l_tsume_cover",
+      "old_vertices": 250,
+      "new_vertices": 301,
+      "old_faces": 192,
+      "new_faces": 294,
+      "passes": [
+        {
+          "curved_edges": 51,
+          "radial_edges": 0,
+          "max_offset": 0.007416252890315883,
+          "min_parent_cos": 0.9741587316951477
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_air_breakShape",
+      "part": "l_air_break",
+      "old_vertices": 53,
+      "new_vertices": 80,
+      "old_faces": 48,
+      "new_faces": 102,
+      "passes": [
+        {
+          "curved_edges": 27,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9951529094216041
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_air_break2Shape",
+      "part": "l_air_break2",
+      "old_vertices": 51,
+      "new_vertices": 85,
+      "old_faces": 52,
+      "new_faces": 120,
+      "passes": [
+        {
+          "curved_edges": 34,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9982215665571872
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape215.001",
+      "part": "l_hiza",
+      "old_vertices": 62,
+      "new_vertices": 116,
+      "old_faces": 62,
+      "new_faces": 158,
+      "passes": [
+        {
+          "curved_edges": 54,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9945347588787529
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_r_gearShape",
+      "part": "l_r_gear",
+      "old_vertices": 872,
+      "new_vertices": 1046,
+      "old_faces": 676,
+      "new_faces": 1024,
+      "passes": [
+        {
+          "curved_edges": 174,
+          "radial_edges": 0,
+          "max_offset": 0.004052761900141081,
+          "min_parent_cos": 0.9878212832858071
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_r_gearShape.001",
+      "part": "l_r_gear",
+      "old_vertices": 172,
+      "new_vertices": 227,
+      "old_faces": 178,
+      "new_faces": 288,
+      "passes": [
+        {
+          "curved_edges": 55,
+          "radial_edges": 0,
+          "max_offset": 0.002271331655370024,
+          "min_parent_cos": 0.9987169689534734
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape337.002",
+      "part": "l_r_shaft",
+      "old_vertices": 26,
+      "new_vertices": 158,
+      "old_faces": 24,
+      "new_faces": 216,
+      "passes": [
+        {
+          "curved_edges": 36,
+          "radial_edges": 36,
+          "max_offset": 0.007805377860220898,
+          "min_parent_cos": 0.9914420839381581
+        },
+        {
+          "curved_edges": 96,
+          "radial_edges": 96,
+          "max_offset": 0.0019598632473278865,
+          "min_parent_cos": 0.997858091989781
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape337.003",
+      "part": "l_r_shaft",
+      "old_vertices": 36,
+      "new_vertices": 228,
+      "old_faces": 34,
+      "new_faces": 310,
+      "passes": [
+        {
+          "curved_edges": 48,
+          "radial_edges": 48,
+          "max_offset": 0.007805377860220898,
+          "min_parent_cos": 0.991762006523758
+        },
+        {
+          "curved_edges": 144,
+          "radial_edges": 144,
+          "max_offset": 0.0023029515302349646,
+          "min_parent_cos": 0.9967357893265927
+        }
+      ]
+    },
+    {
+      "object": "gf290_polySurfaceShape340.001",
+      "part": "l_r_tire",
+      "old_vertices": 228,
+      "new_vertices": 1652,
+      "old_faces": 252,
+      "new_faces": 2524,
+      "passes": [
+        {
+          "curved_edges": 336,
+          "radial_edges": 336,
+          "max_offset": 0.01396905921474656,
+          "min_parent_cos": 0.9950823849891506
+        },
+        {
+          "curved_edges": 1088,
+          "radial_edges": 1088,
+          "max_offset": 0.004752837501352913,
+          "min_parent_cos": 0.9983373786604444
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_intakeShape",
+      "part": "l_intake",
+      "old_vertices": 15,
+      "new_vertices": 20,
+      "old_faces": 16,
+      "new_faces": 26,
+      "passes": [
+        {
+          "curved_edges": 5,
+          "radial_edges": 0,
+          "max_offset": 0.00474469813468869,
+          "min_parent_cos": 0.9995177964665822
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_haneShape",
+      "part": "r_hane",
+      "old_vertices": 133,
+      "new_vertices": 146,
+      "old_faces": 81,
+      "new_faces": 103,
+      "passes": [
+        {
+          "curved_edges": 13,
+          "radial_edges": 0,
+          "max_offset": 0.009000000000000001,
+          "min_parent_cos": 0.9941077596687831
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_hane2Shape",
+      "part": "r_hane2",
+      "old_vertices": 28,
+      "new_vertices": 32,
+      "old_faces": 16,
+      "new_faces": 24,
+      "passes": [
+        {
+          "curved_edges": 4,
+          "radial_edges": 0,
+          "max_offset": 0.006893192959720915,
+          "min_parent_cos": 0.9995826733633144
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_hane_0Shape2",
+      "part": "r_hane_02",
+      "old_vertices": 783,
+      "new_vertices": 4942,
+      "old_faces": 510,
+      "new_faces": 6790,
+      "passes": [
+        {
+          "curved_edges": 1009,
+          "radial_edges": 965,
+          "max_offset": 0.07837795059811571,
+          "min_parent_cos": 0.8704391079893008
+        },
+        {
+          "curved_edges": 3150,
+          "radial_edges": 3074,
+          "max_offset": 0.024608301346064402,
+          "min_parent_cos": 0.8607830048233532
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_hane_0Shape3",
+      "part": "r_hane_03",
+      "old_vertices": 140,
+      "new_vertices": 141,
+      "old_faces": 70,
+      "new_faces": 72,
+      "passes": [
+        {
+          "curved_edges": 1,
+          "radial_edges": 0,
+          "max_offset": 0.0022317727074800653,
+          "min_parent_cos": 0.9999266555264594
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_haneShape",
+      "part": "l_hane",
+      "old_vertices": 133,
+      "new_vertices": 145,
+      "old_faces": 81,
+      "new_faces": 101,
+      "passes": [
+        {
+          "curved_edges": 12,
+          "radial_edges": 0,
+          "max_offset": 0.009,
+          "min_parent_cos": 0.9941082780693334
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_hane2Shape",
+      "part": "l_hane2",
+      "old_vertices": 28,
+      "new_vertices": 32,
+      "old_faces": 16,
+      "new_faces": 24,
+      "passes": [
+        {
+          "curved_edges": 4,
+          "radial_edges": 0,
+          "max_offset": 0.006895044747271639,
+          "min_parent_cos": 0.9995826309855609
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_hane_0Shape2",
+      "part": "l_hane_02",
+      "old_vertices": 783,
+      "new_vertices": 4945,
+      "old_faces": 510,
+      "new_faces": 6796,
+      "passes": [
+        {
+          "curved_edges": 1009,
+          "radial_edges": 965,
+          "max_offset": 0.07837795059811571,
+          "min_parent_cos": 0.8729247994712102
+        },
+        {
+          "curved_edges": 3153,
+          "radial_edges": 3074,
+          "max_offset": 0.024608301346064402,
+          "min_parent_cos": 0.8617109705023688
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_hane_0Shape3",
+      "part": "l_hane_03",
+      "old_vertices": 140,
+      "new_vertices": 141,
+      "old_faces": 70,
+      "new_faces": 72,
+      "passes": [
+        {
+          "curved_edges": 1,
+          "radial_edges": 0,
+          "max_offset": 0.0022316688866681495,
+          "min_parent_cos": 0.9999266579572293
+        }
+      ]
+    },
+    {
+      "object": "gf290_l_gear_coverShape",
+      "part": "l_gear_cover",
+      "old_vertices": 24,
+      "new_vertices": 42,
+      "old_faces": 24,
+      "new_faces": 60,
+      "passes": [
+        {
+          "curved_edges": 18,
+          "radial_edges": 0,
+          "max_offset": 0.00520009859705456,
+          "min_parent_cos": 0.9946818584438868
+        }
+      ]
+    },
+    {
+      "object": "gf290_r_gear_coverShape",
+      "part": "r_gear_cover",
+      "old_vertices": 24,
+      "new_vertices": 41,
+      "old_faces": 24,
+      "new_faces": 58,
+      "passes": [
+        {
+          "curved_edges": 17,
+          "radial_edges": 0,
+          "max_offset": 0.005460991895756664,
+          "min_parent_cos": 0.9869021138388341
+        }
+      ]
+    }
+  ],
+  "duplicates_removed": 4,
+  "after": 67700,
+  "curved_edges": 26122,
+  "radial_edges": 15484,
+  "reversed": 0,
+  "gun_triangles": 3099,
+  "total_triangles": 70799,
+  "gf_nodes": 104,
+  "gun_nodes": 8,
+  "objects": 101
+}

@@ -1,0 +1,42 @@
+{
+  "Dorsal": 62221,
+  "Ventral": 30135,
+  "changed_normals": 122616,
+  "max_modified_normal_length_error": 0.005103349685668945,
+  "protected_pixels": 1380877,
+  "MRO_changed_pixels": 12775064,
+  "mean_MRO_before": [
+    25.185,
+    85.664,
+    243.79
+  ],
+  "mean_MRO_after": [
+    27.973,
+    91.131,
+    243.545
+  ],
+  "wing_logo_preserved": true,
+  "source_seam_normals_preserved": true,
+  "BRDF_channels": [
+    "metallic",
+    "roughness",
+    "occlusion"
+  ],
+  "resolution": [
+    4096,
+    4096
+  ],
+  "source_SHA256": {
+    "00": "620de48544a55f93916cd3156c1d36c7c1ce7d0af9ccdd35d61c49dd3275cb45",
+    "n": "1eaad1934264d7495a7a34e6959a51fc0d1250075051e5a068a5d07a652a400a",
+    "MRO": "3e759e844e58828491c76dddfbd3b5cae2dfe97f9d0e6e206b406a2ac3e96402",
+    "E": "fc5f301410d236955d38b3afff74e35ef9bf6b1f8e8e7f73591dc88249098e75"
+  },
+  "mesh_SHA256": "cb2726e5c4a2c8527d8680d80e403680a5de11b63051b5718c4e1abf480ec338",
+  "output_SHA256": {
+    "N_GL": "8b940d08416a87bda165c6635b445899d3f6f1187593a9b32e552919ae8fe5d1",
+    "N_DX": "8642e3c95f4b7c09e9ec060c8077eae88cdd5fc7e41ba45ae6e35e3202ae9c58",
+    "MRO": "e945ed0edb0d2325d93fb350071fd35c739e77b60733f89b564a8b1ca0b65100"
+  },
+  "DX_GL_green_flip_verified": true
+}

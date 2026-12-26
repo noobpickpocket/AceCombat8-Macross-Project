@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YF-29 · 三维机库</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--hot:#fa5849;--low:#a1acb8;--line:#ffffff26;--cyan:#87dfe4}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#101419;color:#f5f7fa;font:14px Arial,"Microsoft YaHei",sans-serif;user-select:none}
+header,footer{padding:0 3.5vw;display:flex;align-items:center;gap:3vw;background:#101419}
+header{justify-content:space-between;padding-block:16px;border-bottom:1px solid var(--line)}
+strong{display:flex;align-items:center;gap:12px;font:bold italic 27px Arial;letter-spacing:-1.6px}
+button{color:var(--low);background:none;border:none;font:inherit;cursor:pointer;transition:background .18s,color .18s;padding:8px 12px;border-radius:5px;white-space:nowrap}
+button:hover{color:white;background:#ffffff12}
+button[aria-pressed=true]{color:white;background:#ffffff19}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan)}
+nav{display:flex;gap:4px}
+nav button[aria-pressed=true]:before{content:"";display:inline-block;width:6px;height:6px;background:var(--hot);margin:0 7px 2px 0;border-radius:50%}
+aside{display:flex;gap:4px}
+aside button{padding:9px;display:grid;place-items:center}
+svg{display:block} main{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 40%,#495868 0%,#2b3542 45%,#131920 95%)}
+main.light{background:radial-gradient(ellipse at 50% 40%,#fff,#c4ced7 68%,#97a8b7)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;background:#171d26;color:#dde5f0;font-size:16px;letter-spacing:2px}
+footer{padding-block:18px 20px;gap:22px;border-top:1px solid var(--line)}
+#play{display:grid;place-items:center;color:white;background:var(--hot);border-radius:50%;width:44px;height:44px;flex:none}
+#play:hover{background:#ff796d}
+section{flex:1;min-width:0}
+.meta,.chapters{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.meta label{font-weight:bold}small{color:var(--low);font:12px Consolas,monospace}
+b{font:18px Consolas,monospace}
+input{width:100%;display:block;appearance:none;height:22px;background:transparent;cursor:pointer;margin:2px 0;--color:var(--hot);touch-action:none}
+input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--color) var(--p),#ffffff26 var(--p));border-radius:4px}
+input::-webkit-slider-thumb{appearance:none;background:white;width:12px;height:12px;border-radius:50%;margin-top:-4px}
+input::-moz-range-track{height:4px;background:linear-gradient(to right,var(--color) var(--p),#ffffff26 var(--p))}
+.chapters button{padding:2px 0;font-size:12px}
+.chapters button.current{color:#ff8d81}
+#telemetry{flex:0 0 clamp(300px,28vw,380px);padding-left:24px;border-left:1px solid var(--line)}
+#speed{--color:var(--cyan)}
+#sweep{font-size:12px;padding:3px;color:#d2a8ff}#mode{padding:3px 7px;background:#87dfe41a;color:var(--cyan);font-size:12px}
+#plot{width:100%;height:22px}
+@media(max-width:840px){header{gap:8px;flex-wrap:wrap;padding-block:8px}nav{order:3;width:100%;justify-content:space-between;gap:1px}nav button{padding:6px 4px;font-size:13px}strong{font-size:22px}footer{padding-block:10px;gap:12px;flex-wrap:wrap}#telemetry{flex:0 0 100%;border:0;padding:0;display:grid;grid-template-columns:1fr 20%;column-gap:14px;align-items:center}#plot{grid-column:2;grid-row:1 / 3;height:38px}#play{width:36px;height:36px}}
+@media(max-height:520px){header,footer{padding-block:5px}header{flex-wrap:nowrap}nav{order:0;width:auto}strong svg,.chapters,#plot{display:none}footer{flex-wrap:nowrap}#telemetry{display:block;flex:0 0 205px}button{padding:5px}strong{font-size:18px}}
+@media(max-width:420px){nav button{font-size:12px}.chapters button{font-size:11px}nav button[aria-pressed=true]:before{display:none}}
+</style>
+<header><strong><svg width="40" height="27" viewBox="0 0 40 27"><path d="M0 1L23 26L13 1Z" fill="#f5493b"/><path d="M16 1L24 21L40 1H32L25 10L22 1Z" fill="currentColor"/></svg>YF-29</strong>
+<nav aria-label="预设镜头"></nav>
+<aside>
+<button id="light" title="切换背景" aria-label="切换背景"><svg width="19" height="19" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2A8 8 0 0 1 10 18Z" fill="currentColor"/></svg></button>
+<button id="full" title="全屏" aria-label="全屏"><svg width="19" height="19" viewBox="0 0 20 20"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+</aside></header>
+<main title="拖动旋转 · 滚轮缩放 · 右键平移 · 双击复位"><canvas></canvas><div id="wait">正在装载 YF-29…</div></main>
+<footer><button id="play" aria-label="播放"></button>
+<section><div class="meta"><label id="phase" for="time"></label><span><b id="frame"></b><small> / 300 · 24 FPS</small></span></div>
+<input id="time" aria-label="动画帧" type="range" min="1" max="300" step="1"><div class="chapters"></div></section>
+<section id="telemetry"><div class="meta"><label for="speed">模拟速度</label><span><b id="kmh"></b><small> km/h</small></span><button id="sweep" title="在 1050 和 6500 km/h 间连续变速">变速演示</button><button id="mode" title="切换手动或跟随动画">自动</button></div>
+<input type="range" id="speed" aria-label="模拟速度" min="0" max="6500" step="1"><svg id="plot" preserveAspectRatio="none" viewBox="0 0 300 26" aria-label="自动速度曲线"><path id="curve" fill="none" stroke="#87dfe48c" stroke-width="1.6"/><path id="cursor" stroke="white" d="M0 0V26"/></svg></section>
+</footer>
+<script id="asset" type="application/octet-stream">{{ASSET}}</script>
+<script>{{APP}}</script>
+</html>

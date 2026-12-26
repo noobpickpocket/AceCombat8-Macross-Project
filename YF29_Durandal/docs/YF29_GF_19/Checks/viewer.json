@@ -1,0 +1,12 @@
+{
+  "browser": "Chrome",
+  "widths": [
+    1332,
+    390
+  ],
+  "default_kmh": 6500,
+  "manual_kmh": 2300,
+  "sweep": true,
+  "playback": true,
+  "console_errors": 0
+}

@@ -1,0 +1,9 @@
+{
+  "frames": 300,
+  "fps": 24.0,
+  "seconds": 12.5,
+  "width": 1280,
+  "height": 720,
+  "compared_frames": 37,
+  "max_frame_mean_pixel_difference_below_titles": 1.860969844745223
+}

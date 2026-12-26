@@ -1,0 +1,78 @@
+{
+  "packed": true,
+  "frames": 300,
+  "outlets": 4,
+  "outlet_nodes": [
+    "gf290_l_asi",
+    "gf290_r_asi",
+    "gf290_l_hane_02",
+    "gf290_r_hane_02"
+  ],
+  "max_speed_driver_deviation": 5.960464477539063e-08,
+  "kmh": [
+    [
+      1,
+      0.0
+    ],
+    [
+      36,
+      280.0
+    ],
+    [
+      96,
+      1050.0
+    ],
+    [
+      132,
+      2300.0
+    ],
+    [
+      168,
+      3900.0
+    ],
+    [
+      204,
+      5200.0
+    ],
+    [
+      240,
+      6500.0
+    ],
+    [
+      255,
+      6500.0
+    ],
+    [
+      300,
+      1250.0
+    ]
+  ],
+  "tire_floor_z": {
+    "gf290_f_tireShape": 8.940696716308594e-08,
+    "gf290_polySurfaceShape340": 2.384185791015625e-07,
+    "gf290_polySurfaceShape340.001": 5.960464477539063e-08
+  },
+  "front_door_intersection_count": 0,
+  "gear_vertices_exposed_after_closure": {
+    "gf290_f_gear_parts0Shape0": 0,
+    "gf290_f_gear_parts0Shape4": 0,
+    "gf290_polySurfaceShape83": 0,
+    "gf290_f_gear_parts0Shape1": 0,
+    "gf290_f_gear_parts0Shape2": 0,
+    "gf290_polySurfaceShape333": 0,
+    "gf290_polySurfaceShape338": 0,
+    "gf290_polySurfaceShape338.001": 0,
+    "gf290_f_tireShape": 0,
+    "gf290_r_r_gearShape": 0,
+    "gf290_r_r_gearShape.001": 0,
+    "gf290_polySurfaceShape337": 0,
+    "gf290_polySurfaceShape337.001": 0,
+    "gf290_polySurfaceShape340": 0,
+    "gf290_l_r_gearShape": 0,
+    "gf290_l_r_gearShape.001": 0,
+    "gf290_polySurfaceShape337.002": 0,
+    "gf290_polySurfaceShape337.003": 0,
+    "gf290_polySurfaceShape340.001": 0
+  },
+  "occlusion_ray_directions": 26
+}

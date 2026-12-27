@@ -1,0 +1,74 @@
+{
+  "01_Mandible": {
+    "part": "atamaShape",
+    "pigment": 637417,
+    "relief": 41789,
+    "max_angle": 52.12
+  },
+  "02_Collar": {
+    "part": "kubi_baseShape",
+    "pigment": 907599,
+    "relief": 87297,
+    "max_angle": 53.13
+  },
+  "03_Sternum": {
+    "part": "mune3Shape",
+    "pigment": 645712,
+    "relief": 55968,
+    "max_angle": 52.75
+  },
+  "04_ShoulderLocks": {
+    "part": "mune_l_neck_coverShape",
+    "pigment": 908631,
+    "relief": 64957,
+    "max_angle": 54.15
+  },
+  "05_Dorsal": {
+    "part": "seShape1",
+    "pigment": 541518,
+    "relief": 42658,
+    "max_angle": 52.3
+  },
+  "06_TempleRails": {
+    "part": "r_tunoShape",
+    "pigment": 1344010,
+    "relief": 192689,
+    "max_angle": 49.88
+  },
+  "07_Neck": {
+    "part": "kubiShape",
+    "pigment": 525621,
+    "relief": 39358,
+    "max_angle": 52.92
+  },
+  "08_Optics": {
+    "part": "atamaShape",
+    "pigment": 284425,
+    "relief": 4079,
+    "max_angle": 18.88
+  },
+  "09_Cheek": {
+    "part": "atamaShape",
+    "pigment": 247485,
+    "relief": 6536,
+    "max_angle": 52.29
+  },
+  "10_Nape": {
+    "part": "kubiShape",
+    "pigment": 116096,
+    "relief": 4929,
+    "max_angle": 52.12
+  },
+  "11_Strut": {
+    "part": "kubiShape",
+    "pigment": 58989,
+    "relief": 7792,
+    "max_angle": 43.42
+  },
+  "12_Access": {
+    "part": "henkei2Shape.001",
+    "pigment": 26884,
+    "relief": 20468,
+    "max_angle": 52.93
+  }
+}

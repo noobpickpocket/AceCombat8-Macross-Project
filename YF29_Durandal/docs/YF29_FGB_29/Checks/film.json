@@ -1,0 +1,85 @@
+{
+  "frames_decoded": 754,
+  "fps": 24.0,
+  "seconds": 31.416666666666668,
+  "resolution": [
+    1440,
+    976
+  ],
+  "blank_frames": 0,
+  "contrast": {
+    "minimum": 24.52411843418479,
+    "maximum": 59.489190889033424
+  },
+  "high_frequency": {
+    "minimum": 38.97786331176758,
+    "maximum": 364.513916015625
+  },
+  "review_frames": [
+    [
+      2,
+      "F    /    FIGHTER",
+      19
+    ],
+    [
+      79,
+      "F  >  G    /    DEPLOY",
+      41
+    ],
+    [
+      103,
+      "G    /    GERWALK",
+      113
+    ],
+    [
+      172,
+      "G  >  B    /    FOLD",
+      162
+    ],
+    [
+      264,
+      "B    /    BATTROID",
+      211
+    ],
+    [
+      315,
+      "F    /    TWIN CANNON",
+      324
+    ],
+    [
+      375,
+      "G    /    BANK",
+      358
+    ],
+    [
+      436,
+      "G    /    LEG BAYS",
+      443
+    ],
+    [
+      469,
+      "B    /    TRACK",
+      481
+    ],
+    [
+      532,
+      "B    /    LEG BAYS",
+      562
+    ],
+    [
+      600,
+      "B    /    HEAD TURN",
+      594
+    ],
+    [
+      619,
+      "F    /    WING SWEEP",
+      671
+    ],
+    [
+      693,
+      "B    /    ANKLE",
+      738
+    ]
+  ]
+}

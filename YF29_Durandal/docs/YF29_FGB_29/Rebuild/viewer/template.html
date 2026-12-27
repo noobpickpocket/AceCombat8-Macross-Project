@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YF-29 · 变形与机构演示 / 29</title>
+<style>
+:root{--bg:#09111d;--line:#293b4d;--ink:#edf4fa;--muted:#90a6b9;--sea:#78eedb;color-scheme:dark}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 "Microsoft YaHei UI",sans-serif}
+button{cursor:pointer;white-space:nowrap;border:1px solid transparent;background:transparent;color:#abc0d3;font:inherit;border-radius:5px;transition:color .16s,background .16s;padding:7px 14px}
+button:hover{color:white;background:#21374c}button.active{color:var(--sea);background:#142e39;border-color:#27505b}button:focus-visible{outline:2px solid var(--sea)}
+header,nav,section,footer,.row{display:flex;align-items:center}
+header{justify-content:space-between;background:#0c1724;border-bottom:1px solid var(--line);padding:13px 2.45vw;gap:16px}
+strong{font:bold italic 25px Arial;letter-spacing:-1px}strong i{display:inline-block;width:19px;height:17px;background:linear-gradient(115deg,#ff625b 32%,transparent 33% 39%,#ff625b 40% 64%,transparent 65% 71%,#ff625b 72%);transform:skew(-16deg);margin-right:11px}
+em{font:12px Consolas;color:var(--muted);margin-left:13px;letter-spacing:1.5px}nav{gap:5px}
+#forms button{border-color:var(--line);font:600 15px Consolas;padding:8px 17px}
+main{position:relative;min-height:0;flex:1;isolation:isolate}
+canvas{width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;padding:25px;background:var(--bg);z-index:4}
+#top,#help{position:absolute;left:2.5vw;pointer-events:none;text-shadow:0 2px 8px #06101e}
+#top{top:4.5%}#phase{font-weight:600;font-size:clamp(16px,1.5vw,23px);display:block;letter-spacing:1.4px}
+small{font:12px/2 Consolas;letter-spacing:1.6px;color:var(--sea)}
+#help{bottom:15px;font-size:12px;color:#acbdcd}
+aside{position:absolute;right:2vw;top:50%;transform:translateY(-50%);display:grid;gap:4px;padding:4px;background:#091521d9;border-radius:8px;border:1px solid #36495a}
+aside button{padding:8px 11px;font-size:13px}
+section{padding:10px 12px;gap:6px;border-top:1px solid var(--line);justify-content:center;background:#0e1a29}
+section button{padding:6px clamp(8px,1vw,17px)}
+[hidden]{display:none!important}
+footer{padding:14px 2.5vw 18px;gap:14px;border-top:1px solid var(--line)}
+#play{width:79px;background:var(--sea);color:#072323;font-weight:bold}#play:hover{background:#adfff3}
+#speed,#loop{border-color:var(--line);padding:7px 10px;width:64px}
+#time{width:100%;margin:0;cursor:pointer;accent-color:var(--sea);height:20px}
+#timeline{flex:1;position:relative;display:flex;min-width:20px}
+output{font:14px Consolas;min-width:60px;color:#c4d8e5;text-align:center}
+#desc{color:#a1b8cc;font-size:12px;margin-top:5px}
+@media(max-width:900px){em,#help,#desc{display:none}button,section button{padding:6px 10px}section{flex-wrap:wrap;gap:3px}#forms button{padding:7px 13px}footer{gap:7px}strong{font-size:20px}}
+@media(max-width:660px){header{display:grid;grid-template-columns:1fr auto;padding:8px 12px;gap:7px}#tabs{grid-area:2/1/3/3;justify-content:center}#tabs button{flex:1;font-size:13px}#forms button{padding:5px 16px}em{display:inline;font-size:10px}
+#help,#top small{display:none}#top{left:13px;top:10px}aside{top:auto;right:50%;bottom:6px;display:flex;transform:translateX(50%);gap:1px;padding:2px}aside button,section button{font-size:12px;padding:5px 8px}footer{padding:10px 9px;gap:4px}#play,#speed,#loop{font-size:12px;padding:6px 4px;width:46px}section{padding:6px}output{font-size:12px;min-width:43px}}
+@media(max-height:520px){header,section,footer{display:flex;flex-wrap:nowrap;padding:3px 6px;gap:3px}header em,#top small,#help,#desc{display:none}aside{right:6px;top:50%;transform:translateY(-50%);display:grid;bottom:auto}button,aside button,section button{font-size:11px;padding:3px 6px}#forms button{padding:4px 7px}}
+</style></head>
+<body>
+<header><div class="row"><strong><i></i>YF-29</strong><em>DURANDAL</em></div>
+<nav id="tabs"><button data-tab="0">变形</button><button data-tab="1">动作</button><button data-tab="2">可动机构</button><button data-tab="3">局部细节</button></nav>
+<nav id="forms"><button data-frame="16">F</button><button data-frame="128">G</button><button data-frame="242">B</button></nav></header>
+<main><canvas aria-label="YF-29 可交互模型"></canvas>
+<div id="top"><small id="sub"></small><b id="phase"></b><div id="desc"></div></div>
+<aside><button id="follow">跟拍</button><button id="front">正面</button><button id="back">背面</button><button id="gray">灰模</button><button id="light">转光</button><button id="bg">亮底</button></aside>
+<div id="help">左键旋转　 ·　 右键平移　 ·　 滚轮缩放　 ·　 双击对焦　 ·　 空格播放　 ·　 ← → 逐帧</div>
+<div id="wait">正在载入本地模型与贴图…</div></main>
+<section><button data-frame="1">收拢</button><button data-frame="49">取枪</button><button data-frame="75">展腿</button><button data-frame="103">悬停</button><button data-frame="162">折叠</button><button data-frame="185">起身</button><button data-frame="210">完成</button></section>
+<section hidden><button data-clip="2">G 侧倾悬停</button><button data-clip="4">B 转身追瞄</button><button data-clip="6">B 头部转向</button></section>
+<section hidden><button data-clip="1">机背双炮</button><button data-clip="7">主翼后掠</button><button data-clip="3">G 腿部弹舱</button><button data-clip="5">B 腿部弹舱</button><button data-clip="8">脚掌与后跟</button></section>
+<section hidden><button data-part="head">头周</button><button data-part="top">头顶</button><button data-part="face">面甲</button><button data-part="neck">颈座</button><button data-part="rail">侧条</button><button data-part="port">舱侧</button><button data-part="tail">机背</button><button data-part="finL">左尾翼</button><button data-part="finR">右尾翼</button><button data-part="shoulder">肩甲</button><button data-part="boot">足踝</button><button data-part="fists">收拳</button></section>
+<footer><button id="play">播放</button><button id="loop">循环</button><div id="timeline"><input id="time" type="range" aria-label="变形进度" min="1" max="264" value="16" step="1"></div><output>016</output><button id="speed">1.0×</button></footer>
+<script type="text/plain" id="src">{{DATA}}</script><script>{{APP}}</script></body></html>

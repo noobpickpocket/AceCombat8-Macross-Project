@@ -1,0 +1,33 @@
+{
+  "frames": 896,
+  "objects": 428,
+  "minimum_determinant": 0.3199998140335083,
+  "base_motion_max_error": 5.7220458984375e-06,
+  "grip_ranges": [
+    [
+      50,
+      264
+    ],
+    [
+      338,
+      750
+    ],
+    [
+      824,
+      896
+    ]
+  ],
+  "gun_socket_local_max_difference": [
+    1.9073486328125e-06,
+    9.5367431640625e-07,
+    0.0
+  ],
+  "mapped_faces": 20877,
+  "normal_length_max_error": {
+    "Detail": 0.006025791168212891,
+    "Trim": 0.005845606327056885
+  },
+  "glb_in_html_verified": true,
+  "release": "e73ab21896edc13d94d26207e3b81365466a3575988d9074cb14ed67d2275f94",
+  "salvo_meshes": 66
+}

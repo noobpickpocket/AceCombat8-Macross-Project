@@ -1,0 +1,44 @@
+{
+  "13_Forefoot": {
+    "part": "l_tsume_coverShape",
+    "pigment": 276841,
+    "relief": 12532,
+    "max_angle": 50.67
+  },
+  "14_Heel": {
+    "part": "l_kakato_coverShape",
+    "pigment": 304587,
+    "relief": 9812,
+    "max_angle": 49.74
+  },
+  "15_Shoulder": {
+    "part": "l_kata_coverShape",
+    "pigment": 159718,
+    "relief": 5439,
+    "max_angle": 50.29
+  },
+  "16_Biceps": {
+    "part": "l_ninoShape",
+    "pigment": 265833,
+    "relief": 7536,
+    "max_angle": 52.53
+  },
+  "17_Pauldron": {
+    "part": "l_kata_coverShape",
+    "pigment": 250747,
+    "relief": 10184,
+    "max_angle": 50.51
+  },
+  "18_Clavicle": {
+    "part": "l_kataShape",
+    "pigment": 108753,
+    "relief": 11870,
+    "max_angle": 52.32
+  },
+  "19_Pivot": {
+    "part": "l_asiShape",
+    "pigment": 160599,
+    "relief": 29235,
+    "max_angle": 51.44
+  }
+}

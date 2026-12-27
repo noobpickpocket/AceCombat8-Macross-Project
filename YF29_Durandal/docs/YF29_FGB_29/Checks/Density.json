@@ -1,0 +1,1137 @@
+{
+ "muneShape/01_Airframe": [
+  107.1,
+  28.71,
+  0.0
+ ],
+ "mune2Shape/01_Airframe": [
+  109.1,
+  29.522,
+  0.0
+ ],
+ "mune3Shape/01_Airframe": [
+  102.6,
+  61.609,
+  0.00064
+ ],
+ "mune3Shape/Detail | engraved shell": [
+  413.7,
+  9.575,
+  0.0
+ ],
+ "mune3Shape.001/01_Airframe": [
+  93.7,
+  0.465,
+  0.0
+ ],
+ "canopy0Shape3/03_Quartz": [
+  604.4,
+  1.972,
+  0.0
+ ],
+ "henkei1Shape/01_Airframe": [
+  105.7,
+  51.375,
+  0.00062
+ ],
+ "henkei2Shape/01_Airframe": [
+  192.8,
+  0.052,
+  0.0
+ ],
+ "henkei2Shape.001/01_Airframe": [
+  92.2,
+  61.223,
+  0.00158
+ ],
+ "henkei2Shape.001/Detail | engraved shell": [
+  364.7,
+  1.854,
+  0.0
+ ],
+ "henkei2Shape.002/01_Airframe": [
+  102.0,
+  31.268,
+  0.0
+ ],
+ "canopy0Shape1/01_Airframe": [
+  142.4,
+  0.92,
+  0.02875
+ ],
+ "canopy0Shape2/01_Airframe": [
+  150.4,
+  3.333,
+  0.02951
+ ],
+ "henkei3Shape/01_Airframe": [
+  103.7,
+  18.283,
+  0.0
+ ],
+ "nose_panel_rShape/01_Airframe": [
+  109.1,
+  2.141,
+  0.0
+ ],
+ "nose_panel_lShape/01_Airframe": [
+  108.4,
+  2.175,
+  0.0
+ ],
+ "henkei2_decalShape/04_Sensor": [
+  969.7,
+  1.28,
+  0.0
+ ],
+ "mune_r_neck_coverShape/Detail | engraved shell": [
+  435.1,
+  4.707,
+  0.0
+ ],
+ "mune_l_neck_coverShape/Detail | engraved shell": [
+  435.1,
+  4.711,
+  0.0
+ ],
+ "seShape1/01_Airframe": [
+  45.4,
+  51.951,
+  0.2923
+ ],
+ "seShape1/Detail | engraved shell": [
+  279.8,
+  56.608,
+  0.00832
+ ],
+ "seShape2/01_Airframe": [
+  63.9,
+  9.566,
+  0.0
+ ],
+ "seShape3/01_Airframe": [
+  75.2,
+  30.908,
+  0.0
+ ],
+ "l_can_hutaShape/01_Airframe": [
+  132.8,
+  21.825,
+  0.00125
+ ],
+ "r_can_hutaShape/01_Airframe": [
+  132.9,
+  21.826,
+  0.00125
+ ],
+ "r_can_nakaShape/01_Airframe": [
+  185.0,
+  7.696,
+  0.0
+ ],
+ "r_cannonShape/01_Airframe": [
+  90.4,
+  11.505,
+  0.0
+ ],
+ "r_can_huta2Shape/01_Airframe": [
+  135.4,
+  11.787,
+  0.10514
+ ],
+ "l_can_nakaShape/01_Airframe": [
+  185.0,
+  7.696,
+  0.0
+ ],
+ "l_cannonShape/01_Airframe": [
+  90.4,
+  11.488,
+  0.0
+ ],
+ "l_can_huta2Shape/01_Airframe": [
+  135.4,
+  11.787,
+  0.10514
+ ],
+ "se1_l_wing_bodyShape/01_Airframe": [
+  148.7,
+  0.266,
+  0.0
+ ],
+ "se1_l_wing_bodyShape.001/01_Airframe": [
+  122.0,
+  81.032,
+  0.00297
+ ],
+ "l_biyokuShape/01_Airframe": [
+  119.0,
+  14.837,
+  0.0
+ ],
+ "l_biyokuShape/Fin | integrated insignia": [
+  320.2,
+  14.511,
+  0.0
+ ],
+ "l_biyokuShape.001/01_Airframe": [
+  98.9,
+  0.376,
+  0.0
+ ],
+ "se1_l_wing_body_decalShape/mg_290_6": [
+  234.4,
+  28.26,
+  0.0
+ ],
+ "l_haneShape1/01_Airframe": [
+  69.7,
+  37.835,
+  0.06883
+ ],
+ "l_hane_0Shape2/01_Airframe": [
+  75.7,
+  82.196,
+  0.01147
+ ],
+ "l_hane_0Shape2.001/01_Airframe": [
+  103.6,
+  0.309,
+  0.0
+ ],
+ "l_hane_0Shape2.002/mg_290_7": [
+  2.5,
+  2.075,
+  1.0
+ ],
+ "l_hane_0Shape3/01_Airframe": [
+  64.7,
+  14.047,
+  0.05635
+ ],
+ "se1_r_wing_bodyShape/01_Airframe": [
+  122.0,
+  81.036,
+  0.00297
+ ],
+ "se1_r_wing_bodyShape.001/01_Airframe": [
+  155.3,
+  0.269,
+  0.0
+ ],
+ "r_biyokuShape/01_Airframe": [
+  119.0,
+  14.837,
+  0.0
+ ],
+ "r_biyokuShape/Fin | integrated insignia": [
+  320.2,
+  14.511,
+  0.0
+ ],
+ "r_biyokuShape.001/01_Airframe": [
+  98.9,
+  0.376,
+  0.0
+ ],
+ "se1_r_wing_body_decalShape/mg_290_8": [
+  212.8,
+  28.258,
+  0.0
+ ],
+ "r_haneShape1/01_Airframe": [
+  69.7,
+  37.836,
+  0.06887
+ ],
+ "r_hane_0Shape2/01_Airframe": [
+  75.7,
+  82.16,
+  0.0114
+ ],
+ "r_hane_0Shape2.001/01_Airframe": [
+  103.6,
+  0.309,
+  0.0
+ ],
+ "r_hane_0Shape2.002/mg_290_7": [
+  2.5,
+  2.075,
+  1.0
+ ],
+ "r_hane_0Shape3/01_Airframe": [
+  64.7,
+  14.047,
+  0.05635
+ ],
+ "kubi_baseShape/01_Airframe": [
+  86.7,
+  17.37,
+  0.01342
+ ],
+ "kubi_baseShape/Detail | engraved shell": [
+  345.2,
+  15.35,
+  0.00037
+ ],
+ "kubiShape/01_Airframe": [
+  90.1,
+  8.317,
+  0.0
+ ],
+ "kubiShape/Detail | engraved shell": [
+  422.5,
+  8.91,
+  0.0
+ ],
+ "atamaShape/01_Airframe": [
+  152.9,
+  11.466,
+  0.0
+ ],
+ "atamaShape/Crown | engraved shell": [
+  846.3,
+  7.741,
+  0.00018
+ ],
+ "atamaShape/Detail | engraved shell": [
+  616.0,
+  3.564,
+  0.01622
+ ],
+ "atamaShape.001/01_Airframe": [
+  0.0,
+  0.002,
+  1.0
+ ],
+ "atamaShape.002/01_Airframe": [
+  164.4,
+  0.58,
+  0.0
+ ],
+ "r_tunoShape/01_Airframe": [
+  193.8,
+  0.056,
+  0.0
+ ],
+ "r_tunoShape/Detail | engraved shell": [
+  596.4,
+  4.391,
+  0.03759
+ ],
+ "l_tunoShape/01_Airframe": [
+  193.8,
+  0.056,
+  0.0
+ ],
+ "l_tunoShape/Detail | engraved shell": [
+  596.4,
+  4.391,
+  0.03778
+ ],
+ "r_kataShape/01_Airframe": [
+  77.9,
+  10.194,
+  0.0
+ ],
+ "r_kataShape/Trim | engraved shell": [
+  217.6,
+  3.46,
+  0.0
+ ],
+ "r_ninoShape/01_Airframe": [
+  76.5,
+  12.839,
+  0.09448
+ ],
+ "r_ninoShape/Trim | engraved shell": [
+  219.5,
+  7.71,
+  0.0838
+ ],
+ "r_ninoShape.001/mg_290_9": [
+  96.7,
+  5.121,
+  0.0
+ ],
+ "r_ninoShape.002/mg_290_10": [
+  178.8,
+  8.788,
+  0.0
+ ],
+ "r_nono_decalShape/mg_290_11": [
+  938.6,
+  1.644,
+  0.0
+ ],
+ "r_kata_coverShape/01_Airframe": [
+  219.0,
+  0.834,
+  0.17599
+ ],
+ "r_kata_coverShape/Trim | engraved shell": [
+  264.5,
+  6.95,
+  0.07452
+ ],
+ "r_kata_coverShape.001/01_Airframe": [
+  260.6,
+  0.1,
+  0.0
+ ],
+ "r_kata_coverShape.002/mg_290_9": [
+  62.3,
+  5.632,
+  0.0
+ ],
+ "r_nino_02Shape/01_Airframe": [
+  115.1,
+  24.084,
+  0.0
+ ],
+ "r_nino_03Shape/01_Airframe": [
+  122.4,
+  7.271,
+  0.0
+ ],
+ "r_udeShape/01_Airframe": [
+  102.0,
+  80.005,
+  0.00571
+ ],
+ "r_udeShape.001/01_Airframe": [
+  74.2,
+  2.309,
+  0.0
+ ],
+ "r_teShape/01_Airframe": [
+  89.3,
+  1.942,
+  0.23139
+ ],
+ "r_te_0Shape2/01_Airframe": [
+  91.6,
+  10.963,
+  0.26795
+ ],
+ "r_yubi0Shape0/01_Airframe": [
+  73.5,
+  1.307,
+  0.0
+ ],
+ "r_yubi0Shape1/01_Airframe": [
+  91.0,
+  1.663,
+  0.0
+ ],
+ "r_yubi0Shape2/01_Airframe": [
+  87.1,
+  1.804,
+  0.0
+ ],
+ "r_yubi0Shape3/01_Airframe": [
+  87.0,
+  1.722,
+  0.0
+ ],
+ "r_yubi0Shape4/01_Airframe": [
+  97.7,
+  1.491,
+  0.0
+ ],
+ "l_kataShape/01_Airframe": [
+  77.9,
+  10.193,
+  0.0
+ ],
+ "l_kataShape/Trim | engraved shell": [
+  217.6,
+  3.46,
+  0.0
+ ],
+ "l_ninoShape/01_Airframe": [
+  76.5,
+  12.839,
+  0.09448
+ ],
+ "l_ninoShape/Trim | engraved shell": [
+  219.5,
+  7.71,
+  0.0838
+ ],
+ "l_ninoShape.001/mg_290_9": [
+  96.7,
+  5.121,
+  0.0
+ ],
+ "l_ninoShape.002/mg_290_10": [
+  178.8,
+  8.788,
+  0.0
+ ],
+ "l_nono_decalShape/mg_290_11": [
+  930.3,
+  1.644,
+  0.0
+ ],
+ "l_kata_coverShape/01_Airframe": [
+  219.0,
+  0.834,
+  0.17599
+ ],
+ "l_kata_coverShape/Trim | engraved shell": [
+  264.5,
+  6.95,
+  0.07451
+ ],
+ "l_kata_coverShape.001/01_Airframe": [
+  260.6,
+  0.1,
+  0.0
+ ],
+ "l_kata_coverShape.002/mg_290_9": [
+  62.3,
+  5.632,
+  0.0
+ ],
+ "l_nino_02Shape/01_Airframe": [
+  115.2,
+  24.084,
+  0.0
+ ],
+ "l_nino_03Shape/01_Airframe": [
+  122.4,
+  7.271,
+  0.0
+ ],
+ "l_udeShape/01_Airframe": [
+  102.0,
+  80.005,
+  0.00571
+ ],
+ "l_udeShape.001/01_Airframe": [
+  74.2,
+  2.309,
+  0.0
+ ],
+ "tateShape/01_Airframe": [
+  86.7,
+  50.279,
+  0.00308
+ ],
+ "l_teShape/01_Airframe": [
+  89.3,
+  1.942,
+  0.23139
+ ],
+ "l_te_0Shape2/01_Airframe": [
+  91.6,
+  10.963,
+  0.26795
+ ],
+ "l_yubi0Shape0/01_Airframe": [
+  73.5,
+  1.307,
+  0.0
+ ],
+ "l_yubi0Shape1/01_Airframe": [
+  91.0,
+  1.663,
+  0.0
+ ],
+ "l_yubi0Shape2/01_Airframe": [
+  86.9,
+  1.804,
+  0.0
+ ],
+ "l_yubi0Shape3/01_Airframe": [
+  87.0,
+  1.722,
+  0.0
+ ],
+ "l_yubi0Shape4/01_Airframe": [
+  97.6,
+  1.491,
+  0.0
+ ],
+ "l_momoShape/01_Airframe": [
+  106.0,
+  34.491,
+  0.0
+ ],
+ "l_momo_02Shape/01_Airframe": [
+  108.4,
+  26.583,
+  0.0
+ ],
+ "l_momo_03Shape/01_Airframe": [
+  93.4,
+  17.66,
+  0.0
+ ],
+ "l_suneShape/01_Airframe": [
+  99.0,
+  0.149,
+  0.0
+ ],
+ "l_suneShape.001/01_Airframe": [
+  101.1,
+  135.797,
+  0.00845
+ ],
+ "l_asiShape/01_Airframe": [
+  96.2,
+  43.549,
+  0.01269
+ ],
+ "l_asiShape/Trim | engraved shell": [
+  240.5,
+  5.341,
+  0.0
+ ],
+ "l_kakatoShape/01_Airframe": [
+  113.5,
+  26.258,
+  0.0
+ ],
+ "l_kakato_coverShape/01_Airframe": [
+  112.8,
+  4.697,
+  0.0
+ ],
+ "l_kakato_coverShape/Trim | engraved shell": [
+  237.4,
+  5.333,
+  0.0
+ ],
+ "l_tsumeShape/01_Airframe": [
+  116.4,
+  31.421,
+  0.0218
+ ],
+ "l_tsume_coverShape/01_Airframe": [
+  110.3,
+  5.649,
+  0.0
+ ],
+ "l_tsume_coverShape/Trim | engraved shell": [
+  200.7,
+  6.677,
+  0.0
+ ],
+ "polySurfaceShape215/01_Airframe": [
+  93.8,
+  14.122,
+  0.0
+ ],
+ "l_sune_cover_decalShape/mg_290_12": [
+  570.6,
+  4.282,
+  0.0
+ ],
+ "l_momo_coverShape/01_Airframe": [
+  86.2,
+  27.787,
+  0.0
+ ],
+ "l_intakeShape/01_Airframe": [
+  105.1,
+  2.581,
+  0.0
+ ],
+ "r_momoShape/01_Airframe": [
+  106.0,
+  34.491,
+  0.0
+ ],
+ "r_momo_02Shape/01_Airframe": [
+  108.4,
+  26.582,
+  0.0
+ ],
+ "r_momo_03Shape/01_Airframe": [
+  93.4,
+  17.66,
+  0.0
+ ],
+ "r_suneShape/01_Airframe": [
+  99.0,
+  0.149,
+  0.0
+ ],
+ "r_suneShape.001/01_Airframe": [
+  101.1,
+  135.797,
+  0.00845
+ ],
+ "r_asiShape/01_Airframe": [
+  96.2,
+  43.549,
+  0.01269
+ ],
+ "r_asiShape/Trim | engraved shell": [
+  240.8,
+  5.341,
+  0.0
+ ],
+ "r_kakatoShape/01_Airframe": [
+  113.5,
+  26.258,
+  0.0
+ ],
+ "r_kakato_coverShape/01_Airframe": [
+  112.8,
+  4.697,
+  0.0
+ ],
+ "r_kakato_coverShape/Trim | engraved shell": [
+  237.4,
+  5.333,
+  0.0
+ ],
+ "r_tsumeShape/01_Airframe": [
+  116.4,
+  31.421,
+  0.0218
+ ],
+ "r_tsume_coverShape/01_Airframe": [
+  110.3,
+  5.649,
+  0.0
+ ],
+ "r_tsume_coverShape/Trim | engraved shell": [
+  200.6,
+  6.677,
+  0.0
+ ],
+ "polySurfaceShape215.001/01_Airframe": [
+  93.8,
+  14.122,
+  0.0
+ ],
+ "r_sune_cover_decalShape/mg_290_12": [
+  565.8,
+  4.282,
+  0.0
+ ],
+ "r_momo_coverShape/01_Airframe": [
+  86.2,
+  27.787,
+  0.0
+ ],
+ "r_intakeShape/01_Airframe": [
+  105.1,
+  2.581,
+  0.0
+ ],
+ "bodyShape/06_Gunpod": [
+  294.8,
+  39.659,
+  0.05216
+ ],
+ "bodyShape.001/06_Gunpod": [
+  402.1,
+  4.646,
+  0.00039
+ ],
+ "bodyShape.002/06_Gunpod": [
+  368.0,
+  2.276,
+  0.00861
+ ],
+ "bodyShape3/06_Gunpod": [
+  309.9,
+  39.521,
+  0.00237
+ ],
+ "bodyShape3.001/06_Gunpod": [
+  362.8,
+  1.729,
+  0.03379
+ ],
+ "bodyShape2/06_Gunpod": [
+  291.0,
+  41.624,
+  0.00377
+ ],
+ "bodyShape2.001/06_Gunpod": [
+  433.2,
+  2.214,
+  0.0264
+ ],
+ "bodyShape2.002/06_Gunpod": [
+  714.0,
+  0.069,
+  0.0
+ ],
+ "MG_l_air_breakShape.002/01_Airframe": [
+  42.0,
+  18.382,
+  0.0
+ ],
+ "MG_l_air_break_coverShape/Lid | crimson enamel": [
+  115.4,
+  10.478,
+  0.0
+ ],
+ "MG_l_air_breakShape2/01_Airframe": [
+  43.0,
+  21.26,
+  0.00844
+ ],
+ "MG_l_air_break2_coverShape/Lid | crimson enamel": [
+  123.6,
+  12.61,
+  0.0
+ ],
+ "MG_r_air_breakShape.002/01_Airframe": [
+  42.0,
+  18.382,
+  0.0
+ ],
+ "MG_r_air_break_coverShape/Lid | crimson enamel": [
+  115.4,
+  10.478,
+  0.0
+ ],
+ "MG_r_air_breakShape2/01_Airframe": [
+  43.0,
+  21.26,
+  0.00844
+ ],
+ "MG_r_air_break2_coverShape/Lid | crimson enamel": [
+  123.6,
+  12.61,
+  0.0
+ ],
+ "mg_290_l_salvo_03/mb_290_10": [
+  269.6,
+  0.252,
+  0.0
+ ],
+ "mg_290_l_salvo_01/mb_290_10": [
+  268.1,
+  0.272,
+  0.0
+ ],
+ "mg_290_l_salvo_02/mb_290_10": [
+  269.5,
+  0.297,
+  0.0
+ ],
+ "mg_290_l_salvo_04/mb_290_10": [
+  268.2,
+  0.276,
+  0.0
+ ],
+ "mg_290_l_salvo_06/mb_290_10": [
+  268.5,
+  0.268,
+  0.0
+ ],
+ "mg_290_l_salvo_05/mb_290_10": [
+  267.7,
+  0.301,
+  0.0
+ ],
+ "mg_290_l_salvo_07/mb_290_10": [
+  268.7,
+  0.285,
+  0.0
+ ],
+ "mg_290_l_salvo_09/mb_290_10": [
+  268.0,
+  0.296,
+  0.0
+ ],
+ "mg_290_l_salvo_08/mb_290_10": [
+  268.4,
+  0.304,
+  0.0
+ ],
+ "mg_290_l_salvo_11/mb_290_10": [
+  269.2,
+  0.31,
+  0.0
+ ],
+ "mg_290_l_salvo_12/mb_290_10": [
+  268.7,
+  0.317,
+  0.0
+ ],
+ "mg_290_l_salvo_13/mb_290_10": [
+  269.8,
+  0.263,
+  0.0
+ ],
+ "mg_290_l_salvo_15/mb_290_10": [
+  273.8,
+  0.202,
+  0.0
+ ],
+ "mg_290_l_salvo_14/mb_290_10": [
+  270.6,
+  0.223,
+  0.0
+ ],
+ "mg_290_l_salvo_10/mb_290_10": [
+  267.8,
+  0.311,
+  0.0
+ ],
+ "mg_290_l_salvo2_02/mb_290_10": [
+  322.5,
+  0.316,
+  0.0
+ ],
+ "mg_290_l_salvo2_05/mb_290_10": [
+  313.4,
+  0.339,
+  0.0
+ ],
+ "mg_290_l_salvo2_06/mb_290_10": [
+  312.1,
+  0.345,
+  0.0
+ ],
+ "mg_290_l_salvo2_04/mb_290_10": [
+  314.9,
+  0.334,
+  0.0
+ ],
+ "mg_290_l_salvo2_03/mb_290_10": [
+  318.5,
+  0.323,
+  0.0
+ ],
+ "mg_290_l_salvo2_01/mb_290_10": [
+  327.3,
+  0.311,
+  0.0
+ ],
+ "mg_290_l_salvo2_07/mb_290_10": [
+  311.0,
+  0.354,
+  0.0
+ ],
+ "mg_290_l_salvo2_08/mb_290_10": [
+  310.6,
+  0.358,
+  0.0
+ ],
+ "mg_290_l_salvo2_09/mb_290_10": [
+  309.9,
+  0.363,
+  0.0
+ ],
+ "mg_290_l_salvo2_12/mb_290_10": [
+  309.8,
+  0.383,
+  0.0
+ ],
+ "mg_290_l_salvo2_14/mb_290_10": [
+  309.4,
+  0.369,
+  0.0
+ ],
+ "mg_290_l_salvo2_17/mb_290_10": [
+  310.2,
+  0.252,
+  0.0
+ ],
+ "mg_290_l_salvo2_16/mb_290_10": [
+  312.9,
+  0.255,
+  0.0
+ ],
+ "mg_290_l_salvo2_11/mb_290_10": [
+  309.8,
+  0.38,
+  0.0
+ ],
+ "mg_290_l_salvo2_10/mb_290_10": [
+  309.6,
+  0.373,
+  0.0
+ ],
+ "mg_290_l_salvo2_13/mb_290_10": [
+  311.7,
+  0.376,
+  0.0
+ ],
+ "mg_290_l_salvo2_15/mb_290_10": [
+  311.9,
+  0.352,
+  0.0
+ ],
+ "mg_290_l_salvo2_18/mb_290_10": [
+  315.0,
+  0.225,
+  0.0
+ ],
+ "mg_290_r_salvo_03/mb_290_10": [
+  269.7,
+  0.252,
+  0.0
+ ],
+ "mg_290_r_salvo_01/mb_290_10": [
+  268.1,
+  0.272,
+  0.0
+ ],
+ "mg_290_r_salvo_02/mb_290_10": [
+  269.6,
+  0.297,
+  0.0
+ ],
+ "mg_290_r_salvo_04/mb_290_10": [
+  268.2,
+  0.276,
+  0.0
+ ],
+ "mg_290_r_salvo_06/mb_290_10": [
+  268.5,
+  0.268,
+  0.0
+ ],
+ "mg_290_r_salvo_05/mb_290_10": [
+  267.7,
+  0.301,
+  0.0
+ ],
+ "mg_290_r_salvo_07/mb_290_10": [
+  268.7,
+  0.285,
+  0.0
+ ],
+ "mg_290_r_salvo_09/mb_290_10": [
+  268.0,
+  0.296,
+  0.0
+ ],
+ "mg_290_r_salvo_08/mb_290_10": [
+  268.4,
+  0.304,
+  0.0
+ ],
+ "mg_290_r_salvo_11/mb_290_10": [
+  269.2,
+  0.31,
+  0.0
+ ],
+ "mg_290_r_salvo_12/mb_290_10": [
+  268.7,
+  0.317,
+  0.0
+ ],
+ "mg_290_r_salvo_13/mb_290_10": [
+  269.8,
+  0.263,
+  0.0
+ ],
+ "mg_290_r_salvo_15/mb_290_10": [
+  273.8,
+  0.202,
+  0.0
+ ],
+ "mg_290_r_salvo_14/mb_290_10": [
+  270.6,
+  0.223,
+  0.0
+ ],
+ "mg_290_r_salvo_10/mb_290_10": [
+  267.8,
+  0.311,
+  0.0
+ ],
+ "mg_290_r_salvo2_02/mb_290_10": [
+  322.5,
+  0.316,
+  0.0
+ ],
+ "mg_290_r_salvo2_05/mb_290_10": [
+  313.3,
+  0.339,
+  0.0
+ ],
+ "mg_290_r_salvo2_06/mb_290_10": [
+  312.0,
+  0.345,
+  0.0
+ ],
+ "mg_290_r_salvo2_04/mb_290_10": [
+  314.9,
+  0.334,
+  0.0
+ ],
+ "mg_290_r_salvo2_03/mb_290_10": [
+  318.5,
+  0.323,
+  0.0
+ ],
+ "mg_290_r_salvo2_01/mb_290_10": [
+  327.3,
+  0.311,
+  0.0
+ ],
+ "mg_290_r_salvo2_07/mb_290_10": [
+  311.0,
+  0.354,
+  0.0
+ ],
+ "mg_290_r_salvo2_08/mb_290_10": [
+  310.6,
+  0.358,
+  0.0
+ ],
+ "mg_290_r_salvo2_09/mb_290_10": [
+  309.8,
+  0.363,
+  0.0
+ ],
+ "mg_290_r_salvo2_12/mb_290_10": [
+  309.8,
+  0.383,
+  0.0
+ ],
+ "mg_290_r_salvo2_14/mb_290_10": [
+  309.4,
+  0.369,
+  0.0
+ ],
+ "mg_290_r_salvo2_17/mb_290_10": [
+  310.2,
+  0.252,
+  0.0
+ ],
+ "mg_290_r_salvo2_16/mb_290_10": [
+  312.9,
+  0.255,
+  0.0
+ ],
+ "mg_290_r_salvo2_11/mb_290_10": [
+  309.7,
+  0.38,
+  0.0
+ ],
+ "mg_290_r_salvo2_10/mb_290_10": [
+  309.6,
+  0.373,
+  0.0
+ ],
+ "mg_290_r_salvo2_13/mb_290_10": [
+  311.7,
+  0.376,
+  0.0
+ ],
+ "mg_290_r_salvo2_15/mb_290_10": [
+  311.9,
+  0.352,
+  0.0
+ ],
+ "mg_290_r_salvo2_18/mb_290_10": [
+  315.0,
+  0.225,
+  0.0
+ ]
+}

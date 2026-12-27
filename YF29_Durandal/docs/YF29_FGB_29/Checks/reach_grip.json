@@ -1,0 +1,306 @@
+{
+ "16": {
+  "opposite": {},
+  "hull": {},
+  "weapon": {}
+ },
+ "32": {
+  "opposite": {},
+  "hull": {},
+  "weapon": {}
+ },
+ "33": {
+  "opposite": {},
+  "hull": {},
+  "weapon": {}
+ },
+ "34": {
+  "opposite": {},
+  "hull": {},
+  "weapon": {}
+ },
+ "35": {
+  "opposite": {},
+  "hull": {
+   "l_yubi0Shape3 l_suneShape.001": 33
+  },
+  "weapon": {}
+ },
+ "36": {
+  "opposite": {},
+  "hull": {
+   "l_yubi0Shape3 l_suneShape.001": 39,
+   "l_yubi0Shape4 l_suneShape.001": 32
+  },
+  "weapon": {
+   "r_te_0Shape2 bodyShape": 85,
+   "r_yubi0Shape3 bodyShape": 49,
+   "r_yubi0Shape4 bodyShape": 71
+  }
+ },
+ "37": {
+  "opposite": {},
+  "hull": {
+   "l_teShape l_suneShape.001": 16,
+   "l_yubi0Shape3 l_suneShape.001": 39,
+   "l_yubi0Shape4 l_suneShape.001": 35
+  },
+  "weapon": {
+   "r_te_0Shape2 bodyShape": 228,
+   "r_yubi0Shape1 bodyShape": 130,
+   "r_yubi0Shape2 bodyShape": 127,
+   "r_yubi0Shape3 bodyShape": 125,
+   "r_yubi0Shape4 bodyShape": 89
+  }
+ },
+ "38": {
+  "opposite": {},
+  "hull": {
+   "l_teShape l_suneShape.001": 42,
+   "l_te_0Shape2 l_suneShape.001": 83,
+   "l_yubi0Shape3 l_asiShape": 17,
+   "l_yubi0Shape4 l_suneShape.001": 89,
+   "l_yubi0Shape4 l_asiShape": 16
+  },
+  "weapon": {
+   "r_teShape bodyShape": 55,
+   "r_te_0Shape2 bodyShape": 476,
+   "r_yubi0Shape0 bodyShape": 64,
+   "r_yubi0Shape1 bodyShape": 104,
+   "r_yubi0Shape2 bodyShape": 55
+  }
+ },
+ "39": {
+  "opposite": {},
+  "hull": {
+   "l_teShape l_suneShape.001": 12,
+   "l_te_0Shape2 l_suneShape.001": 106,
+   "l_yubi0Shape3 l_suneShape.001": 10,
+   "l_yubi0Shape3 l_asiShape": 47,
+   "l_yubi0Shape4 l_suneShape.001": 188,
+   "l_yubi0Shape4 l_asiShape": 65
+  },
+  "weapon": {
+   "r_teShape bodyShape": 42,
+   "r_te_0Shape2 bodyShape": 119
+  }
+ },
+ "40": {
+  "opposite": {},
+  "hull": {
+   "l_te_0Shape2 l_suneShape.001": 163,
+   "l_yubi0Shape2 l_suneShape.001": 9,
+   "l_yubi0Shape2 l_asiShape": 30,
+   "l_yubi0Shape3 l_suneShape.001": 33,
+   "l_yubi0Shape3 l_asiShape": 64,
+   "l_yubi0Shape4 l_suneShape.001": 125,
+   "l_yubi0Shape4 l_asiShape": 167
+  },
+  "weapon": {
+   "r_teShape bodyShape": 26
+  }
+ },
+ "41": {
+  "opposite": {},
+  "hull": {
+   "l_teShape l_suneShape.001": 45,
+   "l_teShape l_asiShape": 10,
+   "l_te_0Shape2 l_suneShape.001": 211,
+   "l_te_0Shape2 l_asiShape": 47,
+   "l_yubi0Shape2 l_suneShape.001": 58,
+   "l_yubi0Shape2 l_asiShape": 46,
+   "l_yubi0Shape3 l_suneShape.001": 36,
+   "l_yubi0Shape3 l_asiShape": 161,
+   "l_yubi0Shape4 l_suneShape.001": 187,
+   "l_yubi0Shape4 l_asiShape": 180
+  },
+  "weapon": {
+   "r_teShape bodyShape": 24,
+   "r_te_0Shape2 bodyShape": 215
+  }
+ },
+ "42": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape4 r_udeShape": 92,
+   "l_teShape l_suneShape.001": 76,
+   "l_te_0Shape2 l_suneShape.001": 165,
+   "l_te_0Shape2 l_asiShape": 143,
+   "l_yubi0Shape2 l_suneShape.001": 58,
+   "l_yubi0Shape2 l_asiShape": 191,
+   "l_yubi0Shape3 l_suneShape.001": 129,
+   "l_yubi0Shape3 l_asiShape": 193,
+   "l_yubi0Shape4 l_suneShape.001": 61,
+   "l_yubi0Shape4 l_asiShape": 174
+  },
+  "weapon": {
+   "r_teShape bodyShape": 44,
+   "r_te_0Shape2 bodyShape": 508,
+   "r_yubi0Shape0 bodyShape": 26,
+   "r_yubi0Shape1 bodyShape": 92,
+   "r_yubi0Shape2 bodyShape": 99,
+   "r_yubi0Shape3 bodyShape": 241
+  }
+ },
+ "43": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape4 r_udeShape": 84,
+   "l_teShape l_suneShape.001": 93,
+   "l_te_0Shape2 l_suneShape.001": 212,
+   "l_te_0Shape2 l_asiShape": 172,
+   "l_yubi0Shape2 l_suneShape.001": 110,
+   "l_yubi0Shape2 l_asiShape": 356,
+   "l_yubi0Shape3 l_suneShape.001": 101,
+   "l_yubi0Shape3 l_asiShape": 320,
+   "l_yubi0Shape4 l_asiShape": 64
+  },
+  "weapon": {
+   "r_te_0Shape2 bodyShape": 386,
+   "r_yubi0Shape0 bodyShape": 76,
+   "r_yubi0Shape1 bodyShape": 294,
+   "r_yubi0Shape1 bodyShape.002": 2,
+   "r_yubi0Shape1 bodyShape2": 21,
+   "r_yubi0Shape1 bodyShape3": 31,
+   "r_yubi0Shape2 bodyShape": 138,
+   "r_yubi0Shape2 bodyShape.002": 2,
+   "r_yubi0Shape2 bodyShape3": 146
+  }
+ },
+ "44": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape3 r_udeShape": 76,
+   "r_yubi0Shape4 r_udeShape": 219,
+   "l_teShape l_suneShape.001": 95,
+   "l_te_0Shape2 l_suneShape.001": 216,
+   "l_te_0Shape2 l_asiShape": 195,
+   "l_yubi0Shape1 l_suneShape.001": 85,
+   "l_yubi0Shape1 l_asiShape": 235,
+   "l_yubi0Shape2 l_suneShape.001": 116,
+   "l_yubi0Shape2 l_asiShape": 425,
+   "l_yubi0Shape3 l_asiShape": 103,
+   "l_yubi0Shape4 l_asiShape": 42
+  },
+  "weapon": {
+   "r_teShape bodyShape": 128,
+   "r_te_0Shape2 bodyShape": 685,
+   "r_yubi0Shape0 bodyShape": 157,
+   "r_yubi0Shape1 bodyShape3": 107
+  }
+ },
+ "45": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape2 r_udeShape": 26,
+   "r_yubi0Shape3 r_udeShape": 49,
+   "r_yubi0Shape4 r_udeShape": 199,
+   "l_teShape l_suneShape.001": 86,
+   "l_te_0Shape2 l_suneShape.001": 246,
+   "l_te_0Shape2 l_asiShape": 224,
+   "l_yubi0Shape1 l_suneShape.001": 164,
+   "l_yubi0Shape1 l_asiShape": 310,
+   "l_yubi0Shape2 l_asiShape": 199,
+   "l_yubi0Shape3 l_asiShape": 50
+  },
+  "weapon": {
+   "r_teShape bodyShape": 229,
+   "r_te_0Shape2 bodyShape": 250,
+   "r_yubi0Shape0 bodyShape": 151
+  }
+ },
+ "46": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape2 r_udeShape": 28,
+   "r_yubi0Shape3 r_udeShape": 68,
+   "r_yubi0Shape4 r_udeShape": 150,
+   "l_teShape l_suneShape.001": 71,
+   "l_te_0Shape2 l_suneShape.001": 272,
+   "l_te_0Shape2 l_asiShape": 271,
+   "l_yubi0Shape0 l_suneShape.001": 104,
+   "l_yubi0Shape1 l_asiShape": 270,
+   "l_yubi0Shape2 l_asiShape": 97,
+   "l_yubi0Shape3 l_asiShape": 10,
+   "l_yubi0Shape4 l_asiShape": 89
+  },
+  "weapon": {
+   "r_yubi0Shape0 bodyShape": 52
+  }
+ },
+ "47": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape2 r_udeShape": 35,
+   "r_yubi0Shape3 r_udeShape": 71,
+   "r_yubi0Shape4 r_udeShape": 154,
+   "l_te_0Shape2 l_suneShape.001": 35,
+   "l_te_0Shape2 l_asiShape": 310,
+   "l_yubi0Shape0 l_suneShape.001": 88,
+   "l_yubi0Shape0 l_asiShape": 126,
+   "l_yubi0Shape1 l_asiShape": 57,
+   "l_yubi0Shape2 l_asiShape": 64,
+   "l_yubi0Shape3 l_asiShape": 108,
+   "l_yubi0Shape4 l_asiShape": 163
+  },
+  "weapon": {
+   "r_yubi0Shape0 bodyShape": 45
+  }
+ },
+ "48": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape2 r_udeShape": 31,
+   "r_yubi0Shape3 r_udeShape": 60,
+   "r_yubi0Shape4 r_udeShape": 138,
+   "l_te_0Shape2 l_suneShape.001": 104,
+   "l_te_0Shape2 l_asiShape": 229,
+   "l_te_0Shape2 MG_l_air_breakShape2": 127,
+   "l_te_0Shape2 MG_l_air_breakShape2.001": 100,
+   "l_yubi0Shape0 l_asiShape": 58,
+   "l_yubi0Shape1 l_asiShape": 34,
+   "l_yubi0Shape2 l_asiShape": 105,
+   "l_yubi0Shape3 l_suneShape.001": 27,
+   "l_yubi0Shape3 l_asiShape": 185,
+   "l_yubi0Shape4 l_suneShape.001": 169,
+   "l_yubi0Shape4 l_asiShape": 22,
+   "l_yubi0Shape4 MG_l_air_breakShape2": 132,
+   "l_yubi0Shape4 MG_l_air_breakShape2.001": 133
+  },
+  "weapon": {
+   "r_yubi0Shape0 bodyShape": 36
+  }
+ },
+ "49": {
+  "opposite": {},
+  "hull": {
+   "r_yubi0Shape3 r_udeShape": 51,
+   "r_yubi0Shape4 r_udeShape": 202,
+   "l_teShape l_suneShape.001": 35,
+   "l_teShape MG_l_air_breakShape2": 49,
+   "l_teShape MG_l_air_breakShape2.001": 16,
+   "l_te_0Shape2 l_suneShape.001": 129,
+   "l_te_0Shape2 l_asiShape": 182,
+   "l_te_0Shape2 MG_l_air_breakShape2": 142,
+   "l_te_0Shape2 MG_l_air_breakShape2.001": 152,
+   "l_te_0Shape2 mg_290_l_salvo2_12": 147,
+   "l_te_0Shape2 mg_290_l_salvo2_14": 87,
+   "l_te_0Shape2 mg_290_l_salvo2_11": 57,
+   "l_te_0Shape2 mg_290_l_salvo2_15": 119,
+   "l_te_0Shape2 mg_290_l_salvo2_18": 21,
+   "l_yubi0Shape0 l_asiShape": 36,
+   "l_yubi0Shape1 l_asiShape": 108,
+   "l_yubi0Shape2 l_suneShape.001": 122,
+   "l_yubi0Shape2 l_asiShape": 142,
+   "l_yubi0Shape2 MG_l_air_breakShape2": 31,
+   "l_yubi0Shape3 l_suneShape.001": 90,
+   "l_yubi0Shape3 MG_l_air_breakShape2": 96,
+   "l_yubi0Shape3 MG_l_air_breakShape2.001": 137,
+   "l_yubi0Shape3 mg_290_l_salvo2_10": 14,
+   "l_yubi0Shape4 mg_290_l_salvo2_09": 107,
+   "l_yubi0Shape4 mg_290_l_salvo2_12": 112,
+   "l_yubi0Shape4 mg_290_l_salvo2_10": 59
+  },
+  "weapon": {}
+ }
+}

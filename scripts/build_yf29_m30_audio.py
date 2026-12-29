@@ -16,7 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SRC_DIR = REPO_ROOT / "YF29_Resources" / "02_音效" / "WAV"
+RES_ROOT = REPO_ROOT / "YF29_Resources"
+SRC_DIR = RES_ROOT / "02_音效" / "WAV"
 OUT_DIR = REPO_ROOT / "art_source" / "stageB_m30_model" / "audio"
 TARGET_SR = 48000
 
@@ -29,6 +30,52 @@ class AudioSpec:
     fade_in_ms: float = 3.0
     fade_out_ms: float = 40.0
     target_peak: float = 0.89  # ~ -1.0 dBFS
+
+
+@dataclass(frozen=True)
+class LayerSpec:
+    rel_path: str
+    gain: float = 1.0
+    delay_sec: float = 0.0
+    fit_dur: float = 0.0  # >0 gently speeds up (<=1.25x) & fades tail to match 0.85s transform
+
+
+@dataclass(frozen=True)
+class MixSpec:
+    out_name: str
+    layers: tuple[LayerSpec, ...]
+    target_peak: float = 0.90
+
+
+MIX_SPECS: tuple[MixSpec, ...] = (
+    # F -> G: V1 (SE_ID_035 VF变形) + A1 (SE_ID_160 空气制动) + L2 (SE_ID_244 结尾锁止 @ 0.62s)
+    MixSpec(
+        "SW_YF29_Transform_F2G",
+        (
+            LayerSpec("02_音效/WAV/SE_ID_035_VF 变形.wav", gain=1.00, delay_sec=0.00, fit_dur=0.92),
+            LayerSpec("02_音效/WAV/SE_ID_160_空气制动.wav", gain=0.55, delay_sec=0.04, fit_dur=0.98),
+            LayerSpec("02_音效/WAV/SE_ID_244.wav", gain=0.72, delay_sec=0.62, fit_dur=0.0),
+        ),
+    ),
+    # G -> B: V1 (SE_ID_035 VF变形) + A2 (SE_ID_245 小型推进器) + L2 (SE_ID_244 结尾锁止 @ 0.62s)
+    MixSpec(
+        "SW_YF29_Transform_G2B",
+        (
+            LayerSpec("02_音效/WAV/SE_ID_035_VF 变形.wav", gain=1.00, delay_sec=0.00, fit_dur=0.92),
+            LayerSpec("02_音效/WAV/SE_ID_245_小型推进器.wav", gain=0.55, delay_sec=0.04, fit_dur=0.98),
+            LayerSpec("02_音效/WAV/SE_ID_244.wav", gain=0.72, delay_sec=0.62, fit_dur=0.0),
+        ),
+    ),
+    # B -> F: M5 (stream_se/str_se103) + A3 (SE_ID_052 大型推进器) + L2 (SE_ID_244 结尾锁止 @ 0.62s)
+    MixSpec(
+        "SW_YF29_Transform_B2F",
+        (
+            LayerSpec("02_音效/流式音效/WAV/str_se103.wav", gain=1.00, delay_sec=0.00, fit_dur=0.92),
+            LayerSpec("02_音效/WAV/SE_ID_052_大型推进器.wav", gain=0.55, delay_sec=0.04, fit_dur=0.98),
+            LayerSpec("02_音效/WAV/SE_ID_244.wav", gain=0.72, delay_sec=0.62, fit_dur=0.0),
+        ),
+    ),
+)
 
 
 SPECS: tuple[AudioSpec, ...] = (
@@ -146,6 +193,66 @@ def write_pcm16_wav(path: Path, samples: list[float], sr: int) -> None:
         wf.writeframes(pcm.tobytes())
 
 
+def build_mix_track(mix: MixSpec, sr: int) -> list[float]:
+    rendered_layers: list[tuple[int, list[float]]] = []
+    max_end = 0
+    for ly in mix.layers:
+        src = RES_ROOT / ly.rel_path
+        if not src.exists():
+            raise FileNotFoundError(f"Missing mix layer WAV: {src}")
+        mono, src_sr = read_mono_float(src)
+        # Normalize each layer peak to 0.88 before mixing (exact match with audition studio)
+        pk = max((abs(x) for x in mono), default=0.0)
+        if pk > 1e-6:
+            g = 0.88 / pk
+            mono = [x * g for x in mono]
+        dur = len(mono) / float(src_sr)
+        eff_sr = src_sr
+        cut_len_sec = None
+        if ly.fit_dur > 0.0 and dur > ly.fit_dur * 1.15:
+            rate = min(1.25, dur / ly.fit_dur)
+            eff_sr = int(round(src_sr * rate))
+            cut_len_sec = min(dur / rate, ly.fit_dur + 0.22)
+        res = resample_cubic(mono, eff_sr, sr)
+        if cut_len_sec is not None:
+            max_n = int(round(cut_len_sec * sr))
+            if len(res) > max_n:
+                res = res[:max_n]
+            # 120 ms smooth fade-out on trimmed tail
+            fo = min(len(res) // 2, int(round(0.120 * sr)))
+            for i in range(fo):
+                w = 0.5 * (1.0 - math.cos(math.pi * i / float(max(1, fo))))
+                res[len(res) - 1 - i] *= w
+        else:
+            fo = min(len(res) // 3, int(round(0.035 * sr)))
+            for i in range(fo):
+                w = 0.5 * (1.0 - math.cos(math.pi * i / float(max(1, fo))))
+                res[len(res) - 1 - i] *= w
+        # 3 ms click-free fade-in
+        fi = min(len(res) // 4, int(round(0.003 * sr)))
+        for i in range(fi):
+            w = 0.5 * (1.0 - math.cos(math.pi * i / float(max(1, fi))))
+            res[i] *= w
+        scaled = [x * ly.gain for x in res]
+        start_idx = int(round(ly.delay_sec * sr))
+        rendered_layers.append((start_idx, scaled))
+        max_end = max(max_end, start_idx + len(scaled))
+
+    out = [0.0] * max_end
+    for start_idx, samples in rendered_layers:
+        for i, v in enumerate(samples):
+            out[start_idx + i] += v
+
+    # Remove DC offset & gentle soft-clip / peak normalize to target_peak
+    mean_val = sum(out) / max(1, len(out))
+    out = [x - mean_val for x in out]
+    pk = max((abs(x) for x in out), default=0.0)
+    if pk > 1e-6:
+        gain = mix.target_peak / pk
+        out = [x * gain for x in out]
+    return out
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for spec in SPECS:
@@ -161,6 +268,14 @@ def main() -> int:
         print(
             f"[AUDIO] {spec.out_name}.wav <- {spec.src_name} "
             f"({src_sr}Hz -> {TARGET_SR}Hz, dur={len(processed)/TARGET_SR:.2f}s, {out_path.stat().st_size} B)"
+        )
+    for mix in MIX_SPECS:
+        mixed = build_mix_track(mix, TARGET_SR)
+        out_path = OUT_DIR / f"{mix.out_name}.wav"
+        write_pcm16_wav(out_path, mixed, TARGET_SR)
+        print(
+            f"[MIX]   {mix.out_name}.wav <- {len(mix.layers)} layers "
+            f"({TARGET_SR}Hz, dur={len(mixed)/TARGET_SR:.2f}s, {out_path.stat().st_size} B)"
         )
     return 0
 

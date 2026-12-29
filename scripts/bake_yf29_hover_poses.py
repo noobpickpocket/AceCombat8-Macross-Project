@@ -276,7 +276,6 @@ def main() -> int:
     # 2. Load gb_290 for Battroid pure-aerial hover clips & retarget cleanly onto gg_290 locked at g2b_end!
     gb_nodes, _ = p2.read_mdl_no_decals("gb_290", csv_rows)
     gb_by_short = {n.name[len("gb_290_") :]: n for n in gb_nodes}
-    gb_ref47 = read_anm_exact(gb_nodes, "mb290_47.anm")[0]
     b_clips_raw = {
         "b_idle":  read_anm_exact(gb_nodes, "mb290_63.anm"),
         "b_fwd":   read_anm_exact(gb_nodes, "mb290_36.anm"),
@@ -286,6 +285,10 @@ def main() -> int:
         "b_right": read_anm_exact(gb_nodes, "mb290_39.anm"),
         "b_aim":   read_anm_exact(gb_nodes, "mb290_91.anm"),
     }
+    # CRITICAL: Use mb290_63[0] (b_idle) as the retarget reference, NOT mb290_47[0]!
+    # mb290_63[0] matches g2b_end (mg290_48[-1]) within ~1-2 deg on every leg/arm joint,
+    # whereas mb290_47[0] had a +24 deg outward left-leg twist that caused a -24 deg inward leg cross!
+    gb_ref_pose = b_clips_raw["b_idle"][0]
 
     # Align gb_290 world axes identically to gg_290 (Z-up, facing +X forward!)
     gb_align = bpy.data.objects.new("GB290_AlignPivot", None)
@@ -302,23 +305,28 @@ def main() -> int:
         bpy.context.view_layer.update()
 
     # Check forward facing of gb_290 vs gg_290 in Battroid base pose
-    apply_gb_pose(gb_ref47)
+    apply_gb_pose(gb_ref_pose)
     gb_nose_dir = (gb_by_short["r_buki_fix"].matrix_world.translation - gb_by_short["se1"].matrix_world.translation).x
     if gb_nose_dir < 0:
         gb_align.rotation_quaternion = Quaternion((0, 0, 1), math.pi) @ gb_align.rotation_quaternion
         bpy.context.view_layer.update()
 
-    # Capture reference world orientations on gb_290 at mb290_47[0]
-    apply_gb_pose(gb_ref47)
+    # Capture reference world orientations on gb_290 at mb290_63[0]
+    apply_gb_pose(gb_ref_pose)
     gb_ref_world_q = {s: n.matrix_world.to_quaternion().normalized() for s, n in gb_by_short.items()}
     gb_ref_kosi_pos = gb_by_short["kosi"].matrix_world.translation.copy()
 
-    # Capture reference world orientations on gg_290 at g2b_end (seam-free locked Battroid!)
+    # Capture reference world orientations & exact waist-to-hip vector on gg_290 at g2b_end (seam-free locked Battroid!)
     apply_gg_pose(g2b_end)
     gg_bref_local = {n.name[len("gg_290_") :]: (n.location.copy(), n.rotation_quaternion.copy()) for n in gg_nodes}
     gg_bref_world_q = {s: n.matrix_world.to_quaternion().normalized() for s, n in gg_by_short.items()}
+    gg_ref_mune_pos = gg_by_short["mune"].matrix_world.translation.copy()
+    gg_ref_mid_hip_offset = (
+        (gg_by_short["l_momo"].matrix_world.translation + gg_by_short["r_momo"].matrix_world.translation) * 0.5
+        - gg_ref_mune_pos
+    )
 
-    # Hierarchical order of the 24 animated combat joints in gg_290 (parents before children!)
+    # Hierarchical order of the 29 animated combat joints in gg_290 (parents before children!)
     combat_joints = [
         "kosi", "mune", "mune2", "kubi", "atama",
         "r_kata", "r_nino", "r_nino_02", "r_nino_03", "r_ude", "r_te", "r_te_02",
@@ -340,12 +348,13 @@ def main() -> int:
         apply_gb_pose(gb_frame)
         gb_cur_world_q = {s: n.matrix_world.to_quaternion().normalized() for s, n in gb_by_short.items()}
         # 3. For each combat joint in parent-to-child order, apply world-space hinge delta cleanly!
+        kosi_delta_w = (gb_cur_world_q["kosi"] @ gb_ref_world_q["kosi"].inverted()).normalized()
         for j in combat_joints:
             if j not in gg_by_short or j not in gb_cur_world_q:
                 continue
             par_gb = gb_joint_parent.get(j)
             # Local hinge delta in world space (invariant to gg vs gb local bone axes!):
-            if j == "kosi" or not par_gb or par_gb not in gb_cur_world_q:
+            if j == "kosi" or j == "mune" or not par_gb or par_gb not in gb_cur_world_q:
                 q_delta_w = (gb_cur_world_q[j] @ gb_ref_world_q[j].inverted()).normalized()
             else:
                 q_cur_rel = (gb_cur_world_q[par_gb].inverted() @ gb_cur_world_q[j]).normalized()
@@ -364,6 +373,23 @@ def main() -> int:
             target_w = (r_par_delta @ q_delta_w @ gg_bref_world_q[j]).normalized()
             gg_node.rotation_quaternion = (par_gg_q.inverted() @ target_w).normalized()
             bpy.context.view_layer.update()
+
+            # CRITICAL WAIST-PIVOT LOCK: In gb_290, kosi & mune share the exact same waist pivot,
+            # whereas in gg_290 kosi's transform origin is offset ~150 cm from mune.
+            # After rotating kosi, translate kosi so the hip midpoint (l_momo + r_momo)/2 stays rigidly
+            # anchored at mune + (kosi_delta_w @ gg_ref_mid_hip_offset) -> 0.00 mm hip-to-crotch separation!
+            if j == "kosi":
+                cur_mune_w = gg_by_short["mune"].matrix_world.translation
+                cur_mid_hip_w = (
+                    gg_by_short["l_momo"].matrix_world.translation + gg_by_short["r_momo"].matrix_world.translation
+                ) * 0.5
+                desired_mid_hip_w = cur_mune_w + (kosi_delta_w @ gg_ref_mid_hip_offset)
+                delta_w = desired_mid_hip_w - cur_mid_hip_w
+                if delta_w.length > 1e-6:
+                    k_par_inv = gg_node.parent.matrix_world.inverted()
+                    local_shift = k_par_inv.to_3x3() @ delta_w
+                    gg_node.location = gg_node.location + local_shift
+                    bpy.context.view_layer.update()
 
         # Subtle vertical hover bob from gb_290 kosi translation
         dk = (gb_by_short["kosi"].matrix_world.translation - gb_ref_kosi_pos) * scale_factor

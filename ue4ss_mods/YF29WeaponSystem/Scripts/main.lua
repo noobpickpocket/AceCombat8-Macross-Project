@@ -66,6 +66,9 @@ local YF29Audio = {
         gunBeam         = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Gun_RapidCannon.SW_YF29_Gun_RapidCannon",
         transformDeploy = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Transform_WeaponDeploy.SW_YF29_Transform_WeaponDeploy",
         transformStow   = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Transform_Lock.SW_YF29_Transform_Lock",
+        transformF2G    = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Transform_F2G.SW_YF29_Transform_F2G",
+        transformG2B    = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Transform_G2B.SW_YF29_Transform_G2B",
+        transformB2F    = "/Game/Vehicles/Aircraft/PP/PP0026_su47/Audio/SW_YF29_Transform_B2F.SW_YF29_Transform_B2F",
     },
     mutedProps = {
         "ContinuousFireStartSoundEvent",
@@ -148,10 +151,15 @@ local YF29_WEAPON_PROFILES = {
             damage = 28.0,
             LoadTime = 0.08,
             SpeedInitial = 222222.0,       -- 8000 km/h
+            SpeedInitialRandRate = 0.0,    -- pinpoint Fold-beam pulse speed (zero random jitter)
             EffectiveTime = 1.35,          -- ~3000 m effective range
             LifeTime = 1.50,               -- ~3330 m max travel
             RayCastRadius = 750.0,         -- 7.5 m generous hit envelope
-            MaxSpawnAngle = 0.25,          -- tight pulse dispersion
+            MaxSpawnAngle = 0.15,          -- razor-tight pulse dispersion for G/B auto-aim
+            RandomInitialPosRangeFrontMin = 0, -- zero 11-14 m random forward jump so bolts emerge right from we_290 barrel tip
+            RandomInitialPosRangeFront = 0,
+            RandomInitialPosRangeBlur = 0.0,
+            GravitationalAcceleration = 0.0,   -- true straight-line Fold-beam bolts (zero ballistic drop)
             AntiShipDamageRate = 150.0,    -- AC8 unit is PERCENT (100.0 = 1.0x, 150.0 = 1.5x; 1.5 was 1.5%!)
         },
     },
@@ -402,9 +410,17 @@ local YF29Aim = {
     sceneCompClass = nil,
     emlbAdapterOwnerAddr = nil,
     emlbAdapterActAddr = nil,
+    emlbAdapterEqAddr = nil,
+    emlbSocketsDataAddr = nil,
+    emlbCfgIdx = nil,
+    nextEmlbBindCheckClock = 0.0,
+    weaponResumeAt = 0.0,
+    wasWeaponsSuspended = false,
     emlbAdapters = nil,     -- { [1] = leftAdapter, [2] = rightAdapter }
     emlbSocketLogDone = false,
     equippedPatchedActAddr = nil,
+    equippedPatchedEqAddr = nil,
+    equippedPatchedCfgsAddr = nil,
     onInitHookRegistered = false,
     onInitLogCount = 0,
     turretPitchLogCount = 0,
@@ -732,6 +748,7 @@ function YF29Audio.create_persistent_comp(plane, soundKey, defaultVol)
         c.bAutoActivate = false
         c.bAutoDestroy = false
         c.bStopWhenOwnerDestroyed = true
+        pcall(function() c.bAllowSpatialization = false end)
         c:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
         c:SetSound(sw)
         c:SetVolumeMultiplier(defaultVol or 0.60)
@@ -790,6 +807,9 @@ function YF29Audio.ensure_plane_bank(plane)
     local bank = {
         transformDeploy = {},
         transformStow = {},
+        transformF2G = {},
+        transformG2B = {},
+        transformB2F = {},
         emlbFire = {},
         gunBeam = {},
         emlbIdx = 0,
@@ -798,6 +818,9 @@ function YF29Audio.ensure_plane_bank(plane)
     local specs = {
         { key = "transformDeploy", count = 1, vol = 0.64 },
         { key = "transformStow",   count = 1, vol = 0.60 },
+        { key = "transformF2G",    count = 1, vol = 0.86 },
+        { key = "transformG2B",    count = 1, vol = 0.86 },
+        { key = "transformB2F",    count = 1, vol = 0.86 },
         { key = "emlbFire",        count = 3, vol = 0.62 },
         { key = "gunBeam",         count = 6, vol = 0.54 },
     }
@@ -834,10 +857,21 @@ function YF29Audio.play(soundKey, plane, attachComp, sockName, volume, pitch, is
         return nil
     end
     if isTransform then
-        local otherKey = (soundKey == "transformDeploy") and "transformStow" or "transformDeploy"
-        local otherList = bank[otherKey]
-        if type(otherList) == "table" and is_valid(otherList[1]) then
-            pcall(YF29Audio._stop_audio_comp, otherList[1])
+        if soundKey == "transformF2G" or soundKey == "transformG2B" or soundKey == "transformB2F" then
+            for _, otherKey in ipairs({ "transformF2G", "transformG2B", "transformB2F" }) do
+                if otherKey ~= soundKey then
+                    local otherList = bank[otherKey]
+                    if type(otherList) == "table" and is_valid(otherList[1]) then
+                        pcall(YF29Audio._stop_audio_comp, otherList[1])
+                    end
+                end
+            end
+        else
+            local otherKey = (soundKey == "transformDeploy") and "transformStow" or "transformDeploy"
+            local otherList = bank[otherKey]
+            if type(otherList) == "table" and is_valid(otherList[1]) then
+                pcall(YF29Audio._stop_audio_comp, otherList[1])
+            end
         end
     end
     local comp = nil
@@ -1120,7 +1154,7 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                     local snappedBack = (prevD2 ~= nil) and (d2 < (prevD2 - 25000.0)) and (d2 <= 640000000.0)
                     local moved = (prevD2 == nil) or (math.abs(d2 - prevD2) > 40000.0)
                     local isFreshGun = (YF29Audio.activeScanInit and (not YF29Audio.prevGunAddrs[addr])) or snappedBack or (prevD2 == nil and d2 <= 25000000.0)
-                    if isFreshGun and YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+                    if isFreshGun and d2 <= 625000000.0 and YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
                         pcall(YF29Audio.transformMod.reaim_gun_bullet, b, plane, now)
                     end
                     if (not triggeredGun) and YF29Audio.activeScanInit and (not YF29Audio.prevGunAddrs[addr]) then
@@ -1185,7 +1219,7 @@ function YF29Audio.tick_weapon_audio(plane, swp2, now)
                 end
             end
         end
-        if YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+        if YF29Audio.transformMod ~= nil and type(YF29Audio.transformMod.notify_gun_fired) == "function" then
             pcall(YF29Audio.transformMod.notify_gun_fired, now, plane)
         end
         YF29Audio.play_gun(plane, now)
@@ -1221,6 +1255,13 @@ function YF29Audio.play_emlb(plane, swp2, sockName, now)
         return
     end
     YF29Audio.nextEmlbClock = now + YF29Audio.emlbInterval
+    local isRep = false
+    if is_valid(plane) then
+        pcall(function() isRep = (plane.bIsReplayMode == true) end)
+    end
+    if (not isRep) and YF29Audio.transformMod ~= nil and type(YF29Audio.transformMod.notify_emlb_fired) == "function" then
+        pcall(YF29Audio.transformMod.notify_emlb_fired, now)
+    end
     local comp = is_valid(swp2) and swp2 or (is_valid(plane) and (safe_get(plane, "PlaneBodyMesh") or safe_get(plane, "RootComponent")) or nil)
     local pitch = 0.96 + (math.random() * 0.08)
     YF29Audio.play("emlbFire", plane, comp, sockName or "SOC_Swp_2001", 0.62, pitch, false)
@@ -1383,6 +1424,11 @@ function YF29Audio.sync_landing_gear_cover(plane, force)
     -- Keep YF-29 tail nav lights, Fold Quartz, and nose crystals lit throughout combat flight
     YF29Audio.sync_emissive_lights(plane)
 
+    -- While transformed in G/B form (including G/B Landing Mode), keep donor gear meshes suppressed!
+    if YF29Audio.transformMod ~= nil and YF29Audio.transformMod.is_transformed() then
+        return
+    end
+
     local gearOn = safe_get(plane, "LandingGearOnMesh")
     local gearOff = safe_get(plane, "LandingGearOffMesh")
     if not is_valid(gearOff) then
@@ -1482,6 +1528,19 @@ function YF29Audio.reset_for_map()
     YF29Audio.replayLastTickClock = 0.0
     YF29Audio.replayLogDone = false
     YF29Audio.replayStowedAddr = 0
+    YF29Audio.replayGunPool = {}
+    YF29Audio.replayEmlbPool = {}
+    YF29Audio.replayPrevGunAddrs = {}
+    YF29Audio.replayCurGunAddrs = {}
+    YF29Audio.replayPrevGunD2 = {}
+    YF29Audio.replayPrevEmlbAddrs = {}
+    YF29Audio.replayCurEmlbAddrs = {}
+    YF29Audio.replayScanInit = false
+    YF29Audio.replayLastPlanePos = nil
+    YF29Audio.replayStillFrames = 0
+    YF29Audio.replayAudioPaused = false
+    YF29Audio.replayGunAudioLogCount = 0
+    YF29Audio.replayEmlbAudioLogCount = 0
     YF29Audio.clear_transient_pools()
 end
 
@@ -1498,6 +1557,19 @@ YF29Audio.replayTurretPitch = 0.0
 YF29Audio.replayLastTickClock = 0.0
 YF29Audio.replayLogDone = false
 YF29Audio.replayStowedAddr = 0
+YF29Audio.replayGunPool = YF29Audio.replayGunPool or {}
+YF29Audio.replayEmlbPool = YF29Audio.replayEmlbPool or {}
+YF29Audio.replayPrevGunAddrs = YF29Audio.replayPrevGunAddrs or {}
+YF29Audio.replayCurGunAddrs = YF29Audio.replayCurGunAddrs or {}
+YF29Audio.replayPrevGunD2 = YF29Audio.replayPrevGunD2 or {}
+YF29Audio.replayPrevEmlbAddrs = YF29Audio.replayPrevEmlbAddrs or {}
+YF29Audio.replayCurEmlbAddrs = YF29Audio.replayCurEmlbAddrs or {}
+YF29Audio.replayScanInit = false
+YF29Audio.replayLastPlanePos = nil
+YF29Audio.replayStillFrames = 0
+YF29Audio.replayAudioPaused = false
+YF29Audio.replayGunAudioLogCount = 0
+YF29Audio.replayEmlbAudioLogCount = 0
 
 function YF29Audio.register_visual_plane(plane)
     if not is_valid(plane) then
@@ -1556,6 +1628,163 @@ function YF29Audio.notify_replay_emlb_shot(shotObj, now)
             end
         end)
     end
+end
+
+function YF29Audio.tick_replay_weapon_audio(replayPlane, swp2, now)
+    if not is_valid(replayPlane) then
+        YF29Audio.replayAudioPaused = true
+        return
+    end
+
+    -- Detect replay pause via GlobalTimeDilation or frozen aircraft position so audio never loops while paused
+    local timeDilation = 1.0
+    pcall(function()
+        local gs = YF29Audio.get_gameplay_statics()
+        if is_valid(gs) then
+            local td = gs:GetGlobalTimeDilation(replayPlane)
+            if type(td) == "number" then
+                timeDilation = td
+            end
+        end
+    end)
+
+    local okP, pLoc = pcall(YF29Audio._get_actor_loc, replayPlane)
+    if not (okP and pLoc) then
+        YF29Audio.replayAudioPaused = true
+        return
+    end
+
+    local movedPlane = true
+    local lp = YF29Audio.replayLastPlanePos
+    if lp ~= nil then
+        local dx = pLoc.X - lp.X
+        local dy = pLoc.Y - lp.Y
+        local dz = pLoc.Z - lp.Z
+        if (dx * dx + dy * dy + dz * dz) < 1.0 then
+            YF29Audio.replayStillFrames = YF29Audio.replayStillFrames + 1
+            if YF29Audio.replayStillFrames >= 4 then
+                movedPlane = false
+            end
+        else
+            YF29Audio.replayStillFrames = 0
+        end
+    end
+    YF29Audio.replayLastPlanePos = { X = pLoc.X, Y = pLoc.Y, Z = pLoc.Z }
+
+    if timeDilation < 0.05 or (not movedPlane) then
+        YF29Audio.replayAudioPaused = true
+        return
+    end
+    YF29Audio.replayAudioPaused = false
+
+    -- Discover active replay GUN & EMLB projectiles from PlayerWeaponActivator.ActiveWeapons
+    local rpAct = safe_get(replayPlane, "PlayerWeaponActivator")
+    if is_valid(rpAct) then
+        local arr = safe_get(rpAct, "ActiveWeapons")
+        if arr ~= nil then
+            local okN, cnt = pcall(YF29Audio._read_arr_num, arr)
+            if okN and type(cnt) == "number" and cnt > 0 then
+                for i = 1, math.min(64, cnt) do
+                    local okE, w = pcall(YF29Audio._read_arr_elem, arr, i)
+                    if okE and is_valid(w) then
+                        local wAddr = YF29Audio.get_safe_addr(w)
+                        if wAddr ~= 0 then
+                            if YF29Audio.replayGunPool[wAddr] == nil and YF29Audio.replayEmlbPool[wAddr] == nil then
+                                local wid = safe_get(w, "WeaponID")
+                                if wid == WID_EMLB then
+                                    YF29Audio.replayEmlbPool[wAddr] = w
+                                elseif wid == WID_MG then
+                                    YF29Audio.replayGunPool[wAddr] = w
+                                else
+                                    local fn = get_full_name(w):lower()
+                                    if fn:find("bp_plwp_eml_", 1, true) then
+                                        YF29Audio.replayEmlbPool[wAddr] = w
+                                    elseif fn:find("bp_plwp_gun_", 1, true) then
+                                        YF29Audio.replayGunPool[wAddr] = w
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    for k in pairs(YF29Audio.replayCurGunAddrs) do YF29Audio.replayCurGunAddrs[k] = nil end
+    for k in pairs(YF29Audio.replayCurEmlbAddrs) do YF29Audio.replayCurEmlbAddrs[k] = nil end
+
+    local triggeredGun = false
+    for addr, b in pairs(YF29Audio.replayGunPool) do
+        if not is_valid(b) then
+            YF29Audio.replayGunPool[addr] = nil
+            YF29Audio.replayPrevGunD2[addr] = nil
+        else
+            local okS, alive, bLoc, beingDest = pcall(YF29Audio._read_bullet_state, b)
+            if (not okS) or beingDest then
+                YF29Audio.replayGunPool[addr] = nil
+                YF29Audio.replayPrevGunD2[addr] = nil
+            elseif alive and bLoc then
+                YF29Audio.replayCurGunAddrs[addr] = true
+                local dx = bLoc.X - pLoc.X
+                local dy = bLoc.Y - pLoc.Y
+                local dz = bLoc.Z - pLoc.Z
+                local d2 = dx * dx + dy * dy + dz * dz
+                local prevD2 = YF29Audio.replayPrevGunD2[addr]
+                YF29Audio.replayPrevGunD2[addr] = d2
+                local snappedBack = (prevD2 ~= nil) and (d2 < (prevD2 - 25000.0)) and (d2 <= 640000000.0)
+                local moved = (prevD2 ~= nil) and (math.abs(d2 - prevD2) > 40000.0)
+                if (not triggeredGun) and YF29Audio.replayScanInit and (not YF29Audio.replayPrevGunAddrs[addr]) then
+                    triggeredGun = true
+                elseif (not triggeredGun) and snappedBack then
+                    triggeredGun = true
+                elseif (not triggeredGun) and moved and d2 >= 2500.0 and d2 <= 640000000.0 then
+                    triggeredGun = true
+                end
+            else
+                YF29Audio.replayPrevGunD2[addr] = nil
+            end
+        end
+    end
+
+    local triggeredEmlb = false
+    for addr, eb in pairs(YF29Audio.replayEmlbPool) do
+        if not is_valid(eb) then
+            YF29Audio.replayEmlbPool[addr] = nil
+        else
+            local okS, alive, _, beingDest = pcall(YF29Audio._read_bullet_state, eb)
+            if (not okS) or beingDest then
+                YF29Audio.replayEmlbPool[addr] = nil
+            elseif alive then
+                YF29Audio.replayCurEmlbAddrs[addr] = true
+                YF29Audio.notify_replay_emlb_shot(eb, now)
+                if YF29Audio.replayScanInit and (not YF29Audio.replayPrevEmlbAddrs[addr]) then
+                    triggeredEmlb = true
+                end
+            end
+        end
+    end
+
+    if triggeredGun then
+        YF29Audio.play_gun(replayPlane, now)
+        if YF29Audio.replayGunAudioLogCount < 3 then
+            YF29Audio.replayGunAudioLogCount = YF29Audio.replayGunAudioLogCount + 1
+            log(string.format("YF-29 Replay GUN Audio Trigger #%d", YF29Audio.replayGunAudioLogCount))
+        end
+    end
+    if triggeredEmlb then
+        emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
+        local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
+        YF29Audio.play_emlb(replayPlane, swp2, barrel.sock, now)
+        if YF29Audio.replayEmlbAudioLogCount < 3 then
+            YF29Audio.replayEmlbAudioLogCount = YF29Audio.replayEmlbAudioLogCount + 1
+            log(string.format("YF-29 Replay EMLB Audio Trigger #%d", YF29Audio.replayEmlbAudioLogCount))
+        end
+    end
+
+    YF29Audio.replayPrevGunAddrs, YF29Audio.replayCurGunAddrs = YF29Audio.replayCurGunAddrs, YF29Audio.replayPrevGunAddrs
+    YF29Audio.replayPrevEmlbAddrs, YF29Audio.replayCurEmlbAddrs = YF29Audio.replayCurEmlbAddrs, YF29Audio.replayPrevEmlbAddrs
+    YF29Audio.replayScanInit = true
 end
 
 local function preload_all_classes()
@@ -2522,8 +2751,16 @@ function YF29Aim.reset_caches()
     YF29Aim.emlbAdapters = nil
     YF29Aim.emlbAdapterOwnerAddr = nil
     YF29Aim.emlbAdapterActAddr = nil
+    YF29Aim.emlbAdapterEqAddr = nil
+    YF29Aim.emlbSocketsDataAddr = nil
+    YF29Aim.emlbCfgIdx = nil
+    YF29Aim.nextEmlbBindCheckClock = 0.0
+    YF29Aim.weaponResumeAt = 0.0
+    YF29Aim.wasWeaponsSuspended = false
     YF29Aim.emlbSocketLogDone = false
     YF29Aim.equippedPatchedActAddr = nil
+    YF29Aim.equippedPatchedEqAddr = nil
+    YF29Aim.equippedPatchedCfgsAddr = nil
     YF29Aim.wpParamLogDone = false
     YF29Aim.turretPitchLogCount = 0
     YF29Aim.planeVelRec = nil
@@ -2673,12 +2910,23 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
     end
     local pAddr = YF29Audio.get_safe_addr(plane)
     local aAddr = YF29Audio.get_safe_addr(act)
-    if pAddr == 0 or aAddr == 0 then
+    local eqAddr = YF29Audio.get_safe_addr(eq)
+    if pAddr == 0 or aAddr == 0 or eqAddr == 0 then
         return nil
     end
 
-    -- 1. Patch cloned WeaponParameters snapshots once per live activator
-    if YF29Aim.equippedPatchedActAddr ~= aAddr then
+    local cfgsDataAddr = 0
+    pcall(function()
+        local cfgs = eq.Configs
+        if cfgs ~= nil then
+            cfgsDataAddr = cfgs:GetArrayDataAddress()
+        end
+    end)
+
+    -- 1. Patch cloned WeaponParameters snapshots whenever activator, EquippedWeapons, or Configs buffer changes (incl. Runway Resupply!)
+    if YF29Aim.equippedPatchedActAddr ~= aAddr
+        or YF29Aim.equippedPatchedEqAddr ~= eqAddr
+        or (cfgsDataAddr ~= 0 and YF29Aim.equippedPatchedCfgsAddr ~= cfgsDataAddr) then
         pcall(function()
             local configs = eq.Configs
             if configs == nil then
@@ -2708,14 +2956,42 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
             end
             if cnt > 0 then
                 YF29Aim.equippedPatchedActAddr = aAddr
+                YF29Aim.equippedPatchedEqAddr = eqAddr
+                YF29Aim.equippedPatchedCfgsAddr = cfgsDataAddr
                 YF29Aim.wpParamLogDone = true
             end
         end)
     end
 
-    -- 2. Return cached adapters if still valid for this plane & activator
-    if YF29Aim.emlbAdapters ~= nil and YF29Aim.emlbAdapterOwnerAddr == pAddr and YF29Aim.emlbAdapterActAddr == aAddr then
-        if is_valid(YF29Aim.emlbAdapters[1]) and is_valid(YF29Aim.emlbAdapters[2]) then
+    -- 2. Return cached adapters if still valid AND bound to the current EquippedWeapons / WeaponSockets buffer
+    -- Fast-path validates TArray data addresses at 2 Hz with ZERO UFunction ProcessEvent calls!
+    if YF29Aim.emlbAdapters ~= nil
+        and YF29Aim.emlbAdapterOwnerAddr == pAddr
+        and YF29Aim.emlbAdapterActAddr == aAddr
+        and YF29Aim.emlbAdapterEqAddr == eqAddr
+        and YF29Aim.emlbSocketsDataAddr ~= nil
+        and YF29Aim.emlbCfgIdx ~= nil
+        and is_valid(YF29Aim.emlbAdapters[1])
+        and is_valid(YF29Aim.emlbAdapters[2]) then
+        local nowClk = os.clock()
+        if cfgsDataAddr ~= 0 and YF29Aim.equippedPatchedCfgsAddr == cfgsDataAddr and nowClk < (YF29Aim.nextEmlbBindCheckClock or 0.0) then
+            return YF29Aim.emlbAdapters
+        end
+        YF29Aim.nextEmlbBindCheckClock = nowClk + 0.50
+        local stillBound = false
+        pcall(function()
+            local configs = eq.Configs
+            if configs == nil or configs:GetArrayNum() < YF29Aim.emlbCfgIdx then return end
+            local cfg = configs[YF29Aim.emlbCfgIdx]
+            local sockets = cfg and cfg.WeaponSockets or nil
+            if sockets ~= nil and sockets:GetArrayDataAddress() == YF29Aim.emlbSocketsDataAddr and sockets:GetArrayNum() >= 1 then
+                local s1 = sockets[1]
+                if s1 ~= nil and YF29Audio.get_safe_addr(s1.ParentComponent) == YF29Audio.get_safe_addr(YF29Aim.emlbAdapters[1]) then
+                    stillBound = true
+                end
+            end
+        end)
+        if stillBound then
             return YF29Aim.emlbAdapters
         end
     end
@@ -2728,6 +3004,8 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
 
     local adapters = nil
     local redirected = 0
+    local boundSockAddr = nil
+    local boundCfgIdx = nil
     pcall(function()
         local configs = eq.Configs
         if configs == nil then
@@ -2744,14 +3022,24 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
                         local sockets = cfg.WeaponSockets
                         local nSock = (sockets ~= nil) and sockets:GetArrayNum() or 0
                         if nSock >= 1 then
-                            local a1 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
-                            local a2 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
+                            local a1, a2
+                            if YF29Aim.emlbAdapters ~= nil and YF29Aim.emlbAdapterOwnerAddr == pAddr
+                                and is_valid(YF29Aim.emlbAdapters[1]) and is_valid(YF29Aim.emlbAdapters[2]) then
+                                a1, a2 = YF29Aim.emlbAdapters[1], YF29Aim.emlbAdapters[2]
+                            else
+                                a1 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
+                                a2 = plane:AddComponentByClass(sceneCls, true, YF29Audio.identityTf, false)
+                                if is_valid(a1) and is_valid(a2) then
+                                    a1:SetMobility(2)
+                                    a2:SetMobility(2)
+                                    a1:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
+                                    a2:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
+                                end
+                            end
                             if is_valid(a1) and is_valid(a2) then
-                                a1:SetMobility(2)
-                                a2:SetMobility(2)
-                                a1:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
-                                a2:K2_AttachToComponent(root, FName("None"), 2, 2, 2, false)
                                 adapters = { a1, a2 }
+                                boundSockAddr = sockets:GetArrayDataAddress()
+                                boundCfgIdx = ci
                                 for si = 1, nSock do
                                     local sock = sockets[si]
                                     if sock ~= nil and is_valid(sock.ParentComponent) then
@@ -2772,6 +3060,10 @@ function YF29Aim.ensure_equipped_overrides_and_emlb_adapters(plane)
         YF29Aim.emlbAdapters = adapters
         YF29Aim.emlbAdapterOwnerAddr = pAddr
         YF29Aim.emlbAdapterActAddr = aAddr
+        YF29Aim.emlbAdapterEqAddr = eqAddr
+        YF29Aim.emlbSocketsDataAddr = boundSockAddr
+        YF29Aim.emlbCfgIdx = boundCfgIdx
+        YF29Aim.nextEmlbBindCheckClock = os.clock() + 0.50
         if not YF29Aim.emlbSocketLogDone then
             YF29Aim.emlbSocketLogDone = true
             log(string.format("Bound %d EMLB WeaponSocket(s) -> dedicated World-Space Auto-Aim Muzzle Adapters (Xi-style Frame-0).", redirected))
@@ -3602,6 +3894,9 @@ local function tick_swp2_deploy_animation()
             end
         end
     else
+        if next(YF29Audio.visualPlanes) ~= nil then
+            pcall(YF29Audio.tick_non_combat_visuals, now)
+        end
         if now < nextPlaneSearchClock then
             return
         end
@@ -3649,7 +3944,34 @@ local function tick_swp2_deploy_animation()
     end
     swp2LastTickClock = now
 
-    local selected = is_emlb_selected_on_plane(plane)
+    -- During landing, runway resupply, or weapon-disabled sequences, AC8 tears down & rebuilds EquippedWeapons
+    -- and Flight HUD widgets: pause all HUD widget cursor queries & WeaponSockets/Params writes until airborne!
+    local weaponsSuspended = false
+    pcall(function()
+        if plane:IsWeaponSystemDisabled() == true or plane:IsOnGround() == true then
+            weaponsSuspended = true
+            return
+        end
+        local g = plane:GetGearDownRate()
+        if type(g) == "number" and g > 0.005 then
+            weaponsSuspended = true
+        end
+    end)
+    if weaponsSuspended then
+        YF29Aim.weaponResumeAt = now + 0.75
+        if not YF29Aim.wasWeaponsSuspended then
+            YF29Aim.wasWeaponsSuspended = true
+            cachedSel0, cachedSel1, cachedSel2 = nil, nil, nil
+            cachedPlayerStateWidget = nil
+            nextHudSearchClock = 0.0
+        end
+    elseif YF29Aim.wasWeaponsSuspended and now >= (YF29Aim.weaponResumeAt or 0.0) then
+        YF29Aim.wasWeaponsSuspended = false
+        YF29Aim.nextEmlbBindCheckClock = 0.0
+    end
+    local weaponOpsActive = (not weaponsSuspended) and (not YF29Aim.wasWeaponsSuspended)
+
+    local selected = weaponOpsActive and is_emlb_selected_on_plane(plane) or false
     if selected ~= swp2LastSelected then
         local prevSelected = swp2LastSelected
         swp2LastSelected = selected
@@ -3671,8 +3993,10 @@ local function tick_swp2_deploy_animation()
         swp2DeployAlpha = math.max(targetAlpha, swp2DeployAlpha - step)
     end
 
-    -- Periodic EMLB reserve ammo regeneration (runs passively even while turret is stowed)
-    tick_emlb_ammo_regen(plane, now)
+    -- Periodic EMLB reserve ammo regeneration (runs passively in airborne combat; paused during resupply)
+    if weaponOpsActive then
+        tick_emlb_ammo_regen(plane, now)
+    end
 
     -- Compute real-time 360-deg turret tracking solution onto currently selected/fallback target
     local wantPitch, wantYaw = 0.0, 0.0
@@ -3723,7 +4047,9 @@ local function tick_swp2_deploy_animation()
     end
 
     -- Keep Xi-style WeaponSockets muzzle adapters synced to live barrel tips & FindLookAtRotation(muzzle, leadPos)
-    YF29Aim.update_emlb_muzzle_adapters(plane, swp2, selected, emlbAimValid and emlbAimLeadPos or nil)
+    if weaponOpsActive then
+        YF29Aim.update_emlb_muzzle_adapters(plane, swp2, selected, emlbAimValid and emlbAimLeadPos or nil)
+    end
 
     -- One-time readback verification that SWP2 actually applied non-zero vertical pitch in UE5
     -- (USceneComponent exposes RelativeRotation property directly, not K2_GetRelativeRotation!)
@@ -3742,15 +4068,17 @@ local function tick_swp2_deploy_animation()
     YF29Audio.sync_landing_gear_cover(plane, false)
 
     -- Isolated audio detector runs AFTER turret animation so audio can never block turret deployment
-    local okAud, audErr = pcall(YF29Audio.tick_weapon_audio, plane, swp2, now)
-    if (not okAud) and (not YF29Audio.tickErrLogged) then
-        YF29Audio.tickErrLogged = true
-        log("WARN: YF29Audio.tick_weapon_audio error: " .. tostring(audErr))
+    if weaponOpsActive then
+        local okAud, audErr = pcall(YF29Audio.tick_weapon_audio, plane, swp2, now)
+        if (not okAud) and (not YF29Audio.tickErrLogged) then
+            YF29Audio.tickErrLogged = true
+            log("WARN: YF29Audio.tick_weapon_audio error: " .. tostring(audErr))
+        end
     end
 
     -- Plan 2 F <-> G <-> B transformation + Stage T2 driver (isolated pcall; zero impact on F-mode when idle)
     if YF29Audio.transformMod ~= nil then
-        local is6AamSel = YF29Audio.is_6aam_selected(plane)
+        local is6AamSel = weaponOpsActive and YF29Audio.is_6aam_selected(plane) or false
         local okTf, tfErr = pcall(YF29Audio.transformMod.tick, plane, now, YF29Aim.inMissionWorld, YF29Audio, is6AamSel, swp2DeployAlpha, swp2CurPitch, swp2CurYaw)
         if (not okTf) and (not YF29Audio.tfErrLogged) then
             YF29Audio.tfErrLogged = true
@@ -3762,7 +4090,13 @@ end
 -- Native single-threaded GameThread tick (zero LoopAsync background thread -> zero Lua Registry ref race!)
 local function safe_swp2_tick()
     swp2TickQueued = false
-    if mapTransitionPaused or not yf29Active then
+    if mapTransitionPaused then
+        return false
+    end
+    if not yf29Active then
+        if next(YF29Audio.visualPlanes) ~= nil then
+            pcall(YF29Audio.tick_non_combat_visuals, os.clock())
+        end
         return false
     end
     local ok, err = pcall(tick_swp2_deploy_animation)
@@ -4346,28 +4680,8 @@ function YF29Audio.tick_non_combat_visuals(now)
         end
     end
 
-    -- Also check active EMLB pool at 60Hz for instant Replay turret trigger on pooled beams
-    local rpActFast = safe_get(replayPlane, "PlayerWeaponActivator")
-    if is_valid(rpActFast) then
-        local arr = safe_get(rpActFast, "ActiveWeapons")
-        if arr ~= nil then
-            local okN, cnt = pcall(YF29Audio._read_arr_num, arr)
-            if okN and type(cnt) == "number" and cnt > 0 then
-                for i = 1, math.min(32, cnt) do
-                    local okE, w = pcall(YF29Audio._read_arr_elem, arr, i)
-                    if okE and is_valid(w) then
-                        local wid = safe_get(w, "WeaponID")
-                        if wid == WID_EMLB then
-                            local okA, alive = pcall(YF29Audio._read_bullet_state, w)
-                            if okA and alive then
-                                YF29Audio.notify_replay_emlb_shot(w, now)
-                            end
-                        end
-                    end
-                end
-            end
-        end
-    end
+    -- Also check active EMLB & GUN pools at 60Hz for instant Replay turret trigger + Replay weapon audio!
+    YF29Audio.tick_replay_weapon_audio(replayPlane, safe_get(replayPlane, "SWP2"), now)
 
     -- Smooth 60Hz Replay Dorsal Turret Deploy / Track / Stow animation
     local swp2 = safe_get(replayPlane, "SWP2")
@@ -4395,15 +4709,33 @@ function YF29Audio.tick_non_combat_visuals(now)
     YF29Audio.replayTurretYaw = approach_angle_deg(YF29Audio.replayTurretYaw, wantY, maxSlew)
     YF29Audio.replayTurretPitch = approach_angle_deg(YF29Audio.replayTurretPitch, wantP, maxSlew)
 
-    if YF29Audio.replayTurretAlpha > 0.01 then
-        local t = YF29Audio.replayTurretAlpha
-        local ease = t * t * (3.0 - 2.0 * t)
-        local relZ = SWP2_STOW_Z + (SWP2_GIMBAL_PIVOT.deployZOffset - SWP2_STOW_Z) * ease
-        apply_swp2_visual_state(replayPlane, swp2, true, relZ, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw)
-    else
-        YF29Audio.replayTurretYaw = 0.0
-        YF29Audio.replayTurretPitch = 0.0
-        apply_swp2_visual_state(replayPlane, swp2, false, 0.0, 0.0, 0.0, 0.0, 0.0)
+    -- Replay F <-> G <-> B transformation + M30 hover + gunpod + EMLB turret + DX leg bay playback!
+    local rpTransformed = false
+    if YF29Audio.transformMod ~= nil and type(YF29Audio.transformMod.tick_replay) == "function" then
+        local okRT, resRT = pcall(
+            YF29Audio.transformMod.tick_replay,
+            replayPlane, now, YF29Audio,
+            YF29Audio.replayTurretAlpha, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw
+        )
+        if okRT and resRT == true then
+            rpTransformed = true
+        elseif (not okRT) and (not YF29Audio.replayTfErrLogged) then
+            YF29Audio.replayTfErrLogged = true
+            log("WARN: YF29Transform.tick_replay error: " .. tostring(resRT))
+        end
+    end
+
+    if not rpTransformed then
+        if YF29Audio.replayTurretAlpha > 0.01 then
+            local t = YF29Audio.replayTurretAlpha
+            local ease = t * t * (3.0 - 2.0 * t)
+            local relZ = SWP2_STOW_Z + (SWP2_GIMBAL_PIVOT.deployZOffset - SWP2_STOW_Z) * ease
+            apply_swp2_visual_state(replayPlane, swp2, true, relZ, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw, YF29Audio.replayTurretPitch, YF29Audio.replayTurretYaw)
+        else
+            YF29Audio.replayTurretYaw = 0.0
+            YF29Audio.replayTurretPitch = 0.0
+            apply_swp2_visual_state(replayPlane, swp2, false, 0.0, 0.0, 0.0, 0.0, 0.0)
+        end
     end
 end
 
@@ -4690,14 +5022,8 @@ local function patch_new_weapon_sync(weaponObj)
             local gNow = os.clock()
             local pl = is_valid(cachedYf29Plane) and cachedYf29Plane or nil
             pcall(YF29Audio.transformMod.notify_gun_fired, gNow, pl)
-            if is_valid(pl) then
-                pcall(YF29Audio.transformMod.reaim_gun_bullet, weaponObj, pl, gNow)
-                ExecuteInGameThread(function()
-                    if yf29Active and is_valid(weaponObj) and is_valid(pl) and YF29Audio.transformMod.is_transformed() then
-                        pcall(YF29Audio.transformMod.reaim_gun_bullet, weaponObj, pl, os.clock())
-                    end
-                end)
-            end
+            -- Do NOT call reaim_gun_bullet inside NotifyOnNewObject (pooled bullets are still at (0,0,0) 27km away!);
+            -- LiveWeaponSlot handles Frame-0 native launch and OnInitialized #1 + burst poll verify after activation.
         end
         return
     end
@@ -4763,11 +5089,23 @@ local function patch_new_weapon_sync(weaponObj)
             end
             local swp2 = safe_get(plane, "SWP2")
             local wAddr = YF29Audio.get_safe_addr(weaponObj)
-            if wAddr ~= 0 then
-                YF29Audio.prevEmlbAddrs[wAddr] = true
+            local isRep = false
+            pcall(function() isRep = (plane.bIsReplayMode == true) end)
+            if isRep then
+                if wAddr ~= 0 then
+                    YF29Audio.replayEmlbPool[wAddr] = weaponObj
+                    YF29Audio.replayPrevEmlbAddrs[wAddr] = true
+                end
+                if not YF29Audio.replayAudioPaused then
+                    YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
+                end
+            else
+                if wAddr ~= 0 then
+                    YF29Audio.prevEmlbAddrs[wAddr] = true
+                end
+                YF29Aim.reaim_emlb_shot(weaponObj, plane, swp2, barrel, "new")
+                YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
             end
-            YF29Aim.reaim_emlb_shot(weaponObj, plane, swp2, barrel, "new")
-            YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
         end)
     end
     -- Defer 1 coalesced GameThread batch so 12-missile salvos schedule only 1 callback (zero closure storm)!
@@ -5102,11 +5440,23 @@ function YF29Aim.register_on_initialized_hook()
                 emlbBarrelIndex = (emlbBarrelIndex % 2) + 1
                 local barrel = EMLB_MUZZLE_LOCAL[emlbBarrelIndex]
                 local wAddr = YF29Audio.get_safe_addr(shot)
-                if wAddr ~= 0 then
-                    YF29Audio.prevEmlbAddrs[wAddr] = true
+                local isRep = false
+                pcall(function() isRep = (plane.bIsReplayMode == true) end)
+                if isRep then
+                    if wAddr ~= 0 then
+                        YF29Audio.replayEmlbPool[wAddr] = shot
+                        YF29Audio.replayPrevEmlbAddrs[wAddr] = true
+                    end
+                    if not YF29Audio.replayAudioPaused then
+                        YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
+                    end
+                else
+                    if wAddr ~= 0 then
+                        YF29Audio.prevEmlbAddrs[wAddr] = true
+                    end
+                    YF29Aim.reaim_emlb_shot(shot, plane, swp2, barrel, "onInit")
+                    YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
                 end
-                YF29Aim.reaim_emlb_shot(shot, plane, swp2, barrel, "onInit")
-                YF29Audio.play_emlb(plane, swp2, barrel.sock, os.clock())
             end
         end
     end)

@@ -265,7 +265,7 @@ def build_gear_skeleton_and_anim() -> None:
 
         # Update USkeletalMeshSocket ground-contact sockets (SOC_Tire_F/L/R + SOC_Tire_Center_Dual_F)
         # so AC8 places all 3 YF-29 tires dead-flush on the runway tarmac (instead of vanilla Su-47's 117.8 cm offset!)
-        gz_front = float(spec["ground_z_front_cm"])
+        gz_front = float(spec["ground_z_front_cm"]) + 1.5  # +1.5 cm front tire tread compression for zero hover
         gz_rear = float(spec["ground_z_rear_cm"]) + 2.0  # +2 cm tire tread compression for zero hover
         f_tire_w = new_w_t[idx_by_name["BN_F_Tire_01"]]
         l_tire_w = new_w_t[idx_by_name["BN_L_Tire_01"]]
